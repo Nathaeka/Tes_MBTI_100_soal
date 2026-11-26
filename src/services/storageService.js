@@ -47,10 +47,16 @@ function safeSet(key, value) {
 export function getStoredQuestions() {
   const stored = safeParse(STORAGE_KEYS.QUESTIONS, null);
   if (Array.isArray(stored) && stored.length > 0) {
-    return normalizeQuestions(stored);
+    const normalized = normalizeQuestions(stored);
+    const hasBrokenItems = normalized.some(
+      (q) => !q.question || !Array.isArray(q.options) || q.options.length !== 2
+    );
+    if (!hasBrokenItems) {
+      return normalized;
+    }
   }
 
-  // First time initialization: store and return default questions
+  // First time initialization or recovery from incompatible cached schema
   const normalizedDefault = normalizeQuestions(defaultQuestions);
   safeSet(STORAGE_KEYS.QUESTIONS, normalizedDefault);
   return normalizedDefault;

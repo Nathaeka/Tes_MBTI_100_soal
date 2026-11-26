@@ -160,8 +160,11 @@ export default function AdminPage({
   const handleSaveQuestionForm = (e) => {
     e.preventDefault();
 
+    const rawIdStr = String(questionFormData.id ?? '').trim();
+    const parsedId = /^\d+$/.test(rawIdStr) ? Number(rawIdStr) : rawIdStr;
+
     const normalized = normalizeQuestion({
-      id: Number(questionFormData.id),
+      id: parsedId,
       question: questionFormData.question,
       dimension: questionFormData.dimension,
       options: [
@@ -191,7 +194,7 @@ export default function AdminPage({
       }
       updatedList.push(normalized);
       // Sort by ID
-      updatedList.sort((a, b) => a.id - b.id);
+      updatedList.sort((a, b) => String(a.id).localeCompare(String(b.id), undefined, { numeric: true }));
       setToastMessage(`Pertanyaan #${normalized.id} berhasil ditambahkan!`);
     }
 
@@ -638,7 +641,7 @@ export default function AdminPage({
                     Nomor / ID Soal
                   </label>
                   <input
-                    type="number"
+                    type="text"
                     value={questionFormData.id}
                     onChange={(e) => setQuestionFormData({ ...questionFormData, id: e.target.value })}
                     required

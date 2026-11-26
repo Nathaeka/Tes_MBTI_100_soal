@@ -6,6 +6,37 @@
 export const VALID_POLES = ['E', 'I', 'S', 'N', 'T', 'F', 'J', 'P'];
 export const VALID_PAIRS = ['EI', 'SN', 'TF', 'JP'];
 
+const PAIR_POLES = {
+  EI: ['E', 'I'],
+  SN: ['S', 'N'],
+  TF: ['T', 'F'],
+  JP: ['J', 'P']
+};
+
+/**
+ * Infer the dimension axis ('EI', 'SN', 'TF', 'JP') from a single pole.
+ */
+export function inferPairFromPole(pole) {
+  const p = (pole || '').toUpperCase().trim();
+  if (p === 'E' || p === 'I') return 'EI';
+  if (p === 'S' || p === 'N') return 'SN';
+  if (p === 'T' || p === 'F') return 'TF';
+  if (p === 'J' || p === 'P') return 'JP';
+  return 'UNKNOWN';
+}
+
+/**
+ * Get the opposite pole within a dimension pair.
+ */
+export function getOppositePole(pair, pole) {
+  const p = (pole || '').toUpperCase().trim();
+  const poles = PAIR_POLES[pair];
+  if (!poles) return '';
+  if (poles[0] === p) return poles[1];
+  if (poles[1] === p) return poles[0];
+  return '';
+}
+
 /**
  * Infer the dimension axis ('EI', 'SN', 'TF', 'JP') from two poles.
  */
@@ -40,11 +71,21 @@ export function normalizeQuestion(raw, index = 0) {
     throw new Error(`Data pertanyaan tidak valid pada indeks ${index}`);
   }
 
-  const id = raw.id !== undefined && raw.id !== null ? Number(raw.id) : index + 1;
-  const question = typeof raw.question === 'string' ? raw.question.trim() : '';
+  let id = index + 1;
+  if (raw.id !== undefined && raw.id !== null && String(raw.id).trim() !== '') {
+    const rawIdStr = String(raw.id).trim();
+    id = /^\d+$/.test(rawIdStr) ? Number(rawIdStr) : rawIdStr;
+  }
+
+  const question =
+    typeof raw.question === 'string' && raw.question.trim()
+      ? raw.question.trim()
+      : typeof raw.statement === 'string'
+      ? raw.statement.trim()
+      : '';
 
   let options = [];
-  if (Array.isArray(raw.options)) {
+  if (Array.isArray(raw.options) && raw.options.length > 0) {
     options = raw.options.map((opt, optIdx) => {
       const defaultId = optIdx === 0 ? 'A' : 'B';
       const text = typeof opt === 'string' ? opt : (opt?.text || '');
@@ -55,12 +96,30 @@ export function normalizeQuestion(raw, index = 0) {
         dimension
       };
     });
+  } else if (raw.statement || raw.targetDimension) {
+    const targetPole = (raw.targetDimension || '').toUpperCase().trim();
+    const rawPair = (raw.dimension || raw.dimensionPair || '').toUpperCase().trim();
+    const pair = VALID_PAIRS.includes(rawPair) ? rawPair : inferPairFromPole(targetPole);
+    const oppositePole = getOppositePole(pair, targetPole);
+    const isReverse = Boolean(raw.reverseScored);
+
+    const agreePole = isReverse ? oppositePole : targetPole;
+    const disagreePole = isReverse ? targetPole : oppositePole;
+
+    if (agreePole && disagreePole) {
+      options = [
+        { id: 'A', text: 'Setuju — Sesuai dengan diri saya', dimension: agreePole },
+        { id: 'B', text: 'Tidak Setuju — Kurang sesuai dengan diri saya', dimension: disagreePole }
+      ];
+    }
   }
 
-  let dimension = raw.dimension;
+  let dimension = (raw.dimension || raw.dimensionPair || '').toUpperCase().trim();
   if (!dimension || !VALID_PAIRS.includes(dimension)) {
     if (options.length >= 2) {
       dimension = inferDimensionPair(options[0]?.dimension, options[1]?.dimension);
+    } else if (raw.targetDimension) {
+      dimension = inferPairFromPole(raw.targetDimension);
     } else {
       dimension = 'UNKNOWN';
     }
@@ -92,7 +151,12 @@ export function normalizeQuestions(rawList) {
 export function validateQuestion(q) {
   const errors = [];
 
-  if (q.id === undefined || q.id === null || isNaN(q.id)) {
+  if (
+    q.id === undefined ||
+    q.id === null ||
+    (typeof q.id === 'number' && isNaN(q.id)) ||
+    (typeof q.id === 'string' && q.id.trim() === '')
+  ) {
     errors.push('ID pertanyaan tidak valid atau kosong');
   }
 
@@ -215,8 +279,8 @@ export function validateQuestionList(list) {
     warnings.push(`Ditemukan teks pertanyaan serupa/duplikat pada ID: ${Array.from(duplicateTexts).join(', ')}`);
   }
 
-  if (normalized.length !== 100) {
-    warnings.push(`Jumlah total pertanyaan saat ini adalah ${normalized.length} (standar tes adalah 100 soal)`);
+  if (normalized.length === 0) {
+    warnings.push('Daftar pertanyaan masih kosong');
   }
 
   return {
