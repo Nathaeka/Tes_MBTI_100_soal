@@ -9,7 +9,8 @@ import { normalizeQuestions } from '../utils/questionAdapter.js';
 const STORAGE_KEYS = {
   QUESTIONS: 'mindtype_questions_v1',
   SESSION: 'mindtype_active_session_v1',
-  LAST_RESULT: 'mindtype_last_result_v1'
+  LAST_RESULT: 'mindtype_last_result_v1',
+  THEME: 'mindtype_theme_v1'
 };
 
 /**
@@ -126,4 +127,25 @@ export function clearLastResult() {
   } catch (err) {
     return false;
   }
+}
+
+/**
+ * Retrieve stored color theme ('light' | 'dark')
+ */
+export function getStoredTheme() {
+  const stored = safeParse(STORAGE_KEYS.THEME, null);
+  if (stored === 'dark' || stored === 'light') {
+    return stored;
+  }
+  if (typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    return 'dark';
+  }
+  return 'light';
+}
+
+/**
+ * Save color theme ('light' | 'dark')
+ */
+export function saveTheme(theme) {
+  return safeSet(STORAGE_KEYS.THEME, theme);
 }

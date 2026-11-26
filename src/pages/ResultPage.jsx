@@ -40,8 +40,8 @@ export default function ResultPage({
   if (!result || !result.type) {
     return (
       <div className="max-w-xl mx-auto px-4 py-20 text-center">
-        <h2 className="text-xl font-bold text-slate-900 mb-2">Hasil Belum Tersedia</h2>
-        <p className="text-sm text-slate-600 mb-6">
+        <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-2">Hasil Belum Tersedia</h2>
+        <p className="text-sm text-slate-600 dark:text-slate-400 mb-6">
           Silakan selesaikan tes 100 pertanyaan terlebih dahulu untuk melihat hasil kepribadian.
         </p>
         <button
@@ -136,39 +136,39 @@ export default function ResultPage({
 
       {/* Header Banner */}
       <div className="text-center space-y-2">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs font-semibold">
-          <Sparkles className="w-3.5 h-3.5 text-indigo-600" />
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/70 border border-indigo-200 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300 text-xs font-semibold">
+          <Sparkles className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
           <span>Hasil Tes Kepribadian 100 Pertanyaan</span>
         </div>
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+        <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
           Profil Kepribadian Anda
         </h1>
-        <p className="text-xs sm:text-sm text-slate-500">
+        <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
           Dihitung berdasarkan 100 respons preferensi Anda • {new Date(result.calculatedAt || Date.now()).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}
         </p>
       </div>
 
       {/* Main Hero Result Card with Personality Group Color-Coding */}
-      <div className={`bg-gradient-to-br ${groupMeta.lightGradient} via-white to-white rounded-2xl border ${groupMeta.cardBorder} shadow-sm p-6 sm:p-10 relative overflow-hidden transition-all`}>
-        <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 pb-8 border-b border-slate-100">
+      <div className={`bg-gradient-to-br ${groupMeta.lightGradient} via-white dark:via-slate-900 to-white dark:to-slate-900 rounded-2xl border ${groupMeta.cardBorder} shadow-sm p-6 sm:p-10 relative overflow-hidden transition-all`}>
+        <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 pb-8 border-b border-slate-100 dark:border-slate-800">
           <div className="space-y-2">
             <div className="flex items-center gap-3">
               <span className={`text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-xl border ${groupMeta.badge}`}>
                 {profile.groupName || profile.category}
               </span>
-              <span className="text-xs font-medium text-slate-500">
+              <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
                 100 / 100 Soal Terjawab
               </span>
             </div>
             <div className="flex flex-wrap items-baseline gap-3 pt-1">
-              <h2 className="text-4xl sm:text-6xl font-black font-mono tracking-tight text-slate-800">
+              <h2 className="text-4xl sm:text-6xl font-black font-mono tracking-tight text-slate-800 dark:text-white">
                 {result.type}
               </h2>
               <span className={`text-xl sm:text-2xl font-bold ${groupMeta.textColor}`}>
                 — {profile.name}
               </span>
             </div>
-            <p className="text-sm sm:text-base italic text-slate-600 max-w-2xl pt-1">
+            <p className="text-sm sm:text-base italic text-slate-600 dark:text-slate-300 max-w-2xl pt-1">
               "{profile.tagline}"
             </p>
           </div>
@@ -180,10 +180,10 @@ export default function ResultPage({
               type="button"
               onClick={handleDownloadPdf}
               disabled={isDownloadingPdf}
-              className="flex-1 lg:flex-initial flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold text-slate-800 bg-white hover:bg-slate-50 border border-slate-300 shadow-2xs hover:shadow-xs active:scale-95 transition-all cursor-pointer"
+              className="flex-1 lg:flex-initial flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold text-slate-800 dark:text-slate-100 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 shadow-2xs hover:shadow-xs active:scale-95 transition-all cursor-pointer"
               title="Unduh laporan lengkap dalam format PDF"
             >
-              <Download className={`w-4 h-4 text-indigo-600 ${isDownloadingPdf ? 'animate-bounce' : ''}`} />
+              <Download className={`w-4 h-4 text-indigo-600 dark:text-indigo-400 ${isDownloadingPdf ? 'animate-bounce' : ''}`} />
               <span>{isDownloadingPdf ? 'Membuat PDF...' : 'Unduh PDF'}</span>
             </button>
 
@@ -201,7 +201,7 @@ export default function ResultPage({
             <button
               type="button"
               onClick={() => copyToClipboard(generateShareText())}
-              className="p-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 hover:text-slate-800 transition-colors shadow-xs cursor-pointer"
+              className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 hover:text-slate-800 dark:hover:text-white transition-colors shadow-xs cursor-pointer"
               title="Salin ringkasan ke clipboard"
               aria-label="Salin ringkasan"
             >
@@ -213,35 +213,35 @@ export default function ResultPage({
         {/* Narrative Description - Gamblang, Diperbanyak & Ramah Orang Awam */}
         <div className="pt-6 space-y-4">
           <div className="flex items-center gap-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
+            <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
               Gambaran Karakter & Esensi Kepribadian
             </span>
           </div>
 
           {/* Paragraphs Overview */}
           {profile.overview && profile.overview.length > 0 ? (
-            <div className="space-y-3 text-sm sm:text-base text-slate-700 leading-relaxed">
+            <div className="space-y-3 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
               {profile.overview.map((para, pIdx) => (
                 <p key={pIdx}>{para}</p>
               ))}
             </div>
           ) : (
-            <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
+            <p className="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
               {profile.description}
             </p>
           )}
 
           {/* Callout Box: Di Mata Orang Sekitar */}
           {profile.howOthersSeeYou && (
-            <div className="p-4 sm:p-5 rounded-xl bg-white/85 border border-slate-200/90 flex items-start gap-3.5 shadow-2xs mt-4">
+            <div className="p-4 sm:p-5 rounded-xl bg-white/85 dark:bg-slate-800/80 border border-slate-200/90 dark:border-slate-700 flex items-start gap-3.5 shadow-2xs mt-4">
               <div className={`p-2.5 rounded-xl ${groupMeta.iconBg} shrink-0 mt-0.5`}>
                 <Eye className="w-4 h-4" />
               </div>
               <div className="space-y-1">
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-800 block">
+                <span className="text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-slate-100 block">
                   Bagaimana Orang Lain Memandang Anda
                 </span>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                   {profile.howOthersSeeYou}
                 </p>
               </div>
@@ -253,24 +253,24 @@ export default function ResultPage({
       {/* 4 Dimension Visual Progress Bars (Stacked Sequentially Full-Width) */}
       <div className="space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 pb-1">
-          <h2 className="text-lg sm:text-xl font-bold text-slate-800 flex items-center gap-2">
+          <h2 className="text-lg sm:text-xl font-bold text-slate-800 dark:text-white flex items-center gap-2">
             <span>Distribusi Empat Dimensi Preferensi</span>
           </h2>
-          <span className="text-xs text-slate-500">
+          <span className="text-xs text-slate-500 dark:text-slate-400">
             Dihitung dari 100 butir soal • Setiap sumbu bernilai total 100%
           </span>
         </div>
 
         {/* Friendly Explanation for Beginners */}
-        <div className="p-4 sm:p-5 rounded-2xl bg-indigo-50/70 border border-indigo-100 flex flex-col sm:flex-row items-start gap-3.5">
-          <div className="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0 mt-0.5">
+        <div className="p-4 sm:p-5 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/50 border border-indigo-100 dark:border-indigo-900 flex flex-col sm:flex-row items-start gap-3.5">
+          <div className="w-9 h-9 rounded-xl bg-indigo-100 dark:bg-indigo-900/70 text-indigo-700 dark:text-indigo-300 flex items-center justify-center shrink-0 mt-0.5">
             <Compass className="w-5 h-5" />
           </div>
           <div className="space-y-1">
-            <h3 className="font-bold text-sm text-indigo-950">
+            <h3 className="font-bold text-sm text-indigo-950 dark:text-indigo-200">
               Cara Membaca Persentase Spektrum Ini
             </h3>
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
               Persentase di bawah bukan nilai ujian, melainkan ukuran kekuatan preferensi alami Anda. Misalnya jika Anda memperoleh 65% Ekstrovert (E) dan 35% Introvert (I), ini berarti Anda lebih nyaman mengisi energi melalui interaksi luar, namun Anda tetap memiliki 35% kebutuhan untuk hening dan refleksi diri.
             </p>
           </div>
@@ -288,17 +288,17 @@ export default function ResultPage({
       {/* Deep Personality Dimensions Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Strengths */}
-        <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 shadow-sm">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-7 shadow-sm">
           <div className="flex items-center gap-2.5 mb-4">
-            <div className="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">
+            <div className="w-8 h-8 rounded-xl bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-400 flex items-center justify-center font-bold">
               <Award className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="font-bold text-base text-slate-800">Kekuatan Utama (Superpower)</h3>
-              <p className="text-xs text-slate-500">Potensi alami yang menjadi modal keberhasilan Anda</p>
+              <h3 className="font-bold text-base text-slate-800 dark:text-white">Kekuatan Utama (Superpower)</h3>
+              <p className="text-xs text-slate-500 dark:text-slate-400">Potensi alami yang menjadi modal keberhasilan Anda</p>
             </div>
           </div>
-          <ul className="space-y-3 text-xs sm:text-sm text-slate-700">
+          <ul className="space-y-3 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
             {profile.strengths?.map((item, idx) => (
               <li key={idx} className="flex items-start gap-2.5">
                 <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
@@ -309,17 +309,17 @@ export default function ResultPage({
         </div>
 
         {/* Growth Areas */}
-        <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 shadow-sm">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-7 shadow-sm">
           <div className="flex items-center gap-2.5 mb-4">
-            <div className="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center font-bold">
+            <div className="w-8 h-8 rounded-xl bg-amber-100 dark:bg-amber-950/70 text-amber-700 dark:text-amber-400 flex items-center justify-center font-bold">
               <TrendingUp className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="font-bold text-base text-slate-800">Area Pengembangan Diri</h3>
-              <p className="text-xs text-slate-500">Tantangan yang dapat ditingkatkan secara bertahap</p>
+              <h3 className="font-bold text-base text-slate-800 dark:text-white">Area Pengembangan Diri</h3>
+              <p className="text-xs text-slate-500 dark:text-slate-400">Tantangan yang dapat ditingkatkan secara bertahap</p>
             </div>
           </div>
-          <ul className="space-y-3 text-xs sm:text-sm text-slate-700">
+          <ul className="space-y-3 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
             {profile.growthAreas?.map((item, idx) => (
               <li key={idx} className="flex items-start gap-2.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0 mt-2" />
@@ -330,45 +330,45 @@ export default function ResultPage({
         </div>
 
         {/* Communication Style */}
-        <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 shadow-sm">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-7 shadow-sm">
           <div className="flex items-center gap-2.5 mb-3">
             <div className={`w-8 h-8 rounded-xl ${groupMeta.iconBg} flex items-center justify-center font-bold`}>
               <MessageSquare className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="font-bold text-base text-slate-800">Gaya Komunikasi & Interaksi</h3>
-              <p className="text-xs text-slate-500">Bagaimana Anda menyampaikan pesan kepada orang lain</p>
+              <h3 className="font-bold text-base text-slate-800 dark:text-white">Gaya Komunikasi & Interaksi</h3>
+              <p className="text-xs text-slate-500 dark:text-slate-400">Bagaimana Anda menyampaikan pesan kepada orang lain</p>
             </div>
           </div>
-          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
             {profile.communicationStyle}
           </p>
         </div>
 
         {/* Work & Learning Style */}
-        <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 shadow-sm">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-7 shadow-sm">
           <div className="flex items-center gap-2.5 mb-3">
             <div className={`w-8 h-8 rounded-xl ${groupMeta.iconBg} flex items-center justify-center font-bold`}>
               <Briefcase className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="font-bold text-base text-slate-800">Gaya Kerja & Rekomendasi Karier</h3>
-              <p className="text-xs text-slate-500">Lingkungan yang mendukung produktivitas optimal</p>
+              <h3 className="font-bold text-base text-slate-800 dark:text-white">Gaya Kerja & Rekomendasi Karier</h3>
+              <p className="text-xs text-slate-500 dark:text-slate-400">Lingkungan yang mendukung produktivitas optimal</p>
             </div>
           </div>
-          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
             {profile.workStyle}
           </p>
           {profile.careerPaths && profile.careerPaths.length > 0 && (
             <div>
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 block mb-2">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block mb-2">
                 Contoh Bidang yang Selaras:
               </span>
               <div className="flex flex-wrap gap-1.5">
                 {profile.careerPaths.map((career, idx) => (
                   <span
                     key={idx}
-                    className="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium"
+                    className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium border border-transparent dark:border-slate-700"
                   >
                     {career}
                   </span>
@@ -380,16 +380,16 @@ export default function ResultPage({
 
         {/* NEW CARD: Tips Praktis Keseharian untuk Orang Awam */}
         {profile.dailyTips && profile.dailyTips.length > 0 && (
-          <div className="md:col-span-2 bg-gradient-to-r from-indigo-50/70 via-white to-purple-50/70 rounded-2xl border border-indigo-100 p-6 sm:p-8 shadow-sm space-y-4">
+          <div className="md:col-span-2 bg-gradient-to-r from-indigo-50/70 via-white to-purple-50/70 dark:from-indigo-950/40 dark:via-slate-900 dark:to-purple-950/40 rounded-2xl border border-indigo-100 dark:border-indigo-900 p-6 sm:p-8 shadow-sm space-y-4">
             <div className="flex items-center gap-3">
               <div className="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold shadow-xs">
                 <Lightbulb className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="font-bold text-base text-slate-900">
+                <h3 className="font-bold text-base text-slate-900 dark:text-white">
                   Tips Praktis Keseharian untuk Tipe {profile.code}
                 </h3>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-slate-500 dark:text-slate-400">
                   3 Langkah sederhana yang bisa langsung Anda praktekkan mulai hari ini
                 </p>
               </div>
@@ -397,16 +397,16 @@ export default function ResultPage({
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
               {profile.dailyTips.map((tip, idx) => (
-                <div key={idx} className="p-4 rounded-xl bg-white border border-slate-200/80 shadow-2xs space-y-2">
+                <div key={idx} className="p-4 rounded-xl bg-white dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700 shadow-2xs space-y-2">
                   <div className="flex items-center gap-2">
-                    <span className="w-6 h-6 rounded-full bg-indigo-100 text-indigo-700 font-bold text-xs flex items-center justify-center">
+                    <span className="w-6 h-6 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-bold text-xs flex items-center justify-center">
                       {idx + 1}
                     </span>
-                    <span className="text-xs font-semibold text-indigo-700 uppercase tracking-wide">
+                    <span className="text-xs font-semibold text-indigo-700 dark:text-indigo-400 uppercase tracking-wide">
                       Aksi #{idx + 1}
                     </span>
                   </div>
-                  <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
                     {tip}
                   </p>
                 </div>
@@ -417,10 +417,10 @@ export default function ResultPage({
       </div>
 
       {/* Bottom Actions */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-6 bg-slate-50 rounded-2xl border border-slate-200">
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-6 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
         <div>
-          <h4 className="font-bold text-sm text-slate-900">Simpan atau Ulangi Tes</h4>
-          <p className="text-xs text-slate-500">
+          <h4 className="font-bold text-sm text-slate-900 dark:text-white">Simpan atau Ulangi Tes</h4>
+          <p className="text-xs text-slate-500 dark:text-slate-400">
             Anda dapat mengunduh dokumen laporan PDF atau mengulang tes dari soal pertama.
           </p>
         </div>
@@ -430,16 +430,16 @@ export default function ResultPage({
             type="button"
             onClick={handleDownloadPdf}
             disabled={isDownloadingPdf}
-            className="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-800 bg-white hover:bg-slate-100 border border-slate-300 shadow-xs cursor-pointer"
+            className="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-800 dark:text-slate-100 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 shadow-xs cursor-pointer"
           >
-            <Download className="w-4 h-4 text-indigo-600" />
+            <Download className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
             <span>{isDownloadingPdf ? 'Mengunduh...' : 'Unduh PDF'}</span>
           </button>
 
           <button
             type="button"
             onClick={onNavigateHome}
-            className="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:text-slate-900 bg-white hover:bg-slate-100 border border-slate-200 shadow-xs cursor-pointer"
+            className="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 shadow-xs cursor-pointer"
           >
             <Home className="w-4 h-4" />
             <span>Beranda</span>
@@ -448,7 +448,7 @@ export default function ResultPage({
           <button
             type="button"
             onClick={() => setRetakeConfirmOpen(true)}
-            className="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700 shadow-sm shadow-indigo-200 cursor-pointer"
+            className="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700 shadow-sm shadow-indigo-200 dark:shadow-indigo-950/50 cursor-pointer"
           >
             <RotateCcw className="w-4 h-4" />
             <span>Tes Ulang</span>

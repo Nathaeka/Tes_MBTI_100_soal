@@ -1,8 +1,9 @@
 import React from 'react';
-import { Compass, BookOpen, HelpCircle, Settings, Play, RefreshCw, Menu, X } from 'lucide-react';
+import { Compass, BookOpen, HelpCircle, Settings, Play, RefreshCw, Menu, X, Sun, Moon } from 'lucide-react';
 
-export default function Navbar({ currentScreen, onNavigate, activeSession, onResetSession }) {
+export default function Navbar({ currentScreen, onNavigate, activeSession, onResetSession, theme, onToggleTheme }) {
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
+  const isDark = theme === 'dark';
 
   const navItems = [
     { id: 'landing', label: 'Beranda', icon: Compass },
@@ -17,7 +18,7 @@ export default function Navbar({ currentScreen, onNavigate, activeSession, onRes
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80 transition-all">
+    <header className="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 transition-all">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
@@ -25,10 +26,10 @@ export default function Navbar({ currentScreen, onNavigate, activeSession, onRes
             onClick={() => onNavigate('landing')}
             className="flex items-center gap-3 cursor-pointer select-none group"
           >
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 via-indigo-500 to-violet-500 flex items-center justify-center text-white shadow-md shadow-indigo-200 group-hover:scale-105 transition-transform">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 via-indigo-500 to-violet-500 flex items-center justify-center text-white shadow-md shadow-indigo-200 dark:shadow-indigo-950/50 group-hover:scale-105 transition-transform">
               <span className="font-bold text-lg tracking-wider">S</span>
             </div>
-            <span className="font-extrabold text-2xl tracking-tight text-slate-900 group-hover:text-indigo-600 transition-colors">
+            <span className="font-extrabold text-2xl tracking-tight text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
               siapasih
             </span>
           </div>
@@ -42,25 +43,37 @@ export default function Navbar({ currentScreen, onNavigate, activeSession, onRes
                 <button
                   key={item.id}
                   onClick={() => handleNavClick(item)}
-                  className={`flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+                  className={`flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium transition-colors cursor-pointer ${
                     isActive 
-                      ? 'bg-indigo-50 text-indigo-700' 
-                      : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/70'
+                      ? 'bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300' 
+                      : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/70 dark:hover:bg-slate-800/70'
                   }`}
                 >
-                  <Icon className="w-4 h-4 text-slate-400 group-hover:text-indigo-600" />
+                  <Icon className={`w-4 h-4 ${isActive ? 'text-indigo-600 dark:text-indigo-400' : 'text-slate-400 dark:text-slate-500'}`} />
                   {item.label}
                 </button>
               );
             })}
           </nav>
 
-          {/* Action Button */}
-          <div className="hidden sm:flex items-center gap-3">
+          {/* Action Button & Theme Toggle */}
+          <div className="hidden sm:flex items-center gap-2.5">
+            {onToggleTheme && (
+              <button
+                type="button"
+                onClick={onToggleTheme}
+                className="p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white bg-slate-100/80 dark:bg-slate-800 hover:bg-slate-200/80 dark:hover:bg-slate-700 border border-slate-200/80 dark:border-slate-700 transition-colors cursor-pointer"
+                title={isDark ? 'Ganti ke Mode Terang' : 'Ganti ke Mode Gelap'}
+                aria-label={isDark ? 'Ganti ke Mode Terang' : 'Ganti ke Mode Gelap'}
+              >
+                {isDark ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-slate-600" />}
+              </button>
+            )}
+
             {activeSession && currentScreen !== 'quiz' && (
               <button
                 onClick={() => onNavigate('quiz')}
-                className="flex items-center gap-2 text-xs font-semibold px-3 py-2 rounded-lg text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 transition-colors"
+                className="flex items-center gap-2 text-xs font-semibold px-3 py-2 rounded-lg text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/70 border border-indigo-200 dark:border-indigo-800 transition-colors cursor-pointer"
                 title="Lanjutkan tes yang sedang berjalan"
               >
                 <RefreshCw className="w-3.5 h-3.5" />
@@ -71,7 +84,7 @@ export default function Navbar({ currentScreen, onNavigate, activeSession, onRes
             {currentScreen !== 'quiz' && (
               <button
                 onClick={() => onNavigate('quiz')}
-                className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 shadow-md shadow-indigo-200 active:scale-95 transition-all"
+                className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 shadow-md shadow-indigo-200 dark:shadow-indigo-950/50 active:scale-95 transition-all cursor-pointer"
               >
                 <Play className="w-4 h-4 fill-current" />
                 Mulai Tes
@@ -81,7 +94,7 @@ export default function Navbar({ currentScreen, onNavigate, activeSession, onRes
             {currentScreen === 'quiz' && (
               <button
                 onClick={() => onNavigate('landing')}
-                className="text-xs font-semibold px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 border border-slate-200 transition-colors"
+                className="text-xs font-semibold px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 transition-colors cursor-pointer"
               >
                 Simpan & Keluar
               </button>
@@ -90,6 +103,16 @@ export default function Navbar({ currentScreen, onNavigate, activeSession, onRes
 
           {/* Mobile Menu Button */}
           <div className="flex sm:hidden items-center gap-2">
+            {onToggleTheme && (
+              <button
+                type="button"
+                onClick={onToggleTheme}
+                className="p-2 rounded-lg text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"
+                aria-label={isDark ? 'Ganti ke Mode Terang' : 'Ganti ke Mode Gelap'}
+              >
+                {isDark ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4" />}
+              </button>
+            )}
             {currentScreen !== 'quiz' && (
               <button
                 onClick={() => onNavigate('quiz')}
@@ -100,7 +123,7 @@ export default function Navbar({ currentScreen, onNavigate, activeSession, onRes
             )}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100"
+              className="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800"
               aria-label="Buka menu navigasi"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -111,7 +134,7 @@ export default function Navbar({ currentScreen, onNavigate, activeSession, onRes
 
       {/* Mobile Menu Drawer */}
       {mobileMenuOpen && (
-        <div className="sm:hidden border-t border-slate-200 bg-white px-4 pt-3 pb-5 space-y-2 shadow-lg animate-fadeIn">
+        <div className="sm:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 pt-3 pb-5 space-y-2 shadow-lg animate-fadeIn">
           {navItems.map((item) => {
             const Icon = item.icon;
             const isActive = currentScreen === item.id;
@@ -120,10 +143,12 @@ export default function Navbar({ currentScreen, onNavigate, activeSession, onRes
                 key={item.id}
                 onClick={() => handleNavClick(item)}
                 className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium ${
-                  isActive ? 'bg-indigo-50 text-indigo-700' : 'text-slate-700 hover:bg-slate-50'
+                  isActive
+                    ? 'bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300'
+                    : 'text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
                 }`}
               >
-                <Icon className="w-4 h-4 text-slate-400" />
+                <Icon className="w-4 h-4 text-slate-400 dark:text-slate-500" />
                 {item.label}
               </button>
             );
@@ -134,7 +159,7 @@ export default function Navbar({ currentScreen, onNavigate, activeSession, onRes
                 setMobileMenuOpen(false);
                 onNavigate('quiz');
               }}
-              className="w-full flex items-center justify-center gap-2 mt-2 px-3 py-2.5 rounded-lg text-sm font-semibold text-indigo-700 bg-indigo-50 border border-indigo-200"
+              className="w-full flex items-center justify-center gap-2 mt-2 px-3 py-2.5 rounded-lg text-sm font-semibold text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800"
             >
               <RefreshCw className="w-4 h-4" />
               Lanjutkan Progres ({Object.keys(activeSession.answers || {}).length}/100 Soal)

@@ -173,13 +173,13 @@ export default function QuizPage({
     return (
       <div className="max-w-2xl mx-auto px-4 py-20 text-center">
         <AlertCircle className="w-12 h-12 text-rose-500 mx-auto mb-4" />
-        <h2 className="text-xl font-bold text-slate-900 mb-2">Tidak Ada Pertanyaan Aktif</h2>
-        <p className="text-sm text-slate-600 mb-6">
+        <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-2">Tidak Ada Pertanyaan Aktif</h2>
+        <p className="text-sm text-slate-600 dark:text-slate-400 mb-6">
           Daftar pertanyaan belum dimuat atau seluruh pertanyaan dalam status non-aktif.
         </p>
         <button
           onClick={onExitQuiz}
-          className="px-6 py-2.5 rounded-xl bg-indigo-600 text-white font-semibold text-sm hover:bg-indigo-700"
+          className="px-6 py-2.5 rounded-xl bg-indigo-600 text-white font-semibold text-sm hover:bg-indigo-700 cursor-pointer"
         >
           Kembali ke Beranda
         </button>
@@ -219,8 +219,8 @@ export default function QuizPage({
             disabled={currentIndex === 0}
             className={`flex items-center gap-2 px-4 sm:px-6 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 ${
               currentIndex === 0
-                ? 'opacity-30 cursor-not-allowed text-slate-400 bg-slate-100 border border-slate-200'
-                : 'text-slate-800 hover:text-slate-900 bg-white hover:bg-slate-50 border-2 border-slate-200 hover:border-slate-300 shadow-xs active:scale-95 cursor-pointer'
+                ? 'opacity-30 cursor-not-allowed text-slate-400 dark:text-slate-500 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700'
+                : 'text-slate-800 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 border-2 border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 shadow-xs active:scale-95 cursor-pointer'
             }`}
             title={currentIndex === 0 ? 'Ini adalah pertanyaan pertama' : 'Kembali ke pertanyaan sebelumnya untuk mengubah jawaban (Shortcut: Panah Kiri)'}
           >
@@ -232,7 +232,7 @@ export default function QuizPage({
           <button
             type="button"
             onClick={() => setConfirmExitOpen(true)}
-            className="text-xs font-medium text-slate-400 hover:text-slate-600 flex items-center gap-1 px-3 py-1.5 rounded-lg hover:bg-slate-100 transition-colors"
+            className="text-xs font-medium text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 flex items-center gap-1 px-3 py-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
           >
             <Save className="w-3.5 h-3.5" />
             <span>Simpan Sesi</span>
@@ -243,7 +243,7 @@ export default function QuizPage({
             <button
               type="button"
               onClick={handleFinishAttempt}
-              className="flex items-center gap-2 px-5 sm:px-6 py-2.5 rounded-xl text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-700 shadow-md shadow-emerald-200 active:scale-95 transition-all"
+              className="flex items-center gap-2 px-5 sm:px-6 py-2.5 rounded-xl text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-700 shadow-md shadow-emerald-200 dark:shadow-emerald-950/50 active:scale-95 transition-all cursor-pointer"
             >
               <CheckCircle className="w-4 h-4" />
               <span>Selesaikan Tes</span>
@@ -255,8 +255,8 @@ export default function QuizPage({
               disabled={!currentAnswer}
               className={`flex items-center gap-1.5 px-5 sm:px-6 py-2.5 rounded-xl text-sm font-semibold transition-all ${
                 !currentAnswer
-                  ? 'opacity-50 cursor-not-allowed text-slate-400 bg-slate-100'
-                  : 'text-white bg-indigo-600 hover:bg-indigo-700 shadow-md shadow-indigo-200 active:scale-95'
+                  ? 'opacity-50 cursor-not-allowed text-slate-400 dark:text-slate-500 bg-slate-100 dark:bg-slate-800'
+                  : 'text-white bg-indigo-600 hover:bg-indigo-700 shadow-md shadow-indigo-200 dark:shadow-indigo-950/50 active:scale-95 cursor-pointer'
               }`}
             >
               <span>Berikutnya</span>
@@ -268,18 +268,18 @@ export default function QuizPage({
 
       {/* Question Grid Modal / Drawer */}
       {isGridOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs animate-fadeIn">
-          <div className="w-full max-w-2xl bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden max-h-[85vh] flex flex-col">
-            <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 dark:bg-slate-950/75 backdrop-blur-xs animate-fadeIn">
+          <div className="w-full max-w-2xl bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-800 overflow-hidden max-h-[85vh] flex flex-col">
+            <div className="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50 dark:bg-slate-800/70">
               <div>
-                <h3 className="font-bold text-slate-800 text-base">Navigasi Nomor Soal</h3>
-                <p className="text-xs text-slate-500">
+                <h3 className="font-bold text-slate-800 dark:text-white text-base">Navigasi Nomor Soal</h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400">
                   {answeredCount} dari {totalQuestions} pertanyaan telah dijawab
                 </p>
               </div>
               <button
                 onClick={() => setIsGridOpen(false)}
-                className="p-1 rounded-lg text-slate-400 hover:text-slate-600"
+                className="p-1 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
                 aria-label="Tutup"
               >
                 <X className="w-5 h-5" />
@@ -287,17 +287,17 @@ export default function QuizPage({
             </div>
 
             <div className="p-6 overflow-y-auto flex-1">
-              <div className="flex items-center gap-4 text-xs text-slate-500 mb-4 pb-3 border-b border-slate-100">
+              <div className="flex items-center gap-4 text-xs text-slate-500 dark:text-slate-400 mb-4 pb-3 border-b border-slate-100 dark:border-slate-800">
                 <span className="flex items-center gap-1.5">
                   <span className="w-3.5 h-3.5 rounded-md bg-indigo-600 text-white flex items-center justify-center text-[9px] font-bold">✓</span>
                   Sudah dijawab
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <span className="w-3.5 h-3.5 rounded-md bg-indigo-100 border border-indigo-400" />
+                  <span className="w-3.5 h-3.5 rounded-md bg-indigo-100 dark:bg-indigo-950 border border-indigo-400 dark:border-indigo-500" />
                   Soal aktif
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <span className="w-3.5 h-3.5 rounded-md bg-slate-100 border border-slate-200" />
+                  <span className="w-3.5 h-3.5 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
                   Belum dijawab
                 </span>
               </div>
@@ -311,12 +311,12 @@ export default function QuizPage({
                       key={q.id}
                       type="button"
                       onClick={() => handleJumpToQuestion(idx)}
-                      className={`h-10 rounded-xl text-xs font-bold transition-all flex items-center justify-center relative ${
+                      className={`h-10 rounded-xl text-xs font-bold transition-all flex items-center justify-center relative cursor-pointer ${
                         isCurrent
-                          ? 'ring-2 ring-indigo-600 bg-indigo-50 text-indigo-700 font-extrabold shadow-sm'
+                          ? 'ring-2 ring-indigo-600 dark:ring-indigo-400 bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 font-extrabold shadow-sm'
                           : isAnswered
                           ? 'bg-indigo-600 text-white hover:bg-indigo-700'
-                          : 'bg-slate-100 text-slate-600 hover:bg-slate-200 border border-slate-200/60'
+                          : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200/60 dark:border-slate-700'
                       }`}
                     >
                       {idx + 1}
@@ -326,14 +326,14 @@ export default function QuizPage({
               </div>
             </div>
 
-            <div className="px-6 py-4 border-t border-slate-200 bg-slate-50 flex items-center justify-between text-xs">
-              <span className="text-slate-500">
+            <div className="px-6 py-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/70 flex items-center justify-between text-xs">
+              <span className="text-slate-500 dark:text-slate-400">
                 Klik nomor untuk langsung berpindah pertanyaan.
               </span>
               <button
                 type="button"
                 onClick={() => setIsGridOpen(false)}
-                className="px-4 py-2 rounded-xl bg-slate-800 text-white font-semibold hover:bg-slate-900"
+                className="px-4 py-2 rounded-xl bg-slate-800 dark:bg-slate-700 text-white font-semibold hover:bg-slate-900 dark:hover:bg-slate-600 cursor-pointer"
               >
                 Tutup
               </button>

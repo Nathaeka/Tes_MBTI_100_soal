@@ -32,8 +32,8 @@ export default function HowItWorksPage({ onStartQuiz }) {
         'Pilihlah opsi yang secara spontan paling menggambarkan reaksi alami Anda, bukan respon yang dianggap ideal secara sosial.',
         'Estimasi pengerjaan rata-rata adalah 10 hingga 15 menit.'
       ],
-      rectBg: 'bg-indigo-50/90 text-indigo-700 border-indigo-100',
-      badgeStyle: 'bg-indigo-50 text-indigo-700 border border-indigo-200'
+      rectBg: 'bg-indigo-50/90 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border-indigo-100 dark:border-indigo-900',
+      badgeStyle: 'bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800'
     },
     {
       number: '02',
@@ -47,8 +47,8 @@ export default function HowItWorksPage({ onStartQuiz }) {
         '28 Butir mengukur sumbu J vs P (Gaya Hidup & Struktur Waktu)',
         'Setiap soal hanya berkontribusi 1 suara pada dimensi yang bersangkutan.'
       ],
-      rectBg: 'bg-violet-50/90 text-violet-700 border-violet-100',
-      badgeStyle: 'bg-violet-50 text-violet-700 border border-violet-200'
+      rectBg: 'bg-violet-50/90 dark:bg-violet-950/60 text-violet-700 dark:text-violet-300 border-violet-100 dark:border-violet-900',
+      badgeStyle: 'bg-violet-50 dark:bg-violet-950/70 text-violet-700 dark:text-violet-300 border border-violet-200 dark:border-violet-800'
     },
     {
       number: '03',
@@ -60,8 +60,8 @@ export default function HowItWorksPage({ onStartQuiz }) {
         'Integritas Jawaban: Jika Anda kembali dan mengubah jawaban, suara lama otomatis ditimpa tanpa terhitung ganda.',
         'Aturan Tie-Break: Jika suara kedua kutub seimbang sempurna (50% - 50%), sistem menerapkan konvensi tie-break standar yang transparan.'
       ],
-      rectBg: 'bg-blue-50/90 text-blue-700 border-blue-100',
-      badgeStyle: 'bg-blue-50 text-blue-700 border border-blue-200'
+      rectBg: 'bg-blue-50/90 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border-blue-100 dark:border-blue-900',
+      badgeStyle: 'bg-blue-50 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800'
     },
     {
       number: '04',
@@ -74,8 +74,8 @@ export default function HowItWorksPage({ onStartQuiz }) {
         'Kartu analisis: Kekuatan Utama, Area Pengembangan, Gaya Komunikasi, dan Jalur Karier yang selaras.',
         'Opsi membagikan hasil ke teman atau menyalin ringkasan ke clipboard.'
       ],
-      rectBg: 'bg-emerald-50/90 text-emerald-700 border-emerald-100',
-      badgeStyle: 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+      rectBg: 'bg-emerald-50/90 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border-emerald-100 dark:border-emerald-900',
+      badgeStyle: 'bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800'
     }
   ];
 
@@ -128,7 +128,7 @@ export default function HowItWorksPage({ onStartQuiz }) {
   ];
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-800 pb-20 animate-fadeIn">
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 pb-20 animate-fadeIn">
       {/* Top Banner Header */}
       <section className="bg-gradient-to-b from-indigo-950 via-slate-900 to-slate-900 text-white pt-12 pb-16 sm:pt-16 sm:pb-20 px-4">
         <div className="max-w-5xl mx-auto text-center space-y-4">
@@ -170,13 +170,13 @@ export default function HowItWorksPage({ onStartQuiz }) {
         {/* Section: 4 Tahapan Utama */}
         <section id="step-by-step" className="space-y-6 scroll-mt-24">
           <div className="text-center max-w-xl mx-auto space-y-2">
-            <span className="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
+            <span className="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">
               Alur Pengolahan
             </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
               Empat Tahap Dari Pertanyaan ke Hasil
             </h2>
-            <p className="text-xs sm:text-sm text-slate-600">
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
               Sistem bekerja secara otomatis dan konsisten dari awal hingga akhir tanpa intervensi data acak.
             </p>
           </div>
@@ -185,11 +185,11 @@ export default function HowItWorksPage({ onStartQuiz }) {
             {steps.map((st, idx) => (
               <div
                 key={idx}
-                className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col md:flex-row items-stretch hover:shadow-md transition-shadow"
+                className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden flex flex-col md:flex-row items-stretch hover:shadow-md transition-shadow"
               >
                 {/* Step Number Vertical Rectangle (Persegi Panjang Vertikal dengan background berwarna) */}
-                <div className={`shrink-0 w-full md:w-28 py-4 md:py-8 px-4 flex flex-row md:flex-col items-center justify-between md:justify-center gap-1.5 md:gap-2 ${st.rectBg} border-b md:border-b-0 md:border-r border-slate-200/80`}>
-                  <span className="text-[11px] font-bold uppercase tracking-widest text-slate-500">
+                <div className={`shrink-0 w-full md:w-28 py-4 md:py-8 px-4 flex flex-row md:flex-col items-center justify-between md:justify-center gap-1.5 md:gap-2 ${st.rectBg} border-b md:border-b-0 md:border-r border-slate-200/80 dark:border-slate-800`}>
+                  <span className="text-[11px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">
                     Tahap
                   </span>
                   <span className="text-2xl md:text-4xl font-mono font-black tracking-tight">
@@ -202,7 +202,7 @@ export default function HowItWorksPage({ onStartQuiz }) {
                 <div className="flex-1 p-6 sm:p-7 space-y-3.5">
                   {/* Title & Badge Row (Badge dipindah ke sisi pojok kanan agar tidak dempet dengan judul) */}
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-                    <h3 className="text-lg sm:text-xl font-bold text-slate-900 leading-snug">
+                    <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white leading-snug">
                       {st.title}
                     </h3>
                     <span className={`shrink-0 inline-flex items-center self-start sm:self-center px-3 py-1 rounded-lg text-[11px] font-bold uppercase tracking-wider ${st.badgeStyle}`}>
@@ -210,12 +210,12 @@ export default function HowItWorksPage({ onStartQuiz }) {
                     </span>
                   </div>
 
-                  <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
                     {st.desc}
                   </p>
 
-                  <div className="pt-3 border-t border-slate-100">
-                    <ul className="space-y-2 text-xs sm:text-sm text-slate-600">
+                  <div className="pt-3 border-t border-slate-100 dark:border-slate-800">
+                    <ul className="space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
                       {st.details.map((d, dIdx) => (
                         <li key={dIdx} className="flex items-start gap-2.5">
                           <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
@@ -233,33 +233,33 @@ export default function HowItWorksPage({ onStartQuiz }) {
         {/* Section: Tips Pengerjaan (Do & Don't) */}
         <section className="space-y-6">
           <div className="text-center max-w-xl mx-auto space-y-2">
-            <span className="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200">
+            <span className="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-50 dark:bg-amber-950/70 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800">
               Panduan Menjawab
             </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
               Petunjuk Agar Hasil Maksimal & Autentik
             </h2>
-            <p className="text-xs sm:text-sm text-slate-600">
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
               Hasil tes mencerminkan kejujuran respon Anda. Simak tips sederhana berikut:
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Do */}
-            <div className="bg-white rounded-2xl border border-emerald-200 p-6 sm:p-7 shadow-sm space-y-4">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-emerald-200 dark:border-emerald-900/70 p-6 sm:p-7 shadow-sm space-y-4">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+                <div className="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-400 flex items-center justify-center">
                   <ThumbsUp className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-base text-slate-900">Yang Sangat Disarankan (DO)</h3>
-                  <p className="text-xs text-slate-500">Membantu hasil merefleksikan diri asli Anda</p>
+                  <h3 className="font-bold text-base text-slate-900 dark:text-white">Yang Sangat Disarankan (DO)</h3>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">Membantu hasil merefleksikan diri asli Anda</p>
                 </div>
               </div>
-              <ul className="space-y-2.5 text-xs sm:text-sm text-slate-700">
+              <ul className="space-y-2.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
                 {tips[0].items.map((it, idx) => (
                   <li key={idx} className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
                     <span>{it}</span>
                   </li>
                 ))}
@@ -267,20 +267,20 @@ export default function HowItWorksPage({ onStartQuiz }) {
             </div>
 
             {/* Don't */}
-            <div className="bg-white rounded-2xl border border-rose-200 p-6 sm:p-7 shadow-sm space-y-4">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-rose-200 dark:border-rose-900/70 p-6 sm:p-7 shadow-sm space-y-4">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center">
+                <div className="w-10 h-10 rounded-xl bg-rose-100 dark:bg-rose-950/70 text-rose-700 dark:text-rose-400 flex items-center justify-center">
                   <ThumbsDown className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-base text-slate-900">Yang Perlu Dihindari (DON'T)</h3>
-                  <p className="text-xs text-slate-500">Dapat membuat hasil menjadi bias</p>
+                  <h3 className="font-bold text-base text-slate-900 dark:text-white">Yang Perlu Dihindari (DON'T)</h3>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">Dapat membuat hasil menjadi bias</p>
                 </div>
               </div>
-              <ul className="space-y-2.5 text-xs sm:text-sm text-slate-700">
+              <ul className="space-y-2.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
                 {tips[1].items.map((it, idx) => (
                   <li key={idx} className="flex items-start gap-2.5">
-                    <span className="w-4 h-4 rounded-full bg-rose-100 text-rose-700 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">✕</span>
+                    <span className="w-4 h-4 rounded-full bg-rose-100 dark:bg-rose-950/70 text-rose-700 dark:text-rose-400 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">✕</span>
                     <span>{it}</span>
                   </li>
                 ))}
@@ -290,24 +290,24 @@ export default function HowItWorksPage({ onStartQuiz }) {
         </section>
 
         {/* Section: Privasi & Keamanan */}
-        <section className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+        <section className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div className="flex items-start gap-4">
-              <div className="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+              <div className="w-12 h-12 rounded-2xl bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
                 <ShieldCheck className="w-6 h-6" />
               </div>
               <div>
-                <h3 className="font-bold text-lg text-slate-900">
+                <h3 className="font-bold text-lg text-slate-900 dark:text-white">
                   Privasi 100% Terjaga di Browser Anda
                 </h3>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mt-1 max-w-2xl">
+                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mt-1 max-w-2xl">
                   Seluruh data pengerjaan, jawaban soal, dan hasil kepribadian disimpan langsung di penyimpanan lokal (LocalStorage) perangkat Anda. Kami tidak meminta nama lengkap, email, nomor HP, atau data pribadi lainnya.
                 </p>
               </div>
             </div>
             <div className="flex items-center gap-3 shrink-0">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">
-                <Lock className="w-3.5 h-3.5 text-emerald-600" />
+              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+                <Lock className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                 Tanpa Server Tracking
               </span>
             </div>
@@ -317,13 +317,13 @@ export default function HowItWorksPage({ onStartQuiz }) {
         {/* Section: Frequently Asked Questions (FAQ) */}
         <section className="space-y-6">
           <div className="text-center max-w-xl mx-auto space-y-2">
-            <span className="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
+            <span className="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">
               Tanya Jawab
             </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
               Pertanyaan yang Sering Diajukan
             </h2>
-            <p className="text-xs sm:text-sm text-slate-600">
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
               Jawaban seputar teknis pengerjaan dan interpretasi hasil tes SiapaSih?.
             </p>
           </div>
@@ -334,20 +334,20 @@ export default function HowItWorksPage({ onStartQuiz }) {
               return (
                 <div
                   key={idx}
-                  className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs transition-colors"
+                  className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-xs transition-colors"
                 >
                   <button
                     type="button"
                     onClick={() => setOpenFaqIndex(isOpen ? -1 : idx)}
-                    className="w-full text-left p-5 flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-slate-800 hover:text-indigo-600 cursor-pointer"
+                    className="w-full text-left p-5 flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-slate-800 dark:text-slate-100 hover:text-indigo-600 dark:hover:text-indigo-400 cursor-pointer"
                   >
                     <span>{faq.q}</span>
-                    <span className="p-1 rounded-lg bg-slate-100 text-slate-500 shrink-0">
+                    <span className="p-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 shrink-0">
                       {isOpen ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
                     </span>
                   </button>
                   {isOpen && (
-                    <div className="px-5 pb-5 pt-1 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100">
+                    <div className="px-5 pb-5 pt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed border-t border-slate-100 dark:border-slate-800">
                       {faq.a}
                     </div>
                   )}
@@ -358,7 +358,7 @@ export default function HowItWorksPage({ onStartQuiz }) {
         </section>
 
         {/* Bottom CTA Card */}
-        <section className="p-8 sm:p-10 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-700 text-white text-center space-y-4 shadow-lg shadow-emerald-200">
+        <section className="p-8 sm:p-10 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-700 text-white text-center space-y-4 shadow-lg shadow-emerald-200 dark:shadow-emerald-950/60">
           <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
             Sudah Paham Caranya? Mari Mulai Tesnya!
           </h3>

@@ -17,7 +17,9 @@ import {
   clearSession,
   getLastResult,
   saveLastResult,
-  clearLastResult
+  clearLastResult,
+  getStoredTheme,
+  saveTheme
 } from './services/storageService.js';
 import { calculateMBTI } from './utils/scoring.js';
 
@@ -27,6 +29,22 @@ export default function App() {
   const [activeSession, setActiveSession] = useState(null);
   const [lastResult, setLastResult] = useState(null);
   const [isInitialized, setIsInitialized] = useState(false);
+  const [theme, setTheme] = useState(() => getStoredTheme());
+
+  // Sync dark mode class on <html> and persist preference
+  useEffect(() => {
+    const root = document.documentElement;
+    if (theme === 'dark') {
+      root.classList.add('dark');
+    } else {
+      root.classList.remove('dark');
+    }
+    saveTheme(theme);
+  }, [theme]);
+
+  const handleToggleTheme = () => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  };
 
   // Initialize data on mount
   useEffect(() => {
@@ -122,9 +140,9 @@ export default function App() {
 
   if (!isInitialized) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-slate-50 text-slate-500">
+      <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-slate-950 text-slate-500 dark:text-slate-400">
         <div className="flex flex-col items-center gap-3">
-          <div className="w-8 h-8 border-3 border-indigo-600 border-t-transparent rounded-full animate-spin" />
+          <div className="w-8 h-8 border-3 border-indigo-600 dark:border-indigo-400 border-t-transparent rounded-full animate-spin" />
           <p className="text-sm font-medium">Memuat inventori 100 soal MBTI...</p>
         </div>
       </div>
@@ -132,7 +150,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-800 antialiased selection:bg-indigo-500 selection:text-white">
+    <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 antialiased selection:bg-indigo-500 selection:text-white transition-colors duration-200">
       {/* Navigation Bar */}
       <Navbar
         currentScreen={currentScreen}
@@ -142,6 +160,8 @@ export default function App() {
         }}
         activeSession={activeSession}
         onResetSession={handleResetQuiz}
+        theme={theme}
+        onToggleTheme={handleToggleTheme}
       />
 
       {/* Dynamic Screen View */}
