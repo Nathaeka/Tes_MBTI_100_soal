@@ -77,61 +77,34 @@ export function normalizeQuestion(raw, index = 0) {
     id = /^\d+$/.test(rawIdStr) ? Number(rawIdStr) : rawIdStr;
   }
 
-  const question =
-    typeof raw.question === 'string' && raw.question.trim()
-      ? raw.question.trim()
-      : typeof raw.statement === 'string'
+  const statement =
+    typeof raw.statement === 'string' && raw.statement.trim()
       ? raw.statement.trim()
+      : typeof raw.question === 'string'
+      ? raw.question.trim()
       : '';
 
-  let options = [];
-  if (Array.isArray(raw.options) && raw.options.length > 0) {
-    options = raw.options.map((opt, optIdx) => {
-      const defaultId = optIdx === 0 ? 'A' : 'B';
-      const text = typeof opt === 'string' ? opt : (opt?.text || '');
-      const dimension = (opt?.dimension || opt?.pole || '').toUpperCase().trim();
-      return {
-        id: opt?.id || defaultId,
-        text: text.trim(),
-        dimension
-      };
-    });
-  } else if (raw.statement || raw.targetDimension) {
-    const targetPole = (raw.targetDimension || '').toUpperCase().trim();
-    const rawPair = (raw.dimension || raw.dimensionPair || '').toUpperCase().trim();
-    const pair = VALID_PAIRS.includes(rawPair) ? rawPair : inferPairFromPole(targetPole);
-    const oppositePole = getOppositePole(pair, targetPole);
-    const isReverse = Boolean(raw.reverseScored);
-
-    const agreePole = isReverse ? oppositePole : targetPole;
-    const disagreePole = isReverse ? targetPole : oppositePole;
-
-    if (agreePole && disagreePole) {
-      options = [
-        { id: 'A', text: 'Setuju — Sesuai dengan diri saya', dimension: agreePole },
-        { id: 'B', text: 'Tidak Setuju — Kurang sesuai dengan diri saya', dimension: disagreePole }
-      ];
-    }
-  }
-
-  let dimension = (raw.dimension || raw.dimensionPair || '').toUpperCase().trim();
-  if (!dimension || !VALID_PAIRS.includes(dimension)) {
-    if (options.length >= 2) {
-      dimension = inferDimensionPair(options[0]?.dimension, options[1]?.dimension);
-    } else if (raw.targetDimension) {
-      dimension = inferPairFromPole(raw.targetDimension);
+  const targetDimension = (raw.targetDimension || '').toUpperCase().trim();
+  let dimensionPair = (raw.dimensionPair || raw.dimension || '').toUpperCase().trim();
+  if (!dimensionPair || !VALID_PAIRS.includes(dimensionPair)) {
+    if (targetDimension) {
+      dimensionPair = inferPairFromPole(targetDimension);
+    } else if (Array.isArray(raw.options) && raw.options.length >= 2) {
+      dimensionPair = inferDimensionPair(raw.options[0]?.dimension, raw.options[1]?.dimension);
     } else {
-      dimension = 'UNKNOWN';
+      dimensionPair = 'UNKNOWN';
     }
   }
 
+  const reverseScored = Boolean(raw.reverseScored);
   const isActive = raw.isActive !== undefined ? Boolean(raw.isActive) : true;
 
   return {
     id,
-    question,
-    dimension,
-    options,
+    dimensionPair,
+    targetDimension,
+    statement,
+    reverseScored,
     isActive
   };
 }
@@ -160,36 +133,18 @@ export function validateQuestion(q) {
     errors.push('ID pertanyaan tidak valid atau kosong');
   }
 
-  if (!q.question || typeof q.question !== 'string' || q.question.trim().length === 0) {
-    errors.push('Teks pertanyaan tidak boleh kosong');
+  const text = q.statement ?? q.question ?? '';
+  if (!text || typeof text !== 'string' || text.trim().length === 0) {
+    errors.push('Teks pernyataan tidak boleh kosong');
   }
 
-  if (!Array.isArray(q.options) || q.options.length !== 2) {
-    errors.push(`Harus memiliki tepat 2 pilihan jawaban (ditemukan: ${q.options?.length || 0})`);
-  } else {
-    const [optA, optB] = q.options;
-    if (!optA?.text || optA.text.trim().length === 0) {
-      errors.push('Teks pilihan A tidak boleh kosong');
-    }
-    if (!optB?.text || optB.text.trim().length === 0) {
-      errors.push('Teks pilihan B tidak boleh kosong');
-    }
+  const pair = q.dimensionPair ?? q.dimension;
+  if (!VALID_PAIRS.includes(pair)) {
+    errors.push(`Pasangan dimensi ("${pair}") tidak valid`);
+  }
 
-    if (!VALID_POLES.includes(optA?.dimension)) {
-      errors.push(`Dimensi pilihan A ("${optA?.dimension}") tidak valid`);
-    }
-    if (!VALID_POLES.includes(optB?.dimension)) {
-      errors.push(`Dimensi pilihan B ("${optB?.dimension}") tidak valid`);
-    }
-
-    if (optA?.dimension === optB?.dimension) {
-      errors.push(`Pilihan A dan B tidak boleh memiliki dimensi yang sama (${optA?.dimension})`);
-    }
-
-    const pair = inferDimensionPair(optA?.dimension, optB?.dimension);
-    if (pair === 'UNKNOWN') {
-      errors.push(`Kombinasi dimensi ${optA?.dimension} dan ${optB?.dimension} bukan pasangan MBTI yang valid (EI, SN, TF, JP)`);
-    }
+  if (!VALID_POLES.includes(q.targetDimension)) {
+    errors.push(`Target dimensi ("${q.targetDimension}") tidak valid`);
   }
 
   return {
@@ -237,7 +192,7 @@ export function validateQuestionList(list) {
     }
 
     // Check duplicate texts
-    const cleanText = q.question.toLowerCase().trim();
+    const cleanText = (q.statement || '').toLowerCase().trim();
     if (cleanText) {
       if (textMap.has(cleanText)) {
         duplicateTexts.add(q.id);
@@ -257,17 +212,15 @@ export function validateQuestionList(list) {
     }
 
     // Tally dimensions
-    if (dimensionDistribution[q.dimension] !== undefined) {
-      dimensionDistribution[q.dimension]++;
+    const pair = q.dimensionPair;
+    if (dimensionDistribution[pair] !== undefined) {
+      dimensionDistribution[pair]++;
     } else {
       dimensionDistribution.UNKNOWN++;
     }
 
-    if (Array.isArray(q.options) && q.options.length === 2) {
-      const d0 = q.options[0]?.dimension;
-      const d1 = q.options[1]?.dimension;
-      if (poleDistribution[d0] !== undefined) poleDistribution[d0]++;
-      if (poleDistribution[d1] !== undefined) poleDistribution[d1]++;
+    if (poleDistribution[q.targetDimension] !== undefined) {
+      poleDistribution[q.targetDimension]++;
     }
   });
 

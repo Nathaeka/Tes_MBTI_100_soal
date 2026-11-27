@@ -81,29 +81,24 @@ export function calculateMBTI(questions, answers = {}) {
       return;
     }
 
-    // Determine chosen option
-    let selectedOption = null;
-    if (typeof rawAnswer === 'object' && rawAnswer.dimension) {
-      selectedOption = rawAnswer;
-    } else if (typeof rawAnswer === 'string') {
-      // Could be option ID ('A' or 'B') or direct pole letter ('E', 'I', etc.)
-      if (rawAnswer === 'A' || rawAnswer === 'B') {
-        selectedOption = q.options?.find(opt => opt.id === rawAnswer);
-      } else {
-        selectedOption = q.options?.find(opt => opt.dimension === rawAnswer);
-      }
-    }
+    const numericValue = Number(rawAnswer);
+    const targetPole = (q.targetDimension || '').toUpperCase().trim();
 
-    if (selectedOption && selectedOption.dimension) {
-      const pole = selectedOption.dimension.toUpperCase().trim();
-      if (scores[pole] !== undefined) {
-        scores[pole] += 1;
-        answeredCount += 1;
-        recordedAnswers[q.id] = {
-          optionId: selectedOption.id || 'A',
-          dimension: pole
-        };
-      }
+    if (
+      Number.isFinite(numericValue) &&
+      numericValue >= 1 &&
+      numericValue <= 5 &&
+      scores[targetPole] !== undefined
+    ) {
+      const itemScore = q.reverseScored ? 6 - numericValue : numericValue;
+      scores[targetPole] += itemScore;
+      answeredCount += 1;
+      recordedAnswers[q.id] = {
+        value: numericValue,
+        score: itemScore,
+        dimensionPair: q.dimensionPair,
+        targetDimension: targetPole
+      };
     }
   });
 

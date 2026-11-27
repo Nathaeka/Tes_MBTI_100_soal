@@ -49,7 +49,7 @@ export function getStoredQuestions() {
   if (Array.isArray(stored) && stored.length > 0) {
     const normalized = normalizeQuestions(stored);
     const hasBrokenItems = normalized.some(
-      (q) => !q.question || !Array.isArray(q.options) || q.options.length !== 2
+      (q) => !q.statement || !q.dimensionPair || !q.targetDimension
     );
     if (!hasBrokenItems) {
       return normalized;
@@ -83,7 +83,24 @@ export function resetQuestionsToDefault() {
  * Retrieve active quiz session
  */
 export function getStoredSession() {
-  return safeParse(STORAGE_KEYS.SESSION, null);
+  const session = safeParse(STORAGE_KEYS.SESSION, null);
+  if (!session || typeof session !== 'object') return null;
+
+  // Filter out any legacy non-Likert answers (e.g. 'A'/'B') so only valid 1-5 numbers remain
+  const cleanAnswers = {};
+  if (session.answers && typeof session.answers === 'object') {
+    for (const [qId, val] of Object.entries(session.answers)) {
+      const num = Number(val);
+      if (Number.isInteger(num) && num >= 1 && num <= 5) {
+        cleanAnswers[qId] = num;
+      }
+    }
+  }
+
+  return {
+    ...session,
+    answers: cleanAnswers
+  };
 }
 
 /**

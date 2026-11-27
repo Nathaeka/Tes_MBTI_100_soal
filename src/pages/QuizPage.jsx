@@ -53,30 +53,31 @@ export default function QuizPage({
 
   // Current question object
   const currentQuestion = activeQuestions[currentIndex];
-  const currentAnswer = currentQuestion ? answers[currentQuestion.id] : null;
+  const rawCurrentAnswer = currentQuestion ? answers[currentQuestion.id] : null;
+  const currentAnswer =
+    typeof rawCurrentAnswer === 'number' && rawCurrentAnswer >= 1 && rawCurrentAnswer <= 5
+      ? rawCurrentAnswer
+      : null;
+
+  const isAnsweredValue = (val) => typeof val === 'number' && val >= 1 && val <= 5;
 
   // Total answered count
   const answeredCount = useMemo(() => {
-    return activeQuestions.filter(q => answers[q.id] !== undefined && answers[q.id] !== null).length;
-  }, [activeQuestions, answers]);
-
-  // Find unanswered question IDs
-  const unansweredQuestions = useMemo(() => {
-    return activeQuestions
-      .filter(q => answers[q.id] === undefined || answers[q.id] === null)
-      .map(q => q.id);
+    return activeQuestions.filter(q => isAnsweredValue(answers[q.id])).length;
   }, [activeQuestions, answers]);
 
   const isAllAnswered = answeredCount === totalQuestions && totalQuestions > 0;
   const isLastQuestion = currentIndex === totalQuestions - 1;
 
-  // Handle option selection
-  const handleSelectOption = (optionId) => {
+  // Handle Likert option selection (1-5)
+  const handleSelectOption = (value) => {
     if (!currentQuestion) return;
+    const numericValue = Number(value);
+    if (!Number.isInteger(numericValue) || numericValue < 1 || numericValue > 5) return;
 
     const updatedAnswers = {
       ...answers,
-      [currentQuestion.id]: optionId
+      [currentQuestion.id]: numericValue
     };
 
     setAnswers(updatedAnswers);
@@ -88,13 +89,6 @@ export default function QuizPage({
       answers: updatedAnswers,
       isComplete: false
     });
-
-    // Auto-advance to next question smoothly after a brief delay if not last question
-    if (currentIndex < totalQuestions - 1) {
-      setTimeout(() => {
-        setCurrentIndex(prev => prev + 1);
-      }, 260);
-    }
   };
 
   // Navigations
@@ -147,7 +141,7 @@ export default function QuizPage({
 
   const handleJumpToFirstUnanswered = () => {
     const firstUnansweredIndex = activeQuestions.findIndex(
-      q => answers[q.id] === undefined || answers[q.id] === null
+      q => !isAnsweredValue(answers[q.id])
     );
     if (firstUnansweredIndex !== -1) {
       setCurrentIndex(firstUnansweredIndex);
@@ -304,7 +298,7 @@ export default function QuizPage({
 
               <div className="grid grid-cols-5 sm:grid-cols-10 gap-2">
                 {activeQuestions.map((q, idx) => {
-                  const isAnswered = answers[q.id] !== undefined && answers[q.id] !== null;
+                  const isAnswered = isAnsweredValue(answers[q.id]);
                   const isCurrent = idx === currentIndex;
                   return (
                     <button
