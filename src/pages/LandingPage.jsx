@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef } from 'react';
 import {
   Play,
   ArrowRight,
@@ -24,6 +24,7 @@ import HeroPreviewCard from '../components/home/HeroPreviewCard.jsx';
 import SectionHeader from '../components/home/SectionHeader.jsx';
 import PersonalityTypeModal from '../components/home/PersonalityTypeModal.jsx';
 import EditorialCurtainSection from '../components/home/EditorialCurtainSection.jsx';
+import useMediaQuery from '../hooks/useMediaQuery.js';
 
 const DIMENSION_CARDS = [
   {
@@ -123,6 +124,95 @@ const CATEGORY_ORDER = [
   }
 ];
 
+const TYPES_BY_CATEGORY = Object.values(PERSONALITY_TYPES).reduce((acc, type) => {
+  (acc[type.category] ||= []).push(type);
+  return acc;
+}, {});
+
+const FILTER_TABS = [
+  { key: 'ALL', label: 'Semua (16)' },
+  ...CATEGORY_ORDER.map(({ key, label }) => ({ key, label }))
+];
+
+const HOW_IT_WORKS_STEPS = [
+  {
+    num: '01',
+    delay: 0.05,
+    icon: SlidersHorizontal,
+    hoverBorder: 'hover:border-[#6366F1]/40',
+    iconBox: 'bg-[#6366F1] text-[#FCFBFE]',
+    numColor: 'text-[#6366F1]/30 dark:text-[#C4B5FD]/25',
+    title: (total) => `01 — Jawab ${total} Pernyataan`,
+    desc: 'Pengguna memberikan respons pada lima tingkat skala Likert.',
+    preview: (
+      <div aria-hidden="true" className="py-3 px-3.5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] flex items-center justify-between gap-2">
+        {[1, 2, 3, 4, 5].map((level) => (
+          <div key={level} className="flex flex-col items-center gap-1">
+            <span
+              className={`rounded-full transition-transform duration-200 ${
+                level === 4
+                  ? 'w-4 h-4 bg-[#6366F1] ring-4 ring-[#C4B5FD]/40 dark:ring-indigo-500/25 group-hover:scale-110'
+                  : 'w-2.5 h-2.5 bg-[var(--bg-surface-muted)] dark:bg-slate-700'
+              }`}
+            />
+            <span className="font-mono text-[10px] text-[var(--text-secondary)] tabular-nums">{level}</span>
+          </div>
+        ))}
+      </div>
+    )
+  },
+  {
+    num: '02',
+    delay: 0.14,
+    icon: BarChart3,
+    hoverBorder: 'hover:border-[#8B5CF6]/40',
+    iconBox: 'bg-[#8B5CF6] text-[#FCFBFE]',
+    numColor: 'text-[#8B5CF6]/30 dark:text-[#C4B5FD]/25',
+    title: () => '02 — Sistem Mengolah Jawaban',
+    desc: 'Jawaban dikelompokkan ke dalam empat pasangan dimensi preferensi.',
+    preview: (
+      <div aria-hidden="true" className="py-3 px-3.5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] space-y-1.5">
+        {[
+          { label: 'E/I', width: 'w-3/5', color: 'bg-[#6366F1]' },
+          { label: 'S/N', width: 'w-4/5', color: 'bg-[#8B5CF6]' },
+          { label: 'T/F', width: 'w-2/5', color: 'bg-emerald-500 dark:bg-[#6EE7B7]' }
+        ].map((row) => (
+          <div key={row.label} className="flex items-center gap-2 text-[10px] font-mono text-[var(--text-secondary)]">
+            <span className="w-7">{row.label}</span>
+            <div className="flex-1 h-1.5 rounded-full bg-[var(--bg-surface-muted)] overflow-hidden">
+              <div className={`h-full ${row.width} rounded-full ${row.color}`} />
+            </div>
+          </div>
+        ))}
+      </div>
+    )
+  },
+  {
+    num: '03',
+    delay: 0.23,
+    icon: Award,
+    hoverBorder: 'hover:border-emerald-400/50 dark:hover:border-[#6EE7B7]/40',
+    iconBox: 'bg-emerald-600 dark:bg-[#6EE7B7] text-[#FCFBFE] dark:text-[#101426]',
+    numColor: 'text-emerald-600/25 dark:text-[#6EE7B7]/25',
+    title: () => '03 — Kenali Kecenderunganmu',
+    desc: 'Pengguna mendapatkan gambaran tipe dan penjelasan hasil.',
+    preview: (
+      <div aria-hidden="true" className="py-2.5 px-3.5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] flex items-center justify-between">
+        <div className="flex items-center gap-1.5 font-mono font-extrabold text-sm">
+          <span className="px-1.5 py-0.5 rounded bg-[#6366F1]/12 text-[#4F46E5] dark:text-[#C4B5FD]">I</span>
+          <span className="px-1.5 py-0.5 rounded bg-[#8B5CF6]/12 text-[#7C3AED] dark:text-[#C4B5FD]">N</span>
+          <span className="px-1.5 py-0.5 rounded bg-[#6EE7B7]/25 text-emerald-700 dark:text-[#6EE7B7]">F</span>
+          <span className="px-1.5 py-0.5 rounded bg-[#FB7185]/18 text-rose-700 dark:text-[#FB7185]">J</span>
+        </div>
+        <Compass className="w-4 h-4 text-[var(--text-secondary)] group-hover:rotate-12 transition-transform duration-200" />
+      </div>
+    )
+  }
+];
+
+const EDITORIAL_FRAME_CLASS =
+  'w-full flex-1 max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-14 xl:border-x xl:border-[var(--border-subtle)] relative z-10';
+
 function EditorialCrosshair({ className = '' }) {
   return (
     <span
@@ -146,23 +236,19 @@ export default function LandingPage({
 }) {
   const [activeCategory, setActiveCategory] = useState('ALL');
   const [selectedType, setSelectedType] = useState(null);
-  const [enableDesktopMotion, setEnableDesktopMotion] = useState(false);
 
   const shouldReduceMotion = useReducedMotion();
+  const enableDesktopMotion = useMediaQuery(
+    '(hover: hover) and (pointer: fine) and (min-width: 768px)',
+    shouldReduceMotion
+  );
+
   const heroContentRef = useRef(null);
   const timelineRef = useRef(null);
-
-  useEffect(() => {
-    if (shouldReduceMotion) {
-      setEnableDesktopMotion(false);
-      return undefined;
-    }
-    const mq = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 768px)');
-    const update = () => setEnableDesktopMotion(mq.matches);
-    update();
-    mq.addEventListener('change', update);
-    return () => mq.removeEventListener('change', update);
-  }, [shouldReduceMotion]);
+  const layer2Ref = useRef(null);
+  const layer3Ref = useRef(null);
+  const layer4Ref = useRef(null);
+  const layer5Ref = useRef(null);
 
   // Subtle global scroll progress indicator
   const { scrollYProgress } = useScroll();
@@ -221,9 +307,10 @@ export default function LandingPage({
       <EditorialCurtainSection
         zIndex={10}
         isFirst
+        coveredByRef={layer2Ref}
         className="bg-[var(--bg-canvas)] bg-editorial-grid"
       >
-        <div ref={heroContentRef} className="relative">
+        <div ref={heroContentRef} className="relative flex-1 flex flex-col">
           {/* Clipped decorative backdrop layer */}
           <div aria-hidden="true" className="absolute inset-0 overflow-hidden pointer-events-none">
             <motion.div
@@ -307,13 +394,17 @@ export default function LandingPage({
           )}
 
           {/* Hero Split Content */}
-          <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-14 xl:border-x xl:border-[var(--border-subtle)] py-12 sm:py-16 lg:py-22 relative z-10">
+          <div
+            className={`${EDITORIAL_FRAME_CLASS} ${
+              shouldReduceMotion ? 'py-10 sm:py-16 lg:py-22' : 'pt-8 sm:pt-14 lg:pt-18 pb-24 sm:pb-36 lg:pb-52'
+            }`}
+          >
             <EditorialCrosshair className="absolute top-3 -left-1.5" />
             <EditorialCrosshair className="absolute top-3 -right-1.5" />
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-10 lg:gap-12 items-center">
               {/* Left Column */}
-              <div className="lg:col-span-7 space-y-6">
+              <div className="lg:col-span-7 space-y-4 sm:space-y-6">
                 <motion.div
                   initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -329,7 +420,7 @@ export default function LandingPage({
                   initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.55, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
-                  className="font-extrabold tracking-tight text-[var(--text-primary)] leading-[1.1] text-[clamp(2.15rem,4.1vw,3.65rem)] max-w-2xl"
+                  className="font-extrabold tracking-tight text-[var(--text-primary)] leading-[1.12] text-[clamp(1.875rem,4.5vw,3.65rem)] max-w-2xl"
                 >
                   Pahami Pola Alami Dirimu Lewat{' '}
                   <span className="bg-gradient-to-r from-[#6366F1] via-[#8B5CF6] to-[#6366F1] dark:from-[#C4B5FD] dark:via-indigo-400 dark:to-[#8B5CF6] bg-clip-text text-transparent">
@@ -341,7 +432,7 @@ export default function LandingPage({
                   initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.55, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
-                  className="text-base sm:text-lg text-[var(--text-secondary)] max-w-xl leading-relaxed"
+                  className="text-sm sm:text-lg text-[var(--text-secondary)] max-w-xl leading-relaxed"
                 >
                   SiapaSih membantu Anda memetakan cara memperoleh energi, memproses informasi, mengambil keputusan, dan menata keseharian melalui instrumen refleksi diri yang tenang dan terstruktur.
                 </motion.p>
@@ -351,12 +442,12 @@ export default function LandingPage({
                   initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
-                  className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-1"
+                  className="grid grid-cols-2 sm:flex sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3.5 pt-1"
                 >
                   <button
                     type="button"
                     onClick={onStartQuiz}
-                    className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-2xl text-sm sm:text-base font-bold text-[#FCFBFE] bg-[#6366F1] hover:bg-[#5457E0] shadow-lg shadow-[#6366F1]/22 dark:shadow-indigo-950/70 hover:shadow-xl hover:shadow-[#6366F1]/30 hover:-translate-y-0.5 hover:scale-[1.01] active:translate-y-0 active:scale-[0.99] transition-all duration-150 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6366F1]"
+                    className="inline-flex items-center justify-center gap-2 px-4 sm:px-7 py-3 sm:py-3.5 rounded-xl sm:rounded-2xl text-sm sm:text-base font-bold text-[#FCFBFE] bg-[#6366F1] hover:bg-[#5457E0] shadow-lg shadow-[#6366F1]/22 dark:shadow-indigo-950/70 hover:shadow-xl hover:shadow-[#6366F1]/30 hover:-translate-y-0.5 hover:scale-[1.01] active:translate-y-0 active:scale-[0.99] transition-all duration-150 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6366F1]"
                   >
                     <Play className="w-4 h-4 fill-current" />
                     {hasIncompleteSession ? 'Lanjutkan Tes' : 'Mulai Tes'}
@@ -365,7 +456,7 @@ export default function LandingPage({
                   <button
                     type="button"
                     onClick={() => navigateAndScrollTop('about-mbti')}
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl text-sm sm:text-base font-semibold text-[var(--text-primary)] hover:text-[#5B4FE0] dark:hover:text-[#C4B5FD] bg-[var(--bg-surface-muted)] hover:bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[#6366F1]/35 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-150 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6366F1]"
+                    className="inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-3 sm:py-3.5 rounded-xl sm:rounded-2xl text-sm sm:text-base font-semibold text-[var(--text-primary)] hover:text-[#5B4FE0] dark:hover:text-[#C4B5FD] bg-[var(--bg-surface-muted)] hover:bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[#6366F1]/35 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-150 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6366F1]"
                   >
                     <BookOpen className="w-4 h-4" />
                     Pelajari MBTI
@@ -409,11 +500,13 @@ export default function LandingPage({
           LAYER 2 (z-20): EMPAT DIMENSI (Curtain Sheet #FCFBFE / #161B33)
       ============================================================ */}
       <EditorialCurtainSection
+        ref={layer2Ref}
         id="dimensions-section"
         zIndex={20}
+        coveredByRef={layer3Ref}
         className="bg-[var(--bg-surface)] scroll-mt-20"
       >
-        <div className="relative">
+        <div className="relative flex-1 flex flex-col">
           {/* Decorative soft gradient inside rounded sheet */}
           <div aria-hidden="true" className="absolute inset-0 overflow-hidden rounded-t-[28px] sm:rounded-t-[36px] pointer-events-none">
             <motion.div
@@ -423,7 +516,11 @@ export default function LandingPage({
             />
           </div>
 
-          <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-14 xl:border-x xl:border-[var(--border-subtle)] py-16 lg:py-22 space-y-10 relative z-10">
+          <div
+            className={`${EDITORIAL_FRAME_CLASS} space-y-7 sm:space-y-10 ${
+              shouldReduceMotion ? 'py-12 sm:py-16 lg:py-22' : 'pt-12 sm:pt-20 lg:pt-24 pb-28 sm:pb-44 lg:pb-56'
+            }`}
+          >
             <EditorialCrosshair className="absolute top-6 -left-1.5" />
             <EditorialCrosshair className="absolute top-6 -right-1.5" />
 
@@ -444,7 +541,7 @@ export default function LandingPage({
             />
 
             {/* 2x2 Dimension Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-5 lg:gap-6">
               {DIMENSION_CARDS.map((item, idx) => {
                 const info = DIMENSION_INFO[item.key];
                 const Icon = item.icon;
@@ -455,7 +552,7 @@ export default function LandingPage({
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.2 }}
                     transition={{ duration: 0.45, delay: idx * 0.07, ease: [0.16, 1, 0.3, 1] }}
-                    className={`group rounded-2xl bg-[var(--bg-canvas)] border border-[var(--border-subtle)] ${item.accent.borderHover} p-6 sm:p-7 transition-all duration-200 hover:-translate-y-1 hover:shadow-md flex flex-col justify-between gap-5`}
+                    className={`group rounded-2xl bg-[var(--bg-canvas)] border border-[var(--border-subtle)] ${item.accent.borderHover} p-4 sm:p-6 lg:p-7 transition-all duration-200 hover:-translate-y-1 hover:shadow-md flex flex-col justify-between gap-4 sm:gap-5`}
                   >
                     <div className="space-y-3">
                       <div className="flex items-center justify-between gap-3">
@@ -518,11 +615,13 @@ export default function LandingPage({
           LAYER 3 (z-30): SHOWCASE 16 TIPE KEPRIBADIAN (Curtain Sheet #EFECF6 / #12172E)
       ============================================================ */}
       <EditorialCurtainSection
+        ref={layer3Ref}
         id="personality-types-section"
         zIndex={30}
+        coveredByRef={layer4Ref}
         className="bg-[#EFECF6] dark:bg-[#12172E] bg-editorial-dots scroll-mt-20"
       >
-        <div className="relative">
+        <div className="relative flex-1 flex flex-col">
           {/* Decorative floating icon inside clipped layer */}
           <div aria-hidden="true" className="absolute inset-0 overflow-hidden rounded-t-[28px] sm:rounded-t-[36px] pointer-events-none">
             <motion.div
@@ -534,11 +633,15 @@ export default function LandingPage({
             </motion.div>
           </div>
 
-          <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-14 xl:border-x xl:border-[var(--border-subtle)] py-16 lg:py-22 space-y-10 relative z-10">
+          <div
+            className={`${EDITORIAL_FRAME_CLASS} space-y-7 sm:space-y-10 ${
+              shouldReduceMotion ? 'py-12 sm:py-16 lg:py-22' : 'pt-12 sm:pt-20 lg:pt-24 pb-28 sm:pb-44 lg:pb-56'
+            }`}
+          >
             <EditorialCrosshair className="absolute top-6 -left-1.5" />
             <EditorialCrosshair className="absolute top-6 -right-1.5" />
 
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6">
               <SectionHeader
                 indexLabel="03 · 16 Tipe Kepribadian"
                 title="Empat Kelompok, Enam Belas Tipe"
@@ -549,37 +652,17 @@ export default function LandingPage({
               <div
                 role="tablist"
                 aria-label="Filter kategori kepribadian"
-                className="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] self-start lg:self-end"
+                className="flex items-center gap-1 p-1 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] overflow-x-auto no-scrollbar max-w-full self-start lg:self-end"
               >
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={activeCategory === 'ALL'}
-                  onClick={() => setActiveCategory('ALL')}
-                  className={`relative px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
-                    activeCategory === 'ALL'
-                      ? 'text-[#FCFBFE]'
-                      : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-                  }`}
-                >
-                  {activeCategory === 'ALL' && (
-                    <motion.span
-                      layoutId="categoryFilterPill"
-                      transition={shouldReduceMotion ? { duration: 0 } : { type: 'spring', stiffness: 400, damping: 32 }}
-                      className="absolute inset-0 rounded-lg bg-[#6366F1] shadow-2xs"
-                    />
-                  )}
-                  <span className="relative z-10">Semua (16)</span>
-                </button>
-                {CATEGORY_ORDER.map((cat) => {
-                  const isActive = activeCategory === cat.key;
+                {FILTER_TABS.map((tab) => {
+                  const isActive = activeCategory === tab.key;
                   return (
                     <button
-                      key={cat.key}
+                      key={tab.key}
                       type="button"
                       role="tab"
                       aria-selected={isActive}
-                      onClick={() => setActiveCategory(cat.key)}
+                      onClick={() => setActiveCategory(tab.key)}
                       className={`relative px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                         isActive
                           ? 'text-[#FCFBFE]'
@@ -593,7 +676,7 @@ export default function LandingPage({
                           className="absolute inset-0 rounded-lg bg-[#6366F1] shadow-2xs"
                         />
                       )}
-                      <span className="relative z-10">{cat.label}</span>
+                      <span className="relative z-10">{tab.label}</span>
                     </button>
                   );
                 })}
@@ -608,29 +691,27 @@ export default function LandingPage({
                 animate={{ opacity: 1, y: 0 }}
                 exit={shouldReduceMotion ? undefined : { opacity: 0, y: -6 }}
                 transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
-                className="space-y-8"
+                className="space-y-6 sm:space-y-8"
               >
                 {visibleCategories.map((cat) => {
-                  const typesInGroup = Object.values(PERSONALITY_TYPES).filter(
-                    (t) => t.category === cat.key
-                  );
+                  const typesInGroup = TYPES_BY_CATEGORY[cat.key] || [];
 
                   return (
-                    <div key={cat.key} className="space-y-3.5">
-                      <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b border-[var(--border-subtle)]">
-                        <div className="flex items-center gap-2.5">
+                    <div key={cat.key} className="space-y-3 sm:space-y-3.5">
+                      <div className="flex flex-wrap items-baseline justify-between gap-1.5 sm:gap-2 pb-2 border-b border-[var(--border-subtle)]">
+                        <div className="flex items-center gap-2">
                           <span aria-hidden="true" className={`w-2 h-2 rounded-full ${cat.accentDot}`} />
                           <h3 className={`text-sm sm:text-base font-bold ${cat.accentText}`}>
                             {cat.label}{' '}
                             <span className="font-mono text-xs opacity-80">({cat.codeTag})</span>
                           </h3>
                         </div>
-                        <span className="text-xs text-[var(--text-secondary)]">
+                        <span className="text-[11px] sm:text-xs text-[var(--text-secondary)]">
                           {cat.subtitle}
                         </span>
                       </div>
 
-                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5">
                         {typesInGroup.map((type, typeIdx) => (
                           <motion.div
                             key={type.code}
@@ -663,19 +744,19 @@ export default function LandingPage({
                               <button
                                 type="button"
                                 onClick={() => setSelectedType(type)}
-                                className={`w-full h-full group text-left rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] ${cat.cardHover} p-4 transition-all duration-150 hover:-translate-y-1 hover:scale-[1.01] hover:shadow-md active:scale-[0.99] cursor-pointer flex flex-col justify-between gap-2.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6366F1]`}
+                                className={`w-full h-full group text-left rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] ${cat.cardHover} p-3.5 sm:p-4 transition-all duration-150 hover:-translate-y-1 hover:scale-[1.01] hover:shadow-md active:scale-[0.99] cursor-pointer flex flex-col justify-between gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6366F1]`}
                               >
                                 <div>
-                                  <div className="flex items-baseline justify-between gap-2">
-                                    <span className={`font-mono text-lg font-extrabold tracking-tight tabular-nums ${cat.codeClass}`}>
+                                  <div className="flex items-baseline justify-between gap-1.5">
+                                    <span className={`font-mono text-base sm:text-lg font-extrabold tracking-tight tabular-nums ${cat.codeClass}`}>
                                       {type.code}
                                     </span>
-                                    <ChevronRight className="w-3.5 h-3.5 text-[var(--text-secondary)] opacity-45 group-hover:opacity-100 group-hover:text-[#6366F1] dark:group-hover:text-[#C4B5FD] group-hover:translate-x-0.5 transition-all" />
+                                    <ChevronRight className="w-3.5 h-3.5 text-[var(--text-secondary)] opacity-45 group-hover:opacity-100 group-hover:text-[#6366F1] dark:group-hover:text-[#C4B5FD] group-hover:translate-x-0.5 transition-all shrink-0" />
                                   </div>
-                                  <h4 className="mt-1 text-sm font-bold text-[var(--text-primary)] line-clamp-1">
+                                  <h4 className="mt-1 text-xs sm:text-sm font-bold text-[var(--text-primary)] line-clamp-1">
                                     {type.name}
                                   </h4>
-                                  <p className="mt-1 text-xs text-[var(--text-secondary)] leading-relaxed line-clamp-2">
+                                  <p className="mt-1 text-[11px] sm:text-xs text-[var(--text-secondary)] leading-relaxed line-clamp-2">
                                     {type.tagline}
                                   </p>
                                 </div>
@@ -697,11 +778,13 @@ export default function LandingPage({
           LAYER 4 (z-40): CARA KERJA (Curtain Sheet #FCFBFE / #161B33)
       ============================================================ */}
       <EditorialCurtainSection
+        ref={layer4Ref}
         id="how-it-works-section"
         zIndex={40}
+        coveredByRef={layer5Ref}
         className="bg-[var(--bg-surface)] scroll-mt-20"
       >
-        <div className="relative">
+        <div className="relative flex-1 flex flex-col">
           <div aria-hidden="true" className="absolute inset-0 overflow-hidden rounded-t-[28px] sm:rounded-t-[36px] pointer-events-none">
             <motion.div
               animate={enableDesktopMotion ? { y: [0, -9, 0] } : undefined}
@@ -710,7 +793,11 @@ export default function LandingPage({
             />
           </div>
 
-          <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-14 xl:border-x xl:border-[var(--border-subtle)] py-16 lg:py-22 space-y-12 relative z-10">
+          <div
+            className={`${EDITORIAL_FRAME_CLASS} space-y-7 sm:space-y-12 ${
+              shouldReduceMotion ? 'py-12 sm:py-16 lg:py-22' : 'pt-12 sm:pt-20 lg:pt-24 pb-24 sm:pb-40 lg:pb-52'
+            }`}
+          >
             <EditorialCrosshair className="absolute top-6 -left-1.5" />
             <EditorialCrosshair className="absolute top-6 -right-1.5" />
 
@@ -742,133 +829,40 @@ export default function LandingPage({
                 />
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 relative z-10">
-                {/* Step 01 */}
-                <motion.div
-                  initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.25 }}
-                  transition={{ duration: 0.45, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
-                  className="group rounded-2xl bg-[var(--bg-canvas)] border border-[var(--border-subtle)] hover:border-[#6366F1]/40 p-6 space-y-5 transition-all duration-200 hover:-translate-y-1 hover:shadow-md"
-                >
-                  <div className="flex items-center justify-between">
-                    <div className="w-11 h-11 rounded-xl bg-[#6366F1] text-[#FCFBFE] flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform duration-200">
-                      <SlidersHorizontal className="w-5 h-5" />
-                    </div>
-                    <span className="font-mono text-2xl font-extrabold text-[#6366F1]/30 dark:text-[#C4B5FD]/25 tabular-nums">
-                      01
-                    </span>
-                  </div>
-
-                  <div aria-hidden="true" className="py-3 px-3.5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] flex items-center justify-between gap-2">
-                    {[1, 2, 3, 4, 5].map((level) => (
-                      <div key={level} className="flex flex-col items-center gap-1">
-                        <span
-                          className={`rounded-full transition-transform duration-200 ${
-                            level === 4
-                              ? 'w-4 h-4 bg-[#6366F1] ring-4 ring-[#C4B5FD]/40 dark:ring-indigo-500/25 group-hover:scale-110'
-                              : 'w-2.5 h-2.5 bg-[var(--bg-surface-muted)] dark:bg-slate-700'
-                          }`}
-                        />
-                        <span className="font-mono text-[10px] text-[var(--text-secondary)] tabular-nums">{level}</span>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-5 md:gap-6 lg:gap-8 relative z-10">
+                {HOW_IT_WORKS_STEPS.map((step) => {
+                  const Icon = step.icon;
+                  return (
+                    <motion.div
+                      key={step.num}
+                      initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, amount: 0.25 }}
+                      transition={{ duration: 0.45, delay: step.delay, ease: [0.16, 1, 0.3, 1] }}
+                      className={`group rounded-2xl bg-[var(--bg-canvas)] border border-[var(--border-subtle)] ${step.hoverBorder} p-4 sm:p-6 space-y-4 sm:space-y-5 transition-all duration-200 hover:-translate-y-1 hover:shadow-md`}
+                    >
+                      <div className="flex items-center justify-between">
+                        <div className={`w-10 h-10 sm:w-11 sm:h-11 rounded-xl ${step.iconBox} flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform duration-200`}>
+                          <Icon className="w-5 h-5" />
+                        </div>
+                        <span className={`font-mono text-2xl font-extrabold ${step.numColor} tabular-nums`}>
+                          {step.num}
+                        </span>
                       </div>
-                    ))}
-                  </div>
 
-                  <div className="space-y-1.5">
-                    <h3 className="text-base sm:text-lg font-bold text-[var(--text-primary)]">
-                      01 — Jawab {totalQuestions} Pernyataan
-                    </h3>
-                    <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
-                      Pengguna memberikan respons pada lima tingkat skala Likert.
-                    </p>
-                  </div>
-                </motion.div>
+                      {step.preview}
 
-                {/* Step 02 */}
-                <motion.div
-                  initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.25 }}
-                  transition={{ duration: 0.45, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
-                  className="group rounded-2xl bg-[var(--bg-canvas)] border border-[var(--border-subtle)] hover:border-[#8B5CF6]/40 p-6 space-y-5 transition-all duration-200 hover:-translate-y-1 hover:shadow-md"
-                >
-                  <div className="flex items-center justify-between">
-                    <div className="w-11 h-11 rounded-xl bg-[#8B5CF6] text-[#FCFBFE] flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform duration-200">
-                      <BarChart3 className="w-5 h-5" />
-                    </div>
-                    <span className="font-mono text-2xl font-extrabold text-[#8B5CF6]/30 dark:text-[#C4B5FD]/25 tabular-nums">
-                      02
-                    </span>
-                  </div>
-
-                  <div aria-hidden="true" className="py-3 px-3.5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] space-y-1.5">
-                    <div className="flex items-center gap-2 text-[10px] font-mono text-[var(--text-secondary)]">
-                      <span className="w-7">E/I</span>
-                      <div className="flex-1 h-1.5 rounded-full bg-[var(--bg-surface-muted)] overflow-hidden">
-                        <div className="h-full w-3/5 rounded-full bg-[#6366F1]" />
+                      <div className="space-y-1.5">
+                        <h3 className="text-base sm:text-lg font-bold text-[var(--text-primary)]">
+                          {step.title(totalQuestions)}
+                        </h3>
+                        <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
+                          {step.desc}
+                        </p>
                       </div>
-                    </div>
-                    <div className="flex items-center gap-2 text-[10px] font-mono text-[var(--text-secondary)]">
-                      <span className="w-7">S/N</span>
-                      <div className="flex-1 h-1.5 rounded-full bg-[var(--bg-surface-muted)] overflow-hidden">
-                        <div className="h-full w-4/5 rounded-full bg-[#8B5CF6]" />
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-2 text-[10px] font-mono text-[var(--text-secondary)]">
-                      <span className="w-7">T/F</span>
-                      <div className="flex-1 h-1.5 rounded-full bg-[var(--bg-surface-muted)] overflow-hidden">
-                        <div className="h-full w-2/5 rounded-full bg-emerald-500 dark:bg-[#6EE7B7]" />
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <h3 className="text-base sm:text-lg font-bold text-[var(--text-primary)]">
-                      02 — Sistem Mengolah Jawaban
-                    </h3>
-                    <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
-                      Jawaban dikelompokkan ke dalam empat pasangan dimensi preferensi.
-                    </p>
-                  </div>
-                </motion.div>
-
-                {/* Step 03 */}
-                <motion.div
-                  initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.25 }}
-                  transition={{ duration: 0.45, delay: 0.23, ease: [0.16, 1, 0.3, 1] }}
-                  className="group rounded-2xl bg-[var(--bg-canvas)] border border-[var(--border-subtle)] hover:border-emerald-400/50 dark:hover:border-[#6EE7B7]/40 p-6 space-y-5 transition-all duration-200 hover:-translate-y-1 hover:shadow-md"
-                >
-                  <div className="flex items-center justify-between">
-                    <div className="w-11 h-11 rounded-xl bg-emerald-600 dark:bg-[#6EE7B7] text-[#FCFBFE] dark:text-[#101426] flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform duration-200">
-                      <Award className="w-5 h-5" />
-                    </div>
-                    <span className="font-mono text-2xl font-extrabold text-emerald-600/25 dark:text-[#6EE7B7]/25 tabular-nums">
-                      03
-                    </span>
-                  </div>
-
-                  <div aria-hidden="true" className="py-2.5 px-3.5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] flex items-center justify-between">
-                    <div className="flex items-center gap-1.5 font-mono font-extrabold text-sm">
-                      <span className="px-1.5 py-0.5 rounded bg-[#6366F1]/12 text-[#4F46E5] dark:text-[#C4B5FD]">I</span>
-                      <span className="px-1.5 py-0.5 rounded bg-[#8B5CF6]/12 text-[#7C3AED] dark:text-[#C4B5FD]">N</span>
-                      <span className="px-1.5 py-0.5 rounded bg-[#6EE7B7]/25 text-emerald-700 dark:text-[#6EE7B7]">F</span>
-                      <span className="px-1.5 py-0.5 rounded bg-[#FB7185]/18 text-rose-700 dark:text-[#FB7185]">J</span>
-                    </div>
-                    <Compass className="w-4 h-4 text-[var(--text-secondary)] group-hover:rotate-12 transition-transform duration-200" />
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <h3 className="text-base sm:text-lg font-bold text-[var(--text-primary)]">
-                      03 — Kenali Kecenderunganmu
-                    </h3>
-                    <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
-                      Pengguna mendapatkan gambaran tipe dan penjelasan hasil.
-                    </p>
-                  </div>
-                </motion.div>
+                    </motion.div>
+                  );
+                })}
               </div>
             </div>
           </div>
@@ -879,9 +873,10 @@ export default function LandingPage({
           LAYER 5 (z-50): FINAL CTA CURTAIN SHEET (#F4F2FA / #101426)
       ============================================================ */}
       <EditorialCurtainSection
+        ref={layer5Ref}
         zIndex={50}
         isLast
-        className="bg-[var(--bg-canvas)] py-16 lg:py-22"
+        className="bg-[var(--bg-canvas)] py-12 sm:py-16 lg:py-22"
       >
         <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-14">
           <motion.div
@@ -889,7 +884,7 @@ export default function LandingPage({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#28243A] via-[#312A5C] to-[#1D2442] dark:from-[#161B33] dark:via-indigo-950/90 dark:to-[#1D2442] text-[#F8FAFC] border border-[#C4B5FD]/20 px-6 py-12 sm:px-12 sm:py-16 text-center shadow-xl"
+            className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#28243A] via-[#312A5C] to-[#1D2442] dark:from-[#161B33] dark:via-indigo-950/90 dark:to-[#1D2442] text-[#F8FAFC] border border-[#C4B5FD]/20 px-5 py-10 sm:px-12 sm:py-16 text-center shadow-xl"
           >
             <div aria-hidden="true" className="absolute inset-0 bg-editorial-grid opacity-30 pointer-events-none" />
             <motion.div

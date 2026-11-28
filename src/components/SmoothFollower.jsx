@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 
-export default function SmoothFollower() {
+export default function SmoothFollower({ isDark = false }) {
   const dotRef = useRef(null);
   const ringRef = useRef(null);
 
@@ -122,11 +122,11 @@ export default function SmoothFollower() {
   }, []);
 
   return (
-    <div className="pointer-events-none fixed inset-0 z-[9999]" aria-hidden="true">
+    <div className={`${isDark ? 'dark ' : ''}pointer-events-none fixed inset-0 z-[9999]`} aria-hidden="true">
       {/* Inner dot */}
       <div
         ref={dotRef}
-        className="fixed top-0 left-0 w-2 h-2 rounded-full
+        className="fixed top-0 left-0 w-1.5 h-1.5 rounded-full
                    bg-[#28243A] dark:bg-[#F8FAFC] opacity-0"
         style={{
           transform: 'translate3d(0, 0, 0) translate(-50%, -50%)',
@@ -140,7 +140,7 @@ export default function SmoothFollower() {
         className={`fixed top-0 left-0 rounded-full border
           border-[#6366F1]/75 dark:border-[#C4B5FD]/85 opacity-0
           transition-[width,height] duration-300 ease-out
-          ${isHovering ? 'w-11 h-11' : 'w-7 h-7'}`}
+          ${isHovering ? 'w-8 h-8' : 'w-5 h-5'}`}
         style={{
           transform: 'translate3d(0, 0, 0) translate(-50%, -50%)',
           willChange: 'transform',

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import {
   motion,
   useMotionValue,
@@ -9,56 +9,28 @@ import {
 } from 'motion/react';
 import { Compass, Sparkles } from 'lucide-react';
 import { PERSONALITY_TYPES } from '../../data/personalityTypes.js';
+import useMediaQuery from '../../hooks/useMediaQuery.js';
+
+const DIMENSION_AXES = [
+  { axis: 'E / I', left: 'E', right: 'I', leftName: 'Ekstrovert', rightName: 'Introvert', colorClass: 'bg-[#6366F1]', accentText: 'text-[#4F46E5] dark:text-[#C4B5FD]' },
+  { axis: 'S / N', left: 'S', right: 'N', leftName: 'Sensorik', rightName: 'Intuisi', colorClass: 'bg-[#8B5CF6]', accentText: 'text-[#7C3AED] dark:text-[#C4B5FD]' },
+  { axis: 'T / F', left: 'T', right: 'F', leftName: 'Pemikir', rightName: 'Perasa', colorClass: 'bg-emerald-500 dark:bg-[#6EE7B7]', accentText: 'text-emerald-700 dark:text-[#6EE7B7]' },
+  { axis: 'J / P', left: 'J', right: 'P', leftName: 'Terencana', rightName: 'Fleksibel', colorClass: 'bg-[#FB7185]', accentText: 'text-rose-600 dark:text-[#FB7185]' }
+];
 
 const SAMPLE_PROFILES = [
-  {
-    code: 'ENFP',
-    groupLabel: 'Diplomat · NF',
-    bars: [
-      { axis: 'E / I', left: 'E', right: 'I', leftName: 'Ekstrovert', rightName: 'Introvert', leftPct: 72, colorClass: 'bg-[#6366F1]', accentText: 'text-[#4F46E5] dark:text-[#C4B5FD]' },
-      { axis: 'S / N', left: 'S', right: 'N', leftName: 'Sensorik', rightName: 'Intuisi', leftPct: 32, colorClass: 'bg-[#8B5CF6]', accentText: 'text-[#7C3AED] dark:text-[#C4B5FD]' },
-      { axis: 'T / F', left: 'T', right: 'F', leftName: 'Pemikir', rightName: 'Perasa', leftPct: 36, colorClass: 'bg-emerald-500 dark:bg-[#6EE7B7]', accentText: 'text-emerald-700 dark:text-[#6EE7B7]' },
-      { axis: 'J / P', left: 'J', right: 'P', leftName: 'Terencana', rightName: 'Fleksibel', leftPct: 38, colorClass: 'bg-[#FB7185]', accentText: 'text-rose-600 dark:text-[#FB7185]' }
-    ]
-  },
-  {
-    code: 'INFJ',
-    groupLabel: 'Diplomat · NF',
-    bars: [
-      { axis: 'E / I', left: 'E', right: 'I', leftName: 'Ekstrovert', rightName: 'Introvert', leftPct: 28, colorClass: 'bg-[#6366F1]', accentText: 'text-[#4F46E5] dark:text-[#C4B5FD]' },
-      { axis: 'S / N', left: 'S', right: 'N', leftName: 'Sensorik', rightName: 'Intuisi', leftPct: 26, colorClass: 'bg-[#8B5CF6]', accentText: 'text-[#7C3AED] dark:text-[#C4B5FD]' },
-      { axis: 'T / F', left: 'T', right: 'F', leftName: 'Pemikir', rightName: 'Perasa', leftPct: 34, colorClass: 'bg-emerald-500 dark:bg-[#6EE7B7]', accentText: 'text-emerald-700 dark:text-[#6EE7B7]' },
-      { axis: 'J / P', left: 'J', right: 'P', leftName: 'Terencana', rightName: 'Fleksibel', leftPct: 68, colorClass: 'bg-[#FB7185]', accentText: 'text-rose-600 dark:text-[#FB7185]' }
-    ]
-  },
-  {
-    code: 'ISTJ',
-    groupLabel: 'Pengawal · SJ',
-    bars: [
-      { axis: 'E / I', left: 'E', right: 'I', leftName: 'Ekstrovert', rightName: 'Introvert', leftPct: 30, colorClass: 'bg-[#6366F1]', accentText: 'text-[#4F46E5] dark:text-[#C4B5FD]' },
-      { axis: 'S / N', left: 'S', right: 'N', leftName: 'Sensorik', rightName: 'Intuisi', leftPct: 74, colorClass: 'bg-[#8B5CF6]', accentText: 'text-[#7C3AED] dark:text-[#C4B5FD]' },
-      { axis: 'T / F', left: 'T', right: 'F', leftName: 'Pemikir', rightName: 'Perasa', leftPct: 70, colorClass: 'bg-emerald-500 dark:bg-[#6EE7B7]', accentText: 'text-emerald-700 dark:text-[#6EE7B7]' },
-      { axis: 'J / P', left: 'J', right: 'P', leftName: 'Terencana', rightName: 'Fleksibel', leftPct: 78, colorClass: 'bg-[#FB7185]', accentText: 'text-rose-600 dark:text-[#FB7185]' }
-    ]
-  }
+  { code: 'ENFP', groupLabel: 'Diplomat · NF', pcts: [72, 32, 36, 38] },
+  { code: 'INFJ', groupLabel: 'Diplomat · NF', pcts: [28, 26, 34, 68] },
+  { code: 'ISTJ', groupLabel: 'Pengawal · SJ', pcts: [30, 74, 70, 78] }
 ];
 
 export default function HeroPreviewCard() {
   const [selectedIdx, setSelectedIdx] = useState(0);
-  const [enableDesktopMotion, setEnableDesktopMotion] = useState(false);
   const shouldReduceMotion = useReducedMotion();
-
-  useEffect(() => {
-    if (shouldReduceMotion) {
-      setEnableDesktopMotion(false);
-      return undefined;
-    }
-    const mq = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 768px)');
-    const update = () => setEnableDesktopMotion(mq.matches);
-    update();
-    mq.addEventListener('change', update);
-    return () => mq.removeEventListener('change', update);
-  }, [shouldReduceMotion]);
+  const enableDesktopMotion = useMediaQuery(
+    '(hover: hover) and (pointer: fine) and (min-width: 768px)',
+    shouldReduceMotion
+  );
 
   // Zero-re-render pointer tracking via MotionValue
   const pointerX = useMotionValue(0.5);
@@ -151,7 +123,7 @@ export default function HeroPreviewCard() {
         )}
 
         {/* Soft Indigo-Violet Gradient Header */}
-        <div className="relative z-10 bg-gradient-to-br from-[#6366F1]/10 via-[#8B5CF6]/8 to-[#C4B5FD]/18 dark:from-indigo-500/20 dark:via-violet-500/15 dark:to-[#1D2442] px-5 sm:px-6 pt-5 pb-4 border-b border-[var(--border-subtle)]">
+        <div className="relative z-10 bg-gradient-to-br from-[#6366F1]/10 via-[#8B5CF6]/8 to-[#C4B5FD]/18 dark:from-indigo-500/20 dark:via-violet-500/15 dark:to-[#1D2442] px-4 sm:px-6 pt-4 sm:pt-5 pb-3.5 sm:pb-4 border-b border-[var(--border-subtle)]">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <div aria-hidden="true" className="flex items-center gap-0.5">
@@ -161,7 +133,7 @@ export default function HeroPreviewCard() {
                 <span className="w-1 h-3.5 rounded-full bg-[#FB7185]" />
               </div>
               <span className="text-[11px] font-semibold tracking-wide text-[#4F46E5] dark:text-[#C4B5FD]">
-                Pratinjau Kartu Hasil · 4 Spektrum Dimensi
+                Pratinjau Kartu Hasil · 4 Dimensi
               </span>
             </div>
 
@@ -194,17 +166,17 @@ export default function HeroPreviewCard() {
             </div>
           </div>
 
-          <div className="mt-3.5 flex items-baseline justify-between gap-3">
+          <div className="mt-3 flex items-baseline justify-between gap-3">
             <div>
               <div className="flex items-baseline gap-2.5">
-                <span className="font-mono text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--text-primary)] tabular-nums">
+                <span className="font-mono text-2xl sm:text-4xl font-extrabold tracking-tight text-[var(--text-primary)] tabular-nums">
                   {typeData.code}
                 </span>
                 <span className="text-xs font-medium text-[var(--text-secondary)]">
                   {current.groupLabel}
                 </span>
               </div>
-              <p className="mt-0.5 text-sm font-semibold text-[#5B4FE0] dark:text-[#C4B5FD]">
+              <p className="mt-0.5 text-xs sm:text-sm font-semibold text-[#5B4FE0] dark:text-[#C4B5FD]">
                 {typeData.name}
               </p>
             </div>
@@ -212,17 +184,18 @@ export default function HeroPreviewCard() {
         </div>
 
         {/* 4 Dimension Bars */}
-        <div className="relative z-10 p-5 sm:p-6 space-y-4">
-          {current.bars.map((bar) => {
-            const rightPct = 100 - bar.leftPct;
-            const leftDominant = bar.leftPct >= rightPct;
+        <div className="relative z-10 p-4 sm:p-6 space-y-3 sm:space-y-4">
+          {DIMENSION_AXES.map((bar, idx) => {
+            const leftPct = current.pcts[idx];
+            const rightPct = 100 - leftPct;
+            const leftDominant = leftPct >= rightPct;
             return (
               <div key={bar.axis} className="space-y-1.5">
-                <div className="flex items-center justify-between text-xs">
-                  <span className={`font-semibold tabular-nums ${leftDominant ? bar.accentText : 'text-[var(--text-secondary)]'}`}>
-                    {bar.left} · {bar.leftName} ({bar.leftPct}%)
+                <div className="flex items-center justify-between gap-2 text-[11px] sm:text-xs">
+                  <span className={`font-semibold tabular-nums truncate ${leftDominant ? bar.accentText : 'text-[var(--text-secondary)]'}`}>
+                    {bar.left} · {bar.leftName} ({leftPct}%)
                   </span>
-                  <span className={`font-semibold tabular-nums ${!leftDominant ? bar.accentText : 'text-[var(--text-secondary)]'}`}>
+                  <span className={`font-semibold tabular-nums truncate text-right ${!leftDominant ? bar.accentText : 'text-[var(--text-secondary)]'}`}>
                     {bar.rightName} · {bar.right} ({rightPct}%)
                   </span>
                 </div>
@@ -231,7 +204,7 @@ export default function HeroPreviewCard() {
                 <div className="relative h-2 w-full rounded-full bg-[var(--bg-surface-muted)] overflow-hidden">
                   <motion.div
                     initial={false}
-                    animate={{ width: `${bar.leftPct}%` }}
+                    animate={{ width: `${leftPct}%` }}
                     transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
                     className={`h-full rounded-full ${bar.colorClass}`}
                   />

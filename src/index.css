@@ -1,8 +1,9 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant dark (&:where(.dark, .theme-lock-dark, :where(.dark, .theme-lock-dark) *):not(.theme-lock-light, .theme-lock-light *));
 
-:root {
+:root,
+.theme-lock-light {
   --bg-canvas: #F4F2FA;
   --bg-surface: #FCFBFE;
   --bg-surface-muted: #EFECF6;
@@ -17,9 +18,15 @@
   --accent-lavender: #C4B5FD;
   --accent-mint: #6EE7B7;
   --accent-coral: #FB7185;
+  --toggle-frame-stroke: #B8B0CA;
+  --toggle-mono-stroke: #565070;
+  --toggle-track-bg: rgba(239, 236, 246, 0.35);
+  --toggle-track-bg-hover: rgba(239, 236, 246, 0.85);
+  --toggle-focus-ring: #6366F1;
 }
 
-html.dark {
+html.dark,
+.theme-lock-dark {
   --bg-canvas: #101426;
   --bg-surface: #161B33;
   --bg-surface-muted: #1D2442;
@@ -29,16 +36,35 @@ html.dark {
   --text-muted: #94A3B8;
   --border-subtle: rgba(196, 181, 253, 0.14);
   --grid-line: rgba(196, 181, 253, 0.06);
+  --toggle-frame-stroke: rgba(196, 181, 253, 0.34);
+  --toggle-mono-stroke: #DDD6FE;
+  --toggle-track-bg: rgba(29, 36, 66, 0.35);
+  --toggle-track-bg-hover: rgba(29, 36, 66, 0.85);
+  --toggle-focus-ring: #C4B5FD;
 }
 
 @layer base {
+  html,
+  body,
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar,
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
   body {
     font-family: 'Poppins', 'Nunito', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     color: var(--text-primary);
     background-color: var(--bg-canvas);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    transition: background-color 0.2s ease, color 0.2s ease;
   }
 
   h1, h2, h3 {
@@ -46,19 +72,181 @@ html.dark {
   }
 }
 
+html.theme-instant *,
+html.theme-instant *::before,
+html.theme-instant *::after {
+  transition-property: none !important;
+}
+
+html.theme-instant .toggle-monoline__ring,
+html.theme-instant .toggle-monoline__dot {
+  transition-property: stroke-dashoffset, transform !important;
+}
+
 .bg-editorial-grid {
   background-image:
     linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
     linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-  background-size: 48px 48px;
+  background-size: 32px 32px;
 }
 
 .bg-editorial-dots {
-  background-image: radial-gradient(var(--grid-line) 1.25px, transparent 1.25px);
-  background-size: 20px 20px;
+  background-image: radial-gradient(var(--grid-line) 1.15px, transparent 1.15px);
+  background-size: 16px 16px;
+}
+
+@media (min-width: 768px) {
+  .bg-editorial-grid {
+    background-size: 48px 48px;
+  }
+
+  .bg-editorial-dots {
+    background-size: 20px 20px;
+  }
+}
+
+/* Monoline Theme Toggle (adapted from movin.design to Soft Lavender / Midnight Navy) */
+.toggle-monoline {
+  --frame-stroke: var(--toggle-frame-stroke);
+  --mono-stroke: var(--toggle-mono-stroke);
+  --track-bg: var(--toggle-track-bg);
+  --track-bg-hover: var(--toggle-track-bg-hover);
+  --focus-ring: var(--toggle-focus-ring);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 4px 2px;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.toggle-monoline:focus-visible {
+  outline: none;
+}
+
+.toggle-monoline:focus-visible .toggle-monoline__track {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.toggle-monoline__track {
+  position: relative;
+  flex: none;
+  display: block;
+  width: 52px;
+  height: 24px;
+  border-radius: 9999px;
+  background-color: var(--track-bg);
+  transition: background-color 0.25s ease;
+}
+
+@media (min-width: 640px) {
+  .toggle-monoline__track {
+    width: 65px;
+    height: 30px;
+  }
+}
+
+.toggle-monoline:hover .toggle-monoline__track {
+  background-color: var(--track-bg-hover);
+}
+
+.toggle-monoline__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke-linecap: round;
+}
+
+.toggle-monoline__frame {
+  stroke: var(--frame-stroke);
+  stroke-width: 2;
+  transition: stroke 0.25s ease;
+}
+
+.toggle-monoline__ring,
+.toggle-monoline__link {
+  stroke: var(--mono-stroke);
+  stroke-width: 3;
+  stroke-dasharray: 1 2;
+}
+
+.toggle-monoline__ring {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.3s ease-in-out 0.3s, stroke 0.25s ease 0s;
+}
+
+.toggle-monoline__ring--on {
+  stroke-dashoffset: 1.15;
+  transform: rotate(180deg);
+  transform-origin: 80px 24px;
+}
+
+.toggle-monoline__dot {
+  fill: var(--mono-stroke);
+  stroke: none;
+  transform: scale(0);
+  transform-origin: 80px 24px;
+  transition: transform 0.2s ease-out 0s, fill 0.25s ease 0s;
+}
+
+.toggle-monoline__link {
+  stroke-dashoffset: 1.15;
+  transition: stroke 0.25s ease;
+}
+
+.toggle-monoline[data-state='dark'] .toggle-monoline__ring--off {
+  stroke-dashoffset: 1.15;
+  transition: stroke-dashoffset 0.3s ease-in-out 0s, stroke 0.25s ease 0s;
+}
+
+.toggle-monoline[data-state='dark'] .toggle-monoline__ring--on {
+  stroke-dashoffset: 0;
+}
+
+.toggle-monoline[data-state='dark'] .toggle-monoline__dot {
+  transform: scale(1);
+  transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1) 0.55s, fill 0.25s ease 0s;
+}
+
+.toggle-monoline[data-state='light'] .toggle-monoline__ring--on {
+  transition: stroke-dashoffset 0.3s ease-in-out 0s, stroke 0.25s ease 0s;
+}
+
+.toggle-monoline[data-go='on'] .toggle-monoline__link--on,
+.toggle-monoline[data-go='off'] .toggle-monoline__link--off {
+  animation: toggle-monoline-sweep 0.6s ease-in-out forwards;
+}
+
+@keyframes toggle-monoline-sweep {
+  0% {
+    stroke-dashoffset: 1.15;
+  }
+  50% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -1.15;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .toggle-monoline__ring,
+  .toggle-monoline__dot {
+    transition: none !important;
+  }
+
+  .toggle-monoline .toggle-monoline__link {
+    animation: none !important;
+  }
+
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;

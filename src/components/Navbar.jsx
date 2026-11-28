@@ -1,5 +1,47 @@
 import React from 'react';
-import { Compass, BookOpen, HelpCircle, Settings, Play, RefreshCw, Menu, X, Sun, Moon } from 'lucide-react';
+import { Compass, BookOpen, HelpCircle, Settings, Play, RefreshCw, Menu, X } from 'lucide-react';
+
+function MonolineThemeToggle({ isDark, onToggle }) {
+  const [prevIsDark, setPrevIsDark] = React.useState(isDark);
+  const [go, setGo] = React.useState(undefined);
+
+  if (prevIsDark !== isDark) {
+    setPrevIsDark(isDark);
+    setGo(isDark ? 'on' : 'off');
+  }
+
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={isDark}
+      aria-label={isDark ? 'Ganti ke Mode Terang' : 'Ganti ke Mode Gelap'}
+      title={isDark ? 'Ganti ke Mode Terang' : 'Ganti ke Mode Gelap'}
+      data-state={isDark ? 'dark' : 'light'}
+      data-go={go}
+      onClick={onToggle}
+      className="toggle-monoline shrink-0"
+    >
+      <span className="toggle-monoline__track" aria-hidden="true">
+        <svg className="toggle-monoline__svg" viewBox="0 0 104 48">
+          <rect className="toggle-monoline__frame" x="1.5" y="1.5" width="101" height="45" rx="22.5" />
+          <path className="toggle-monoline__link toggle-monoline__link--on" d="M37.5 24 H66.5" pathLength={1} />
+          <path className="toggle-monoline__link toggle-monoline__link--off" d="M66.5 24 H37.5" pathLength={1} />
+          <circle className="toggle-monoline__ring toggle-monoline__ring--off" cx="24" cy="24" r="13.5" pathLength={1} />
+          <circle className="toggle-monoline__ring toggle-monoline__ring--on" cx="80" cy="24" r="13.5" pathLength={1} />
+          <circle className="toggle-monoline__dot" cx="80" cy="24" r="5" />
+        </svg>
+      </span>
+    </button>
+  );
+}
+
+const NAV_ITEMS = [
+  { id: 'landing', label: 'Beranda', icon: Compass },
+  { id: 'about-mbti', label: 'Tentang MBTI', icon: BookOpen },
+  { id: 'how-it-works', label: 'Cara Kerja', icon: HelpCircle },
+  { id: 'admin', label: 'Kelola Soal', icon: Settings }
+];
 
 export default function Navbar({
   currentScreen,
@@ -12,13 +54,6 @@ export default function Navbar({
 }) {
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
   const isDark = theme === 'dark';
-
-  const navItems = [
-    { id: 'landing', label: 'Beranda', icon: Compass },
-    { id: 'about-mbti', label: 'Tentang MBTI', icon: BookOpen },
-    { id: 'how-it-works', label: 'Cara Kerja', icon: HelpCircle },
-    { id: 'admin', label: 'Kelola Soal', icon: Settings }
-  ];
 
   const handleNavClick = (item) => {
     setMobileMenuOpen(false);
@@ -44,7 +79,7 @@ export default function Navbar({
 
           {/* Desktop Nav */}
           <nav className="hidden md:flex items-center gap-1 lg:gap-2">
-            {navItems.map((item) => {
+            {NAV_ITEMS.map((item) => {
               const Icon = item.icon;
               const isActive = currentScreen === item.id;
               return (
@@ -67,15 +102,7 @@ export default function Navbar({
           {/* Action Button & Theme Toggle */}
           <div className="hidden sm:flex items-center gap-2.5 shrink-0">
             {onToggleTheme && (
-              <button
-                type="button"
-                onClick={onToggleTheme}
-                className="p-2 rounded-xl text-[var(--text-secondary)] hover:text-[var(--text-primary)] bg-[var(--bg-surface-muted)] hover:bg-[var(--bg-surface)] border border-[var(--border-subtle)] transition-colors cursor-pointer shrink-0"
-                title={isDark ? 'Ganti ke Mode Terang' : 'Ganti ke Mode Gelap'}
-                aria-label={isDark ? 'Ganti ke Mode Terang' : 'Ganti ke Mode Gelap'}
-              >
-                {isDark ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-[var(--text-secondary)]" />}
-              </button>
+              <MonolineThemeToggle isDark={isDark} onToggle={onToggleTheme} />
             )}
 
             {activeSession && currentScreen !== 'quiz' && (
@@ -112,14 +139,7 @@ export default function Navbar({
           {/* Mobile Menu Button */}
           <div className="flex sm:hidden items-center gap-2">
             {onToggleTheme && (
-              <button
-                type="button"
-                onClick={onToggleTheme}
-                className="p-2 rounded-lg text-[var(--text-secondary)] bg-[var(--bg-surface-muted)] border border-[var(--border-subtle)]"
-                aria-label={isDark ? 'Ganti ke Mode Terang' : 'Ganti ke Mode Gelap'}
-              >
-                {isDark ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-[var(--text-secondary)]" />}
-              </button>
+              <MonolineThemeToggle isDark={isDark} onToggle={onToggleTheme} />
             )}
             {currentScreen !== 'quiz' && (
               <button
@@ -143,7 +163,7 @@ export default function Navbar({
       {/* Mobile Menu Drawer */}
       {mobileMenuOpen && (
         <div className="sm:hidden border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 pt-3 pb-5 space-y-2 shadow-lg animate-fadeIn">
-          {navItems.map((item) => {
+          {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
             const isActive = currentScreen === item.id;
             return (
