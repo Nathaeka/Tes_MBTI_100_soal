@@ -1,22 +1,138 @@
-import React from 'react';
-import { 
-  Play, 
-  ArrowRight, 
-  Sparkles, 
-  Clock, 
-  CheckCircle, 
-  Compass, 
-  Brain, 
-  Heart, 
-  Calendar, 
-  Eye, 
-  ShieldCheck, 
-  RotateCcw, 
-  Award,
+import React, { useState, useRef, useEffect } from 'react';
+import {
+  Play,
+  ArrowRight,
+  RotateCcw,
+  ChevronRight,
+  Compass,
   Layers,
-  ChevronRight
+  BookOpen,
+  SlidersHorizontal,
+  BarChart3,
+  Award,
+  Zap,
+  Eye,
+  Heart,
+  Calendar,
+  Brain,
+  Sparkles
 } from 'lucide-react';
+import { motion, useScroll, useTransform, useSpring, useReducedMotion, AnimatePresence } from 'motion/react';
 import { DIMENSION_INFO } from '../utils/scoring.js';
+import { PERSONALITY_TYPES } from '../data/personalityTypes.js';
+import HeroPreviewCard from '../components/home/HeroPreviewCard.jsx';
+import SectionHeader from '../components/home/SectionHeader.jsx';
+import PersonalityTypeModal from '../components/home/PersonalityTypeModal.jsx';
+import EditorialCurtainSection from '../components/home/EditorialCurtainSection.jsx';
+
+const DIMENSION_CARDS = [
+  {
+    key: 'EI',
+    summary: 'Mengukur sumber pengisian energi mental Anda—dari interaksi luar yang aktif atau ketenangan refleksi batin.',
+    icon: Zap,
+    accent: {
+      badge: 'text-[#4F46E5] dark:text-[#C4B5FD]',
+      iconBox: 'bg-[#6366F1]/12 dark:bg-indigo-500/15 text-[#4F46E5] dark:text-[#C4B5FD]',
+      borderHover: 'hover:border-[#6366F1]/45 dark:hover:border-indigo-400/40',
+      barLeft: 'bg-[#6366F1] dark:bg-indigo-400',
+      barRight: 'bg-[#C4B5FD]/60 dark:bg-indigo-900/70',
+      poleTag: 'text-[#4F46E5] dark:text-[#C4B5FD]'
+    }
+  },
+  {
+    key: 'SN',
+    summary: 'Menjelaskan fokus perhatian Anda saat menyerap informasi: fakta konkret yang nyata atau pola konseptual masa depan.',
+    icon: Eye,
+    accent: {
+      badge: 'text-[#7C3AED] dark:text-[#C4B5FD]',
+      iconBox: 'bg-[#8B5CF6]/12 dark:bg-violet-500/15 text-[#7C3AED] dark:text-[#C4B5FD]',
+      borderHover: 'hover:border-[#8B5CF6]/45 dark:hover:border-violet-400/40',
+      barLeft: 'bg-[#8B5CF6] dark:bg-violet-400',
+      barRight: 'bg-[#C4B5FD]/70 dark:bg-violet-900/70',
+      poleTag: 'text-[#7C3AED] dark:text-[#C4B5FD]'
+    }
+  },
+  {
+    key: 'TF',
+    summary: 'Menggambarkan pertimbangan utama saat mengambil keputusan: analisis logis objektif atau nilai empati dan harmoni.',
+    icon: Heart,
+    accent: {
+      badge: 'text-emerald-700 dark:text-[#6EE7B7]',
+      iconBox: 'bg-[#6EE7B7]/25 dark:bg-[#6EE7B7]/15 text-emerald-700 dark:text-[#6EE7B7]',
+      borderHover: 'hover:border-emerald-400/50 dark:hover:border-[#6EE7B7]/40',
+      barLeft: 'bg-emerald-500 dark:bg-[#6EE7B7]',
+      barRight: 'bg-[#6EE7B7]/35 dark:bg-emerald-900/60',
+      poleTag: 'text-emerald-700 dark:text-[#6EE7B7]'
+    }
+  },
+  {
+    key: 'JP',
+    summary: 'Mencerminkan gaya menata keseharian dan pekerjaan: terstruktur dengan jadwal pasti atau fleksibel mengikuti situasi.',
+    icon: Calendar,
+    accent: {
+      badge: 'text-rose-700 dark:text-[#FB7185]',
+      iconBox: 'bg-[#FB7185]/16 dark:bg-[#FB7185]/15 text-rose-700 dark:text-[#FB7185]',
+      borderHover: 'hover:border-[#FB7185]/55 dark:hover:border-[#FB7185]/40',
+      barLeft: 'bg-[#FB7185]',
+      barRight: 'bg-[#FB7185]/30 dark:bg-rose-900/60',
+      poleTag: 'text-rose-700 dark:text-[#FB7185]'
+    }
+  }
+];
+
+const CATEGORY_ORDER = [
+  {
+    key: 'ANALYSTS',
+    label: 'Analis',
+    codeTag: 'NT',
+    subtitle: 'Pemikir strategis, logis, dan konseptual',
+    accentText: 'text-[#7C3AED] dark:text-[#C4B5FD]',
+    accentDot: 'bg-[#8B5CF6] dark:bg-[#C4B5FD]',
+    cardHover: 'hover:border-[#8B5CF6]/50 dark:hover:border-violet-400/40',
+    codeClass: 'text-[#7C3AED] dark:text-[#C4B5FD]'
+  },
+  {
+    key: 'DIPLOMATS',
+    label: 'Diplomat',
+    codeTag: 'NF',
+    subtitle: 'Berorientasi nilai, empati, dan harmoni',
+    accentText: 'text-emerald-700 dark:text-[#6EE7B7]',
+    accentDot: 'bg-emerald-500 dark:bg-[#6EE7B7]',
+    cardHover: 'hover:border-emerald-400/60 dark:hover:border-[#6EE7B7]/40',
+    codeClass: 'text-emerald-700 dark:text-[#6EE7B7]'
+  },
+  {
+    key: 'SENTINELS',
+    label: 'Pengawal',
+    codeTag: 'SJ',
+    subtitle: 'Terstruktur, teliti, dan dapat diandalkan',
+    accentText: 'text-[#4F46E5] dark:text-indigo-300',
+    accentDot: 'bg-[#6366F1] dark:bg-indigo-400',
+    cardHover: 'hover:border-[#6366F1]/50 dark:hover:border-indigo-400/40',
+    codeClass: 'text-[#4F46E5] dark:text-indigo-300'
+  },
+  {
+    key: 'EXPLORERS',
+    label: 'Penjelajah',
+    codeTag: 'SP',
+    subtitle: 'Adaptif, spontan, dan tanggap di lapangan',
+    accentText: 'text-rose-700 dark:text-[#FB7185]',
+    accentDot: 'bg-[#FB7185]',
+    cardHover: 'hover:border-[#FB7185]/60 dark:hover:border-[#FB7185]/40',
+    codeClass: 'text-rose-700 dark:text-[#FB7185]'
+  }
+];
+
+function EditorialCrosshair({ className = '' }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={`hidden xl:flex items-center justify-center w-3 h-3 text-[#6366F1]/35 dark:text-[#C4B5FD]/30 select-none pointer-events-none font-mono text-xs leading-none ${className}`}
+    >
+      +
+    </span>
+  );
+}
 
 export default function LandingPage({
   onStartQuiz,
@@ -25,656 +141,805 @@ export default function LandingPage({
   activeSession,
   lastResult,
   onViewResult,
-  onNavigate
+  onNavigate,
+  totalQuestions = 40
 }) {
+  const [activeCategory, setActiveCategory] = useState('ALL');
+  const [selectedType, setSelectedType] = useState(null);
+  const [enableDesktopMotion, setEnableDesktopMotion] = useState(false);
+
+  const shouldReduceMotion = useReducedMotion();
+  const heroContentRef = useRef(null);
+  const timelineRef = useRef(null);
+
+  useEffect(() => {
+    if (shouldReduceMotion) {
+      setEnableDesktopMotion(false);
+      return undefined;
+    }
+    const mq = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 768px)');
+    const update = () => setEnableDesktopMotion(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, [shouldReduceMotion]);
+
+  // Subtle global scroll progress indicator
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 30,
+    restDelta: 0.001
+  });
+
+  // Subtle desktop-only parallax for decorative hero accent
+  const { scrollYProgress: heroScroll } = useScroll({
+    target: heroContentRef,
+    offset: ['start start', 'end start']
+  });
+  const orbParallaxY = useTransform(heroScroll, [0, 1], [0, 48]);
+  const iconParallaxY = useTransform(heroScroll, [0, 1], [0, -28]);
+
+  // Scroll-driven visual progression for the How It Works timeline
+  const { scrollYProgress: timelineScroll } = useScroll({
+    target: timelineRef,
+    offset: ['start 0.85', 'end 0.55']
+  });
+  const timelineProgress = useSpring(timelineScroll, {
+    stiffness: 140,
+    damping: 26,
+    restDelta: 0.001
+  });
+
   const answeredCount = activeSession ? Object.keys(activeSession.answers || {}).length : 0;
   const hasIncompleteSession = activeSession && !activeSession.isComplete && answeredCount > 0;
 
+  const visibleCategories =
+    activeCategory === 'ALL'
+      ? CATEGORY_ORDER
+      : CATEGORY_ORDER.filter((cat) => cat.key === activeCategory);
+
+  const navigateAndScrollTop = (screen) => {
+    onNavigate(screen);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
-    <div className="space-y-16 lg:space-y-24 pb-16">
-      {/* Active Session Resume Banner */}
-      {hasIncompleteSession && (
-        <div className="max-w-5xl mx-auto px-4 pt-6">
-          <div className="bg-gradient-to-r from-indigo-500/10 via-violet-500/10 to-indigo-500/10 dark:from-indigo-950/60 dark:via-violet-950/50 dark:to-indigo-950/60 border border-indigo-200/80 dark:border-indigo-800/80 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xs">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-sm shadow-indigo-300 dark:shadow-indigo-950">
-                <RotateCcw className="w-5 h-5" />
-              </div>
-              <div>
-                <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
-                  Sesi Tes Sebelumnya Masih Tersimpan
-                </h3>
-                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
-                  Anda telah menjawab <span className="font-bold text-indigo-600 dark:text-indigo-400">{answeredCount}</span> dari 100 pertanyaan. Ingin melanjutkan?
-                </p>
-              </div>
-            </div>
-            <div className="flex items-center gap-2.5 w-full sm:w-auto">
-              <button
-                type="button"
-                onClick={onResetQuiz}
-                className="flex-1 sm:flex-initial px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/80 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 transition-colors cursor-pointer"
-              >
-                Mulai Ulang
-              </button>
-              <button
-                type="button"
-                onClick={onResumeQuiz}
-                className="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700 shadow-sm shadow-indigo-200 dark:shadow-indigo-950/50 transition-all cursor-pointer"
-              >
-                Lanjutkan Tes
-                <ArrowRight className="w-4 h-4" />
-              </button>
-            </div>
-          </div>
-        </div>
+    <div className="relative overflow-x-clip">
+      {/* Subtle Top Scroll Progress Line */}
+      {!shouldReduceMotion && (
+        <motion.div
+          aria-hidden="true"
+          style={{ scaleX }}
+          className="fixed top-0 left-0 right-0 h-[2px] origin-left bg-gradient-to-r from-[#6366F1] via-[#8B5CF6] to-[#6EE7B7] z-50 pointer-events-none"
+        />
       )}
 
-      {/* Previous Completed Result Quick Link */}
-      {!hasIncompleteSession && lastResult && lastResult.type && (
-        <div className="max-w-5xl mx-auto px-4 pt-4">
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex items-center justify-between shadow-xs">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-violet-100 dark:bg-violet-950/70 text-violet-700 dark:text-violet-300 font-bold font-mono flex items-center justify-center text-sm border border-violet-200 dark:border-violet-800">
-                {lastResult.type}
+      {/* ============================================================
+          LAYER 1 (z-10): HERO SECTION + SESSION QUICK BAR
+      ============================================================ */}
+      <EditorialCurtainSection
+        zIndex={10}
+        isFirst
+        className="bg-[var(--bg-canvas)] bg-editorial-grid"
+      >
+        <div ref={heroContentRef} className="relative">
+          {/* Clipped decorative backdrop layer */}
+          <div aria-hidden="true" className="absolute inset-0 overflow-hidden pointer-events-none">
+            <motion.div
+              style={enableDesktopMotion ? { y: orbParallaxY } : undefined}
+              className="hidden md:block absolute -top-24 right-[12%] w-[440px] h-[440px] rounded-full bg-gradient-to-br from-[#6366F1]/14 via-[#8B5CF6]/12 to-[#6EE7B7]/10 dark:from-indigo-500/16 dark:via-violet-500/12 dark:to-transparent blur-3xl"
+            />
+            <motion.div
+              style={enableDesktopMotion ? { y: iconParallaxY } : undefined}
+              className="hidden xl:block absolute top-20 left-[4%]"
+            >
+              <motion.div
+                animate={enableDesktopMotion ? { y: [0, -8, 0], rotate: [0, 6, 0] } : undefined}
+                transition={enableDesktopMotion ? { duration: 7.8, repeat: Infinity, ease: 'easeInOut' } : undefined}
+                className="w-9 h-9 rounded-xl bg-[var(--bg-surface)]/80 border border-[var(--border-subtle)] text-[#8B5CF6] dark:text-[#C4B5FD] flex items-center justify-center opacity-70"
+              >
+                <Brain className="w-4 h-4" />
+              </motion.div>
+            </motion.div>
+          </div>
+
+          {/* Active Session / Previous Result Quick Bar */}
+          {(hasIncompleteSession || (!hasIncompleteSession && lastResult && lastResult.type)) && (
+            <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-14 pt-6 relative z-10">
+              {hasIncompleteSession ? (
+                <div className="rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-2xs">
+                  <div className="flex items-center gap-3.5">
+                    <div className="w-10 h-10 rounded-xl bg-[#6366F1] text-[#FCFBFE] flex items-center justify-center shrink-0">
+                      <RotateCcw className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <h2 className="text-sm font-bold text-[var(--text-primary)]">
+                        Sesi Tes Sebelumnya Tersimpan
+                      </h2>
+                      <p className="text-xs text-[var(--text-secondary)] tabular-nums">
+                        Anda telah menjawab <span className="font-bold text-[#6366F1] dark:text-[#C4B5FD]">{answeredCount}</span> dari {totalQuestions} pernyataan.
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2.5 w-full sm:w-auto">
+                    <button
+                      type="button"
+                      onClick={onResetQuiz}
+                      className="flex-1 sm:flex-initial px-4 py-2 rounded-xl text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] bg-[var(--bg-surface-muted)] hover:bg-[var(--bg-canvas)] border border-[var(--border-subtle)] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                    >
+                      Mulai Ulang
+                    </button>
+                    <button
+                      type="button"
+                      onClick={onResumeQuiz}
+                      className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-[#FCFBFE] bg-[#6366F1] hover:bg-[#5457E0] active:scale-[0.98] transition-all cursor-pointer whitespace-nowrap shrink-0"
+                    >
+                      Lanjutkan Tes
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <div className="rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] px-4 py-3.5 flex items-center justify-between gap-4 shadow-2xs">
+                  <div className="flex items-center gap-3">
+                    <span className="font-mono font-extrabold text-sm px-2.5 py-1 rounded-lg bg-[var(--bg-surface-muted)] text-[#5B4FE0] dark:text-[#C4B5FD] tabular-nums">
+                      {lastResult.type}
+                    </span>
+                    <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
+                      Hasil tes terakhir Anda tersimpan{' '}
+                      <span className="hidden sm:inline opacity-75">
+                        ({new Date(lastResult.calculatedAt || Date.now()).toLocaleDateString('id-ID')})
+                      </span>
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={onViewResult}
+                    className="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-[#6366F1] dark:text-[#C4B5FD] hover:text-[#4F46E5] dark:hover:text-white transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                  >
+                    Lihat Hasil
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Hero Split Content */}
+          <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-14 xl:border-x xl:border-[var(--border-subtle)] py-12 sm:py-16 lg:py-22 relative z-10">
+            <EditorialCrosshair className="absolute top-3 -left-1.5" />
+            <EditorialCrosshair className="absolute top-3 -right-1.5" />
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+              {/* Left Column */}
+              <div className="lg:col-span-7 space-y-6">
+                <motion.div
+                  initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+                  className="flex items-center gap-3 text-xs font-semibold text-[#5B4FE0] dark:text-[#C4B5FD]"
+                >
+                  <span className="font-mono tabular-nums">01 · Eksplorasi Kepribadian</span>
+                  <span aria-hidden="true" className="h-px w-8 bg-[#C4B5FD] dark:bg-indigo-400/40" />
+                  <span className="text-[var(--text-secondary)] font-medium">SiapaSih MBTI</span>
+                </motion.div>
+
+                <motion.h1
+                  initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.55, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
+                  className="font-extrabold tracking-tight text-[var(--text-primary)] leading-[1.1] text-[clamp(2.15rem,4.1vw,3.65rem)] max-w-2xl"
+                >
+                  Pahami Pola Alami Dirimu Lewat{' '}
+                  <span className="bg-gradient-to-r from-[#6366F1] via-[#8B5CF6] to-[#6366F1] dark:from-[#C4B5FD] dark:via-indigo-400 dark:to-[#8B5CF6] bg-clip-text text-transparent">
+                    Tes Kepribadian MBTI
+                  </span>
+                </motion.h1>
+
+                <motion.p
+                  initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.55, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
+                  className="text-base sm:text-lg text-[var(--text-secondary)] max-w-xl leading-relaxed"
+                >
+                  SiapaSih membantu Anda memetakan cara memperoleh energi, memproses informasi, mengambil keputusan, dan menata keseharian melalui instrumen refleksi diri yang tenang dan terstruktur.
+                </motion.p>
+
+                {/* Hero CTAs */}
+                <motion.div
+                  initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
+                  className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-1"
+                >
+                  <button
+                    type="button"
+                    onClick={onStartQuiz}
+                    className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-2xl text-sm sm:text-base font-bold text-[#FCFBFE] bg-[#6366F1] hover:bg-[#5457E0] shadow-lg shadow-[#6366F1]/22 dark:shadow-indigo-950/70 hover:shadow-xl hover:shadow-[#6366F1]/30 hover:-translate-y-0.5 hover:scale-[1.01] active:translate-y-0 active:scale-[0.99] transition-all duration-150 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6366F1]"
+                  >
+                    <Play className="w-4 h-4 fill-current" />
+                    {hasIncompleteSession ? 'Lanjutkan Tes' : 'Mulai Tes'}
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => navigateAndScrollTop('about-mbti')}
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl text-sm sm:text-base font-semibold text-[var(--text-primary)] hover:text-[#5B4FE0] dark:hover:text-[#C4B5FD] bg-[var(--bg-surface-muted)] hover:bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[#6366F1]/35 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-150 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6366F1]"
+                  >
+                    <BookOpen className="w-4 h-4" />
+                    Pelajari MBTI
+                  </button>
+                </motion.div>
+
+                {/* Unboxed Metadata */}
+                <motion.div
+                  initial={shouldReduceMotion ? false : { opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ duration: 0.5, delay: 0.3 }}
+                  className="pt-3 border-t border-[var(--border-subtle)] flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs sm:text-sm text-[var(--text-secondary)]"
+                >
+                  <span className="font-semibold text-[var(--text-primary)] tabular-nums">
+                    {totalQuestions} Pernyataan
+                  </span>
+                  <span aria-hidden="true" className="opacity-50">·</span>
+                  <span>Skala Likert 1–5</span>
+                  <span aria-hidden="true" className="opacity-50">·</span>
+                  <span>4 Dimensi Preferensi</span>
+                  <span aria-hidden="true" className="opacity-50">·</span>
+                  <span>Tanpa Registrasi</span>
+                </motion.div>
               </div>
-              <div>
-                <p className="text-xs text-slate-500 dark:text-slate-400">Hasil tes terakhir Anda:</p>
-                <p className="text-sm font-bold text-slate-900 dark:text-white">
-                  Tipe {lastResult.type} ({new Date(lastResult.calculatedAt || Date.now()).toLocaleDateString('id-ID')})
-                </p>
+
+              {/* Right Column */}
+              <motion.div
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
+                className="lg:col-span-5"
+              >
+                <HeroPreviewCard />
+              </motion.div>
+            </div>
+          </div>
+        </div>
+      </EditorialCurtainSection>
+
+      {/* ============================================================
+          LAYER 2 (z-20): EMPAT DIMENSI (Curtain Sheet #FCFBFE / #161B33)
+      ============================================================ */}
+      <EditorialCurtainSection
+        id="dimensions-section"
+        zIndex={20}
+        className="bg-[var(--bg-surface)] scroll-mt-20"
+      >
+        <div className="relative">
+          {/* Decorative soft gradient inside rounded sheet */}
+          <div aria-hidden="true" className="absolute inset-0 overflow-hidden rounded-t-[28px] sm:rounded-t-[36px] pointer-events-none">
+            <motion.div
+              animate={enableDesktopMotion ? { y: [0, 8, 0] } : undefined}
+              transition={enableDesktopMotion ? { duration: 10, repeat: Infinity, ease: 'easeInOut' } : undefined}
+              className="hidden md:block absolute -top-24 left-[8%] w-72 h-72 rounded-full bg-[#6366F1]/[0.05] dark:bg-indigo-500/[0.08] blur-3xl"
+            />
+          </div>
+
+          <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-14 xl:border-x xl:border-[var(--border-subtle)] py-16 lg:py-22 space-y-10 relative z-10">
+            <EditorialCrosshair className="absolute top-6 -left-1.5" />
+            <EditorialCrosshair className="absolute top-6 -right-1.5" />
+
+            <SectionHeader
+              indexLabel="02 · Empat Dimensi"
+              title="Empat Pasang Spektrum Preferensi"
+              subtitle="Setiap profil kepribadian terbentuk dari kecenderungan Anda di empat sumbu utama berikut."
+              action={
+                <button
+                  type="button"
+                  onClick={() => navigateAndScrollTop('about-mbti')}
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#6366F1] dark:text-[#C4B5FD] hover:text-[#4F46E5] dark:hover:text-white transition-colors cursor-pointer whitespace-nowrap shrink-0 group"
+                >
+                  <span>Penjelasan Lengkap di Tentang MBTI</span>
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-150" />
+                </button>
+              }
+            />
+
+            {/* 2x2 Dimension Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-6">
+              {DIMENSION_CARDS.map((item, idx) => {
+                const info = DIMENSION_INFO[item.key];
+                const Icon = item.icon;
+                return (
+                  <motion.article
+                    key={item.key}
+                    initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{ duration: 0.45, delay: idx * 0.07, ease: [0.16, 1, 0.3, 1] }}
+                    className={`group rounded-2xl bg-[var(--bg-canvas)] border border-[var(--border-subtle)] ${item.accent.borderHover} p-6 sm:p-7 transition-all duration-200 hover:-translate-y-1 hover:shadow-md flex flex-col justify-between gap-5`}
+                  >
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between gap-3">
+                        <div className="flex items-center gap-3">
+                          <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${item.accent.iconBox} group-hover:scale-110 group-hover:-rotate-3 transition-transform duration-200`}>
+                            <Icon className="w-5 h-5" />
+                          </div>
+                          <div>
+                            <span className={`font-mono text-xs font-bold tracking-wide ${item.accent.badge}`}>
+                              {info.poleA.code} vs {info.poleB.code}
+                            </span>
+                            <h3 className="text-lg font-bold text-[var(--text-primary)] leading-snug">
+                              {info.name}
+                            </h3>
+                          </div>
+                        </div>
+                      </div>
+
+                      <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
+                        {item.summary}
+                      </p>
+                    </div>
+
+                    {/* Two Poles Contrast Bar */}
+                    <div className="pt-4 border-t border-[var(--border-subtle)] space-y-2.5">
+                      <div className="grid grid-cols-2 gap-4 text-xs">
+                        <div>
+                          <span className={`font-mono font-bold ${item.accent.poleTag}`}>
+                            {info.poleA.code} · {info.poleA.indo}
+                          </span>
+                          <p className="mt-0.5 text-[var(--text-secondary)] leading-snug">
+                            {info.poleA.desc}
+                          </p>
+                        </div>
+                        <div className="text-right">
+                          <span className="font-mono font-bold text-[var(--text-primary)]">
+                            {info.poleB.indo} · {info.poleB.code}
+                          </span>
+                          <p className="mt-0.5 text-[var(--text-secondary)] leading-snug">
+                            {info.poleB.desc}
+                          </p>
+                        </div>
+                      </div>
+
+                      {/* Visual Spectrum Indicator */}
+                      <div className="h-1.5 w-full rounded-full bg-[var(--bg-surface-muted)] overflow-hidden flex">
+                        <div className={`w-1/2 h-full ${item.accent.barLeft} transition-opacity duration-200 group-hover:opacity-95`} />
+                        <div className={`w-1/2 h-full ${item.accent.barRight}`} />
+                      </div>
+                    </div>
+                  </motion.article>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </EditorialCurtainSection>
+
+      {/* ============================================================
+          LAYER 3 (z-30): SHOWCASE 16 TIPE KEPRIBADIAN (Curtain Sheet #EFECF6 / #12172E)
+      ============================================================ */}
+      <EditorialCurtainSection
+        id="personality-types-section"
+        zIndex={30}
+        className="bg-[#EFECF6] dark:bg-[#12172E] bg-editorial-dots scroll-mt-20"
+      >
+        <div className="relative">
+          {/* Decorative floating icon inside clipped layer */}
+          <div aria-hidden="true" className="absolute inset-0 overflow-hidden rounded-t-[28px] sm:rounded-t-[36px] pointer-events-none">
+            <motion.div
+              animate={enableDesktopMotion ? { y: [0, -7, 0] } : undefined}
+              transition={enableDesktopMotion ? { duration: 8.8, repeat: Infinity, ease: 'easeInOut' } : undefined}
+              className="hidden xl:flex items-center justify-center absolute top-16 right-[4%] w-9 h-9 rounded-xl bg-[var(--bg-surface)]/80 border border-[var(--border-subtle)] text-[#6366F1] dark:text-[#C4B5FD] opacity-65"
+            >
+              <Sparkles className="w-4 h-4" />
+            </motion.div>
+          </div>
+
+          <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-14 xl:border-x xl:border-[var(--border-subtle)] py-16 lg:py-22 space-y-10 relative z-10">
+            <EditorialCrosshair className="absolute top-6 -left-1.5" />
+            <EditorialCrosshair className="absolute top-6 -right-1.5" />
+
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+              <SectionHeader
+                indexLabel="03 · 16 Tipe Kepribadian"
+                title="Empat Kelompok, Enam Belas Tipe"
+                subtitle="Kenali ringkasan tiap tipe kepribadian dari empat kategori utama. Klik kartu untuk membaca profil lengkapnya."
+              />
+
+              {/* Interactive Category Filter Control */}
+              <div
+                role="tablist"
+                aria-label="Filter kategori kepribadian"
+                className="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] self-start lg:self-end"
+              >
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={activeCategory === 'ALL'}
+                  onClick={() => setActiveCategory('ALL')}
+                  className={`relative px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                    activeCategory === 'ALL'
+                      ? 'text-[#FCFBFE]'
+                      : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                  }`}
+                >
+                  {activeCategory === 'ALL' && (
+                    <motion.span
+                      layoutId="categoryFilterPill"
+                      transition={shouldReduceMotion ? { duration: 0 } : { type: 'spring', stiffness: 400, damping: 32 }}
+                      className="absolute inset-0 rounded-lg bg-[#6366F1] shadow-2xs"
+                    />
+                  )}
+                  <span className="relative z-10">Semua (16)</span>
+                </button>
+                {CATEGORY_ORDER.map((cat) => {
+                  const isActive = activeCategory === cat.key;
+                  return (
+                    <button
+                      key={cat.key}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      onClick={() => setActiveCategory(cat.key)}
+                      className={`relative px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                        isActive
+                          ? 'text-[#FCFBFE]'
+                          : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                      }`}
+                    >
+                      {isActive && (
+                        <motion.span
+                          layoutId="categoryFilterPill"
+                          transition={shouldReduceMotion ? { duration: 0 } : { type: 'spring', stiffness: 400, damping: 32 }}
+                          className="absolute inset-0 rounded-lg bg-[#6366F1] shadow-2xs"
+                        />
+                      )}
+                      <span className="relative z-10">{cat.label}</span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
-            <button
-              onClick={onViewResult}
-              className="text-xs sm:text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-300 flex items-center gap-1 cursor-pointer"
-            >
-              Lihat Hasil <ChevronRight className="w-4 h-4" />
-            </button>
+
+            {/* Category Groups & 4-Column Grids */}
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeCategory}
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={shouldReduceMotion ? undefined : { opacity: 0, y: -6 }}
+                transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+                className="space-y-8"
+              >
+                {visibleCategories.map((cat) => {
+                  const typesInGroup = Object.values(PERSONALITY_TYPES).filter(
+                    (t) => t.category === cat.key
+                  );
+
+                  return (
+                    <div key={cat.key} className="space-y-3.5">
+                      <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b border-[var(--border-subtle)]">
+                        <div className="flex items-center gap-2.5">
+                          <span aria-hidden="true" className={`w-2 h-2 rounded-full ${cat.accentDot}`} />
+                          <h3 className={`text-sm sm:text-base font-bold ${cat.accentText}`}>
+                            {cat.label}{' '}
+                            <span className="font-mono text-xs opacity-80">({cat.codeTag})</span>
+                          </h3>
+                        </div>
+                        <span className="text-xs text-[var(--text-secondary)]">
+                          {cat.subtitle}
+                        </span>
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                        {typesInGroup.map((type, typeIdx) => (
+                          <motion.div
+                            key={type.code}
+                            initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true, amount: 0.15 }}
+                            transition={{
+                              duration: 0.35,
+                              delay: typeIdx * 0.045,
+                              ease: [0.16, 1, 0.3, 1]
+                            }}
+                          >
+                            <motion.div
+                              animate={
+                                enableDesktopMotion
+                                  ? { y: [0, typeIdx % 2 === 0 ? -2.5 : 2.5, 0] }
+                                  : undefined
+                              }
+                              transition={
+                                enableDesktopMotion
+                                  ? {
+                                      duration: 5.8 + typeIdx * 0.9,
+                                      repeat: Infinity,
+                                      ease: 'easeInOut',
+                                      delay: typeIdx * 0.35
+                                    }
+                                  : undefined
+                              }
+                            >
+                              <button
+                                type="button"
+                                onClick={() => setSelectedType(type)}
+                                className={`w-full h-full group text-left rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] ${cat.cardHover} p-4 transition-all duration-150 hover:-translate-y-1 hover:scale-[1.01] hover:shadow-md active:scale-[0.99] cursor-pointer flex flex-col justify-between gap-2.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6366F1]`}
+                              >
+                                <div>
+                                  <div className="flex items-baseline justify-between gap-2">
+                                    <span className={`font-mono text-lg font-extrabold tracking-tight tabular-nums ${cat.codeClass}`}>
+                                      {type.code}
+                                    </span>
+                                    <ChevronRight className="w-3.5 h-3.5 text-[var(--text-secondary)] opacity-45 group-hover:opacity-100 group-hover:text-[#6366F1] dark:group-hover:text-[#C4B5FD] group-hover:translate-x-0.5 transition-all" />
+                                  </div>
+                                  <h4 className="mt-1 text-sm font-bold text-[var(--text-primary)] line-clamp-1">
+                                    {type.name}
+                                  </h4>
+                                  <p className="mt-1 text-xs text-[var(--text-secondary)] leading-relaxed line-clamp-2">
+                                    {type.tagline}
+                                  </p>
+                                </div>
+                              </button>
+                            </motion.div>
+                          </motion.div>
+                        ))}
+                      </div>
+                    </div>
+                  );
+                })}
+              </motion.div>
+            </AnimatePresence>
           </div>
         </div>
-      )}
+      </EditorialCurtainSection>
 
-      {/* Hero Section */}
-      <section className="max-w-5xl mx-auto px-4 pt-8 sm:pt-14 text-center">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50 dark:bg-indigo-950/70 border border-indigo-200/70 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300 text-xs font-semibold mb-6 shadow-xs animate-fadeIn">
-          <Sparkles className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
-          <span>100% Gratis • 100 Pertanyaan Lengkap • Tanpa Registrasi</span>
+      {/* ============================================================
+          LAYER 4 (z-40): CARA KERJA (Curtain Sheet #FCFBFE / #161B33)
+      ============================================================ */}
+      <EditorialCurtainSection
+        id="how-it-works-section"
+        zIndex={40}
+        className="bg-[var(--bg-surface)] scroll-mt-20"
+      >
+        <div className="relative">
+          <div aria-hidden="true" className="absolute inset-0 overflow-hidden rounded-t-[28px] sm:rounded-t-[36px] pointer-events-none">
+            <motion.div
+              animate={enableDesktopMotion ? { y: [0, -9, 0] } : undefined}
+              transition={enableDesktopMotion ? { duration: 10.5, repeat: Infinity, ease: 'easeInOut' } : undefined}
+              className="hidden md:block absolute -bottom-24 right-[10%] w-72 h-72 rounded-full bg-[#6EE7B7]/[0.12] dark:bg-[#6EE7B7]/[0.07] blur-3xl"
+            />
+          </div>
+
+          <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-14 xl:border-x xl:border-[var(--border-subtle)] py-16 lg:py-22 space-y-12 relative z-10">
+            <EditorialCrosshair className="absolute top-6 -left-1.5" />
+            <EditorialCrosshair className="absolute top-6 -right-1.5" />
+
+            <SectionHeader
+              indexLabel="04 · Cara Kerja"
+              title="Tiga Langkah Mengenal Kecenderunganmu"
+              subtitle="Alur tes dirancang ringkas agar Anda dapat menjawab secara reflektif dan memperoleh hasil tanpa proses berbelit."
+              action={
+                <button
+                  type="button"
+                  onClick={() => navigateAndScrollTop('how-it-works')}
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#6366F1] dark:text-[#C4B5FD] hover:text-[#4F46E5] dark:hover:text-white transition-colors cursor-pointer whitespace-nowrap shrink-0 group"
+                >
+                  <span>Detail Metodologi & FAQ</span>
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-150" />
+                </button>
+              }
+            />
+
+            {/* 3-Step Sequential Process with Scroll-Driven Progress Track */}
+            <div ref={timelineRef} className="relative">
+              <div
+                aria-hidden="true"
+                className="hidden md:block absolute top-11 left-[12%] right-[12%] h-[2px] bg-[var(--border-subtle)] pointer-events-none overflow-hidden rounded-full"
+              >
+                <motion.div
+                  style={shouldReduceMotion ? { scaleX: 1 } : { scaleX: timelineProgress }}
+                  className="h-full w-full origin-left bg-gradient-to-r from-[#6366F1] via-[#8B5CF6] to-[#6EE7B7]"
+                />
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 relative z-10">
+                {/* Step 01 */}
+                <motion.div
+                  initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.25 }}
+                  transition={{ duration: 0.45, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
+                  className="group rounded-2xl bg-[var(--bg-canvas)] border border-[var(--border-subtle)] hover:border-[#6366F1]/40 p-6 space-y-5 transition-all duration-200 hover:-translate-y-1 hover:shadow-md"
+                >
+                  <div className="flex items-center justify-between">
+                    <div className="w-11 h-11 rounded-xl bg-[#6366F1] text-[#FCFBFE] flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform duration-200">
+                      <SlidersHorizontal className="w-5 h-5" />
+                    </div>
+                    <span className="font-mono text-2xl font-extrabold text-[#6366F1]/30 dark:text-[#C4B5FD]/25 tabular-nums">
+                      01
+                    </span>
+                  </div>
+
+                  <div aria-hidden="true" className="py-3 px-3.5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] flex items-center justify-between gap-2">
+                    {[1, 2, 3, 4, 5].map((level) => (
+                      <div key={level} className="flex flex-col items-center gap-1">
+                        <span
+                          className={`rounded-full transition-transform duration-200 ${
+                            level === 4
+                              ? 'w-4 h-4 bg-[#6366F1] ring-4 ring-[#C4B5FD]/40 dark:ring-indigo-500/25 group-hover:scale-110'
+                              : 'w-2.5 h-2.5 bg-[var(--bg-surface-muted)] dark:bg-slate-700'
+                          }`}
+                        />
+                        <span className="font-mono text-[10px] text-[var(--text-secondary)] tabular-nums">{level}</span>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <h3 className="text-base sm:text-lg font-bold text-[var(--text-primary)]">
+                      01 — Jawab {totalQuestions} Pernyataan
+                    </h3>
+                    <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
+                      Pengguna memberikan respons pada lima tingkat skala Likert.
+                    </p>
+                  </div>
+                </motion.div>
+
+                {/* Step 02 */}
+                <motion.div
+                  initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.25 }}
+                  transition={{ duration: 0.45, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
+                  className="group rounded-2xl bg-[var(--bg-canvas)] border border-[var(--border-subtle)] hover:border-[#8B5CF6]/40 p-6 space-y-5 transition-all duration-200 hover:-translate-y-1 hover:shadow-md"
+                >
+                  <div className="flex items-center justify-between">
+                    <div className="w-11 h-11 rounded-xl bg-[#8B5CF6] text-[#FCFBFE] flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform duration-200">
+                      <BarChart3 className="w-5 h-5" />
+                    </div>
+                    <span className="font-mono text-2xl font-extrabold text-[#8B5CF6]/30 dark:text-[#C4B5FD]/25 tabular-nums">
+                      02
+                    </span>
+                  </div>
+
+                  <div aria-hidden="true" className="py-3 px-3.5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] space-y-1.5">
+                    <div className="flex items-center gap-2 text-[10px] font-mono text-[var(--text-secondary)]">
+                      <span className="w-7">E/I</span>
+                      <div className="flex-1 h-1.5 rounded-full bg-[var(--bg-surface-muted)] overflow-hidden">
+                        <div className="h-full w-3/5 rounded-full bg-[#6366F1]" />
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-2 text-[10px] font-mono text-[var(--text-secondary)]">
+                      <span className="w-7">S/N</span>
+                      <div className="flex-1 h-1.5 rounded-full bg-[var(--bg-surface-muted)] overflow-hidden">
+                        <div className="h-full w-4/5 rounded-full bg-[#8B5CF6]" />
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-2 text-[10px] font-mono text-[var(--text-secondary)]">
+                      <span className="w-7">T/F</span>
+                      <div className="flex-1 h-1.5 rounded-full bg-[var(--bg-surface-muted)] overflow-hidden">
+                        <div className="h-full w-2/5 rounded-full bg-emerald-500 dark:bg-[#6EE7B7]" />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <h3 className="text-base sm:text-lg font-bold text-[var(--text-primary)]">
+                      02 — Sistem Mengolah Jawaban
+                    </h3>
+                    <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
+                      Jawaban dikelompokkan ke dalam empat pasangan dimensi preferensi.
+                    </p>
+                  </div>
+                </motion.div>
+
+                {/* Step 03 */}
+                <motion.div
+                  initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.25 }}
+                  transition={{ duration: 0.45, delay: 0.23, ease: [0.16, 1, 0.3, 1] }}
+                  className="group rounded-2xl bg-[var(--bg-canvas)] border border-[var(--border-subtle)] hover:border-emerald-400/50 dark:hover:border-[#6EE7B7]/40 p-6 space-y-5 transition-all duration-200 hover:-translate-y-1 hover:shadow-md"
+                >
+                  <div className="flex items-center justify-between">
+                    <div className="w-11 h-11 rounded-xl bg-emerald-600 dark:bg-[#6EE7B7] text-[#FCFBFE] dark:text-[#101426] flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform duration-200">
+                      <Award className="w-5 h-5" />
+                    </div>
+                    <span className="font-mono text-2xl font-extrabold text-emerald-600/25 dark:text-[#6EE7B7]/25 tabular-nums">
+                      03
+                    </span>
+                  </div>
+
+                  <div aria-hidden="true" className="py-2.5 px-3.5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] flex items-center justify-between">
+                    <div className="flex items-center gap-1.5 font-mono font-extrabold text-sm">
+                      <span className="px-1.5 py-0.5 rounded bg-[#6366F1]/12 text-[#4F46E5] dark:text-[#C4B5FD]">I</span>
+                      <span className="px-1.5 py-0.5 rounded bg-[#8B5CF6]/12 text-[#7C3AED] dark:text-[#C4B5FD]">N</span>
+                      <span className="px-1.5 py-0.5 rounded bg-[#6EE7B7]/25 text-emerald-700 dark:text-[#6EE7B7]">F</span>
+                      <span className="px-1.5 py-0.5 rounded bg-[#FB7185]/18 text-rose-700 dark:text-[#FB7185]">J</span>
+                    </div>
+                    <Compass className="w-4 h-4 text-[var(--text-secondary)] group-hover:rotate-12 transition-transform duration-200" />
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <h3 className="text-base sm:text-lg font-bold text-[var(--text-primary)]">
+                      03 — Kenali Kecenderunganmu
+                    </h3>
+                    <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
+                      Pengguna mendapatkan gambaran tipe dan penjelasan hasil.
+                    </p>
+                  </div>
+                </motion.div>
+              </div>
+            </div>
+          </div>
         </div>
+      </EditorialCurtainSection>
 
-        <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-[1.15] max-w-4xl mx-auto">
-          Kenali Dirimu Lebih Dalam Lewat{' '}
-          <span className="bg-gradient-to-r from-indigo-600 via-violet-600 to-indigo-700 dark:from-indigo-400 dark:via-violet-400 dark:to-indigo-300 bg-clip-text text-transparent">
-            Tes Kepribadian MBTI
-          </span>
-        </h1>
-
-        <p className="mt-6 text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto leading-relaxed">
-          Temukan pola alami dalam cara Anda berpikir, menyerap energi, mengambil keputusan, dan berinteraksi dengan lingkungan sekitar melalui 100 pertanyaan inventori kepribadian.
-        </p>
-
-        {/* Feature Badges */}
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-medium">
-          <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs">
-            <Clock className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
-            <span>Estimasi: 10 – 15 Menit</span>
-          </div>
-          <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs">
-            <CheckCircle className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-            <span>100 Butir Pertanyaan Valid</span>
-          </div>
-          <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs">
-            <ShieldCheck className="w-4 h-4 text-violet-600 dark:text-violet-400" />
-            <span>Privat & Tersimpan di Browser</span>
-          </div>
-        </div>
-
-        {/* Hero CTA Buttons */}
-        <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-          <button
-            type="button"
-            onClick={onStartQuiz}
-            className="w-full sm:w-auto flex items-center justify-center gap-3 px-8 py-4 rounded-2xl text-base font-bold text-white bg-indigo-600 hover:bg-indigo-700 shadow-lg shadow-indigo-200 dark:shadow-indigo-950/60 hover:shadow-xl hover:shadow-indigo-300 dark:hover:shadow-indigo-900/60 transform active:scale-95 transition-all cursor-pointer"
+      {/* ============================================================
+          LAYER 5 (z-50): FINAL CTA CURTAIN SHEET (#F4F2FA / #101426)
+      ============================================================ */}
+      <EditorialCurtainSection
+        zIndex={50}
+        isLast
+        className="bg-[var(--bg-canvas)] py-16 lg:py-22"
+      >
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-14">
+          <motion.div
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+            className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#28243A] via-[#312A5C] to-[#1D2442] dark:from-[#161B33] dark:via-indigo-950/90 dark:to-[#1D2442] text-[#F8FAFC] border border-[#C4B5FD]/20 px-6 py-12 sm:px-12 sm:py-16 text-center shadow-xl"
           >
-            <Play className="w-5 h-5 fill-current" />
-            {hasIncompleteSession ? 'Lanjutkan Tes MBTI' : 'Mulai Tes Sekarang'}
-          </button>
-          
-          <button
-            type="button"
-            onClick={() => {
-              onNavigate('about-mbti');
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }}
-            className="w-full sm:w-auto px-6 py-4 rounded-2xl text-base font-semibold text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 transition-colors shadow-xs cursor-pointer"
-          >
-            Pelajari Tentang MBTI
-          </button>
+            <div aria-hidden="true" className="absolute inset-0 bg-editorial-grid opacity-30 pointer-events-none" />
+            <motion.div
+              aria-hidden="true"
+              animate={enableDesktopMotion ? { y: [0, -12, 0] } : undefined}
+              transition={enableDesktopMotion ? { duration: 9.5, repeat: Infinity, ease: 'easeInOut' } : undefined}
+              className="hidden sm:block absolute -top-20 -right-16 w-64 h-64 rounded-full bg-[#8B5CF6]/20 blur-3xl pointer-events-none"
+            />
+            <motion.div
+              aria-hidden="true"
+              animate={enableDesktopMotion ? { y: [0, 12, 0] } : undefined}
+              transition={enableDesktopMotion ? { duration: 11, repeat: Infinity, ease: 'easeInOut', delay: 1 } : undefined}
+              className="hidden sm:block absolute -bottom-24 -left-16 w-64 h-64 rounded-full bg-[#6366F1]/20 blur-3xl pointer-events-none"
+            />
+
+            <div className="relative z-10 max-w-2xl mx-auto space-y-5">
+              <div className="inline-flex items-center gap-2 text-xs font-mono font-semibold text-[#C4B5FD]">
+                <Layers className="w-3.5 h-3.5" />
+                <span>{totalQuestions} Pernyataan · Skala Likert 1–5</span>
+              </div>
+
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[#F8FAFC] leading-tight">
+                Siap Mengenali Kecenderungan Kepribadianmu?
+              </h2>
+
+              <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+                Luangkan beberapa menit untuk menjawab {totalQuestions} pernyataan secara jujur dan lihat pemetaan preferensi Anda pada empat dimensi MBTI.
+              </p>
+
+              <div className="pt-3 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+                <button
+                  type="button"
+                  onClick={onStartQuiz}
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl text-sm sm:text-base font-bold text-[#FCFBFE] bg-gradient-to-r from-[#6366F1] to-[#8B5CF6] hover:from-[#5457E0] hover:to-[#7C4DFF] shadow-lg shadow-[#6366F1]/30 hover:scale-[1.02] hover:-translate-y-0.5 active:scale-[0.99] active:translate-y-0 transition-all duration-150 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C4B5FD]"
+                >
+                  <Play className="w-4 h-4 fill-current" />
+                  {hasIncompleteSession ? 'Lanjutkan Tes Sekarang' : 'Mulai Tes Sekarang'}
+                </button>
+              </div>
+            </div>
+          </motion.div>
         </div>
-      </section>
+      </EditorialCurtainSection>
 
-      {/* 4 Dimensions Section */}
-      <section id="dimensions-section" className="max-w-6xl mx-auto px-4 scroll-mt-24">
-        <div className="text-center max-w-2xl mx-auto mb-12">
-          <span className="text-xs uppercase font-extrabold tracking-wider text-indigo-600 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/70 px-3 py-1 rounded-full border border-indigo-200/60 dark:border-indigo-800">
-            Fondasi Teori
-          </span>
-          <h2 className="mt-3 text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-            Empat Dimensi Preferensi MBTI
-          </h2>
-          <p className="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-300">
-            Setiap kepribadian tersusun dari 4 pasang spektrum alami. Tidak ada tipe yang lebih baik atau buruk; masing-masing memiliki kekuatan unik.
-          </p>
-        </div>
-
-        {/* 4 Full-Width Sequential Dimension Cards */}
-        <div className="flex flex-col gap-8">
-          {/* Dimensi 1: E vs I */}
-          <div className="w-full bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 md:p-9 shadow-sm hover:shadow-md transition-shadow space-y-6">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100 dark:border-slate-800">
-              <div className="flex items-center gap-2.5">
-                <span className="font-mono text-xs font-bold px-3 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">
-                  Dimensi 1: E vs I
-                </span>
-                <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">
-                  Diuji lewat 18 Butir Pertanyaan
-                </span>
-              </div>
-              <span className="text-xs font-semibold text-indigo-600 dark:text-indigo-300 bg-indigo-50/70 dark:bg-indigo-950/50 px-3 py-1 rounded-full border border-indigo-100 dark:border-indigo-800/70">
-                Fokus: Orientasi Baterai Energi Mental
-              </span>
-            </div>
-
-            <div>
-              <h3 className="text-xl sm:text-2xl font-extrabold text-slate-800 dark:text-white tracking-tight">
-                Orientasi Energi: Ekstrovert (E) vs Introvert (I)
-              </h3>
-              <p className="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-4xl">
-                Dimensi ini mengeksplorasi dari mana Anda memperoleh dorongan energi mental dan ke mana perhatian Anda mengalir secara alami saat menghadapi kehidupan sehari-hari.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-              {/* Kutub E */}
-              <div className="p-5 rounded-2xl bg-indigo-50/50 dark:bg-indigo-950/40 border border-indigo-100/90 dark:border-indigo-900/70 space-y-3">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2.5">
-                    <span className="w-7 h-7 rounded-lg bg-indigo-600 text-white font-mono font-bold text-xs flex items-center justify-center shadow-xs">
-                      E
-                    </span>
-                    <span className="font-bold text-base text-indigo-950 dark:text-indigo-200">
-                      Extraversion (Ekstrovert)
-                    </span>
-                  </div>
-                  <span className="text-xs font-bold font-mono text-indigo-700 dark:text-indigo-300 bg-white dark:bg-slate-800 px-2.5 py-0.5 rounded-md border border-indigo-200 dark:border-indigo-800">
-                    Energi Eksternal
-                  </span>
-                </div>
-                <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-200 font-medium leading-relaxed">
-                  Mendapat tambahan tenaga dari interaksi sosial, aksi aktif, dan keterlibatan langsung di dunia luar.
-                </p>
-                <div className="space-y-1.5 pt-1 text-xs text-slate-600 dark:text-slate-300">
-                  <div className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 shrink-0 mt-1.5" />
-                    <span><strong>Pola Berpikir:</strong> Cenderung berpikir sambil berbicara (<em>talk-to-think</em>) dan cepat mengutarakan ide secara terbuka.</span>
-                  </div>
-                  <div className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 shrink-0 mt-1.5" />
-                    <span><strong>Lingkungan Ideal:</strong> Kolaboratif, diskusi ramai, jejaring pertemanan luas, dan aktivitas dinamis bersama tim.</span>
-                  </div>
-                  <div className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 shrink-0 mt-1.5" />
-                    <span><strong>Situasi Nyata:</strong> Setelah hari yang melelahkan, mereka merasa pulih dan bersemangat kembali jika diajak kumpul atau mengobrol bersama teman.</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Kutub I */}
-              <div className="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/90 dark:border-slate-700/80 space-y-3">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2.5">
-                    <span className="w-7 h-7 rounded-lg bg-slate-700 text-white font-mono font-bold text-xs flex items-center justify-center shadow-xs">
-                      I
-                    </span>
-                    <span className="font-bold text-base text-slate-900 dark:text-white">
-                      Introversion (Introvert)
-                    </span>
-                  </div>
-                  <span className="text-xs font-bold font-mono text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 px-2.5 py-0.5 rounded-md border border-slate-200 dark:border-slate-700">
-                    Energi Internal
-                  </span>
-                </div>
-                <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-200 font-medium leading-relaxed">
-                  Mendapat tambahan tenaga dari keheningan, refleksi pribadi mendalam, dan ketenangan ruang batin.
-                </p>
-                <div className="space-y-1.5 pt-1 text-xs text-slate-600 dark:text-slate-300">
-                  <div className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-slate-500 shrink-0 mt-1.5" />
-                    <span><strong>Pola Berpikir:</strong> Berpikir matang di dalam kepala sebelum mengucapkannya (<em>think-to-talk</em>) dan memilih kata dengan cermat.</span>
-                  </div>
-                  <div className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-slate-500 shrink-0 mt-1.5" />
-                    <span><strong>Lingkungan Ideal:</strong> Suasana tenang tanpa distraksi, fokus mendalam (<em>deep work</em>), dan percakapan empat mata yang berbobot.</span>
-                  </div>
-                  <div className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-slate-500 shrink-0 mt-1.5" />
-                    <span><strong>Situasi Nyata:</strong> Setelah seharian berinteraksi dengan banyak orang, mereka butuh waktu sendiri (membaca, dengar musik, tidur) untuk mengisi ulang baterai sosial.</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="p-3.5 rounded-xl bg-slate-100/70 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700 text-xs text-slate-600 dark:text-slate-300 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <span className="font-semibold text-slate-800 dark:text-slate-100">
-                💡 Rangkuman Perbedaan Kunci:
-              </span>
-              <span>
-                Bukan tentang pemalu vs percaya diri, melainkan di mana baterai mental Anda terisi: dari keramaian luar (E) atau keheningan dalam (I).
-              </span>
-            </div>
-          </div>
-
-          {/* Dimensi 2: S vs N */}
-          <div className="w-full bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 md:p-9 shadow-sm hover:shadow-md transition-shadow space-y-6">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100 dark:border-slate-800">
-              <div className="flex items-center gap-2.5">
-                <span className="font-mono text-xs font-bold px-3 py-1 rounded-lg bg-violet-50 dark:bg-violet-950/70 text-violet-700 dark:text-violet-300 border border-violet-200 dark:border-violet-800">
-                  Dimensi 2: S vs N
-                </span>
-                <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">
-                  Diuji lewat 25 Butir Pertanyaan
-                </span>
-              </div>
-              <span className="text-xs font-semibold text-violet-600 dark:text-violet-300 bg-violet-50/70 dark:bg-violet-950/50 px-3 py-1 rounded-full border border-violet-100 dark:border-violet-800/70">
-                Fokus: Metode Menyerap & Mengolah Informasi
-              </span>
-            </div>
-
-            <div>
-              <h3 className="text-xl sm:text-2xl font-extrabold text-slate-800 dark:text-white tracking-tight">
-                Pengolahan Informasi: Sensorik (S) vs Intuisi (N)
-              </h3>
-              <p className="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-4xl">
-                Dimensi ini mengukur jenis informasi yang pertama kali diperhatikan dan dipercayai oleh pikiran Anda: apakah data faktual nyata di depan mata, atau pola tersembunyi dan visi masa depan.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-              {/* Kutub S */}
-              <div className="p-5 rounded-2xl bg-violet-50/50 dark:bg-violet-950/40 border border-violet-100/90 dark:border-violet-900/70 space-y-3">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2.5">
-                    <span className="w-7 h-7 rounded-lg bg-violet-600 text-white font-mono font-bold text-xs flex items-center justify-center shadow-xs">
-                      S
-                    </span>
-                    <span className="font-bold text-base text-violet-950 dark:text-violet-200">
-                      Sensing (Sensorik / Faktual)
-                    </span>
-                  </div>
-                  <span className="text-xs font-bold font-mono text-violet-700 dark:text-violet-300 bg-white dark:bg-slate-800 px-2.5 py-0.5 rounded-md border border-violet-200 dark:border-violet-800">
-                    Fakta Nyata & Praktis
-                  </span>
-                </div>
-                <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-200 font-medium leading-relaxed">
-                  Fokus pada bukti konkret, panca indra, data terukur, dan pengalaman nyata yang sudah terbukti.
-                </p>
-                <div className="space-y-1.5 pt-1 text-xs text-slate-600 dark:text-slate-300">
-                  <div className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-violet-500 shrink-0 mt-1.5" />
-                    <span><strong>Cara Memandang:</strong> Realistis, membumi (<em>down-to-earth</em>), teliti pada rincian angka, kronologi kejadian, dan prosedur baku.</span>
-                  </div>
-                  <div className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-violet-500 shrink-0 mt-1.5" />
-                    <span><strong>Gaya Belajar:</strong> Sangat efektif jika ditunjukkan contoh praktik langsung langkah demi langkah (<em>step-by-step</em>).</span>
-                  </div>
-                  <div className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-violet-500 shrink-0 mt-1.5" />
-                    <span><strong>Situasi Nyata:</strong> Saat merakit perabot atau memasak, mereka mengikuti buku petunjuk panduan secara teratur dari halaman pertama.</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Kutub N */}
-              <div className="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/90 dark:border-slate-700/80 space-y-3">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2.5">
-                    <span className="w-7 h-7 rounded-lg bg-purple-700 text-white font-mono font-bold text-xs flex items-center justify-center shadow-xs">
-                      N
-                    </span>
-                    <span className="font-bold text-base text-slate-900 dark:text-white">
-                      Intuition (Intuisi / Visioner)
-                    </span>
-                  </div>
-                  <span className="text-xs font-bold font-mono text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 px-2.5 py-0.5 rounded-md border border-slate-200 dark:border-slate-700">
-                    Pola & Potensi Masa Depan
-                  </span>
-                </div>
-                <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-200 font-medium leading-relaxed">
-                  Fokus pada makna tersirat, imajinasi konseptual, analogi kreatif, dan potensi kemungkinan masa depan.
-                </p>
-                <div className="space-y-1.5 pt-1 text-xs text-slate-600 dark:text-slate-300">
-                  <div className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-purple-500 shrink-0 mt-1.5" />
-                    <span><strong>Cara Memandang:</strong> Melihat gambaran besar (<em>big picture</em>), mencari benang merah tersembunyi, dan antusias pada inovasi baru.</span>
-                  </div>
-                  <div className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-purple-500 shrink-0 mt-1.5" />
-                    <span><strong>Gaya Belajar:</strong> Lebih cepat paham jika dijelaskan konsep dasar, teori filosofis, dan logika kerangka besarnya terlebih dahulu.</span>
-                  </div>
-                  <div className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-purple-500 shrink-0 mt-1.5" />
-                    <span><strong>Situasi Nyata:</strong> Saat merakit barang baru, mereka cenderung mengabaikan buku manual dan langsung merakitnya mengandalkan firasat intuisi.</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="p-3.5 rounded-xl bg-slate-100/70 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700 text-xs text-slate-600 dark:text-slate-300 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <span className="font-semibold text-slate-800 dark:text-slate-100">
-                💡 Rangkuman Perbedaan Kunci:
-              </span>
-              <span>
-                Sensorik (S) melihat pohon-pohon individual secara detail di depan mata, sedangkan Intuisi (N) melihat keseluruhan hutan dan ke mana arah perkembangannya.
-              </span>
-            </div>
-          </div>
-
-          {/* Dimensi 3: T vs F */}
-          <div className="w-full bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 md:p-9 shadow-sm hover:shadow-md transition-shadow space-y-6">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100 dark:border-slate-800">
-              <div className="flex items-center gap-2.5">
-                <span className="font-mono text-xs font-bold px-3 py-1 rounded-lg bg-blue-50 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
-                  Dimensi 3: T vs F
-                </span>
-                <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">
-                  Diuji lewat 29 Butir Pertanyaan
-                </span>
-              </div>
-              <span className="text-xs font-semibold text-blue-600 dark:text-blue-300 bg-blue-50/70 dark:bg-blue-950/50 px-3 py-1 rounded-full border border-blue-100 dark:border-blue-800/70">
-                Fokus: Kompas Pengambilan Keputusan
-              </span>
-            </div>
-
-            <div>
-              <h3 className="text-xl sm:text-2xl font-extrabold text-slate-800 dark:text-white tracking-tight">
-                Pengambilan Keputusan: Pemikir (T) vs Perasa (F)
-              </h3>
-              <p className="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-4xl">
-                Dimensi ini menilai kriteria utama yang Anda jadikan pegangan saat harus menimbang pilihan sulit, menyelesaikan perselisihan, atau menentukan sikap.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-              {/* Kutub T */}
-              <div className="p-5 rounded-2xl bg-blue-50/50 dark:bg-blue-950/40 border border-blue-100/90 dark:border-blue-900/70 space-y-3">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2.5">
-                    <span className="w-7 h-7 rounded-lg bg-blue-600 text-white font-mono font-bold text-xs flex items-center justify-center shadow-xs">
-                      T
-                    </span>
-                    <span className="font-bold text-base text-blue-950 dark:text-blue-200">
-                      Thinking (Pemikir / Logis)
-                    </span>
-                  </div>
-                  <span className="text-xs font-bold font-mono text-blue-700 dark:text-blue-300 bg-white dark:bg-slate-800 px-2.5 py-0.5 rounded-md border border-blue-200 dark:border-blue-800">
-                    Logika & Efisiensi
-                  </span>
-                </div>
-                <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-200 font-medium leading-relaxed">
-                  Membuat keputusan berdasarkan logika objektif, analisis sebab-akibat, aturan adil, dan efisiensi sistemik.
-                </p>
-                <div className="space-y-1.5 pt-1 text-xs text-slate-600 dark:text-slate-300">
-                  <div className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-blue-500 shrink-0 mt-1.5" />
-                    <span><strong>Prinsip Utama:</strong> Mengesampingkan emosi sesaat agar dapat melihat masalah secara netral, rasional, dan adil bagi semua aturan.</span>
-                  </div>
-                  <div className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-blue-500 shrink-0 mt-1.5" />
-                    <span><strong>Orientasi Diskusi:</strong> Langsung ke inti masalah (<em>to the point</em>), mencari letak kesalahan, dan merancang solusi pemecahan.</span>
-                  </div>
-                  <div className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-blue-500 shrink-0 mt-1.5" />
-                    <span><strong>Situasi Nyata:</strong> Saat ada teman curhat kena masalah, mereka spontan menganalisis kronologi kesalahan agar kejadian serupa tidak terulang.</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Kutub F */}
-              <div className="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/90 dark:border-slate-700/80 space-y-3">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2.5">
-                    <span className="w-7 h-7 rounded-lg bg-emerald-600 text-white font-mono font-bold text-xs flex items-center justify-center shadow-xs">
-                      F
-                    </span>
-                    <span className="font-bold text-base text-slate-900 dark:text-white">
-                      Feeling (Perasa / Nilai Empati)
-                    </span>
-                  </div>
-                  <span className="text-xs font-bold font-mono text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 px-2.5 py-0.5 rounded-md border border-slate-200 dark:border-slate-700">
-                    Empati & Harmoni
-                  </span>
-                </div>
-                <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-200 font-medium leading-relaxed">
-                  Membuat keputusan berdasarkan pertimbangan hati nurani, perasaan orang yang terdampak, dan keharmonisan relasi.
-                </p>
-                <div className="space-y-1.5 pt-1 text-xs text-slate-600 dark:text-slate-300">
-                  <div className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0 mt-1.5" />
-                    <span><strong>Prinsip Utama:</strong> Menghargai nilai-nilai kemanusiaan, menjaga perasaan agar tidak ada yang sakit hati, dan membina kekompakan.</span>
-                  </div>
-                  <div className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0 mt-1.5" />
-                    <span><strong>Orientasi Diskusi:</strong> Menenangkan suasana, mendengarkan dengan tulus, dan memberikan dukungan moral serta pemulihan batin.</span>
-                  </div>
-                  <div className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0 mt-1.5" />
-                    <span><strong>Situasi Nyata:</strong> Saat ada teman curhat menangis, mereka spontan mendengarkan, merangkul pundaknya, dan memvalidasi perasaannya dulu.</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="p-3.5 rounded-xl bg-slate-100/70 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700 text-xs text-slate-600 dark:text-slate-300 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <span className="font-semibold text-slate-800 dark:text-slate-100">
-                💡 Rangkuman Perbedaan Kunci:
-              </span>
-              <span>
-                Thinking (T) menimbang: "Apakah ini logis, konsisten, dan benar?", sedangkan Feeling (F) menimbang: "Bagaimana dampaknya bagi perasaan manusia dan keharmonisan?".
-              </span>
-            </div>
-          </div>
-
-          {/* Dimensi 4: J vs P */}
-          <div className="w-full bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 md:p-9 shadow-sm hover:shadow-md transition-shadow space-y-6">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100 dark:border-slate-800">
-              <div className="flex items-center gap-2.5">
-                <span className="font-mono text-xs font-bold px-3 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
-                  Dimensi 4: J vs P
-                </span>
-                <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">
-                  Diuji lewat 28 Butir Pertanyaan
-                </span>
-              </div>
-              <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-300 bg-emerald-50/70 dark:bg-emerald-950/50 px-3 py-1 rounded-full border border-emerald-100 dark:border-emerald-800/70">
-                Fokus: Pola Hidup, Waktu & Struktur Kerja
-              </span>
-            </div>
-
-            <div>
-              <h3 className="text-xl sm:text-2xl font-extrabold text-slate-800 dark:text-white tracking-tight">
-                Gaya Hidup & Pola Kerja: Terencana (J) vs Fleksibel (P)
-              </h3>
-              <p className="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-4xl">
-                Dimensi ini mengeksplorasi bagaimana Anda mengatur keseharian, merespons tenggat waktu (<em>deadline</em>), dan menyikapi kepastian rencana hidup.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-              {/* Kutub J */}
-              <div className="p-5 rounded-2xl bg-emerald-50/50 dark:bg-emerald-950/40 border border-emerald-100/90 dark:border-emerald-900/70 space-y-3">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2.5">
-                    <span className="w-7 h-7 rounded-lg bg-emerald-600 text-white font-mono font-bold text-xs flex items-center justify-center shadow-xs">
-                      J
-                    </span>
-                    <span className="font-bold text-base text-emerald-950 dark:text-emerald-200">
-                      Judging (Terencana / Terstruktur)
-                    </span>
-                  </div>
-                  <span className="text-xs font-bold font-mono text-emerald-700 dark:text-emerald-300 bg-white dark:bg-slate-800 px-2.5 py-0.5 rounded-md border border-emerald-200 dark:border-emerald-800">
-                    Kepastian & Jadwal Rapi
-                  </span>
-                </div>
-                <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-200 font-medium leading-relaxed">
-                  Menyukai rencana yang sudah matang dari awal, jadwal pasti, ketuntasan pekerjaan, dan hidup tertata rapi.
-                </p>
-                <div className="space-y-1.5 pt-1 text-xs text-slate-600 dark:text-slate-300">
-                  <div className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0 mt-1.5" />
-                    <span><strong>Ritme Kerja:</strong> Menyicil tugas jauh hari sebelum batas waktu (<em>deadline</em>) agar bisa tidur nyenyak di malam terakhir.</span>
-                  </div>
-                  <div className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0 mt-1.5" />
-                    <span><strong>Kenyamanan Pikiran:</strong> Merasa tenang saat daftar tugas (<em>to-do list</em>) berhasil dicoret dan keputusan sudah diketok palu.</span>
-                  </div>
-                  <div className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0 mt-1.5" />
-                    <span><strong>Situasi Nyata:</strong> Saat mau bepergian liburan, mereka sudah menyusun itinerary, memesan tiket, dan booking hotel dari minggu lalu.</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Kutub P */}
-              <div className="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/90 dark:border-slate-700/80 space-y-3">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2.5">
-                    <span className="w-7 h-7 rounded-lg bg-amber-600 text-white font-mono font-bold text-xs flex items-center justify-center shadow-xs">
-                      P
-                    </span>
-                    <span className="font-bold text-base text-slate-900 dark:text-white">
-                      Perceiving (Fleksibel / Spontan)
-                    </span>
-                  </div>
-                  <span className="text-xs font-bold font-mono text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 px-2.5 py-0.5 rounded-md border border-slate-200 dark:border-slate-700">
-                    Adaptif & Mengalir
-                  </span>
-                </div>
-                <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-200 font-medium leading-relaxed">
-                  Menyukai keterbukaan opsi, spontanitas, adaptif terhadap situasi mendadak, dan membiarkan hidup mengalir.
-                </p>
-                <div className="space-y-1.5 pt-1 text-xs text-slate-600 dark:text-slate-300">
-                  <div className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0 mt-1.5" />
-                    <span><strong>Ritme Kerja:</strong> Sangat fleksibel, sering menggunakan sistem kebut semalam (SKS) di mana ide kreatif malah bermunculan saat kepepet.</span>
-                  </div>
-                  <div className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0 mt-1.5" />
-                    <span><strong>Kenyamanan Pikiran:</strong> Merasa terkekang jika semua jadwal terlalu kaku dikunci; senang jika masih ada peluang ganti rencana.</span>
-                  </div>
-                  <div className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0 mt-1.5" />
-                    <span><strong>Situasi Nyata:</strong> Saat liburan, mereka beli tiket H-1, berangkat membawa ransel, dan tempat menginap dipikirkan belakangan di lokasi.</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="p-3.5 rounded-xl bg-slate-100/70 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700 text-xs text-slate-600 dark:text-slate-300 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <span className="font-semibold text-slate-800 dark:text-slate-100">
-                💡 Rangkuman Perbedaan Kunci:
-              </span>
-              <span>
-                Judging (J) menyukai kepastian dan penyelesaian lebih cepat agar tenang, sedangkan Perceiving (P) menyukai kebebasan opsi dan adaptasi di tengah jalan.
-              </span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* How it Works Section */}
-      <section id="how-it-works-section" className="max-w-5xl mx-auto px-4 scroll-mt-24">
-        <div className="bg-slate-900 text-white rounded-3xl p-8 sm:p-12 shadow-xl border border-slate-800">
-          <div className="text-center max-w-xl mx-auto mb-10">
-            <span className="text-xs font-bold uppercase tracking-wider text-indigo-400">
-              Alur Sederhana
-            </span>
-            <h2 className="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight">
-              Bagaimana Tes Ini Bekerja
-            </h2>
-            <p className="mt-2 text-sm text-slate-400">
-              Pengalaman tes yang fokus, tenang, dan transparan tanpa distraksi.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="space-y-3 text-center md:text-left">
-              <div className="w-12 h-12 rounded-2xl bg-indigo-600/30 text-indigo-400 border border-indigo-500/40 font-mono font-bold text-lg flex items-center justify-center mx-auto md:mx-0">
-                01
-              </div>
-              <h3 className="font-bold text-base text-white">Jawab Pertanyaan Spontan</h3>
-              <p className="text-xs text-slate-400 leading-relaxed">
-                Pilih salah satu dari dua opsi jawaban yang paling mendeskripsikan kecenderungan diri Anda tanpa berpikir terlalu lama.
-              </p>
-            </div>
-
-            <div className="space-y-3 text-center md:text-left">
-              <div className="w-12 h-12 rounded-2xl bg-violet-600/30 text-violet-400 border border-violet-500/40 font-mono font-bold text-lg flex items-center justify-center mx-auto md:mx-0">
-                02
-              </div>
-              <h3 className="font-bold text-base text-white">Sistem Mengolah Preferensi</h3>
-              <p className="text-xs text-slate-400 leading-relaxed">
-                Algoritma scoring menghitung akumulasi suara pada 4 dimensi (E/I, S/N, T/F, J/P) secara dinamis tanpa bias.
-              </p>
-            </div>
-
-            <div className="space-y-3 text-center md:text-left">
-              <div className="w-12 h-12 rounded-2xl bg-emerald-600/30 text-emerald-400 border border-emerald-500/40 font-mono font-bold text-lg flex items-center justify-center mx-auto md:mx-0">
-                03
-              </div>
-              <h3 className="font-bold text-base text-white">Dapatkan Profil 4 Huruf</h3>
-              <p className="text-xs text-slate-400 leading-relaxed">
-                Lihat hasil tipe MBTI Anda, persentase tiap dimensi, kekuatan utama, gaya komunikasi, serta area pengembangan.
-              </p>
-            </div>
-          </div>
-
-          <div className="mt-8 text-center pt-6 border-t border-slate-800">
-            <button
-              type="button"
-              onClick={() => {
-                onNavigate('how-it-works');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-indigo-300 hover:text-white border border-slate-700 text-xs sm:text-sm font-semibold transition-all cursor-pointer shadow-xs"
-            >
-              <span>Buka Halaman Lengkap Metodologi, Tips, & FAQ Cara Kerja</span>
-              <ChevronRight className="w-4 h-4" />
-            </button>
-          </div>
-        </div>
-      </section>
-
-      {/* Bottom CTA Banner */}
-      <section className="max-w-4xl mx-auto px-4 text-center">
-        <div className="bg-gradient-to-br from-indigo-50 to-violet-50 dark:from-indigo-950/60 dark:to-violet-950/60 rounded-3xl p-8 sm:p-12 border border-indigo-100 dark:border-indigo-900 shadow-sm">
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-            Siap Menemukan Tipe Kepribadian Anda?
-          </h2>
-          <p className="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-xl mx-auto">
-            100 pertanyaan dirancang secara seimbang untuk memberikan gambaran preferensi kepribadian yang komprehensif.
-          </p>
-          <div className="mt-8">
-            <button
-              type="button"
-              onClick={onStartQuiz}
-              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-2xl text-base font-bold text-white bg-indigo-600 hover:bg-indigo-700 shadow-md shadow-indigo-200 dark:shadow-indigo-950/60 transition-all active:scale-95 cursor-pointer"
-            >
-              <Play className="w-4 h-4 fill-current" />
-              Mulai Tes 100 Pertanyaan
-            </button>
-          </div>
-        </div>
-      </section>
+      {/* Personality Type Detail Modal */}
+      <PersonalityTypeModal
+        type={selectedType}
+        onClose={() => setSelectedType(null)}
+        onStartQuiz={onStartQuiz}
+      />
     </div>
   );
 }

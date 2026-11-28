@@ -2,18 +2,67 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+:root {
+  --bg-canvas: #F4F2FA;
+  --bg-surface: #FCFBFE;
+  --bg-surface-muted: #EFECF6;
+  --bg-header: rgba(252, 251, 254, 0.90);
+  --text-primary: #28243A;
+  --text-secondary: #6F6A80;
+  --text-muted: #6F6A80;
+  --border-subtle: #E3DFEB;
+  --grid-line: rgba(99, 102, 241, 0.06);
+  --accent-indigo: #6366F1;
+  --accent-violet: #8B5CF6;
+  --accent-lavender: #C4B5FD;
+  --accent-mint: #6EE7B7;
+  --accent-coral: #FB7185;
+}
+
+html.dark {
+  --bg-canvas: #101426;
+  --bg-surface: #161B33;
+  --bg-surface-muted: #1D2442;
+  --bg-header: rgba(16, 20, 38, 0.90);
+  --text-primary: #F8FAFC;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+  --border-subtle: rgba(196, 181, 253, 0.14);
+  --grid-line: rgba(196, 181, 253, 0.06);
+}
+
 @layer base {
   body {
     font-family: 'Poppins', 'Nunito', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    color: #1e293b; /* text-slate-800 */
-    background-color: #f8fafc; /* bg-slate-50 */
+    color: var(--text-primary);
+    background-color: var(--bg-canvas);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     transition: background-color 0.2s ease, color 0.2s ease;
   }
 
-  html.dark body {
-    color: #f1f5f9; /* text-slate-100 */
-    background-color: #020617; /* bg-slate-950 */
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+}
+
+.bg-editorial-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-editorial-dots {
+  background-image: radial-gradient(var(--grid-line) 1.25px, transparent 1.25px);
+  background-size: 20px 20px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

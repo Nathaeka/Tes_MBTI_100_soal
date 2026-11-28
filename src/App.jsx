@@ -7,6 +7,7 @@ import HowItWorksPage from './pages/HowItWorksPage.jsx';
 import QuizPage from './pages/QuizPage.jsx';
 import ResultPage from './pages/ResultPage.jsx';
 import AdminPage from './pages/AdminPage.jsx';
+import SmoothFollower from './components/SmoothFollower.jsx';
 
 import {
   getStoredQuestions,
@@ -138,19 +139,22 @@ export default function App() {
     setQuestions(pristine);
   };
 
+  const totalQuestions = questions.length || 40;
+
   if (!isInitialized) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-slate-950 text-slate-500 dark:text-slate-400">
+      <div className="min-h-screen flex items-center justify-center bg-[var(--bg-canvas)] text-[var(--text-secondary)]">
         <div className="flex flex-col items-center gap-3">
-          <div className="w-8 h-8 border-3 border-indigo-600 dark:border-indigo-400 border-t-transparent rounded-full animate-spin" />
-          <p className="text-sm font-medium">Memuat inventori 100 soal MBTI...</p>
+          <div className="w-8 h-8 border-3 border-[#6366F1] dark:border-[#C4B5FD] border-t-transparent rounded-full animate-spin" />
+          <p className="text-sm font-medium">Memuat inventori 40 soal MBTI...</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 antialiased selection:bg-indigo-500 selection:text-white transition-colors duration-200">
+    <div className="min-h-screen flex flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)] antialiased selection:bg-[#6366F1] selection:text-[#FCFBFE] transition-colors duration-200">
+      <SmoothFollower />
       {/* Navigation Bar */}
       <Navbar
         currentScreen={currentScreen}
@@ -162,6 +166,7 @@ export default function App() {
         onResetSession={handleResetQuiz}
         theme={theme}
         onToggleTheme={handleToggleTheme}
+        totalQuestions={totalQuestions}
       />
 
       {/* Dynamic Screen View */}
@@ -175,6 +180,7 @@ export default function App() {
             lastResult={lastResult}
             onViewResult={() => setCurrentScreen('result')}
             onNavigate={(screen) => setCurrentScreen(screen)}
+            totalQuestions={totalQuestions}
           />
         )}
 
@@ -225,6 +231,7 @@ export default function App() {
             setCurrentScreen(screen);
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
+          totalQuestions={totalQuestions}
         />
       )}
     </div>
