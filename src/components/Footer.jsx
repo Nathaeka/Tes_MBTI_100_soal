@@ -1,7 +1,7 @@
 import React from 'react';
 import { ShieldCheck } from 'lucide-react';
 
-export default function Footer({ onNavigate, totalQuestions = 40 }) {
+function Footer({ onNavigate, totalQuestions = 40 }) {
   const navigateTo = (screen) => {
     onNavigate(screen);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -125,3 +125,5 @@ export default function Footer({ onNavigate, totalQuestions = 40 }) {
     </footer>
   );
 }
+
+export default React.memo(Footer);

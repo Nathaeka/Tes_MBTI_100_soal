@@ -1,36 +1,31 @@
 import React, { useState } from 'react';
-import { 
-  HelpCircle, 
-  Sparkles, 
-  Play, 
-  CheckCircle2, 
-  Clock, 
-  ShieldCheck, 
-  Cpu, 
-  Layers, 
-  ChevronDown, 
-  ChevronUp, 
+import {
+  Play,
+  CheckCircle2,
+  ShieldCheck,
+  Cpu,
+  ChevronDown,
+  ChevronUp,
   ArrowRight,
-  Database,
   Lock,
   ThumbsUp,
-  ThumbsDown,
-  Percent
+  ThumbsDown
 } from 'lucide-react';
 
-export default function HowItWorksPage({ onStartQuiz }) {
+export default function HowItWorksPage({ onStartQuiz, totalQuestions = 40 }) {
   const [openFaqIndex, setOpenFaqIndex] = useState(0);
+  const perDimension = Math.max(1, Math.round(totalQuestions / 4));
 
   const steps = [
     {
       number: '01',
-      title: 'Pengerjaan 100 Butir Pertanyaan Spontan',
+      title: `Pengerjaan ${totalQuestions} Butir Pernyataan Spontan`,
       badge: 'Langkah Pertama',
-      desc: 'Setiap butir menyajikan dua opsi respon situasi nyata dalam bahasa Indonesia yang lugas dan santai.',
+      desc: 'Setiap butir menyajikan pernyataan reflektif dalam bahasa Indonesia yang lugas dengan skala persetujuan 1 hingga 5.',
       details: [
         'Tidak ada jawaban "benar" atau "salah" dalam tes kepribadian.',
-        'Pilihlah opsi yang secara spontan paling menggambarkan reaksi alami Anda, bukan respon yang dianggap ideal secara sosial.',
-        'Estimasi pengerjaan rata-rata adalah 10 hingga 15 menit.'
+        'Pilih skala dari Sangat Tidak Setuju (1) hingga Sangat Setuju (5) yang paling mencerminkan reaksi alami Anda, bukan yang dianggap ideal secara sosial.',
+        'Estimasi pengerjaan rata-rata adalah 5 hingga 8 menit.'
       ],
       rectBg: 'bg-indigo-50/90 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border-indigo-100 dark:border-indigo-900',
       badgeStyle: 'bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800'
@@ -39,13 +34,13 @@ export default function HowItWorksPage({ onStartQuiz }) {
       number: '02',
       title: 'Pemetaan Jawaban ke 4 Sumbu Dimensi',
       badge: 'Proses Data',
-      desc: 'Sistem memetakan setiap pilihan Anda ke salah satu kutub preferensi MBTI secara terstruktur.',
+      desc: 'Sistem memetakan intensitas persetujuan Anda ke masing-masing kutub preferensi MBTI secara seimbang dan terstruktur.',
       details: [
-        '18 Butir mengukur sumbu E vs I (Orientasi Aliran Energi)',
-        '25 Butir mengukur sumbu S vs N (Cara Pengolahan Informasi)',
-        '29 Butir mengukur sumbu T vs F (Kriteria Pengambilan Keputusan)',
-        '28 Butir mengukur sumbu J vs P (Gaya Hidup & Struktur Waktu)',
-        'Setiap soal hanya berkontribusi 1 suara pada dimensi yang bersangkutan.'
+        `${perDimension} Butir mengukur sumbu E vs I (Orientasi Aliran Energi)`,
+        `${perDimension} Butir mengukur sumbu S vs N (Cara Pengolahan Informasi)`,
+        `${perDimension} Butir mengukur sumbu T vs F (Kriteria Pengambilan Keputusan)`,
+        `${perDimension} Butir mengukur sumbu J vs P (Gaya Hidup & Struktur Waktu)`,
+        'Setiap pernyataan mengukur kutub target secara langsung atau terbalik (reverse-scored) agar hasil lebih objektif.'
       ],
       rectBg: 'bg-violet-50/90 dark:bg-violet-950/60 text-violet-700 dark:text-violet-300 border-violet-100 dark:border-violet-900',
       badgeStyle: 'bg-violet-50 dark:bg-violet-950/70 text-violet-700 dark:text-violet-300 border border-violet-200 dark:border-violet-800'
@@ -54,11 +49,11 @@ export default function HowItWorksPage({ onStartQuiz }) {
       number: '03',
       title: 'Kalkulasi Persentase Dinamis & Anti Duplikasi',
       badge: 'Algoritma Scoring',
-      desc: 'Algoritma scoring menghitung akumulasi total suara dan persentase kedua kutub secara real-time.',
+      desc: 'Algoritma scoring menghitung akumulasi skor Likert dan persentase kedua kutub secara real-time.',
       details: [
-        'Rumus: % Kutub A = (Skor A ÷ Total Respons Dimensi) × 100%.',
-        'Integritas Jawaban: Jika Anda kembali dan mengubah jawaban, suara lama otomatis ditimpa tanpa terhitung ganda.',
-        'Aturan Tie-Break: Jika suara kedua kutub seimbang sempurna (50% - 50%), sistem menerapkan konvensi tie-break standar yang transparan.'
+        'Rumus: % Kutub A = (Skor Kutub A ÷ Total Skor Dimensi) × 100%.',
+        'Integritas Jawaban: Jika Anda kembali dan mengubah jawaban, skor lama otomatis ditimpa tanpa terhitung ganda.',
+        'Aturan Tie-Break: Jika skor kedua kutub seimbang sempurna (50% - 50%), sistem menerapkan konvensi tie-break standar yang transparan.'
       ],
       rectBg: 'bg-blue-50/90 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border-blue-100 dark:border-blue-900',
       badgeStyle: 'bg-blue-50 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800'
@@ -72,7 +67,7 @@ export default function HowItWorksPage({ onStartQuiz }) {
         'Tampilan tipe 4 huruf lengkap dengan julukan dan gambaran kepribadian mendalam.',
         'Visualisasi grafik persentase 4 dimensi memanjang ke samping.',
         'Kartu analisis: Kekuatan Utama, Area Pengembangan, Gaya Komunikasi, dan Jalur Karier yang selaras.',
-        'Opsi membagikan hasil ke teman atau menyalin ringkasan ke clipboard.'
+        'Opsi mengunduh laporan PDF lengkap, membagikan hasil ke teman, atau menyalin ringkasan ke clipboard.'
       ],
       rectBg: 'bg-emerald-50/90 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border-emerald-100 dark:border-emerald-900',
       badgeStyle: 'bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800'
@@ -102,8 +97,8 @@ export default function HowItWorksPage({ onStartQuiz }) {
 
   const faqs = [
     {
-      q: 'Berapa lama waktu yang dibutuhkan untuk menyelesaikan tes 100 soal ini?',
-      a: 'Rata-rata pengguna menyelesaikan seluruh 100 pertanyaan dalam waktu 10 hingga 15 menit. Anda dapat mengerjakannya dengan santai karena sistem secara otomatis menyimpan jawaban setiap kali Anda memilih opsi.'
+      q: `Berapa lama waktu yang dibutuhkan untuk menyelesaikan tes ${totalQuestions} soal ini?`,
+      a: `Rata-rata pengguna menyelesaikan seluruh ${totalQuestions} pernyataan dalam waktu 5 hingga 8 menit. Anda dapat mengerjakannya dengan santai karena sistem secara otomatis menyimpan jawaban setiap kali Anda memilih skala.`
     },
     {
       q: 'Apakah tes ini benar-benar gratis dan tanpa registrasi?',
@@ -134,12 +129,12 @@ export default function HowItWorksPage({ onStartQuiz }) {
         <div className="max-w-5xl mx-auto text-center space-y-4">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs font-semibold backdrop-blur-md">
             <Cpu className="w-4 h-4 text-emerald-400" />
-            <span>Metodologi & Transparansi Sistem</span>
+            <span>Metodologi &amp; Transparansi Sistem</span>
           </div>
           <h1 className="text-3xl sm:text-5xl font-black tracking-tight leading-tight">
-            Bagaimana Tes MBTI 100 Soal{' '}
+            Bagaimana Tes MBTI {totalQuestions} Soal{' '}
             <span className="bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400 bg-clip-text text-transparent">
-              Bekerja & Dihitung?
+              Bekerja &amp; Dihitung?
             </span>
           </h1>
           <p className="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed pt-1">
@@ -363,14 +358,14 @@ export default function HowItWorksPage({ onStartQuiz }) {
             Sudah Paham Caranya? Mari Mulai Tesnya!
           </h3>
           <p className="text-emerald-100 text-xs sm:text-sm max-w-xl mx-auto leading-relaxed">
-            100 pertanyaan inventori kepribadian siap menanti Anda. Tidak perlu persiapan khusus, cukup luangkan 10-15 menit waktu santai Anda.
+            {totalQuestions} pertanyaan inventori kepribadian siap menanti Anda. Tidak perlu persiapan khusus, cukup luangkan 5-8 menit waktu santai Anda.
           </p>
           <div className="pt-2">
             <button
               onClick={onStartQuiz}
               className="px-8 py-3.5 rounded-xl bg-white text-emerald-800 font-bold text-sm hover:bg-emerald-50 shadow-md transition-all active:scale-95 cursor-pointer"
             >
-              Mulai Tes MBTI (100 Soal)
+              Mulai Tes MBTI ({totalQuestions} Soal)
             </button>
           </div>
         </section>

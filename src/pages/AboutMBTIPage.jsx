@@ -1,29 +1,35 @@
-import React, { useState } from 'react';
-import { 
-  BookOpen, 
-  Sparkles, 
-  Brain, 
-  Compass, 
-  CheckCircle2, 
-  XCircle, 
-  Play, 
-  ChevronRight, 
-  ArrowRight, 
-  Lightbulb, 
-  HelpCircle,
-  Eye,
-  Zap,
+import React, { useState, useEffect } from 'react';
+import {
+  BookOpen,
+  Brain,
+  Compass,
+  CheckCircle2,
+  XCircle,
+  Play,
+  ChevronRight,
+  ArrowRight,
+  Lightbulb,
   Users,
   Target,
-  ShieldCheck,
-  Layers
+  ShieldCheck
 } from 'lucide-react';
 import { PERSONALITY_TYPES, PERSONALITY_GROUPS } from '../data/personalityTypes.js';
 
-export default function AboutMBTIPage({ onStartQuiz }) {
+export default function AboutMBTIPage({ onStartQuiz, totalQuestions = 40 }) {
   const [activeDimensionTab, setActiveDimensionTab] = useState('EI');
   const [selectedTypeModal, setSelectedTypeModal] = useState(null);
   const [activeTemperament, setActiveTemperament] = useState('ANALYSTS');
+
+  useEffect(() => {
+    if (!selectedTypeModal) return undefined;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setSelectedTypeModal(null);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [selectedTypeModal]);
 
   const dimensionTabs = [
     { id: 'EI', label: 'E vs I', name: 'Orientasi Energi', color: 'indigo' },
@@ -212,7 +218,7 @@ export default function AboutMBTIPage({ onStartQuiz }) {
               className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm shadow-lg shadow-indigo-600/30 transition-all active:scale-95 cursor-pointer"
             >
               <Play className="w-4 h-4 fill-current" />
-              <span>Ikuti Tes 100 Soal Sekarang</span>
+              <span>Ikuti Tes {totalQuestions} Soal Sekarang</span>
             </button>
             <a
               href="#interactive-dimensions"
@@ -521,14 +527,14 @@ export default function AboutMBTIPage({ onStartQuiz }) {
             Penasaran Seperti Apa Tipe Kepribadian Anda?
           </h3>
           <p className="text-indigo-100 text-xs sm:text-sm max-w-xl mx-auto leading-relaxed">
-            Ikuti tes MBTI 100 pertanyaan inventori preferensi di SiapaSih?. Gratis, cepat, tanpa login, dan hasil dihitung dinamis.
+            Ikuti tes MBTI {totalQuestions} pertanyaan inventori preferensi di SiapaSih?. Gratis, cepat, tanpa login, dan hasil dihitung dinamis.
           </p>
           <div className="pt-2">
             <button
               onClick={onStartQuiz}
               className="px-8 py-3.5 rounded-xl bg-white text-indigo-700 font-bold text-sm hover:bg-indigo-50 shadow-md transition-all active:scale-95 cursor-pointer"
             >
-              Mulai Tes 100 Pertanyaan
+              Mulai Tes {totalQuestions} Pertanyaan
             </button>
           </div>
         </section>
@@ -536,8 +542,16 @@ export default function AboutMBTIPage({ onStartQuiz }) {
 
       {/* Modal Profile Preview for 16 Types */}
       {selectedTypeModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 dark:bg-slate-950/75 backdrop-blur-xs animate-fadeIn">
-          <div className="w-full max-w-lg bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 space-y-4 max-h-[85vh] overflow-y-auto">
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 dark:bg-slate-950/75 backdrop-blur-xs animate-fadeIn"
+          role="dialog"
+          aria-modal="true"
+          onClick={() => setSelectedTypeModal(null)}
+        >
+          <div
+            className="w-full max-w-lg bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 space-y-4 max-h-[85vh] overflow-y-auto"
+            onClick={(e) => e.stopPropagation()}
+          >
             <div className="flex items-start justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-4">
               <div>
                 <span className="font-mono text-3xl font-black text-indigo-600 dark:text-indigo-400">

@@ -1,29 +1,27 @@
-import React, { useState } from 'react';
-import { 
-  getPersonalityType, 
-  PERSONALITY_GROUPS 
+import React, { useState, useRef, useEffect } from 'react';
+import {
+  getPersonalityType,
+  PERSONALITY_GROUPS
 } from '../data/personalityTypes.js';
 import DimensionBar from '../components/DimensionBar.jsx';
 import ConfirmDialog from '../components/ConfirmDialog.jsx';
 import Toast from '../components/Toast.jsx';
-import { exportMbtiPdf } from '../utils/generatePdf.js';
-import { 
-  Sparkles, 
-  Share2, 
-  RotateCcw, 
-  Home, 
-  Copy, 
-  Check, 
-  Award, 
-  TrendingUp, 
-  MessageSquare, 
-  Briefcase, 
-  Compass, 
+import {
+  Sparkles,
+  Share2,
+  RotateCcw,
+  Home,
+  Copy,
+  Check,
+  Award,
+  TrendingUp,
+  MessageSquare,
+  Briefcase,
+  Compass,
   CheckCircle2,
   Download,
   Eye,
-  Lightbulb,
-  FileText
+  Lightbulb
 } from 'lucide-react';
 
 export default function ResultPage({
@@ -36,13 +34,22 @@ export default function ResultPage({
   const [toastType, setToastType] = useState('success');
   const [copied, setCopied] = useState(false);
   const [isDownloadingPdf, setIsDownloadingPdf] = useState(false);
+  const copyTimerRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) {
+        clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
 
   if (!result || !result.type) {
     return (
       <div className="max-w-xl mx-auto px-4 py-20 text-center">
         <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-2">Hasil Belum Tersedia</h2>
         <p className="text-sm text-slate-600 dark:text-slate-400 mb-6">
-          Silakan selesaikan tes 100 pertanyaan terlebih dahulu untuk melihat hasil kepribadian.
+          Silakan selesaikan seluruh pertanyaan tes terlebih dahulu untuk melihat hasil kepribadian.
         </p>
         <button
           onClick={onNavigateHome}
@@ -53,6 +60,9 @@ export default function ResultPage({
       </div>
     );
   }
+
+  const totalCount = result.totalCount || 40;
+  const answeredCount = result.answeredCount ?? totalCount;
 
   const profile = getPersonalityType(result.type);
   const groupMeta = PERSONALITY_GROUPS[profile.category] || PERSONALITY_GROUPS.ANALYSTS;
@@ -72,7 +82,7 @@ export default function ResultPage({
       `• S/N: ${sn?.poleA?.percent}% S vs ${sn?.poleB?.percent}% N\n` +
       `• T/F: ${tf?.poleA?.percent}% T vs ${tf?.poleB?.percent}% F\n` +
       `• J/P: ${jp?.poleA?.percent}% J vs ${jp?.poleB?.percent}% P\n\n` +
-      `Ikuti tes MBTI 100 pertanyaan lengkap di SiapaSih?!`;
+      `Ikuti tes MBTI ${totalCount} pertanyaan lengkap di SiapaSih?!`;
   };
 
   const handleShare = async () => {
@@ -102,17 +112,19 @@ export default function ResultPage({
       setCopied(true);
       setToastMessage('Ringkasan hasil berhasil disalin ke clipboard!');
       setToastType('success');
-      setTimeout(() => setCopied(false), 2500);
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = setTimeout(() => setCopied(false), 2500);
     }).catch(() => {
       setToastMessage('Gagal menyalin ke clipboard.');
       setToastType('error');
     });
   };
 
-  // PDF Export Trigger
-  const handleDownloadPdf = () => {
+  // PDF Export Trigger (lazy-loads jsPDF chunk on demand)
+  const handleDownloadPdf = async () => {
     try {
       setIsDownloadingPdf(true);
+      const { exportMbtiPdf } = await import('../utils/generatePdf.js');
       exportMbtiPdf(result, profile);
       setToastMessage('Laporan PDF berhasil diunduh ke perangkat Anda!');
       setToastType('success');
@@ -138,13 +150,13 @@ export default function ResultPage({
       <div className="text-center space-y-2">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/70 border border-indigo-200 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300 text-xs font-semibold">
           <Sparkles className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
-          <span>Hasil Tes Kepribadian 100 Pertanyaan</span>
+          <span>Hasil Tes Kepribadian {totalCount} Pertanyaan</span>
         </div>
         <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
           Profil Kepribadian Anda
         </h1>
         <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-          Dihitung berdasarkan 100 respons preferensi Anda • {new Date(result.calculatedAt || Date.now()).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}
+          Dihitung berdasarkan {answeredCount} respons preferensi Anda • {new Date(result.calculatedAt || Date.now()).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}
         </p>
       </div>
 
@@ -157,7 +169,7 @@ export default function ResultPage({
                 {profile.groupName || profile.category}
               </span>
               <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                100 / 100 Soal Terjawab
+                {answeredCount} / {totalCount} Soal Terjawab
               </span>
             </div>
             <div className="flex flex-wrap items-baseline gap-3 pt-1">
@@ -257,7 +269,7 @@ export default function ResultPage({
             <span>Distribusi Empat Dimensi Preferensi</span>
           </h2>
           <span className="text-xs text-slate-500 dark:text-slate-400">
-            Dihitung dari 100 butir soal • Setiap sumbu bernilai total 100%
+            Dihitung dari {answeredCount} butir soal • Setiap sumbu bernilai total 100%
           </span>
         </div>
 
@@ -460,7 +472,7 @@ export default function ResultPage({
       <ConfirmDialog
         isOpen={retakeConfirmOpen}
         title="Ulangi Tes dari Awal?"
-        message="Sesi jawaban saat ini akan di-reset dan Anda akan mulai mengerjakan 100 pertanyaan dari nomor 1. Skor lama tidak akan mempengaruhi sesi baru."
+        message={`Sesi jawaban saat ini akan di-reset dan Anda akan mulai mengerjakan ${totalCount} pertanyaan dari nomor 1. Skor lama tidak akan mempengaruhi sesi baru.`}
         confirmLabel="Ya, Mulai Ulang"
         cancelLabel="Batal"
         onConfirm={() => {

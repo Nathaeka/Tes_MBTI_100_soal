@@ -224,7 +224,7 @@ function EditorialCrosshair({ className = '' }) {
   );
 }
 
-export default function LandingPage({
+function LandingPage({
   onStartQuiz,
   onResumeQuiz,
   onResetQuiz,
@@ -321,13 +321,9 @@ export default function LandingPage({
               style={enableDesktopMotion ? { y: iconParallaxY } : undefined}
               className="hidden xl:block absolute top-20 left-[4%]"
             >
-              <motion.div
-                animate={enableDesktopMotion ? { y: [0, -8, 0], rotate: [0, 6, 0] } : undefined}
-                transition={enableDesktopMotion ? { duration: 7.8, repeat: Infinity, ease: 'easeInOut' } : undefined}
-                className="w-9 h-9 rounded-xl bg-[var(--bg-surface)]/80 border border-[var(--border-subtle)] text-[#8B5CF6] dark:text-[#C4B5FD] flex items-center justify-center opacity-70"
-              >
+              <div className="w-9 h-9 rounded-xl bg-[var(--bg-surface)]/80 border border-[var(--border-subtle)] text-[#8B5CF6] dark:text-[#C4B5FD] flex items-center justify-center opacity-70 editorial-float-slow">
                 <Brain className="w-4 h-4" />
-              </motion.div>
+              </div>
             </motion.div>
           </div>
 
@@ -509,10 +505,9 @@ export default function LandingPage({
         <div className="relative flex-1 flex flex-col">
           {/* Decorative soft gradient inside rounded sheet */}
           <div aria-hidden="true" className="absolute inset-0 overflow-hidden rounded-t-[28px] sm:rounded-t-[36px] pointer-events-none">
-            <motion.div
-              animate={enableDesktopMotion ? { y: [0, 8, 0] } : undefined}
-              transition={enableDesktopMotion ? { duration: 10, repeat: Infinity, ease: 'easeInOut' } : undefined}
-              className="hidden md:block absolute -top-24 left-[8%] w-72 h-72 rounded-full bg-[#6366F1]/[0.05] dark:bg-indigo-500/[0.08] blur-3xl"
+            <div
+              style={{ animationDuration: '10s' }}
+              className="hidden md:block absolute -top-24 left-[8%] w-72 h-72 rounded-full bg-[#6366F1]/[0.05] dark:bg-indigo-500/[0.08] blur-3xl editorial-float-slow"
             />
           </div>
 
@@ -624,13 +619,12 @@ export default function LandingPage({
         <div className="relative flex-1 flex flex-col">
           {/* Decorative floating icon inside clipped layer */}
           <div aria-hidden="true" className="absolute inset-0 overflow-hidden rounded-t-[28px] sm:rounded-t-[36px] pointer-events-none">
-            <motion.div
-              animate={enableDesktopMotion ? { y: [0, -7, 0] } : undefined}
-              transition={enableDesktopMotion ? { duration: 8.8, repeat: Infinity, ease: 'easeInOut' } : undefined}
-              className="hidden xl:flex items-center justify-center absolute top-16 right-[4%] w-9 h-9 rounded-xl bg-[var(--bg-surface)]/80 border border-[var(--border-subtle)] text-[#6366F1] dark:text-[#C4B5FD] opacity-65"
+            <div
+              style={{ animationDuration: '8.8s' }}
+              className="hidden xl:flex items-center justify-center absolute top-16 right-[4%] w-9 h-9 rounded-xl bg-[var(--bg-surface)]/80 border border-[var(--border-subtle)] text-[#6366F1] dark:text-[#C4B5FD] opacity-65 editorial-float-slow"
             >
               <Sparkles className="w-4 h-4" />
-            </motion.div>
+            </div>
           </div>
 
           <div
@@ -724,22 +718,9 @@ export default function LandingPage({
                               ease: [0.16, 1, 0.3, 1]
                             }}
                           >
-                            <motion.div
-                              animate={
-                                enableDesktopMotion
-                                  ? { y: [0, typeIdx % 2 === 0 ? -2.5 : 2.5, 0] }
-                                  : undefined
-                              }
-                              transition={
-                                enableDesktopMotion
-                                  ? {
-                                      duration: 5.8 + typeIdx * 0.9,
-                                      repeat: Infinity,
-                                      ease: 'easeInOut',
-                                      delay: typeIdx * 0.35
-                                    }
-                                  : undefined
-                              }
+                            <div
+                              style={{ animationDelay: `${typeIdx * 0.35}s` }}
+                              className={`h-full ${typeIdx % 2 === 0 ? 'editorial-float-card-even' : 'editorial-float-card-odd'}`}
                             >
                               <button
                                 type="button"
@@ -761,7 +742,7 @@ export default function LandingPage({
                                   </p>
                                 </div>
                               </button>
-                            </motion.div>
+                            </div>
                           </motion.div>
                         ))}
                       </div>
@@ -786,10 +767,9 @@ export default function LandingPage({
       >
         <div className="relative flex-1 flex flex-col">
           <div aria-hidden="true" className="absolute inset-0 overflow-hidden rounded-t-[28px] sm:rounded-t-[36px] pointer-events-none">
-            <motion.div
-              animate={enableDesktopMotion ? { y: [0, -9, 0] } : undefined}
-              transition={enableDesktopMotion ? { duration: 10.5, repeat: Infinity, ease: 'easeInOut' } : undefined}
-              className="hidden md:block absolute -bottom-24 right-[10%] w-72 h-72 rounded-full bg-[#6EE7B7]/[0.12] dark:bg-[#6EE7B7]/[0.07] blur-3xl"
+            <div
+              style={{ animationDuration: '10.5s' }}
+              className="hidden md:block absolute -bottom-24 right-[10%] w-72 h-72 rounded-full bg-[#6EE7B7]/[0.12] dark:bg-[#6EE7B7]/[0.07] blur-3xl editorial-float-slow"
             />
           </div>
 
@@ -887,17 +867,15 @@ export default function LandingPage({
             className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#28243A] via-[#312A5C] to-[#1D2442] dark:from-[#161B33] dark:via-indigo-950/90 dark:to-[#1D2442] text-[#F8FAFC] border border-[#C4B5FD]/20 px-5 py-10 sm:px-12 sm:py-16 text-center shadow-xl"
           >
             <div aria-hidden="true" className="absolute inset-0 bg-editorial-grid opacity-30 pointer-events-none" />
-            <motion.div
+            <div
               aria-hidden="true"
-              animate={enableDesktopMotion ? { y: [0, -12, 0] } : undefined}
-              transition={enableDesktopMotion ? { duration: 9.5, repeat: Infinity, ease: 'easeInOut' } : undefined}
-              className="hidden sm:block absolute -top-20 -right-16 w-64 h-64 rounded-full bg-[#8B5CF6]/20 blur-3xl pointer-events-none"
+              style={{ animationDuration: '9.5s' }}
+              className="hidden sm:block absolute -top-20 -right-16 w-64 h-64 rounded-full bg-[#8B5CF6]/20 blur-3xl pointer-events-none editorial-float-slow"
             />
-            <motion.div
+            <div
               aria-hidden="true"
-              animate={enableDesktopMotion ? { y: [0, 12, 0] } : undefined}
-              transition={enableDesktopMotion ? { duration: 11, repeat: Infinity, ease: 'easeInOut', delay: 1 } : undefined}
-              className="hidden sm:block absolute -bottom-24 -left-16 w-64 h-64 rounded-full bg-[#6366F1]/20 blur-3xl pointer-events-none"
+              style={{ animationDuration: '11s', animationDelay: '1s' }}
+              className="hidden sm:block absolute -bottom-24 -left-16 w-64 h-64 rounded-full bg-[#6366F1]/20 blur-3xl pointer-events-none editorial-float-slow"
             />
 
             <div className="relative z-10 max-w-2xl mx-auto space-y-5">
@@ -938,3 +916,5 @@ export default function LandingPage({
     </div>
   );
 }
+
+export default React.memo(LandingPage);

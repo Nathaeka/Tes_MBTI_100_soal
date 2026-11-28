@@ -12,6 +12,7 @@ export default function SmoothFollower({ isDark = false }) {
   const hasMoved = useRef(false);
 
   const [isHovering, setIsHovering] = useState(false);
+  const [isEnabled, setIsEnabled] = useState(false);
 
   useEffect(() => {
     // Disable on touch devices and reduced-motion preferences
@@ -20,7 +21,12 @@ export default function SmoothFollower({ isDark = false }) {
       '(prefers-reduced-motion: reduce)'
     ).matches;
 
-    if (isTouch || reduceMotion) return undefined;
+    if (isTouch || reduceMotion) {
+      setIsEnabled(false);
+      return undefined;
+    }
+
+    setIsEnabled(true);
 
     const DOT_SMOOTHNESS = 0.2;
     const RING_SMOOTHNESS = 0.1;
@@ -120,6 +126,8 @@ export default function SmoothFollower({ isDark = false }) {
       cancelAnimationFrame(frameRef.current);
     };
   }, []);
+
+  if (!isEnabled) return null;
 
   return (
     <div className={`${isDark ? 'dark ' : ''}pointer-events-none fixed inset-0 z-[9999]`} aria-hidden="true">

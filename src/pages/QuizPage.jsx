@@ -1,17 +1,14 @@
-import React, { useState, useEffect, useMemo, useRef } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import ProgressBar from '../components/ProgressBar.jsx';
 import QuestionCard from '../components/QuestionCard.jsx';
 import ConfirmDialog from '../components/ConfirmDialog.jsx';
-import { 
-  ChevronLeft, 
-  ChevronRight, 
-  CheckCircle, 
-  AlertCircle, 
-  LayoutGrid, 
-  X, 
-  HelpCircle,
-  Save,
-  ArrowRight
+import {
+  ChevronLeft,
+  ChevronRight,
+  CheckCircle,
+  AlertCircle,
+  X,
+  Save
 } from 'lucide-react';
 
 export default function QuizPage({
@@ -43,8 +40,6 @@ export default function QuizPage({
   const [isGridOpen, setIsGridOpen] = useState(false);
   const [confirmExitOpen, setConfirmExitOpen] = useState(false);
   const [incompleteWarningOpen, setIncompleteWarningOpen] = useState(false);
-
-  const containerRef = useRef(null);
 
   // Scroll to top of question on index change
   useEffect(() => {
@@ -149,10 +144,18 @@ export default function QuizPage({
     setIncompleteWarningOpen(false);
   };
 
-  // Global key bindings: Left Arrow = Prev, Right Arrow = Next (if answered)
+  // Global key bindings: Left Arrow = Prev, Right Arrow = Next (disabled when modals are open)
   useEffect(() => {
     function handleKeyDown(e) {
+      if (isGridOpen) {
+        if (e.key === 'Escape') {
+          setIsGridOpen(false);
+        }
+        return;
+      }
+      if (confirmExitOpen || incompleteWarningOpen) return;
       if (['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
+
       if (e.key === 'ArrowLeft') {
         handlePrev();
       } else if (e.key === 'ArrowRight' && currentAnswer) {
@@ -161,7 +164,7 @@ export default function QuizPage({
     }
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [currentIndex, currentAnswer, answers]);
+  }, [currentIndex, currentAnswer, answers, isGridOpen, confirmExitOpen, incompleteWarningOpen, totalQuestions]);
 
   if (totalQuestions === 0) {
     return (
@@ -182,7 +185,7 @@ export default function QuizPage({
   }
 
   return (
-    <div ref={containerRef} className="min-h-[calc(100vh-4rem)] flex flex-col justify-between pb-12">
+    <div className="min-h-[calc(100vh-4rem)] flex flex-col justify-between pb-12">
       {/* Top Sticky Progress Header */}
       <ProgressBar
         currentIndex={currentIndex}
@@ -354,7 +357,7 @@ export default function QuizPage({
       <ConfirmDialog
         isOpen={incompleteWarningOpen}
         title="Masih Ada Pertanyaan yang Belum Dijawab"
-        message={`Anda baru menjawab ${answeredCount} dari ${totalQuestions} pertanyaan. Tes MBTI 100 soal membutuhkan seluruh pertanyaan terjawab untuk kalkulasi tipe 4 huruf yang akurat.`}
+        message={`Anda baru menjawab ${answeredCount} dari ${totalQuestions} pertanyaan. Tes MBTI ${totalQuestions} soal membutuhkan seluruh pertanyaan terjawab untuk kalkulasi tipe 4 huruf yang akurat.`}
         confirmLabel="Lompat ke Soal yang Kosong"
         cancelLabel="Tutup"
         onConfirm={handleJumpToFirstUnanswered}

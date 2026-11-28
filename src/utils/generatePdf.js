@@ -19,10 +19,17 @@ export function exportMbtiPdf(result, profile) {
   const pageWidth = 210;
   const pageHeight = 297;
   const marginX = 18;
-  const contentWidth = pageWidth - (marginX * 2);
+  const contentWidth = pageWidth - marginX * 2;
   let currentY = 18;
 
-  // Helper to ensure page bounds
+  const totalCount = result.totalCount || 40;
+  const answeredCount = result.answeredCount || totalCount;
+
+  const drawPageBorder = () => {
+    doc.setFillColor(79, 70, 229);
+    doc.rect(0, 0, pageWidth, 4, 'F');
+  };
+
   const checkPageBreak = (neededHeight = 20) => {
     if (currentY + neededHeight > pageHeight - 20) {
       doc.addPage();
@@ -31,20 +38,14 @@ export function exportMbtiPdf(result, profile) {
     }
   };
 
-  const drawPageBorder = () => {
-    // Subtle top accent bar
-    doc.setFillColor(79, 70, 229); // Indigo 600
-    doc.rect(0, 0, pageWidth, 4, 'F');
-  };
-
   // Draw initial page border
   drawPageBorder();
 
   // --- HEADER SECTION ---
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(10);
-  doc.setTextColor(99, 102, 241); // Indigo 500
-  doc.text('SIAPASIH? • LAPORAN LENGKAP HASIL TES KEPRIBADIAN MBTI (100 SOAL)', marginX, currentY);
+  doc.setTextColor(99, 102, 241);
+  doc.text(`SIAPASIH? • LAPORAN LENGKAP HASIL TES KEPRIBADIAN MBTI (${totalCount} SOAL)`, marginX, currentY);
   currentY += 5;
 
   const formattedDate = new Date(result.calculatedAt || Date.now()).toLocaleDateString('id-ID', {
@@ -54,8 +55,12 @@ export function exportMbtiPdf(result, profile) {
   });
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(8.5);
-  doc.setTextColor(100, 116, 139); // Slate 500
-  doc.text(`Tanggal Pengerjaan: ${formattedDate}  |  Status: 100 / 100 Pertanyaan Lengkap  |  Platform: SiapaSih? Web`, marginX, currentY);
+  doc.setTextColor(100, 116, 139);
+  doc.text(
+    `Tanggal Pengerjaan: ${formattedDate}  |  Status: ${answeredCount} / ${totalCount} Pertanyaan Terjawab  |  Platform: SiapaSih? Web`,
+    marginX,
+    currentY
+  );
   currentY += 4;
 
   // Divider line
@@ -65,37 +70,36 @@ export function exportMbtiPdf(result, profile) {
   currentY += 8;
 
   // --- HERO PROFILE BOX ---
-  // Background card for personality summary
   const heroBoxY = currentY;
-  doc.setFillColor(248, 250, 252); // Slate 50
-  doc.setDrawColor(203, 213, 225); // Slate 300
+  doc.setFillColor(248, 250, 252);
+  doc.setDrawColor(203, 213, 225);
   doc.roundedRect(marginX, heroBoxY, contentWidth, 34, 3, 3, 'FD');
 
   // Badge category
-  doc.setFillColor(238, 242, 255); // Indigo 50
-  doc.setDrawColor(199, 210, 254); // Indigo 200
+  doc.setFillColor(238, 242, 255);
+  doc.setDrawColor(199, 210, 254);
   doc.roundedRect(marginX + 5, heroBoxY + 5, 45, 6, 1.5, 1.5, 'FD');
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(8);
-  doc.setTextColor(67, 56, 202); // Indigo 700
+  doc.setTextColor(67, 56, 202);
   doc.text(profile.groupName || profile.category || 'MBTI PROFILE', marginX + 7, heroBoxY + 9.2);
 
   // Big Personality Type Code
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(24);
-  doc.setTextColor(15, 23, 42); // Slate 900
+  doc.setTextColor(15, 23, 42);
   doc.text(profile.code, marginX + 5, heroBoxY + 20);
 
   // Title Name
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(14);
-  doc.setTextColor(79, 70, 229); // Indigo 600
+  doc.setTextColor(79, 70, 229);
   doc.text(`—  ${profile.name}`, marginX + 38, heroBoxY + 18.5);
 
   // Tagline
   doc.setFont('helvetica', 'italic');
   doc.setFontSize(9.5);
-  doc.setTextColor(71, 85, 105); // Slate 600
+  doc.setTextColor(71, 85, 105);
   const taglineLines = doc.splitTextToSize(`"${profile.tagline}"`, contentWidth - 10);
   doc.text(taglineLines, marginX + 5, heroBoxY + 27);
 
@@ -105,19 +109,19 @@ export function exportMbtiPdf(result, profile) {
   checkPageBreak(30);
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(11);
-  doc.setTextColor(30, 41, 59); // Slate 800
+  doc.setTextColor(30, 41, 59);
   doc.text('1. GAMBARAN KARAKTER & KECENDERUNGAN ALAMI', marginX, currentY);
   currentY += 5;
 
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(9);
-  doc.setTextColor(51, 65, 85); // Slate 700
+  doc.setTextColor(51, 65, 85);
 
-  // If there's an expanded description or standard description
-  const fullDescription = profile.expandedDescription || profile.description;
-  const descParagraphs = Array.isArray(fullDescription) ? fullDescription : [fullDescription];
-  
+  const fullDescription = profile.overview || profile.expandedDescription || profile.description;
+  const descParagraphs = Array.isArray(fullDescription) ? fullDescription : [fullDescription || ''];
+
   descParagraphs.forEach((p) => {
+    if (!p) return;
     checkPageBreak(15);
     const splitDesc = doc.splitTextToSize(p, contentWidth);
     doc.text(splitDesc, marginX, currentY);
@@ -127,7 +131,7 @@ export function exportMbtiPdf(result, profile) {
   currentY += 3;
 
   // --- SECTION: DISTRIBUSI 4 DIMENSI PREFERENSI (SPEKTRUM BARS) ---
-  checkPageBreak(50);
+  checkPageBreak(55);
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(11);
   doc.setTextColor(30, 41, 59);
@@ -137,8 +141,12 @@ export function exportMbtiPdf(result, profile) {
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(8);
   doc.setTextColor(100, 116, 139);
-  doc.text('Skor dihitung dari akumulasi 100 jawaban pilihan tunggal (skor bulat 100% per sumbu).', marginX, currentY);
-  currentY += 5;
+  doc.text(
+    `Skor dihitung dari akumulasi ${answeredCount} pernyataan skala Likert 1-5 (total 100% per sumbu).`,
+    marginX,
+    currentY
+  );
+  currentY += 6;
 
   const dims = [
     { key: 'EI', title: 'Orientasi Energi', data: result.dimensions?.EI },
@@ -149,41 +157,52 @@ export function exportMbtiPdf(result, profile) {
 
   dims.forEach((d) => {
     if (!d.data) return;
-    checkPageBreak(12);
+    checkPageBreak(14);
 
     const poleA = d.data.poleA;
     const poleB = d.data.poleB;
-    const barWidth = contentWidth - 30; // 148mm
-    const barHeight = 4.5;
-    const barX = marginX + 15;
+    const poleAInfo = d.data.info?.poleA;
+    const poleBInfo = d.data.info?.poleB;
 
-    // Dim title
+    const poleALabel = poleAInfo ? `${poleAInfo.indo} (${poleA.code})` : poleA.code;
+    const poleBLabel = poleBInfo ? `${poleBInfo.indo} (${poleB.code})` : poleB.code;
+
+    // Row 1: Dimension title on the left, pole summary on the right
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(8.5);
     doc.setTextColor(15, 23, 42);
-    doc.text(`${d.title}:`, marginX, currentY + 3.5);
+    doc.text(d.title, marginX, currentY);
 
-    // Labels left and right
-    doc.setFont('helvetica', 'bold');
     doc.setFontSize(8);
-    doc.setTextColor(poleA.percent >= poleB.percent ? 79 : 100, poleA.percent >= poleB.percent ? 70 : 116, poleA.percent >= poleB.percent ? 229 : 139);
-    doc.text(`${poleA.label} (${poleA.percent}%)`, barX - 1, currentY - 1, { align: 'left' });
+    doc.setTextColor(
+      poleA.percent >= poleB.percent ? 79 : 71,
+      poleA.percent >= poleB.percent ? 70 : 85,
+      poleA.percent >= poleB.percent ? 229 : 105
+    );
+    doc.text(
+      `${poleALabel} ${poleA.percent}%  vs  ${poleB.percent}% ${poleBLabel}`,
+      pageWidth - marginX,
+      currentY,
+      { align: 'right' }
+    );
 
-    doc.setTextColor(poleB.percent >= poleA.percent ? 79 : 100, poleB.percent >= poleA.percent ? 70 : 116, poleB.percent >= poleA.percent ? 229 : 139);
-    doc.text(`${poleB.label} (${poleB.percent}%)`, barX + barWidth + 1, currentY - 1, { align: 'right' });
-
-    // Background bar
+    // Row 2: Full-width spectrum bar below text (no text overlap)
+    const barY = currentY + 2;
+    const barHeight = 4.2;
     doc.setFillColor(241, 245, 249);
-    doc.roundedRect(barX, currentY, barWidth, barHeight, 2, 2, 'F');
+    doc.roundedRect(marginX, barY, contentWidth, barHeight, 2, 2, 'F');
 
-    // Left fill
-    const leftWidth = (poleA.percent / 100) * barWidth;
+    const leftWidth = (poleA.percent / 100) * contentWidth;
     if (leftWidth > 0) {
-      doc.setFillColor(poleA.percent >= 50 ? 99 : 148, poleA.percent >= 50 ? 102 : 163, poleA.percent >= 50 ? 241 : 184);
-      doc.roundedRect(barX, currentY, leftWidth, barHeight, 2, 2, 'F');
+      doc.setFillColor(
+        poleA.percent >= 50 ? 99 : 148,
+        poleA.percent >= 50 ? 102 : 163,
+        poleA.percent >= 50 ? 241 : 184
+      );
+      doc.roundedRect(marginX, barY, leftWidth, barHeight, 2, 2, 'F');
     }
 
-    currentY += 10.5;
+    currentY += 12;
   });
 
   currentY += 3;
@@ -200,8 +219,8 @@ export function exportMbtiPdf(result, profile) {
     checkPageBreak(12);
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(9);
-    doc.setTextColor(16, 185, 129); // Emerald 500
-    doc.text('✓', marginX, currentY);
+    doc.setTextColor(16, 185, 129);
+    doc.text('+', marginX, currentY);
 
     doc.setFont('helvetica', 'normal');
     doc.setTextColor(51, 65, 85);
@@ -223,7 +242,7 @@ export function exportMbtiPdf(result, profile) {
     checkPageBreak(12);
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(9);
-    doc.setTextColor(245, 158, 11); // Amber 500
+    doc.setTextColor(245, 158, 11);
     doc.text('•', marginX, currentY);
 
     doc.setFont('helvetica', 'normal');
@@ -246,7 +265,7 @@ export function exportMbtiPdf(result, profile) {
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(9);
   doc.setTextColor(51, 65, 85);
-  const commSplit = doc.splitTextToSize(profile.communicationStyle, contentWidth);
+  const commSplit = doc.splitTextToSize(profile.communicationStyle || '', contentWidth);
   doc.text(commSplit, marginX, currentY);
   currentY += commSplit.length * 4.2 + 5;
 
@@ -260,20 +279,24 @@ export function exportMbtiPdf(result, profile) {
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(9);
   doc.setTextColor(51, 65, 85);
-  const workSplit = doc.splitTextToSize(profile.workStyle, contentWidth);
+  const workSplit = doc.splitTextToSize(profile.workStyle || '', contentWidth);
   doc.text(workSplit, marginX, currentY);
   currentY += workSplit.length * 4.2 + 3;
 
   if (profile.careerPaths && profile.careerPaths.length > 0) {
-    checkPageBreak(12);
+    checkPageBreak(14);
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(8.5);
     doc.setTextColor(71, 85, 105);
-    doc.text(`Bidang Karier yang Selaras: ${profile.careerPaths.join(' • ')}`, marginX, currentY);
-    currentY += 6;
+    const careerSplit = doc.splitTextToSize(
+      `Bidang Karier yang Selaras: ${profile.careerPaths.join(' • ')}`,
+      contentWidth
+    );
+    doc.text(careerSplit, marginX, currentY);
+    currentY += careerSplit.length * 4 + 3;
   }
 
-  // --- SECTION: TIPS PRAKTIS KESEHARIAN UNTUK ORANG AWAM ---
+  // --- SECTION: TIPS PRAKTIS KESEHARIAN ---
   if (profile.dailyTips && profile.dailyTips.length > 0) {
     checkPageBreak(30);
     doc.setFont('helvetica', 'bold');
@@ -304,13 +327,18 @@ export function exportMbtiPdf(result, profile) {
     doc.setPage(i);
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(7.5);
-    doc.setTextColor(148, 163, 184); // Slate 400
+    doc.setTextColor(148, 163, 184);
     doc.line(marginX, pageHeight - 12, pageWidth - marginX, pageHeight - 12);
-    doc.text('SiapaSih? MBTI Assessment • Hasil Bersifat Reflektif & Bimbingan Diri • Dihitung Dinamis 100 Pertanyaan', marginX, pageHeight - 8);
-    doc.text(`Halaman ${i} dari ${totalPages}`, pageWidth - marginX, pageHeight - 8, { align: 'right' });
+    doc.text(
+      `SiapaSih? MBTI Assessment • Hasil Bersifat Reflektif & Bimbingan Diri • Dihitung Dinamis ${totalCount} Pertanyaan`,
+      marginX,
+      pageHeight - 8
+    );
+    doc.text(`Halaman ${i} dari ${totalPages}`, pageWidth - marginX, pageHeight - 8, {
+      align: 'right'
+    });
   }
 
-  // Save the PDF
   const filename = `Hasil-MBTI-${profile.code}-SiapaSih.pdf`;
   doc.save(filename);
 }

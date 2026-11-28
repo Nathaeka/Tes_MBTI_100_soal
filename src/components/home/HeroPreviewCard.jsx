@@ -68,37 +68,32 @@ export default function HeroPreviewCard() {
       style={enableDesktopMotion ? { perspective: 1000 } : undefined}
     >
       {/* Subtle decorative floating shapes & icons (desktop-only, zero text overlap) */}
-      <motion.div
+      <div
         aria-hidden="true"
-        animate={enableDesktopMotion ? { y: [0, -10, 0] } : undefined}
-        transition={enableDesktopMotion ? { duration: 7.4, repeat: Infinity, ease: 'easeInOut' } : undefined}
-        className="hidden md:block absolute -top-8 -right-6 w-32 h-32 rounded-full bg-gradient-to-br from-[#6366F1]/18 to-[#8B5CF6]/18 dark:from-indigo-500/20 dark:to-violet-500/15 blur-xl pointer-events-none"
+        className="hidden md:block absolute -top-8 -right-6 w-32 h-32 rounded-full bg-gradient-to-br from-[#6366F1]/18 to-[#8B5CF6]/18 dark:from-indigo-500/20 dark:to-violet-500/15 blur-xl pointer-events-none editorial-float-slow"
       />
-      <motion.div
+      <div
         aria-hidden="true"
-        animate={enableDesktopMotion ? { y: [0, 8, 0] } : undefined}
-        transition={enableDesktopMotion ? { duration: 9.2, repeat: Infinity, ease: 'easeInOut', delay: 0.9 } : undefined}
-        className="hidden md:block absolute -bottom-6 -left-6 w-28 h-28 rounded-full bg-gradient-to-tr from-[#6EE7B7]/20 to-[#6366F1]/12 dark:from-[#6EE7B7]/15 dark:to-indigo-500/15 blur-xl pointer-events-none"
+        style={{ animationDelay: '0.9s', animationDuration: '9.2s' }}
+        className="hidden md:block absolute -bottom-6 -left-6 w-28 h-28 rounded-full bg-gradient-to-tr from-[#6EE7B7]/20 to-[#6366F1]/12 dark:from-[#6EE7B7]/15 dark:to-indigo-500/15 blur-xl pointer-events-none editorial-float-slow"
       />
 
       {/* Non-overlapping decorative floating icons outside card frame */}
-      <motion.div
+      <div
         aria-hidden="true"
-        animate={enableDesktopMotion ? { y: [0, -6, 0], rotate: [0, 4, 0] } : undefined}
-        transition={enableDesktopMotion ? { duration: 6.2, repeat: Infinity, ease: 'easeInOut' } : undefined}
-        className="hidden xl:flex items-center justify-center absolute -top-5 -right-5 z-0 w-10 h-10 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[#6366F1] dark:text-[#C4B5FD] shadow-sm pointer-events-none"
+        style={{ animationDuration: '6.2s' }}
+        className="hidden xl:flex items-center justify-center absolute -top-5 -right-5 z-0 w-10 h-10 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[#6366F1] dark:text-[#C4B5FD] shadow-sm pointer-events-none editorial-float-slow"
       >
         <Sparkles className="w-4 h-4" />
-      </motion.div>
+      </div>
 
-      <motion.div
+      <div
         aria-hidden="true"
-        animate={enableDesktopMotion ? { y: [0, 6, 0], rotate: [0, -5, 0] } : undefined}
-        transition={enableDesktopMotion ? { duration: 8.6, repeat: Infinity, ease: 'easeInOut', delay: 0.6 } : undefined}
-        className="hidden xl:flex items-center justify-center absolute -bottom-4 -right-4 z-0 w-9 h-9 rounded-xl bg-[var(--bg-surface-muted)] border border-[var(--border-subtle)] text-emerald-700 dark:text-[#6EE7B7] shadow-sm pointer-events-none"
+        style={{ animationDelay: '0.6s', animationDuration: '8.6s' }}
+        className="hidden xl:flex items-center justify-center absolute -bottom-4 -right-4 z-0 w-9 h-9 rounded-xl bg-[var(--bg-surface-muted)] border border-[var(--border-subtle)] text-emerald-700 dark:text-[#6EE7B7] shadow-sm pointer-events-none editorial-float-slow"
       >
         <Compass className="w-4 h-4" />
-      </motion.div>
+      </div>
 
       {/* Main Interactive Floating Preview Card */}
       <motion.div

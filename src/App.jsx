@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import Navbar from './components/Navbar.jsx';
 import Footer from './components/Footer.jsx';
 import LandingPage from './pages/LandingPage.jsx';
@@ -62,7 +62,7 @@ export default function App() {
     };
   }, []);
 
-  const handleToggleTheme = () => {
+  const handleToggleTheme = useCallback(() => {
     const previousPending = pendingThemeRef.current;
     const currentEffective = previousPending ?? theme;
     const nextTheme = currentEffective === 'dark' ? 'light' : 'dark';
@@ -119,7 +119,7 @@ export default function App() {
     `;
 
     const scrollViewport = document.createElement('div');
-    scrollViewport.className = nextTheme === 'dark' ? 'theme-lock-dark' : 'theme-lock-light';
+    scrollViewport.className = `${nextTheme === 'dark' ? 'theme-lock-dark' : 'theme-lock-light'} no-scrollbar`;
     scrollViewport.style.cssText = `
       position: absolute;
       inset: 0;
@@ -181,6 +181,7 @@ export default function App() {
       if (cancelled) return;
       document.documentElement.classList.add('theme-instant');
       applyThemeToDom(nextTheme);
+      void document.documentElement.offsetWidth;
       setTheme(nextTheme);
       pendingThemeRef.current = null;
       setPendingTheme(null);
@@ -198,7 +199,7 @@ export default function App() {
         });
       });
     };
-  };
+  }, [theme]);
 
   // Initialize data on mount
   useEffect(() => {
@@ -217,7 +218,7 @@ export default function App() {
     }
   }, []);
 
-  const startFreshSession = (scrollTop = false) => {
+  const startFreshSession = useCallback((scrollTop = true) => {
     clearSession();
     const newSession = {
       sessionId: `session_${Date.now()}`,
@@ -232,29 +233,31 @@ export default function App() {
     if (scrollTop) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-  };
+  }, []);
 
   // Handlers for Navigation & Quiz Flow
-  const handleStartQuiz = () => {
+  const handleStartQuiz = useCallback(() => {
     if (!activeSession) {
-      startFreshSession(false);
+      startFreshSession(true);
       return;
     }
     setCurrentScreen('quiz');
-  };
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [activeSession, startFreshSession]);
 
-  const handleResumeQuiz = () => {
+  const handleResumeQuiz = useCallback(() => {
     setCurrentScreen('quiz');
-  };
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
 
-  const handleResetQuiz = () => startFreshSession(false);
+  const handleResetQuiz = useCallback(() => startFreshSession(true), [startFreshSession]);
 
-  const handleSaveSession = (sessionData) => {
+  const handleSaveSession = useCallback((sessionData) => {
     saveSession(sessionData);
     setActiveSession(sessionData);
-  };
+  }, []);
 
-  const handleFinishQuiz = (finalAnswers) => {
+  const handleFinishQuiz = useCallback((finalAnswers) => {
     const calculation = calculateMBTI(questions, finalAnswers);
     saveLastResult(calculation);
     setLastResult(calculation);
@@ -262,19 +265,34 @@ export default function App() {
     setActiveSession(null);
     setCurrentScreen('result');
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  }, [questions]);
 
-  const handleRetakeQuiz = () => startFreshSession(true);
+  const handleRetakeQuiz = useCallback(() => startFreshSession(true), [startFreshSession]);
 
-  const handleSaveQuestions = (updatedList) => {
+  const handleSaveQuestions = useCallback((updatedList) => {
     saveQuestions(updatedList);
     setQuestions(updatedList);
-  };
+  }, []);
 
-  const handleResetQuestionsToDefault = () => {
+  const handleResetQuestionsToDefault = useCallback(() => {
     const pristine = resetQuestionsToDefault();
     setQuestions(pristine);
-  };
+  }, []);
+
+  const handleNavigate = useCallback((screen) => {
+    setCurrentScreen(screen);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  const handleNavigateHome = useCallback(() => {
+    setCurrentScreen('landing');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  const handleNavigateResult = useCallback(() => {
+    setCurrentScreen('result');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
 
   const totalQuestions = questions.length || 40;
 
@@ -289,9 +307,11 @@ export default function App() {
     );
   }
 
+  const effectiveTheme = pendingTheme ?? theme;
+
   return (
     <>
-      <SmoothFollower />
+      <SmoothFollower isDark={effectiveTheme === 'dark'} />
       <div
         id="app-shell"
         ref={appShellRef}
@@ -300,13 +320,10 @@ export default function App() {
       {/* Navigation Bar */}
       <Navbar
         currentScreen={currentScreen}
-        onNavigate={(screen) => {
-          setCurrentScreen(screen);
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }}
+        onNavigate={handleNavigate}
         activeSession={activeSession}
         onResetSession={handleResetQuiz}
-        theme={pendingTheme ?? theme}
+        theme={effectiveTheme}
         onToggleTheme={handleToggleTheme}
         totalQuestions={totalQuestions}
       />
@@ -320,8 +337,8 @@ export default function App() {
             onResetQuiz={handleResetQuiz}
             activeSession={activeSession}
             lastResult={lastResult}
-            onViewResult={() => setCurrentScreen('result')}
-            onNavigate={(screen) => setCurrentScreen(screen)}
+            onViewResult={handleNavigateResult}
+            onNavigate={handleNavigate}
             totalQuestions={totalQuestions}
           />
         )}
@@ -329,12 +346,14 @@ export default function App() {
         {currentScreen === 'about-mbti' && (
           <AboutMBTIPage
             onStartQuiz={handleStartQuiz}
+            totalQuestions={totalQuestions}
           />
         )}
 
         {currentScreen === 'how-it-works' && (
           <HowItWorksPage
             onStartQuiz={handleStartQuiz}
+            totalQuestions={totalQuestions}
           />
         )}
 
@@ -344,7 +363,7 @@ export default function App() {
             activeSession={activeSession}
             onSaveSession={handleSaveSession}
             onFinishQuiz={handleFinishQuiz}
-            onExitQuiz={() => setCurrentScreen('landing')}
+            onExitQuiz={handleNavigateHome}
           />
         )}
 
@@ -352,7 +371,7 @@ export default function App() {
           <ResultPage
             result={lastResult}
             onRetakeQuiz={handleRetakeQuiz}
-            onNavigateHome={() => setCurrentScreen('landing')}
+            onNavigateHome={handleNavigateHome}
           />
         )}
 
@@ -361,7 +380,7 @@ export default function App() {
             questions={questions}
             onSaveQuestions={handleSaveQuestions}
             onResetQuestionsToDefault={handleResetQuestionsToDefault}
-            onBackToHome={() => setCurrentScreen('landing')}
+            onBackToHome={handleNavigateHome}
           />
         )}
       </div>
@@ -369,10 +388,7 @@ export default function App() {
       {/* Footer (displayed on landing, result, and admin) */}
       {currentScreen !== 'quiz' && (
         <Footer
-          onNavigate={(screen) => {
-            setCurrentScreen(screen);
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          }}
+          onNavigate={handleNavigate}
           totalQuestions={totalQuestions}
         />
       )}
