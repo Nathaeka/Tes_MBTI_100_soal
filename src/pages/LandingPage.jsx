@@ -483,7 +483,7 @@ function LandingPage({
                 initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
-                className="lg:col-span-5"
+                className="lg:col-span-5 lg:pl-3 xl:pl-6 lg:translate-x-2"
               >
                 <HeroPreviewCard />
               </motion.div>

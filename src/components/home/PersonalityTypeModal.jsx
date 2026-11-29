@@ -1,9 +1,14 @@
 import React, { useEffect } from 'react';
-import { X, Play, CheckCircle2 } from 'lucide-react';
+import { X, Play, CheckCircle2, Eye } from 'lucide-react';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { PERSONALITY_GROUPS } from '../../data/personalityTypes.js';
 
-export default function PersonalityTypeModal({ type, onClose, onStartQuiz }) {
+export default function PersonalityTypeModal({
+  type,
+  onClose,
+  onStartQuiz,
+  detailed = false
+}) {
   const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
@@ -18,6 +23,7 @@ export default function PersonalityTypeModal({ type, onClose, onStartQuiz }) {
   }, [type, onClose]);
 
   const group = type ? (PERSONALITY_GROUPS[type.category] || PERSONALITY_GROUPS.ANALYSTS) : null;
+  const strengthsList = detailed ? type?.strengths : type?.strengths?.slice(0, 3);
 
   return (
     <AnimatePresence>
@@ -71,15 +77,37 @@ export default function PersonalityTypeModal({ type, onClose, onStartQuiz }) {
 
             {/* Body */}
             <div className="p-6 space-y-5 overflow-y-auto text-sm text-[var(--text-secondary)] leading-relaxed">
-              <p>{type.description}</p>
+              {detailed && type.overview && type.overview.length > 0 ? (
+                <div className="space-y-2.5">
+                  {type.overview.map((para, pIdx) => (
+                    <p key={pIdx}>{para}</p>
+                  ))}
+                </div>
+              ) : (
+                <p>{type.description}</p>
+              )}
 
-              {type.strengths && type.strengths.length > 0 && (
+              {detailed && type.howOthersSeeYou && (
+                <div className="p-4 rounded-xl bg-[var(--bg-canvas)] border border-[var(--border-subtle)] flex items-start gap-3">
+                  <Eye className="w-4 h-4 text-[#6366F1] dark:text-[#C4B5FD] shrink-0 mt-0.5" />
+                  <div className="space-y-1 text-xs">
+                    <span className="font-bold text-[var(--text-primary)] block">
+                      Di Mata Orang Sekitar
+                    </span>
+                    <p className="text-[var(--text-secondary)] leading-relaxed">
+                      {type.howOthersSeeYou}
+                    </p>
+                  </div>
+                </div>
+              )}
+
+              {strengthsList && strengthsList.length > 0 && (
                 <div className="space-y-2">
                   <h4 className="text-xs font-bold uppercase tracking-wider text-[var(--text-primary)]">
                     Kekuatan Utama
                   </h4>
                   <ul className="space-y-1.5">
-                    {type.strengths.slice(0, 3).map((item, idx) => (
+                    {strengthsList.map((item, idx) => (
                       <li key={idx} className="flex items-start gap-2 text-xs leading-relaxed">
                         <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-[#6EE7B7] shrink-0 mt-0.5" />
                         <span>{item}</span>
