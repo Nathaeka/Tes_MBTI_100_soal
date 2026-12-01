@@ -8,6 +8,7 @@ import QuizPage from './pages/QuizPage.jsx';
 import ResultPage from './pages/ResultPage.jsx';
 import AdminPage from './pages/AdminPage.jsx';
 import SmoothFollower from './components/SmoothFollower.jsx';
+import WaterRippleOverlay from './components/WaterRippleOverlay.jsx';
 
 import {
   getStoredQuestions,
@@ -314,6 +315,7 @@ export default function App() {
   return (
     <>
       <SmoothFollower isDark={effectiveTheme === 'dark'} />
+      <WaterRippleOverlay isDark={effectiveTheme === 'dark'} />
       <div
         id="app-shell"
         ref={appShellRef}

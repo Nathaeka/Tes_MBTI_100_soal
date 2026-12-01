@@ -29,6 +29,19 @@
   --lang-en-bg: #6366F1;
   --lang-en-border: #4F46E5;
   --lang-en-text: #FCFBFE;
+  --uiverse-card-bg: rgba(252, 251, 254, 0.86);
+  --uiverse-card-border-top: var(--border-subtle);
+  --uiverse-card-border-right: var(--border-subtle);
+  --uiverse-card-border-bottom: rgba(99, 102, 241, 0.24);
+  --uiverse-card-border-left: rgba(196, 181, 253, 0.60);
+  --uiverse-card-shadow:
+    -18px 24px 44px -14px rgba(40, 36, 58, 0.16),
+    0 10px 26px -12px rgba(99, 102, 241, 0.12);
+  --uiverse-card-border-bottom-expanded: rgba(99, 102, 241, 0.38);
+  --uiverse-card-border-left-expanded: rgba(139, 92, 246, 0.45);
+  --uiverse-card-shadow-expanded:
+    0 24px 52px -18px rgba(40, 36, 58, 0.20),
+    0 12px 30px -12px rgba(99, 102, 241, 0.18);
 
   /* Celestial Quiz Background — Soft Lavender Theme Tokens (~1%–2% Ultra-Dimmed) */
   --celestial-bg-base: var(--bg-canvas);
@@ -96,6 +109,19 @@ html.dark,
   --lang-en-bg: #4F46E5;
   --lang-en-border: #6366F1;
   --lang-en-text: #FCFBFE;
+  --uiverse-card-bg: rgba(22, 27, 51, 0.86);
+  --uiverse-card-border-top: rgba(196, 181, 253, 0.16);
+  --uiverse-card-border-right: rgba(196, 181, 253, 0.16);
+  --uiverse-card-border-bottom: rgba(139, 92, 246, 0.38);
+  --uiverse-card-border-left: rgba(196, 181, 253, 0.30);
+  --uiverse-card-shadow:
+    -18px 24px 48px -14px rgba(4, 7, 18, 0.68),
+    0 12px 28px -12px rgba(99, 102, 241, 0.16);
+  --uiverse-card-border-bottom-expanded: rgba(167, 139, 250, 0.54);
+  --uiverse-card-border-left-expanded: rgba(196, 181, 253, 0.42);
+  --uiverse-card-shadow-expanded:
+    0 26px 58px -16px rgba(2, 4, 14, 0.82),
+    0 10px 30px -10px rgba(99, 102, 241, 0.24);
 
   /* Celestial Quiz Background — Midnight Navy Theme Tokens (~1%–2% Ultra-Dimmed) */
   --celestial-bg-base: var(--bg-canvas);
@@ -734,6 +760,240 @@ html.theme-instant .toggle-monoline__dot {
   pointer-events: none;
 }
 
+/* From Uiverse.io by Fcodingx - https://uiverse.io/Fcodingx/afraid-lionfish-0 */
+/* MIT License, Copyright (c) Fcodingx */
+.psychora-uiverse-card {
+  position: relative;
+  border-radius: 1rem;
+  transition: transform 560ms cubic-bezier(0.38, 0.04, 0.14, 1);
+  -webkit-font-smoothing: antialiased;
+}
+
+.psychora-uiverse-card.psychora-uiverse-card--expanded {
+  transition-duration: 600ms;
+}
+
+.psychora-uiverse-backdrop {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+  background-color: var(--uiverse-card-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid var(--uiverse-card-border-top);
+  border-right: 1px solid var(--uiverse-card-border-right);
+  border-bottom: 3px solid var(--uiverse-card-border-bottom);
+  border-left: 2px solid var(--uiverse-card-border-left);
+  box-shadow: var(--uiverse-card-shadow);
+  transition:
+    box-shadow 560ms cubic-bezier(0.38, 0.04, 0.14, 1),
+    border-color 460ms cubic-bezier(0.38, 0.04, 0.14, 1);
+}
+
+.psychora-uiverse-card.psychora-uiverse-card--expanded .psychora-uiverse-backdrop {
+  border-bottom-color: var(--uiverse-card-border-bottom-expanded);
+  border-left-color: var(--uiverse-card-border-left-expanded);
+  box-shadow: var(--uiverse-card-shadow-expanded);
+  transition-duration: 600ms, 500ms;
+}
+
+@media (hover: hover) and (pointer: fine) and (min-width: 768px) {
+  .psychora-uiverse-card:not(.psychora-uiverse-card--reduced) {
+    transform: skewX(10deg);
+  }
+
+  .psychora-uiverse-card.psychora-uiverse-card--expanded:not(.psychora-uiverse-card--reduced) {
+    transform: skewX(0deg);
+  }
+}
+
+.psychora-uiverse-expand {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 560ms cubic-bezier(0.38, 0.04, 0.14, 1);
+}
+
+.psychora-uiverse-expand--open {
+  grid-template-rows: 1fr;
+  transition-duration: 600ms;
+}
+
+.psychora-uiverse-expand__inner {
+  min-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transform: translate3d(0, 6px, 0);
+  transition:
+    opacity 320ms cubic-bezier(0.4, 0.04, 0.2, 1),
+    transform 440ms cubic-bezier(0.38, 0.04, 0.14, 1);
+}
+
+.psychora-uiverse-expand--open .psychora-uiverse-expand__inner {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 440ms cubic-bezier(0.34, 0.04, 0.16, 1) 120ms,
+    transform 520ms cubic-bezier(0.38, 0.04, 0.14, 1) 80ms;
+}
+
+.psychora-uiverse-card--reduced,
+.psychora-uiverse-card--reduced .psychora-uiverse-backdrop,
+.psychora-uiverse-card--reduced .psychora-uiverse-expand,
+.psychora-uiverse-card--reduced .psychora-uiverse-expand__inner {
+  transition: none !important;
+  transform: none !important;
+}
+
+/* Global Subtle Water Ripple & Splash Effect */
+@keyframes psychoraWaterRingExpand {
+  0% {
+    opacity: 0;
+    transform: translate3d(-50%, -50%, 0) rotate(var(--ring-rot, 0deg)) scale(0.12, 0.11);
+  }
+  14% {
+    opacity: var(--ring-peak, 0.42);
+  }
+  48% {
+    opacity: calc(var(--ring-peak, 0.42) * 0.54);
+  }
+  80% {
+    opacity: calc(var(--ring-peak, 0.42) * 0.16);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-50%, -50%, 0) rotate(var(--ring-rot, 0deg)) scale(1, var(--ring-aspect, 0.94));
+  }
+}
+
+@keyframes psychoraWaterCoreFade {
+  0% {
+    opacity: 0.36;
+    transform: translate3d(-50%, -50%, 0) scale(0.35);
+  }
+  45% {
+    opacity: 0.18;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-50%, -50%, 0) scale(1.85);
+  }
+}
+
+@keyframes psychoraWaterDropletSplash {
+  0% {
+    opacity: 0;
+    transform: translate3d(-50%, -50%, 0) rotate(var(--drop-rot, 0deg)) scale(0.45);
+  }
+  16% {
+    opacity: var(--drop-peak, 0.56);
+    transform: translate3d(
+        calc(-50% + var(--drop-x, 0px) * 0.34),
+        calc(-50% + var(--drop-y, 0px) * 0.28 - 3px),
+        0
+      )
+      rotate(var(--drop-rot, 0deg))
+      scale(1);
+  }
+  58% {
+    opacity: calc(var(--drop-peak, 0.56) * 0.45);
+    transform: translate3d(
+        calc(-50% + var(--drop-x, 0px) * 0.82),
+        calc(-50% + var(--drop-y, 0px) * 0.72 + 1px),
+        0
+      )
+      rotate(var(--drop-rot, 0deg))
+      scale(0.76);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(
+        calc(-50% + var(--drop-x, 0px)),
+        calc(-50% + var(--drop-y, 0px) + 7px),
+        0
+      )
+      rotate(var(--drop-rot, 0deg))
+      scale(0.22);
+  }
+}
+
+.psychora-water-ring {
+  position: absolute;
+  border-radius: 52% 48% 50% 50% / 48% 52% 48% 52%;
+  border: 1px solid rgba(232, 183, 91, 0.94);
+  box-shadow: 0 0 6px rgba(217, 145, 98, 0.22);
+  animation: psychoraWaterRingExpand var(--ring-dur, 760ms) cubic-bezier(0.18, 0.85, 0.32, 1) var(--ring-delay, 0ms) both;
+  will-change: transform, opacity;
+}
+
+.psychora-water-ring--inner {
+  border-width: 0.9px;
+  border-color: rgba(240, 206, 131, 0.92);
+}
+
+.psychora-water-ring--outer {
+  border-width: 0.8px;
+  border-color: rgba(217, 145, 98, 0.90);
+  box-shadow: none;
+}
+
+.psychora-water-core {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(240, 206, 131, 0.42) 0%, rgba(232, 183, 91, 0) 75%);
+  animation: psychoraWaterCoreFade 380ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.psychora-water-droplet {
+  position: absolute;
+  border-radius: 9999px 9999px 9999px 42%;
+  background: rgba(232, 183, 91, 0.94);
+  animation: psychoraWaterDropletSplash var(--drop-dur, 620ms) cubic-bezier(0.25, 0.88, 0.35, 1) var(--drop-delay, 0ms) both;
+  will-change: transform, opacity;
+}
+
+.psychora-water-droplet--champagne {
+  background: rgba(240, 206, 131, 0.92);
+}
+
+.psychora-water-droplet--muted-orange {
+  background: rgba(217, 145, 98, 0.90);
+}
+
+.dark .psychora-water-ring {
+  border-color: rgba(232, 183, 91, 0.78);
+  box-shadow: 0 0 8px rgba(240, 206, 131, 0.16);
+}
+
+.dark .psychora-water-ring--inner {
+  border-color: rgba(240, 206, 131, 0.74);
+}
+
+.dark .psychora-water-ring--outer {
+  border-color: rgba(217, 145, 98, 0.70);
+  box-shadow: none;
+}
+
+.dark .psychora-water-core {
+  background: radial-gradient(circle, rgba(240, 206, 131, 0.34) 0%, rgba(232, 183, 91, 0) 75%);
+}
+
+.dark .psychora-water-droplet {
+  background: rgba(232, 183, 91, 0.80);
+}
+
+.dark .psychora-water-droplet--champagne {
+  background: rgba(240, 206, 131, 0.76);
+}
+
+.dark .psychora-water-droplet--muted-orange {
+  background: rgba(217, 145, 98, 0.74);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .toggle-monoline__ring,
   .toggle-monoline__dot {
@@ -752,6 +1012,21 @@ html.theme-instant .toggle-monoline__dot {
 
   .navbar-desktop-autohide {
     transition: none !important;
+  }
+
+  .psychora-uiverse-card,
+  .psychora-uiverse-backdrop,
+  .psychora-uiverse-expand,
+  .psychora-uiverse-expand__inner {
+    transition: none !important;
+    transform: none !important;
+  }
+
+  .psychora-water-ring,
+  .psychora-water-core,
+  .psychora-water-droplet {
+    animation: none !important;
+    opacity: 0 !important;
   }
 
   .celestial-drift-tl,
