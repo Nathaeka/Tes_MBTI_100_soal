@@ -1049,8 +1049,8 @@ html.theme-instant .toggle-monoline__dot {
 
 .psychora-pyramid-loader {
   position: relative;
-  width: 300px;
-  height: 300px;
+  width: min(444px, 85vw, 85vh);
+  height: min(444px, 85vw, 85vh);
   display: block;
   transform-style: preserve-3d;
   transform: rotateX(-20deg);
@@ -1065,8 +1065,8 @@ html.theme-instant .toggle-monoline__dot {
 }
 
 .psychora-pyramid-loader__side {
-  width: 70px;
-  height: 70px;
+  width: 104px;
+  height: 104px;
   position: absolute;
   top: 0;
   left: 0;
@@ -1098,8 +1098,8 @@ html.theme-instant .toggle-monoline__dot {
 }
 
 .psychora-pyramid-loader__shadow {
-  width: 60px;
-  height: 60px;
+  width: 89px;
+  height: 89px;
   background: rgba(255, 115, 29, 0.55);
   position: absolute;
   top: 0;
@@ -1107,8 +1107,22 @@ html.theme-instant .toggle-monoline__dot {
   right: 0;
   bottom: 0;
   margin: auto;
-  transform: rotateX(90deg) translateZ(-40px);
-  filter: blur(12px);
+  transform: rotateX(90deg) translateZ(-59px);
+  filter: blur(17px);
+}
+
+@media (max-width: 480px) {
+  .psychora-pyramid-loader__side {
+    width: 98px;
+    height: 98px;
+  }
+
+  .psychora-pyramid-loader__shadow {
+    width: 84px;
+    height: 84px;
+    transform: rotateX(90deg) translateZ(-56px);
+    filter: blur(16px);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
