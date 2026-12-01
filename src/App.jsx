@@ -9,6 +9,7 @@ import ResultPage from './pages/ResultPage.jsx';
 import AdminPage from './pages/AdminPage.jsx';
 import SmoothFollower from './components/SmoothFollower.jsx';
 import WaterRippleOverlay from './components/WaterRippleOverlay.jsx';
+import PageTransitionLoader from './components/PageTransitionLoader.jsx';
 
 import {
   getStoredQuestions,
@@ -29,6 +30,7 @@ import { useLanguage } from './i18n/LanguageContext.jsx';
 export default function App() {
   const { t } = useLanguage();
   const [currentScreen, setCurrentScreen] = useState('landing');
+  const [loaderPhase, setLoaderPhase] = useState('idle');
   const [questions, setQuestions] = useState([]);
   const [activeSession, setActiveSession] = useState(null);
   const [lastResult, setLastResult] = useState(null);
@@ -39,6 +41,9 @@ export default function App() {
   const appShellRef = useRef(null);
   const pendingThemeRef = useRef(null);
   const revealCleanupRef = useRef(null);
+  const currentScreenRef = useRef('landing');
+  const lastResultRef = useRef(null);
+  const transitionTimersRef = useRef([]);
 
   const applyThemeToDom = (targetTheme) => {
     const root = document.documentElement;
@@ -221,22 +226,124 @@ export default function App() {
     }
   }, []);
 
-  const startFreshSession = useCallback((scrollTop = true) => {
-    clearSession();
-    const newSession = {
-      sessionId: `session_${Date.now()}`,
-      currentQuestionIndex: 0,
-      answers: {},
-      startTime: new Date().toISOString(),
-      isComplete: false
-    };
-    saveSession(newSession);
-    setActiveSession(newSession);
-    setCurrentScreen('quiz');
-    if (scrollTop) {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+  useEffect(() => {
+    currentScreenRef.current = currentScreen;
+  }, [currentScreen]);
+
+  useEffect(() => {
+    lastResultRef.current = lastResult;
+  }, [lastResult]);
+
+  const clearTransitionTimers = useCallback(() => {
+    transitionTimersRef.current.forEach((id) => clearTimeout(id));
+    transitionTimersRef.current = [];
   }, []);
+
+  useEffect(() => {
+    return () => {
+      clearTransitionTimers();
+    };
+  }, [clearTransitionTimers]);
+
+  const navigateToScreen = useCallback(
+    (targetScreen, { pushHistory = true, scrollTop = true } = {}) => {
+      const fromScreen = currentScreenRef.current;
+
+      if (fromScreen === targetScreen) {
+        if (transitionTimersRef.current.length > 0) {
+          clearTransitionTimers();
+          setLoaderPhase('idle');
+        } else if (scrollTop) {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        return;
+      }
+
+      clearTransitionTimers();
+
+      if (pushHistory && typeof window !== 'undefined' && window.history?.pushState) {
+        window.history.pushState({ psychoraScreen: targetScreen }, '');
+      }
+
+      const involvesAdmin = fromScreen === 'admin' || targetScreen === 'admin';
+      const reduceMotion =
+        typeof window !== 'undefined' &&
+        window.matchMedia &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Never show page transition loader when entering/leaving Kelola Soal ('admin') or with reduced motion
+      if (involvesAdmin || reduceMotion) {
+        setLoaderPhase('idle');
+        currentScreenRef.current = targetScreen;
+        setCurrentScreen(targetScreen);
+        if (scrollTop) {
+          window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+        }
+        return;
+      }
+
+      if (typeof document !== 'undefined' && appShellRef.current?.contains(document.activeElement)) {
+        document.activeElement.blur();
+      }
+
+      setLoaderPhase('entering');
+
+      const swapTimer = setTimeout(() => {
+        currentScreenRef.current = targetScreen;
+        setCurrentScreen(targetScreen);
+        if (scrollTop) {
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        }
+      }, 180);
+
+      const exitTimer = setTimeout(() => {
+        setLoaderPhase('exiting');
+      }, 1280);
+
+      const doneTimer = setTimeout(() => {
+        setLoaderPhase('idle');
+        transitionTimersRef.current = [];
+      }, 1500);
+
+      transitionTimersRef.current = [swapTimer, exitTimer, doneTimer];
+    },
+    [clearTransitionTimers]
+  );
+
+  // Sync browser Back / Forward navigation with screen transitions
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.history) return undefined;
+
+    if (!window.history.state || !window.history.state.psychoraScreen) {
+      window.history.replaceState({ psychoraScreen: currentScreenRef.current }, '');
+    }
+
+    const handlePopState = (event) => {
+      const requested = event.state?.psychoraScreen || 'landing';
+      const safeTarget = requested === 'result' && !lastResultRef.current ? 'landing' : requested;
+      navigateToScreen(safeTarget, { pushHistory: false, scrollTop: true });
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, [navigateToScreen]);
+
+  const startFreshSession = useCallback(
+    (scrollTop = true) => {
+      clearSession();
+      const newSession = {
+        sessionId: `session_${Date.now()}`,
+        currentQuestionIndex: 0,
+        answers: {},
+        startTime: new Date().toISOString(),
+        isComplete: false
+      };
+      saveSession(newSession);
+      setActiveSession(newSession);
+      navigateToScreen('quiz', { scrollTop });
+    },
+    [navigateToScreen]
+  );
 
   // Handlers for Navigation & Quiz Flow
   const handleStartQuiz = useCallback(() => {
@@ -244,14 +351,12 @@ export default function App() {
       startFreshSession(true);
       return;
     }
-    setCurrentScreen('quiz');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [activeSession, startFreshSession]);
+    navigateToScreen('quiz', { scrollTop: true });
+  }, [activeSession, startFreshSession, navigateToScreen]);
 
   const handleResumeQuiz = useCallback(() => {
-    setCurrentScreen('quiz');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, []);
+    navigateToScreen('quiz', { scrollTop: true });
+  }, [navigateToScreen]);
 
   const handleResetQuiz = useCallback(() => startFreshSession(true), [startFreshSession]);
 
@@ -260,15 +365,17 @@ export default function App() {
     setActiveSession(sessionData);
   }, []);
 
-  const handleFinishQuiz = useCallback((finalAnswers) => {
-    const calculation = calculateMBTI(questions, finalAnswers);
-    saveLastResult(calculation);
-    setLastResult(calculation);
-    clearSession();
-    setActiveSession(null);
-    setCurrentScreen('result');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [questions]);
+  const handleFinishQuiz = useCallback(
+    (finalAnswers) => {
+      const calculation = calculateMBTI(questions, finalAnswers);
+      saveLastResult(calculation);
+      setLastResult(calculation);
+      clearSession();
+      setActiveSession(null);
+      navigateToScreen('result', { scrollTop: true });
+    },
+    [questions, navigateToScreen]
+  );
 
   const handleRetakeQuiz = useCallback(() => startFreshSession(true), [startFreshSession]);
 
@@ -282,20 +389,20 @@ export default function App() {
     setQuestions(pristine);
   }, []);
 
-  const handleNavigate = useCallback((screen) => {
-    setCurrentScreen(screen);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, []);
+  const handleNavigate = useCallback(
+    (screen) => {
+      navigateToScreen(screen, { scrollTop: true });
+    },
+    [navigateToScreen]
+  );
 
   const handleNavigateHome = useCallback(() => {
-    setCurrentScreen('landing');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, []);
+    navigateToScreen('landing', { scrollTop: true });
+  }, [navigateToScreen]);
 
   const handleNavigateResult = useCallback(() => {
-    setCurrentScreen('result');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, []);
+    navigateToScreen('result', { scrollTop: true });
+  }, [navigateToScreen]);
 
   const totalQuestions = questions.length || 40;
 
@@ -316,9 +423,15 @@ export default function App() {
     <>
       <SmoothFollower isDark={effectiveTheme === 'dark'} />
       <WaterRippleOverlay isDark={effectiveTheme === 'dark'} />
+      <PageTransitionLoader
+        phase={loaderPhase}
+        isDark={effectiveTheme === 'dark'}
+        label={t('common.appLoading')}
+      />
       <div
         id="app-shell"
         ref={appShellRef}
+        inert={loaderPhase !== 'idle'}
         className="min-h-screen flex flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)] antialiased selection:bg-[#6366F1] selection:text-[#FCFBFE]"
       >
       {/* Navigation Bar */}
