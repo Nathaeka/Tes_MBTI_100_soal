@@ -1,10 +1,14 @@
 import React from 'react';
-import { Check, Sparkles } from 'lucide-react';
+import { Sparkles } from 'lucide-react';
+import { useLanguage } from '../i18n/LanguageContext.jsx';
 
 export default function DimensionBar({ dimensionData }) {
+  const { t, getDimensionInfo } = useLanguage();
+
   if (!dimensionData) return null;
 
-  const { axis, info, poleA, poleB, dominant, isTie } = dimensionData;
+  const { axis, info: cachedInfo, poleA, poleB, dominant, isTie } = dimensionData;
+  const info = getDimensionInfo(axis) || cachedInfo;
 
   const isDominantA = dominant === poleA.code;
   const isDominantB = dominant === poleB.code;
@@ -62,12 +66,18 @@ export default function DimensionBar({ dimensionData }) {
 
         <div className="flex items-center gap-3 text-xs">
           <span className="text-slate-500 dark:text-slate-400">
-            Total pertanyaan: <strong className="font-mono text-slate-700 dark:text-slate-200">{dimensionData.totalVotes || 0} respons</strong>
+            {t('dimensionBar.totalQuestions')}{' '}
+            <strong className="font-mono text-slate-700 dark:text-slate-200">
+              {t('dimensionBar.responses', { count: dimensionData.totalVotes || 0 })}
+            </strong>
           </span>
           {!isTie && (
             <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800">
               <Sparkles className="w-3 h-3 text-indigo-500 dark:text-indigo-400" />
-              Dominan: {isDominantA ? info?.poleA?.indo : info?.poleB?.indo} ({isDominantA ? poleA.percent : poleB.percent}%)
+              {t('dimensionBar.dominantBadge', {
+                name: isDominantA ? info?.poleA?.indo : info?.poleB?.indo,
+                percent: isDominantA ? poleA.percent : poleB.percent
+              })}
             </span>
           )}
         </div>
@@ -135,7 +145,7 @@ export default function DimensionBar({ dimensionData }) {
             <div className="flex items-center gap-2">
               {isDominantA && (
                 <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-indigo-100 dark:bg-indigo-900/70 text-indigo-800 dark:text-indigo-200 border border-indigo-200 dark:border-indigo-700">
-                  Dominan
+                  {t('dimensionBar.dominantTag')}
                 </span>
               )}
               <span className="font-mono font-extrabold text-base sm:text-lg">
@@ -178,7 +188,7 @@ export default function DimensionBar({ dimensionData }) {
             <div className="flex items-center gap-2">
               {isDominantB && (
                 <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-violet-100 dark:bg-violet-900/70 text-violet-800 dark:text-violet-200 border border-violet-200 dark:border-violet-700">
-                  Dominan
+                  {t('dimensionBar.dominantTag')}
                 </span>
               )}
               <span className="font-mono font-extrabold text-base sm:text-lg">
@@ -198,7 +208,7 @@ export default function DimensionBar({ dimensionData }) {
         <div className="text-xs text-amber-800 dark:text-amber-200 bg-amber-50 dark:bg-amber-950/60 px-3.5 py-2 rounded-xl border border-amber-200 dark:border-amber-800 flex items-center gap-2">
           <span>⚠️</span>
           <span>
-            Skor seimbang (50% – 50%). Menggunakan konvensi penentuan standar ({dominant}).
+            {t('dimensionBar.tieNotice', { dominant })}
           </span>
         </div>
       )}

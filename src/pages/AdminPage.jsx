@@ -20,24 +20,14 @@ import {
   normalizeQuestion,
   inferPairFromPole
 } from '../utils/questionAdapter.js';
+import { useLanguage } from '../i18n/LanguageContext.jsx';
+import { DEFAULT_QUESTIONS_EN } from '../i18n/questionsEn.js';
 
-const PAIR_POLES = {
-  EI: [
-    { code: 'E', label: 'E — Ekstrovert' },
-    { code: 'I', label: 'I — Introvert' }
-  ],
-  SN: [
-    { code: 'S', label: 'S — Sensorik' },
-    { code: 'N', label: 'N — Intuisi' }
-  ],
-  TF: [
-    { code: 'T', label: 'T — Pemikir (Thinking)' },
-    { code: 'F', label: 'F — Perasa (Feeling)' }
-  ],
-  JP: [
-    { code: 'J', label: 'J — Terencana (Judging)' },
-    { code: 'P', label: 'P — Fleksibel (Perceiving)' }
-  ]
+const PAIR_POLE_CODES = {
+  EI: ['E', 'I'],
+  SN: ['S', 'N'],
+  TF: ['T', 'F'],
+  JP: ['J', 'P']
 };
 
 function generateNextQuestionId(questionsList, pair = 'EI') {
@@ -68,6 +58,7 @@ export default function AdminPage({
   onResetQuestionsToDefault,
   onBackToHome
 }) {
+  const { language, t, dict, getQuestionText } = useLanguage();
   const [searchQuery, setSearchQuery] = useState('');
   const [dimensionFilter, setDimensionFilter] = useState('ALL');
   const [statusFilter, setStatusFilter] = useState('ALL');
@@ -80,6 +71,7 @@ export default function AdminPage({
     dimensionPair: 'EI',
     targetDimension: 'E',
     statement: '',
+    statementEn: '',
     reverseScored: false,
     isActive: true
   });
@@ -103,19 +95,20 @@ export default function AdminPage({
 
   // Audit current questions
   const audit = useMemo(() => {
-    return validateQuestionList(questions || []);
-  }, [questions]);
+    return validateQuestionList(questions || [], language);
+  }, [questions, language]);
 
-  // Filtered questions
+  // Filtered questions (matches Indonesian, localized English, ID, pair, and pole)
   const filteredQuestions = useMemo(() => {
     return (questions || []).filter((q) => {
       if (searchQuery.trim()) {
         const query = searchQuery.toLowerCase();
         const matchesStatement = (q.statement || '').toLowerCase().includes(query);
+        const matchesLocalized = (getQuestionText(q) || '').toLowerCase().includes(query);
         const matchesId = String(q.id || '').toLowerCase().includes(query);
         const matchesPair = (q.dimensionPair || '').toLowerCase().includes(query);
         const matchesPole = (q.targetDimension || '').toLowerCase().includes(query);
-        if (!matchesStatement && !matchesId && !matchesPair && !matchesPole) {
+        if (!matchesStatement && !matchesLocalized && !matchesId && !matchesPair && !matchesPole) {
           return false;
         }
       }
@@ -129,7 +122,7 @@ export default function AdminPage({
 
       return true;
     });
-  }, [questions, searchQuery, dimensionFilter, statusFilter]);
+  }, [questions, searchQuery, dimensionFilter, statusFilter, getQuestionText]);
 
   // Open Add Question Form
   const handleOpenAddModal = () => {
@@ -140,8 +133,9 @@ export default function AdminPage({
     setQuestionFormData({
       id: nextId,
       dimensionPair: defaultPair,
-      targetDimension: PAIR_POLES[defaultPair][0].code,
+      targetDimension: PAIR_POLE_CODES[defaultPair][0],
       statement: '',
+      statementEn: '',
       reverseScored: false,
       isActive: true
     });
@@ -152,12 +146,12 @@ export default function AdminPage({
   // Open Edit Question Form
   const handleOpenEditModal = (q) => {
     const inferredPair = inferPairFromPole(q.targetDimension);
-    const pair = PAIR_POLES[q.dimensionPair]
+    const pair = PAIR_POLE_CODES[q.dimensionPair]
       ? q.dimensionPair
-      : PAIR_POLES[inferredPair]
+      : PAIR_POLE_CODES[inferredPair]
       ? inferredPair
       : 'EI';
-    const allowedPoles = PAIR_POLES[pair].map((p) => p.code);
+    const allowedPoles = PAIR_POLE_CODES[pair];
     const target = allowedPoles.includes(q.targetDimension)
       ? q.targetDimension
       : allowedPoles[0];
@@ -168,6 +162,7 @@ export default function AdminPage({
       dimensionPair: pair,
       targetDimension: target,
       statement: q.statement || '',
+      statementEn: q.statementEn || '',
       reverseScored: Boolean(q.reverseScored),
       isActive: q.isActive !== false
     });
@@ -177,7 +172,7 @@ export default function AdminPage({
 
   // Handle Dimension Pair change in Form
   const handleDimensionPairChange = (pair) => {
-    const poles = PAIR_POLES[pair] || PAIR_POLES.EI;
+    const poles = PAIR_POLE_CODES[pair] || PAIR_POLE_CODES.EI;
     setQuestionFormData((prev) => {
       const nextId =
         !editingQuestion && /^[A-Z]{2}_\d+$/i.test(String(prev.id))
@@ -188,7 +183,7 @@ export default function AdminPage({
         ...prev,
         id: nextId,
         dimensionPair: pair,
-        targetDimension: poles[0].code
+        targetDimension: poles[0]
       };
     });
   };
@@ -205,15 +200,19 @@ export default function AdminPage({
       dimensionPair: questionFormData.dimensionPair,
       targetDimension: questionFormData.targetDimension,
       statement: questionFormData.statement,
+      statementEn: questionFormData.statementEn,
       reverseScored: Boolean(questionFormData.reverseScored),
       isActive: questionFormData.isActive
     });
 
-    const validation = validateQuestion(normalized);
+    const validation = validateQuestion(normalized, language);
     const extraErrors = [...validation.errors];
     if (inferPairFromPole(normalized.targetDimension) !== normalized.dimensionPair) {
       extraErrors.push(
-        `Kutub target (${normalized.targetDimension}) tidak sesuai dengan pasangan dimensi (${normalized.dimensionPair}).`
+        t('admin.messages.poleMismatch', {
+          pole: normalized.targetDimension,
+          pair: normalized.dimensionPair
+        })
       );
     }
 
@@ -227,23 +226,23 @@ export default function AdminPage({
     if (editingQuestion) {
       const idChanged = String(editingQuestion.id) !== String(normalized.id);
       if (idChanged && updatedList.some((q) => String(q.id) === String(normalized.id))) {
-        setFormErrors([`ID #${normalized.id} sudah digunakan oleh pertanyaan lain. Pilih ID lain.`]);
+        setFormErrors([t('admin.messages.duplicateId', { id: normalized.id })]);
         return;
       }
       updatedList = updatedList.map((q) =>
         q.id === editingQuestion.id ? normalized : q
       );
-      setToastMessage(`Pertanyaan #${normalized.id} berhasil diperbarui!`);
+      setToastMessage(t('admin.messages.updated', { id: normalized.id }));
     } else {
       if (updatedList.some((q) => String(q.id) === String(normalized.id))) {
-        setFormErrors([`ID #${normalized.id} sudah digunakan oleh pertanyaan lain. Pilih ID lain.`]);
+        setFormErrors([t('admin.messages.duplicateId', { id: normalized.id })]);
         return;
       }
       updatedList.push(normalized);
       updatedList.sort((a, b) =>
         String(a.id).localeCompare(String(b.id), undefined, { numeric: true })
       );
-      setToastMessage(`Pertanyaan #${normalized.id} berhasil ditambahkan!`);
+      setToastMessage(t('admin.messages.added', { id: normalized.id }));
     }
 
     onSaveQuestions(updatedList);
@@ -260,7 +259,7 @@ export default function AdminPage({
       return q;
     });
     onSaveQuestions(updated);
-    setToastMessage(`Status pertanyaan #${qId} diperbarui.`);
+    setToastMessage(t('admin.messages.statusUpdated', { id: qId }));
     setToastType('success');
   };
 
@@ -269,7 +268,7 @@ export default function AdminPage({
     if (!questionToDelete) return;
     const updated = (questions || []).filter((q) => q.id !== questionToDelete.id);
     onSaveQuestions(updated);
-    setToastMessage(`Pertanyaan #${questionToDelete.id} berhasil dihapus.`);
+    setToastMessage(t('admin.messages.deleted', { id: questionToDelete.id }));
     setToastType('success');
     setDeleteConfirmOpen(false);
     setQuestionToDelete(null);
@@ -284,13 +283,13 @@ export default function AdminPage({
     downloadAnchor.setAttribute('href', dataStr);
     downloadAnchor.setAttribute(
       'download',
-      `siapasih-mbti-${questions.length}-pertanyaan.json`
+      t('admin.messages.exportFilename', { count: questions.length })
     );
     document.body.appendChild(downloadAnchor);
     downloadAnchor.click();
     downloadAnchor.remove();
 
-    setToastMessage('File pertanyaan JSON berhasil diunduh!');
+    setToastMessage(t('admin.messages.exported'));
     setToastType('success');
   };
 
@@ -303,11 +302,11 @@ export default function AdminPage({
     reader.onload = (event) => {
       try {
         const rawJson = JSON.parse(event.target.result);
-        const auditResult = validateQuestionList(rawJson);
+        const auditResult = validateQuestionList(rawJson, language);
         setImportPreview(auditResult);
         setIsImportModalOpen(true);
       } catch (err) {
-        setToastMessage(`Gagal membaca file JSON: ${err.message}`);
+        setToastMessage(t('admin.messages.importReadError', { error: err.message }));
         setToastType('error');
       }
     };
@@ -321,9 +320,7 @@ export default function AdminPage({
 
     if (mode === 'replace') {
       onSaveQuestions(importPreview.normalized);
-      setToastMessage(
-        `${importPreview.totalCount} pertanyaan berhasil diimpor (menggantikan data lama).`
-      );
+      setToastMessage(t('admin.messages.importReplaced', { count: importPreview.totalCount }));
     } else {
       const existingIds = new Set((questions || []).map((q) => String(q.id)));
       const newItems = importPreview.normalized.filter(
@@ -333,7 +330,7 @@ export default function AdminPage({
         String(a.id).localeCompare(String(b.id), undefined, { numeric: true })
       );
       onSaveQuestions(merged);
-      setToastMessage(`${newItems.length} pertanyaan baru berhasil digabungkan.`);
+      setToastMessage(t('admin.messages.importMerged', { count: newItems.length }));
     }
 
     setToastType('success');
@@ -344,13 +341,18 @@ export default function AdminPage({
   // Reset to Pristine 40 Questions
   const handleResetToDefault = () => {
     onResetQuestionsToDefault();
-    setToastMessage('Data pertanyaan berhasil dikembalikan ke 40 soal standar!');
+    setToastMessage(t('admin.messages.resetSuccess'));
     setToastType('success');
     setResetConfirmOpen(false);
   };
 
-  const currentPairPoles =
-    PAIR_POLES[questionFormData.dimensionPair] || PAIR_POLES.EI;
+  const poleOptionLabels = dict.admin.modal.poleOptions || {};
+  const currentPairPoles = (
+    PAIR_POLE_CODES[questionFormData.dimensionPair] || PAIR_POLE_CODES.EI
+  ).map((code) => ({
+    code,
+    label: poleOptionLabels[code] || code
+  }));
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8 animate-fadeIn">
@@ -369,13 +371,13 @@ export default function AdminPage({
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 mb-2 transition-colors cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Kembali ke Beranda</span>
+            <span>{t('admin.backToHome')}</span>
           </button>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-            Panel Pengelolaan Pertanyaan (CRUD)
+            {t('admin.title')}
           </h1>
           <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
-            Kelola pernyataan skala Likert (1–5), atur kutub target, dan audit pemetaan 4 dimensi MBTI secara langsung.
+            {t('admin.subtitle')}
           </p>
         </div>
 
@@ -393,30 +395,30 @@ export default function AdminPage({
             type="button"
             onClick={() => fileInputRef.current?.click()}
             className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-xs cursor-pointer"
-            title="Import file JSON pertanyaan"
+            title={t('admin.buttons.importTitle')}
           >
             <Upload className="w-3.5 h-3.5" />
-            <span>Import JSON</span>
+            <span>{t('admin.buttons.importJson')}</span>
           </button>
 
           <button
             type="button"
             onClick={handleExportJSON}
             className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-xs cursor-pointer"
-            title="Unduh seluruh pertanyaan saat ini sebagai JSON"
+            title={t('admin.buttons.exportTitle')}
           >
             <Download className="w-3.5 h-3.5" />
-            <span>Export JSON</span>
+            <span>{t('admin.buttons.exportJson')}</span>
           </button>
 
           <button
             type="button"
             onClick={() => setResetConfirmOpen(true)}
             className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/60 hover:bg-rose-100 dark:hover:bg-rose-900/70 border border-rose-200 dark:border-rose-800 shadow-xs cursor-pointer"
-            title="Pulihkan kembali ke 40 pertanyaan standar"
+            title={t('admin.buttons.resetTitle')}
           >
             <RotateCcw className="w-3.5 h-3.5" />
-            <span>Reset ke 40 Soal Bawaan</span>
+            <span>{t('admin.buttons.resetDefault')}</span>
           </button>
 
           <button
@@ -425,7 +427,7 @@ export default function AdminPage({
             className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 shadow-sm shadow-indigo-200 dark:shadow-indigo-950/50 cursor-pointer"
           >
             <Plus className="w-4 h-4" />
-            <span>Tambah Soal</span>
+            <span>{t('admin.buttons.addQuestion')}</span>
           </button>
         </div>
       </div>
@@ -434,73 +436,75 @@ export default function AdminPage({
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
         <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs">
           <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider block">
-            Total Pertanyaan
+            {t('admin.stats.totalQuestions')}
           </span>
           <span className="text-2xl font-black font-mono text-slate-900 dark:text-white mt-1 block">
             {audit.totalCount}
           </span>
           <span className="text-[10px] text-slate-400 dark:text-slate-500 mt-0.5 block">
-            {audit.totalCount === 40 ? '✓ Sesuai standar 40 soal' : `${audit.totalCount} terdaftar`}
+            {audit.totalCount === 40
+              ? t('admin.stats.standardMatch')
+              : t('admin.stats.registeredCount', { count: audit.totalCount })}
           </span>
         </div>
 
         <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs">
           <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider block">
-            Soal Aktif
+            {t('admin.stats.activeQuestions')}
           </span>
           <span className="text-2xl font-black font-mono text-emerald-600 dark:text-emerald-400 mt-1 block">
             {audit.activeCount}
           </span>
           <span className="text-[10px] text-slate-400 dark:text-slate-500 mt-0.5 block">
-            Digunakan dalam tes
+            {t('admin.stats.usedInTest')}
           </span>
         </div>
 
         <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs">
           <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider block">
-            Dimensi E vs I
+            {t('admin.stats.dimEI')}
           </span>
           <span className="text-2xl font-black font-mono text-indigo-600 dark:text-indigo-400 mt-1 block">
             {audit.dimensionDistribution.EI}
           </span>
           <span className="text-[10px] text-slate-400 dark:text-slate-500 mt-0.5 block">
-            Orientasi Energi
+            {t('admin.stats.dimEISub')}
           </span>
         </div>
 
         <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs">
           <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider block">
-            Dimensi S vs N
+            {t('admin.stats.dimSN')}
           </span>
           <span className="text-2xl font-black font-mono text-violet-600 dark:text-violet-400 mt-1 block">
             {audit.dimensionDistribution.SN}
           </span>
           <span className="text-[10px] text-slate-400 dark:text-slate-500 mt-0.5 block">
-            Informasi &amp; Fakta
+            {t('admin.stats.dimSNSub')}
           </span>
         </div>
 
         <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs">
           <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider block">
-            Dimensi T vs F
+            {t('admin.stats.dimTF')}
           </span>
           <span className="text-2xl font-black font-mono text-blue-600 dark:text-blue-400 mt-1 block">
             {audit.dimensionDistribution.TF}
           </span>
           <span className="text-[10px] text-slate-400 dark:text-slate-500 mt-0.5 block">
-            Keputusan Logis/Hati
+            {t('admin.stats.dimTFSub')}
           </span>
         </div>
 
         <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs">
           <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider block">
-            Dimensi J vs P
+            {t('admin.stats.dimJP')}
           </span>
           <span className="text-2xl font-black font-mono text-emerald-600 dark:text-emerald-400 mt-1 block">
             {audit.dimensionDistribution.JP}
           </span>
           <span className="text-[10px] text-slate-400 dark:text-slate-500 mt-0.5 block">
-            Struktur &amp; Fleksibel
+            {t('admin.stats.dimJPSub')}
           </span>
         </div>
       </div>
@@ -510,7 +514,7 @@ export default function AdminPage({
         <div className="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 text-amber-900 dark:text-amber-200 space-y-2">
           <div className="flex items-center gap-2 font-bold text-sm">
             <AlertTriangle className="w-4 h-4 text-amber-600 dark:text-amber-400" />
-            <span>Pemberitahuan Audit Data Pertanyaan</span>
+            <span>{t('admin.auditTitle')}</span>
           </div>
           {audit.errors.map((err, idx) => (
             <p key={idx} className="text-xs text-rose-700 dark:text-rose-400 font-medium">
@@ -533,14 +537,14 @@ export default function AdminPage({
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Cari ID, pernyataan soal, atau kutub dimensi (mis. EI_001, E, I)..."
+            placeholder={t('admin.searchPlaceholder')}
             className="w-full pl-9 pr-9 py-2 rounded-xl text-sm border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 bg-slate-50/50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500"
           />
           {searchQuery && (
             <button
               type="button"
               onClick={() => setSearchQuery('')}
-              aria-label="Hapus pencarian"
+              aria-label={t('admin.clearSearchAria')}
               className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
             >
               <X className="w-4 h-4" />
@@ -551,33 +555,33 @@ export default function AdminPage({
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-1.5 text-xs">
             <span className="text-slate-500 dark:text-slate-400 font-medium hidden sm:inline">
-              Dimensi:
+              {t('admin.dimensionLabel')}
             </span>
             <select
               value={dimensionFilter}
               onChange={(e) => setDimensionFilter(e.target.value)}
               className="px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
             >
-              <option value="ALL">Semua Dimensi</option>
-              <option value="EI">E vs I (Energi)</option>
-              <option value="SN">S vs N (Informasi)</option>
-              <option value="TF">T vs F (Keputusan)</option>
-              <option value="JP">J vs P (Gaya Hidup)</option>
+              <option value="ALL">{t('admin.allDimensions')}</option>
+              <option value="EI">{t('admin.dimFilterOptions.EI')}</option>
+              <option value="SN">{t('admin.dimFilterOptions.SN')}</option>
+              <option value="TF">{t('admin.dimFilterOptions.TF')}</option>
+              <option value="JP">{t('admin.dimFilterOptions.JP')}</option>
             </select>
           </div>
 
           <div className="flex items-center gap-1.5 text-xs">
             <span className="text-slate-500 dark:text-slate-400 font-medium hidden sm:inline">
-              Status:
+              {t('admin.statusLabel')}
             </span>
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
               className="px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
             >
-              <option value="ALL">Semua Status</option>
-              <option value="ACTIVE">Aktif Saja</option>
-              <option value="INACTIVE">Nonaktif Saja</option>
+              <option value="ALL">{t('admin.allStatus')}</option>
+              <option value="ACTIVE">{t('admin.activeOnly')}</option>
+              <option value="INACTIVE">{t('admin.inactiveOnly')}</option>
             </select>
           </div>
         </div>
@@ -587,20 +591,23 @@ export default function AdminPage({
       <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xs overflow-hidden">
         <div className="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50/60 dark:bg-slate-800/60">
           <div className="text-xs font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wider">
-            Menampilkan {filteredQuestions.length} dari {questions.length} pertanyaan
+            {t('admin.showingCount', {
+              filtered: filteredQuestions.length,
+              total: questions.length
+            })}
           </div>
           <span className="text-xs text-slate-500 dark:text-slate-400">
-            Perubahan otomatis tersimpan di LocalStorage
+            {t('admin.autoSaveNotice')}
           </span>
         </div>
 
         {filteredQuestions.length === 0 ? (
           <div className="p-12 text-center text-slate-500 dark:text-slate-400">
             <p className="font-semibold text-slate-700 dark:text-slate-200">
-              Tidak ada pertanyaan yang sesuai filter
+              {t('admin.emptyTitle')}
             </p>
             <p className="text-xs text-slate-400 dark:text-slate-500 mt-1">
-              Coba sesuaikan kata kunci pencarian atau reset filter.
+              {t('admin.emptyDesc')}
             </p>
           </div>
         ) : (
@@ -621,11 +628,11 @@ export default function AdminPage({
                       {q.dimensionPair}
                     </span>
                     <span className="px-2 py-0.5 rounded-md text-[11px] font-bold font-mono bg-violet-50 dark:bg-violet-950/70 text-violet-700 dark:text-violet-300 border border-violet-200 dark:border-violet-800">
-                      Kutub: {q.targetDimension}
+                      {t('admin.item.poleBadge', { pole: q.targetDimension })}
                     </span>
                     {q.reverseScored && (
                       <span className="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-amber-50 dark:bg-amber-950/70 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800">
-                        Reverse Scored
+                        {t('admin.item.reverseScored')}
                       </span>
                     )}
                     <span
@@ -635,20 +642,20 @@ export default function AdminPage({
                           : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-700'
                       }`}
                     >
-                      {q.isActive !== false ? 'Aktif' : 'Nonaktif'}
+                      {q.isActive !== false ? t('admin.item.active') : t('admin.item.inactive')}
                     </span>
                   </div>
 
                   <p className="text-sm sm:text-base font-semibold text-slate-900 dark:text-white leading-snug">
-                    {q.statement}
+                    {getQuestionText(q)}
                   </p>
 
                   <p className="text-xs text-slate-500 dark:text-slate-400">
-                    Skala Likert 1–5 (Sangat Tidak Setuju s.d. Sangat Setuju) • Menambah bobot kutub{' '}
+                    {t('admin.item.likertNote')}{' '}
                     <span className="font-mono font-bold text-slate-700 dark:text-slate-200">
                       {q.targetDimension}
                     </span>
-                    {q.reverseScored ? ' dengan pembalikan skor (6 − nilai)' : ''}
+                    {q.reverseScored ? t('admin.item.reverseNote') : ''}
                   </p>
                 </div>
 
@@ -664,19 +671,19 @@ export default function AdminPage({
                     }`}
                     title={
                       q.isActive !== false
-                        ? 'Nonaktifkan sementara dari tes'
-                        : 'Aktifkan kembali untuk tes'
+                        ? t('admin.item.deactivateTitle')
+                        : t('admin.item.activateTitle')
                     }
                   >
-                    {q.isActive !== false ? 'Nonaktifkan' : 'Aktifkan'}
+                    {q.isActive !== false ? t('admin.item.deactivate') : t('admin.item.activate')}
                   </button>
 
                   <button
                     type="button"
                     onClick={() => handleOpenEditModal(q)}
                     className="p-2 rounded-lg text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 transition-colors cursor-pointer"
-                    title="Edit pertanyaan"
-                    aria-label="Edit pertanyaan"
+                    title={t('admin.item.editTitle')}
+                    aria-label={t('admin.item.editTitle')}
                   >
                     <Edit3 className="w-4 h-4" />
                   </button>
@@ -688,8 +695,8 @@ export default function AdminPage({
                       setDeleteConfirmOpen(true);
                     }}
                     className="p-2 rounded-lg text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/60 border border-rose-200 dark:border-rose-800 transition-colors cursor-pointer"
-                    title="Hapus pertanyaan"
-                    aria-label="Hapus pertanyaan"
+                    title={t('admin.item.deleteTitle')}
+                    aria-label={t('admin.item.deleteTitle')}
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>
@@ -711,14 +718,14 @@ export default function AdminPage({
             <div className="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50 dark:bg-slate-800/70">
               <h3 className="font-bold text-slate-900 dark:text-white text-base">
                 {editingQuestion
-                  ? `Edit Pertanyaan #${editingQuestion.id}`
-                  : 'Tambah Pertanyaan Baru'}
+                  ? t('admin.modal.editTitle', { id: editingQuestion.id })
+                  : t('admin.modal.addTitle')}
               </h3>
               <button
                 type="button"
                 onClick={() => setIsEditModalOpen(false)}
                 className="p-1 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
-                aria-label="Tutup"
+                aria-label={t('admin.modal.closeAria')}
               >
                 <X className="w-5 h-5" />
               </button>
@@ -739,7 +746,7 @@ export default function AdminPage({
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
                   <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">
-                    ID Soal
+                    {t('admin.modal.idLabel')}
                   </label>
                   <input
                     type="text"
@@ -748,30 +755,30 @@ export default function AdminPage({
                       setQuestionFormData({ ...questionFormData, id: e.target.value })
                     }
                     required
-                    placeholder="EI_011"
+                    placeholder={t('admin.modal.idPlaceholder')}
                     className="w-full px-3 py-2 rounded-xl text-sm border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
                   />
                 </div>
 
                 <div>
                   <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">
-                    Pasangan Dimensi
+                    {t('admin.modal.pairLabel')}
                   </label>
                   <select
                     value={questionFormData.dimensionPair}
                     onChange={(e) => handleDimensionPairChange(e.target.value)}
                     className="w-full px-3 py-2 rounded-xl text-sm border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
                   >
-                    <option value="EI">EI — Ekstrovert vs Introvert</option>
-                    <option value="SN">SN — Sensorik vs Intuisi</option>
-                    <option value="TF">TF — Pemikir vs Perasa</option>
-                    <option value="JP">JP — Terencana vs Fleksibel</option>
+                    <option value="EI">{t('admin.modal.pairOptions.EI')}</option>
+                    <option value="SN">{t('admin.modal.pairOptions.SN')}</option>
+                    <option value="TF">{t('admin.modal.pairOptions.TF')}</option>
+                    <option value="JP">{t('admin.modal.pairOptions.JP')}</option>
                   </select>
                 </div>
 
                 <div>
                   <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">
-                    Kutub Target
+                    {t('admin.modal.poleLabel')}
                   </label>
                   <select
                     value={questionFormData.targetDimension}
@@ -794,7 +801,7 @@ export default function AdminPage({
 
               <div>
                 <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">
-                  Teks Pernyataan (Skala Likert 1–5)
+                  {t('admin.modal.statementLabel')}
                 </label>
                 <textarea
                   value={questionFormData.statement}
@@ -806,7 +813,28 @@ export default function AdminPage({
                   }
                   required
                   rows={3}
-                  placeholder="Contoh: Saya biasanya merasa lebih bersemangat setelah menghabiskan waktu bersama banyak orang."
+                  placeholder={t('admin.modal.statementPlaceholder')}
+                  className="w-full px-3 py-2 rounded-xl text-sm border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">
+                  {t('admin.modal.statementEnLabel')}
+                </label>
+                <textarea
+                  value={questionFormData.statementEn}
+                  onChange={(e) =>
+                    setQuestionFormData({
+                      ...questionFormData,
+                      statementEn: e.target.value
+                    })
+                  }
+                  rows={2}
+                  placeholder={
+                    (editingQuestion && DEFAULT_QUESTIONS_EN[editingQuestion.id]) ||
+                    t('admin.modal.statementEnPlaceholder')
+                  }
                   className="w-full px-3 py-2 rounded-xl text-sm border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
                 />
               </div>
@@ -825,7 +853,7 @@ export default function AdminPage({
                     className="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 border-slate-300 dark:border-slate-600"
                   />
                   <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">
-                    Skor Terbalik (Reverse Scored: nilai diubah menjadi 6 − pilihan pengguna)
+                    {t('admin.modal.reverseCheckbox')}
                   </span>
                 </label>
 
@@ -842,7 +870,7 @@ export default function AdminPage({
                     className="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 border-slate-300 dark:border-slate-600"
                   />
                   <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">
-                    Aktifkan pertanyaan ini untuk digunakan dalam tes kuis
+                    {t('admin.modal.activeCheckbox')}
                   </span>
                 </label>
               </div>
@@ -853,13 +881,13 @@ export default function AdminPage({
                   onClick={() => setIsEditModalOpen(false)}
                   className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
                 >
-                  Batal
+                  {t('admin.modal.cancel')}
                 </button>
                 <button
                   type="submit"
                   className="px-5 py-2 rounded-xl text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 shadow-sm cursor-pointer"
                 >
-                  Simpan Pertanyaan
+                  {t('admin.modal.save')}
                 </button>
               </div>
             </form>
@@ -877,13 +905,13 @@ export default function AdminPage({
           <div className="w-full max-w-lg bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
             <div className="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50 dark:bg-slate-800/70">
               <h3 className="font-bold text-slate-900 dark:text-white text-base">
-                Pratinjau Impor JSON
+                {t('admin.importModal.title')}
               </h3>
               <button
                 type="button"
                 onClick={() => setIsImportModalOpen(false)}
                 className="p-1 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
-                aria-label="Tutup"
+                aria-label={t('admin.modal.closeAria')}
               >
                 <X className="w-5 h-5" />
               </button>
@@ -892,28 +920,38 @@ export default function AdminPage({
             <div className="p-6 space-y-4 text-xs sm:text-sm">
               <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-1.5">
                 <p className="font-bold text-slate-900 dark:text-white">
-                  Total Soal Ditemukan:{' '}
+                  {t('admin.importModal.foundTotal')}{' '}
                   <span className="font-mono text-indigo-600 dark:text-indigo-400">
                     {importPreview.totalCount}
                   </span>
                 </p>
                 <p className="text-slate-600 dark:text-slate-300">
-                  Distribusi: {importPreview.dimensionDistribution.EI} EI,{' '}
-                  {importPreview.dimensionDistribution.SN} SN,{' '}
-                  {importPreview.dimensionDistribution.TF} TF,{' '}
-                  {importPreview.dimensionDistribution.JP} JP
+                  {t('admin.importModal.distribution', {
+                    ei: importPreview.dimensionDistribution.EI,
+                    sn: importPreview.dimensionDistribution.SN,
+                    tf: importPreview.dimensionDistribution.TF,
+                    jp: importPreview.dimensionDistribution.JP
+                  })}
                 </p>
                 {importPreview.isValid ? (
                   <p className="text-emerald-700 dark:text-emerald-400 font-semibold flex items-center gap-1">
-                    <CheckCircle2 className="w-4 h-4" /> Seluruh format butir soal valid dan siap diterapkan.
+                    <CheckCircle2 className="w-4 h-4" /> {t('admin.importModal.validMsg')}
                   </p>
                 ) : (
                   <p className="text-rose-700 dark:text-rose-400 font-semibold flex items-center gap-1">
-                    <AlertTriangle className="w-4 h-4" /> Ditemukan {importPreview.errors.length}{' '}
-                    kesalahan pada file.
+                    <AlertTriangle className="w-4 h-4" />{' '}
+                    {t('admin.importModal.invalidMsg', { count: importPreview.errors.length })}
                   </p>
                 )}
               </div>
+
+              {importPreview.errors && importPreview.errors.length > 0 && (
+                <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 text-rose-800 dark:text-rose-200 text-xs max-h-32 overflow-y-auto space-y-1">
+                  {importPreview.errors.map((err, i) => (
+                    <p key={i}>• {err}</p>
+                  ))}
+                </div>
+              )}
 
               {importPreview.warnings.length > 0 && (
                 <div className="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-200 text-xs">
@@ -924,7 +962,7 @@ export default function AdminPage({
               )}
 
               <p className="text-xs text-slate-500 dark:text-slate-400">
-                Pilih metode penerapan data ke dalam aplikasi:
+                {t('admin.importModal.chooseMethod')}
               </p>
 
               <div className="flex flex-col sm:flex-row items-center gap-3 pt-2">
@@ -933,14 +971,14 @@ export default function AdminPage({
                   onClick={() => handleApplyImport('append')}
                   className="w-full sm:flex-1 px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 cursor-pointer"
                 >
-                  Gabungkan (Append)
+                  {t('admin.importModal.appendBtn')}
                 </button>
                 <button
                   type="button"
                   onClick={() => handleApplyImport('replace')}
                   className="w-full sm:flex-1 px-4 py-2.5 rounded-xl text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 shadow-sm cursor-pointer"
                 >
-                  Ganti Semua (Replace)
+                  {t('admin.importModal.replaceBtn')}
                 </button>
               </div>
             </div>
@@ -951,10 +989,12 @@ export default function AdminPage({
       {/* Delete Confirmation */}
       <ConfirmDialog
         isOpen={deleteConfirmOpen}
-        title={`Hapus Pertanyaan #${questionToDelete?.id}?`}
-        message={`Teks: "${questionToDelete?.statement || ''}". Tindakan ini akan menghapus pertanyaan dari daftar secara permanen.`}
-        confirmLabel="Hapus Permanen"
-        cancelLabel="Batal"
+        title={t('admin.deleteConfirm.title', { id: questionToDelete?.id || '' })}
+        message={t('admin.deleteConfirm.message', {
+          statement: questionToDelete ? getQuestionText(questionToDelete) : ''
+        })}
+        confirmLabel={t('admin.deleteConfirm.confirmLabel')}
+        cancelLabel={t('admin.deleteConfirm.cancelLabel')}
         isDanger={true}
         onConfirm={handleDeleteQuestion}
         onCancel={() => setDeleteConfirmOpen(false)}
@@ -963,10 +1003,10 @@ export default function AdminPage({
       {/* Reset to Default 40 Questions Confirmation */}
       <ConfirmDialog
         isOpen={resetConfirmOpen}
-        title="Kembalikan ke 40 Soal Bawaan?"
-        message="Seluruh modifikasi pertanyaan akan di-reset kembali ke 40 soal MBTI terverifikasi bawaan aplikasi. Tindakan ini tidak dapat dibatalkan."
-        confirmLabel="Ya, Pulihkan 40 Soal"
-        cancelLabel="Batal"
+        title={t('admin.resetConfirm.title')}
+        message={t('admin.resetConfirm.message')}
+        confirmLabel={t('admin.resetConfirm.confirmLabel')}
+        cancelLabel={t('admin.resetConfirm.cancelLabel')}
         isDanger={true}
         onConfirm={handleResetToDefault}
         onCancel={() => setResetConfirmOpen(false)}

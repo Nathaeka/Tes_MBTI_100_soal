@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="id">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -19,6 +19,14 @@
           var theme = saved ? JSON.parse(saved) : null;
           if (theme === 'dark' || (!theme && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
             document.documentElement.classList.add('dark');
+          }
+          var savedLang = localStorage.getItem('mindtype_language_v1');
+          var lang = savedLang ? JSON.parse(savedLang) : 'id';
+          if (lang === 'en' || lang === 'id') {
+            document.documentElement.lang = lang;
+            if (lang === 'en') {
+              document.title = 'SiapaSih? - MBTI Personality Test';
+            }
           }
         } catch (e) {}
       })();

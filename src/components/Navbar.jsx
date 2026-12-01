@@ -1,7 +1,165 @@
 import React from 'react';
 import { Compass, BookOpen, HelpCircle, Settings, Play, RefreshCw, Menu, X } from 'lucide-react';
+import { useLanguage } from '../i18n/LanguageContext.jsx';
+import useMediaQuery from '../hooks/useMediaQuery.js';
 
-function MonolineThemeToggle({ isDark, onToggle }) {
+function FlagIcon({ lang }) {
+  if (lang === 'en') {
+    return (
+      <svg
+        viewBox="0 0 20 14"
+        className="w-4 h-[11px] rounded-[2px] shrink-0 ring-1 ring-black/15 dark:ring-white/20"
+        aria-hidden="true"
+      >
+        <rect width="20" height="14" fill="#1E3A8A" />
+        <path d="M0 0 L20 14 M20 0 L0 14" stroke="#FFFFFF" strokeWidth="2.6" />
+        <path d="M0 0 L20 14 M20 0 L0 14" stroke="#DC2626" strokeWidth="1.2" />
+        <path d="M10 0 V14 M0 7 H20" stroke="#FFFFFF" strokeWidth="4" />
+        <path d="M10 0 V14 M0 7 H20" stroke="#DC2626" strokeWidth="2.2" />
+      </svg>
+    );
+  }
+
+  return (
+    <svg
+      viewBox="0 0 20 14"
+      className="w-4 h-[11px] rounded-[2px] shrink-0 ring-1 ring-black/15 dark:ring-white/20"
+      aria-hidden="true"
+    >
+      <rect width="20" height="7" y="0" fill="#E11D48" />
+      <rect width="20" height="7" y="7" fill="#FFFFFF" />
+    </svg>
+  );
+}
+
+const LANG_THEME = {
+  id: {
+    bg: 'var(--lang-id-bg)',
+    border: 'var(--lang-id-border)',
+    text: 'var(--lang-id-text)'
+  },
+  en: {
+    bg: 'var(--lang-en-bg)',
+    border: 'var(--lang-en-border)',
+    text: 'var(--lang-en-text)'
+  }
+};
+
+function LanguageSwitcher({ language, onSelectLanguage, compact = false, t }) {
+  const [displayedLang, setDisplayedLang] = React.useState(language);
+  const [inkAnim, setInkAnim] = React.useState(null);
+  const [swapKey, setSwapKey] = React.useState(0);
+  const timersRef = React.useRef([]);
+
+  React.useEffect(() => {
+    if (!inkAnim && displayedLang !== language) {
+      setDisplayedLang(language);
+    }
+  }, [language, inkAnim, displayedLang]);
+
+  React.useEffect(() => {
+    return () => {
+      timersRef.current.forEach((id) => clearTimeout(id));
+      timersRef.current = [];
+    };
+  }, []);
+
+  const handleToggleLanguage = () => {
+    if (inkAnim) return;
+
+    const targetLang = displayedLang === 'id' ? 'en' : 'id';
+    const reduceMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (reduceMotion) {
+      setDisplayedLang(targetLang);
+      onSelectLanguage(targetLang);
+      return;
+    }
+
+    timersRef.current.forEach((id) => clearTimeout(id));
+    timersRef.current = [];
+
+    setInkAnim({
+      from: displayedLang,
+      to: targetLang,
+      key: `${displayedLang}-${targetLang}-${Date.now()}`
+    });
+
+    const swapTimer = setTimeout(() => {
+      setDisplayedLang(targetLang);
+      setSwapKey((prev) => prev + 1);
+      onSelectLanguage(targetLang);
+    }, 520);
+
+    const endTimer = setTimeout(() => {
+      setInkAnim(null);
+    }, 620);
+
+    timersRef.current = [swapTimer, endTimer];
+  };
+
+  const baseTheme = LANG_THEME[inkAnim ? inkAnim.from : displayedLang] || LANG_THEME.id;
+  const targetTheme = inkAnim ? LANG_THEME[inkAnim.to] || LANG_THEME.en : null;
+  const activeBorder = inkAnim ? targetTheme.border : baseTheme.border;
+  const activeText = inkAnim ? targetTheme.text : baseTheme.text;
+  const actionTitle = displayedLang === 'id' ? t('navbar.switchToEn') : t('navbar.switchToId');
+
+  return (
+    <button
+      type="button"
+      onClick={handleToggleLanguage}
+      aria-label={`${t('navbar.languageAria')}: ${actionTitle}`}
+      title={actionTitle}
+      data-lang={displayedLang}
+      style={{
+        backgroundColor: baseTheme.bg,
+        borderColor: activeBorder,
+        color: activeText,
+        transition: 'color 240ms ease 90ms, border-color 320ms ease 180ms, transform 150ms ease'
+      }}
+      className={`relative overflow-hidden inline-flex items-center justify-center rounded-full border font-bold tracking-wide cursor-pointer select-none shrink-0 shadow-2xs active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6366F1] ${
+        compact ? 'h-7 px-2.5 text-[11px]' : 'h-8 px-3 text-xs'
+      }`}
+    >
+      {/* Organic Liquid Ink Reveal Layer */}
+      {inkAnim && (
+        <span key={inkAnim.key} aria-hidden="true" className="absolute inset-0 pointer-events-none overflow-hidden">
+          <svg
+            viewBox="0 0 100 100"
+            preserveAspectRatio="none"
+            className="lang-ink-blob-secondary"
+            style={{ fill: targetTheme.bg }}
+          >
+            <path d="M50,5 C64,4 73,13 83,20 C92,27 97,39 94,52 C91,65 93,77 82,85 C71,93 58,95 45,94 C32,93 20,86 12,75 C4,64 6,50 8,37 C10,24 19,14 31,9 C39,6 44,5 50,5 Z" />
+          </svg>
+          <svg
+            viewBox="0 0 100 100"
+            preserveAspectRatio="none"
+            className="lang-ink-blob-primary"
+            style={{ fill: targetTheme.bg }}
+          >
+            <path d="M50,6 C62,5 70,13 79,18 C88,23 95,35 93,47 C91,59 96,70 86,80 C76,90 63,92 51,94 C39,96 25,90 16,80 C7,70 8,58 6,46 C4,34 14,22 23,15 C32,8 38,7 50,6 Z" />
+          </svg>
+        </span>
+      )}
+
+      <span
+        key={swapKey}
+        className={`relative z-10 inline-flex items-center gap-1.5 whitespace-nowrap ${
+          swapKey > 0 ? 'lang-content-swap' : ''
+        }`}
+      >
+        <FlagIcon lang={displayedLang} />
+        <span>{displayedLang.toUpperCase()}</span>
+      </span>
+    </button>
+  );
+}
+
+function MonolineThemeToggle({ isDark, onToggle, t }) {
   const [prevIsDark, setPrevIsDark] = React.useState(isDark);
   const [go, setGo] = React.useState(undefined);
 
@@ -10,13 +168,15 @@ function MonolineThemeToggle({ isDark, onToggle }) {
     setGo(isDark ? 'on' : 'off');
   }
 
+  const label = isDark ? t('navbar.themeToLight') : t('navbar.themeToDark');
+
   return (
     <button
       type="button"
       role="switch"
       aria-checked={isDark}
-      aria-label={isDark ? 'Ganti ke Mode Terang' : 'Ganti ke Mode Gelap'}
-      title={isDark ? 'Ganti ke Mode Terang' : 'Ganti ke Mode Gelap'}
+      aria-label={label}
+      title={label}
       data-state={isDark ? 'dark' : 'light'}
       data-go={go}
       onClick={onToggle}
@@ -37,10 +197,10 @@ function MonolineThemeToggle({ isDark, onToggle }) {
 }
 
 const NAV_ITEMS = [
-  { id: 'landing', label: 'Beranda', icon: Compass },
-  { id: 'about-mbti', label: 'Tentang MBTI', icon: BookOpen },
-  { id: 'how-it-works', label: 'Cara Kerja', icon: HelpCircle },
-  { id: 'admin', label: 'Kelola Soal', icon: Settings }
+  { id: 'landing', icon: Compass },
+  { id: 'about-mbti', icon: BookOpen },
+  { id: 'how-it-works', icon: HelpCircle },
+  { id: 'admin', icon: Settings }
 ];
 
 export default function Navbar({
@@ -53,7 +213,92 @@ export default function Navbar({
   totalQuestions = 40
 }) {
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
+  const { language, setLanguage, t } = useLanguage();
   const isDark = theme === 'dark';
+
+  // Desktop-only Auto-Hide & Reveal on Hover (disabled on touchscreens / mobile)
+  const enableDesktopAutoHide = useMediaQuery('(hover: hover) and (pointer: fine) and (min-width: 768px)');
+  const [isNavVisible, setIsNavVisible] = React.useState(true);
+  const isNavVisibleRef = React.useRef(true);
+  const isHoveringRef = React.useRef(false);
+  const isFocusWithinRef = React.useRef(false);
+  const hideTimerRef = React.useRef(null);
+
+  const setNavVisibility = React.useCallback((visible) => {
+    isNavVisibleRef.current = visible;
+    setIsNavVisible(visible);
+  }, []);
+
+  const clearHideTimer = React.useCallback(() => {
+    if (hideTimerRef.current !== null) {
+      clearTimeout(hideTimerRef.current);
+      hideTimerRef.current = null;
+    }
+  }, []);
+
+  const scheduleHide = React.useCallback(
+    (delay = 420) => {
+      clearHideTimer();
+      if (!enableDesktopAutoHide || isHoveringRef.current || isFocusWithinRef.current || mobileMenuOpen) {
+        return;
+      }
+      hideTimerRef.current = setTimeout(() => {
+        hideTimerRef.current = null;
+        if (!isHoveringRef.current && !isFocusWithinRef.current && !mobileMenuOpen) {
+          setNavVisibility(false);
+        }
+      }, delay);
+    },
+    [clearHideTimer, enableDesktopAutoHide, mobileMenuOpen, setNavVisibility]
+  );
+
+  const revealNav = React.useCallback(() => {
+    clearHideTimer();
+    if (!isNavVisibleRef.current) {
+      setNavVisibility(true);
+    }
+  }, [clearHideTimer, setNavVisibility]);
+
+  React.useEffect(() => {
+    if (!enableDesktopAutoHide || mobileMenuOpen) {
+      revealNav();
+      return undefined;
+    }
+
+    // Gentle initial grace window after load before hiding when pointer isn't at top
+    scheduleHide(1800);
+
+    const handleWindowMouseMove = (e) => {
+      if (e.clientY <= 24) {
+        revealNav();
+        return;
+      }
+      if (
+        e.clientY > 84 &&
+        isNavVisibleRef.current &&
+        !isHoveringRef.current &&
+        !isFocusWithinRef.current &&
+        hideTimerRef.current === null
+      ) {
+        scheduleHide(420);
+      }
+    };
+
+    const handleDocMouseLeave = () => {
+      if (!isFocusWithinRef.current) {
+        scheduleHide(360);
+      }
+    };
+
+    window.addEventListener('mousemove', handleWindowMouseMove, { passive: true });
+    document.addEventListener('mouseleave', handleDocMouseLeave);
+
+    return () => {
+      clearHideTimer();
+      window.removeEventListener('mousemove', handleWindowMouseMove);
+      document.removeEventListener('mouseleave', handleDocMouseLeave);
+    };
+  }, [enableDesktopAutoHide, mobileMenuOpen, revealNav, scheduleHide, clearHideTimer]);
 
   const handleNavClick = (item) => {
     setMobileMenuOpen(false);
@@ -61,24 +306,176 @@ export default function Navbar({
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-[var(--bg-header)] backdrop-blur-md border-b border-[var(--border-subtle)] transition-all">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-14">
-        <div className="flex items-center justify-between h-16">
-          {/* Logo */}
-          <div
-            onClick={() => onNavigate('landing')}
-            className="flex items-center gap-3 cursor-pointer select-none group shrink-0"
-          >
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#6366F1] via-indigo-500 to-[#8B5CF6] flex items-center justify-center text-[#FCFBFE] shadow-md shadow-indigo-500/20 dark:shadow-indigo-950/50 group-hover:scale-105 transition-transform">
-              <span className="font-bold text-lg tracking-wider">S</span>
-            </div>
-            <span className="font-extrabold text-2xl tracking-tight text-[var(--text-primary)] group-hover:text-[#6366F1] dark:group-hover:text-[#C4B5FD] transition-colors whitespace-nowrap">
-              siapasih
-            </span>
-          </div>
+    <>
+      {/* Preserves 64px top flow offset on desktop so fixed auto-hide causes zero layout shift */}
+      {enableDesktopAutoHide && <div className="h-16 shrink-0" aria-hidden="true" />}
 
-          {/* Desktop Nav */}
-          <nav className="hidden md:flex items-center gap-1 lg:gap-2">
+      <header
+        onMouseEnter={
+          enableDesktopAutoHide
+            ? () => {
+                isHoveringRef.current = true;
+                revealNav();
+              }
+            : undefined
+        }
+        onMouseLeave={
+          enableDesktopAutoHide
+            ? () => {
+                isHoveringRef.current = false;
+                scheduleHide(420);
+              }
+            : undefined
+        }
+        onFocusCapture={
+          enableDesktopAutoHide
+            ? () => {
+                isFocusWithinRef.current = true;
+                revealNav();
+              }
+            : undefined
+        }
+        onBlurCapture={
+          enableDesktopAutoHide
+            ? (e) => {
+                if (!e.currentTarget.contains(e.relatedTarget)) {
+                  isFocusWithinRef.current = false;
+                  scheduleHide(420);
+                }
+              }
+            : undefined
+        }
+        className={`${
+          enableDesktopAutoHide
+            ? `fixed top-0 left-0 right-0 navbar-desktop-autohide ${
+                isNavVisible
+                  ? 'navbar-desktop-autohide--visible'
+                  : 'navbar-desktop-autohide--hidden'
+              }`
+            : 'sticky top-0 transition-colors'
+        } z-40 bg-[var(--bg-header)] backdrop-blur-md border-b border-[var(--border-subtle)]`}
+      >
+        <div className="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-6 xl:px-14">
+          <div className="flex items-center justify-between h-16 gap-2">
+            {/* Logo */}
+            <div
+              onClick={() => onNavigate('landing')}
+              className="flex items-center gap-2 sm:gap-2.5 xl:gap-3 cursor-pointer select-none group shrink-0"
+            >
+              <div className="w-8 h-8 sm:w-9 sm:h-9 xl:w-10 xl:h-10 rounded-xl bg-gradient-to-tr from-[#6366F1] via-indigo-500 to-[#8B5CF6] flex items-center justify-center text-[#FCFBFE] shadow-md shadow-indigo-500/20 dark:shadow-indigo-950/50 group-hover:scale-105 transition-transform">
+                <span className="font-bold text-base sm:text-lg tracking-wider">S</span>
+              </div>
+              <span className="font-extrabold text-lg sm:text-xl xl:text-2xl tracking-tight text-[var(--text-primary)] group-hover:text-[#6366F1] dark:group-hover:text-[#C4B5FD] transition-colors whitespace-nowrap">
+                siapasih
+              </span>
+            </div>
+
+            {/* Desktop Nav (lg+ so 640-1023px uses drawer cleanly without missing nav or overflow) */}
+            <nav className="hidden lg:flex items-center gap-0.5 xl:gap-2">
+              {NAV_ITEMS.map((item) => {
+                const Icon = item.icon;
+                const isActive = currentScreen === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    onClick={() => handleNavClick(item)}
+                    className={`flex items-center gap-1.5 xl:gap-2 px-2 xl:px-3 py-2 rounded-lg text-[13px] xl:text-sm font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                      isActive
+                        ? 'bg-[var(--bg-surface-muted)] text-[#5B4FE0] dark:text-[#C4B5FD]'
+                        : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-muted)]/70'
+                    }`}
+                  >
+                    <Icon className={`w-4 h-4 ${isActive ? 'text-[#6366F1] dark:text-[#C4B5FD]' : 'text-[var(--text-secondary)] opacity-80'}`} />
+                    {t(`navbar.nav.${item.id}`)}
+                  </button>
+                );
+              })}
+            </nav>
+
+            {/* Right Action Group: Language + Theme Settings Group & Primary CTAs (sm+) */}
+            <div className="hidden sm:flex items-center gap-2 xl:gap-3 shrink-0">
+              <div className="flex items-center gap-3.5 lg:gap-4 shrink-0">
+                <LanguageSwitcher language={language} onSelectLanguage={setLanguage} t={t} />
+
+                {onToggleTheme && (
+                  <MonolineThemeToggle isDark={isDark} onToggle={onToggleTheme} t={t} />
+                )}
+              </div>
+
+              {activeSession && currentScreen !== 'quiz' && (
+                <button
+                  onClick={() => onNavigate('quiz')}
+                  className="flex items-center gap-1.5 text-xs font-semibold px-2 xl:px-3 py-2 rounded-lg text-[#5B4FE0] dark:text-[#C4B5FD] bg-[var(--bg-surface-muted)] hover:bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[#6366F1]/40 transition-colors cursor-pointer whitespace-nowrap shrink-0 tabular-nums"
+                  title={t('navbar.continueTitle')}
+                >
+                  <RefreshCw className="w-3.5 h-3.5" />
+                  {t('navbar.continueLabel')} ({Object.keys(activeSession.answers || {}).length}/{totalQuestions})
+                </button>
+              )}
+
+              {currentScreen !== 'quiz' && (
+                <button
+                  onClick={() => onNavigate('quiz')}
+                  className="flex items-center gap-1.5 xl:gap-2 px-3 xl:px-4 py-2 rounded-xl text-[13px] xl:text-sm font-semibold text-[#FCFBFE] bg-[#6366F1] hover:bg-[#5457E0] shadow-md shadow-indigo-500/20 dark:shadow-indigo-950/50 active:scale-95 transition-all cursor-pointer whitespace-nowrap shrink-0"
+                >
+                  <Play className="w-4 h-4 fill-current" />
+                  {t('navbar.startTest')}
+                </button>
+              )}
+
+              {currentScreen === 'quiz' && (
+                <button
+                  onClick={() => onNavigate('landing')}
+                  className="text-xs font-semibold px-3 py-1.5 rounded-lg text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-muted)] border border-[var(--border-subtle)] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                >
+                  {t('navbar.saveAndExit')}
+                </button>
+              )}
+
+              {/* Tablet Menu Button (640px - 1023px) */}
+              <button
+                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                className="lg:hidden p-1.5 rounded-lg text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-muted)] cursor-pointer"
+                aria-label={t('navbar.openMenuAria')}
+                aria-expanded={mobileMenuOpen}
+              >
+                {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              </button>
+            </div>
+
+            {/* Mobile Menu Button & Compact Controls (< 640px) */}
+            <div className="flex sm:hidden items-center gap-1.5 shrink-0">
+              <div className="flex items-center gap-3 shrink-0">
+                <LanguageSwitcher language={language} onSelectLanguage={setLanguage} compact t={t} />
+
+                {onToggleTheme && (
+                  <MonolineThemeToggle isDark={isDark} onToggle={onToggleTheme} t={t} />
+                )}
+              </div>
+
+              {currentScreen !== 'quiz' && (
+                <button
+                  onClick={() => onNavigate('quiz')}
+                  className="hidden min-[420px]:inline-flex text-xs font-semibold px-2.5 py-1.5 rounded-lg text-[#FCFBFE] bg-[#6366F1] hover:bg-[#5457E0] shadow-sm whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  {t('navbar.mobileStart')}
+                </button>
+              )}
+              <button
+                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                className="p-1.5 rounded-lg text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-muted)] cursor-pointer"
+                aria-label={t('navbar.openMenuAria')}
+                aria-expanded={mobileMenuOpen}
+              >
+                {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Mobile & Tablet Menu Drawer (< 1024px) */}
+        {mobileMenuOpen && (
+          <div className="lg:hidden border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 pt-3 pb-5 space-y-2 shadow-lg animate-fadeIn">
             {NAV_ITEMS.map((item) => {
               const Icon = item.icon;
               const isActive = currentScreen === item.id;
@@ -86,115 +483,58 @@ export default function Navbar({
                 <button
                   key={item.id}
                   onClick={() => handleNavClick(item)}
-                  className={`flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                  className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium cursor-pointer ${
                     isActive
                       ? 'bg-[var(--bg-surface-muted)] text-[#5B4FE0] dark:text-[#C4B5FD]'
-                      : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-muted)]/70'
+                      : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-muted)]/60'
                   }`}
                 >
-                  <Icon className={`w-4 h-4 ${isActive ? 'text-[#6366F1] dark:text-[#C4B5FD]' : 'text-[var(--text-secondary)] opacity-80'}`} />
-                  {item.label}
+                  <Icon className="w-4 h-4 opacity-75" />
+                  {t(`navbar.nav.${item.id}`)}
                 </button>
               );
             })}
-          </nav>
-
-          {/* Action Button & Theme Toggle */}
-          <div className="hidden sm:flex items-center gap-2.5 shrink-0">
-            {onToggleTheme && (
-              <MonolineThemeToggle isDark={isDark} onToggle={onToggleTheme} />
-            )}
-
             {activeSession && currentScreen !== 'quiz' && (
               <button
-                onClick={() => onNavigate('quiz')}
-                className="flex items-center gap-2 text-xs font-semibold px-3 py-2 rounded-lg text-[#5B4FE0] dark:text-[#C4B5FD] bg-[var(--bg-surface-muted)] hover:bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[#6366F1]/40 transition-colors cursor-pointer whitespace-nowrap shrink-0 tabular-nums"
-                title="Lanjutkan tes yang sedang berjalan"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  onNavigate('quiz');
+                }}
+                className="w-full flex items-center justify-center gap-2 mt-2 px-3 py-2.5 rounded-lg text-sm font-semibold text-[#5B4FE0] dark:text-[#C4B5FD] bg-[var(--bg-surface-muted)] border border-[var(--border-subtle)] tabular-nums cursor-pointer"
               >
-                <RefreshCw className="w-3.5 h-3.5" />
-                Lanjutkan ({Object.keys(activeSession.answers || {}).length}/{totalQuestions})
+                <RefreshCw className="w-4 h-4" />
+                {t('navbar.mobileContinue', {
+                  answered: Object.keys(activeSession.answers || {}).length,
+                  total: totalQuestions
+                })}
               </button>
             )}
-
             {currentScreen !== 'quiz' && (
               <button
-                onClick={() => onNavigate('quiz')}
-                className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold text-[#FCFBFE] bg-[#6366F1] hover:bg-[#5457E0] shadow-md shadow-indigo-500/20 dark:shadow-indigo-950/50 active:scale-95 transition-all cursor-pointer whitespace-nowrap shrink-0"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  onNavigate('quiz');
+                }}
+                className="sm:hidden w-full flex items-center justify-center gap-2 mt-2 px-3 py-2.5 rounded-lg text-sm font-semibold text-[#FCFBFE] bg-[#6366F1] hover:bg-[#5457E0] shadow-sm cursor-pointer"
               >
                 <Play className="w-4 h-4 fill-current" />
-                Mulai Tes
+                {t('navbar.startTest')}
               </button>
             )}
-
             {currentScreen === 'quiz' && (
               <button
-                onClick={() => onNavigate('landing')}
-                className="text-xs font-semibold px-3 py-1.5 rounded-lg text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-muted)] border border-[var(--border-subtle)] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  onNavigate('landing');
+                }}
+                className="sm:hidden w-full flex items-center justify-center gap-2 mt-2 px-3 py-2.5 rounded-lg text-sm font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] bg-[var(--bg-surface-muted)] border border-[var(--border-subtle)] cursor-pointer"
               >
-                Simpan & Keluar
+                {t('navbar.saveAndExit')}
               </button>
             )}
           </div>
-
-          {/* Mobile Menu Button */}
-          <div className="flex sm:hidden items-center gap-2">
-            {onToggleTheme && (
-              <MonolineThemeToggle isDark={isDark} onToggle={onToggleTheme} />
-            )}
-            {currentScreen !== 'quiz' && (
-              <button
-                onClick={() => onNavigate('quiz')}
-                className="text-xs font-semibold px-3 py-1.5 rounded-lg text-[#FCFBFE] bg-[#6366F1] hover:bg-[#5457E0] shadow-sm whitespace-nowrap shrink-0"
-              >
-                Mulai
-              </button>
-            )}
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-lg text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-muted)]"
-              aria-label="Buka menu navigasi"
-            >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* Mobile Menu Drawer */}
-      {mobileMenuOpen && (
-        <div className="sm:hidden border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 pt-3 pb-5 space-y-2 shadow-lg animate-fadeIn">
-          {NAV_ITEMS.map((item) => {
-            const Icon = item.icon;
-            const isActive = currentScreen === item.id;
-            return (
-              <button
-                key={item.id}
-                onClick={() => handleNavClick(item)}
-                className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium ${
-                  isActive
-                    ? 'bg-[var(--bg-surface-muted)] text-[#5B4FE0] dark:text-[#C4B5FD]'
-                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-muted)]/60'
-                }`}
-              >
-                <Icon className="w-4 h-4 opacity-75" />
-                {item.label}
-              </button>
-            );
-          })}
-          {activeSession && currentScreen !== 'quiz' && (
-            <button
-              onClick={() => {
-                setMobileMenuOpen(false);
-                onNavigate('quiz');
-              }}
-              className="w-full flex items-center justify-center gap-2 mt-2 px-3 py-2.5 rounded-lg text-sm font-semibold text-[#5B4FE0] dark:text-[#C4B5FD] bg-[var(--bg-surface-muted)] border border-[var(--border-subtle)] tabular-nums"
-            >
-              <RefreshCw className="w-4 h-4" />
-              Lanjutkan Progres ({Object.keys(activeSession.answers || {}).length}/{totalQuestions} Soal)
-            </button>
-          )}
-        </div>
-      )}
-    </header>
+        )}
+      </header>
+    </>
   );
 }

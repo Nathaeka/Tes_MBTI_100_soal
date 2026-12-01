@@ -11,116 +11,53 @@ import {
   ThumbsUp,
   ThumbsDown
 } from 'lucide-react';
+import { useLanguage } from '../i18n/LanguageContext.jsx';
+
+const STEP_STYLE_VARIANTS = [
+  {
+    rectBg: 'bg-indigo-50/90 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border-indigo-100 dark:border-indigo-900',
+    badgeStyle: 'bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800'
+  },
+  {
+    rectBg: 'bg-violet-50/90 dark:bg-violet-950/60 text-violet-700 dark:text-violet-300 border-violet-100 dark:border-violet-900',
+    badgeStyle: 'bg-violet-50 dark:bg-violet-950/70 text-violet-700 dark:text-violet-300 border border-violet-200 dark:border-violet-800'
+  },
+  {
+    rectBg: 'bg-blue-50/90 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border-blue-100 dark:border-blue-900',
+    badgeStyle: 'bg-blue-50 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800'
+  },
+  {
+    rectBg: 'bg-emerald-50/90 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border-emerald-100 dark:border-emerald-900',
+    badgeStyle: 'bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800'
+  }
+];
 
 export default function HowItWorksPage({ onStartQuiz, totalQuestions = 40 }) {
+  const { t, dict } = useLanguage();
   const [openFaqIndex, setOpenFaqIndex] = useState(0);
   const perDimension = Math.max(1, Math.round(totalQuestions / 4));
 
-  const steps = [
-    {
-      number: '01',
-      title: `Pengerjaan ${totalQuestions} Butir Pernyataan Spontan`,
-      badge: 'Langkah Pertama',
-      desc: 'Setiap butir menyajikan pernyataan reflektif dalam bahasa Indonesia yang lugas dengan skala persetujuan 1 hingga 5.',
-      details: [
-        'Tidak ada jawaban "benar" atau "salah" dalam tes kepribadian.',
-        'Pilih skala dari Sangat Tidak Setuju (1) hingga Sangat Setuju (5) yang paling mencerminkan reaksi alami Anda, bukan yang dianggap ideal secara sosial.',
-        'Estimasi pengerjaan rata-rata adalah 5 hingga 8 menit.'
-      ],
-      rectBg: 'bg-indigo-50/90 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border-indigo-100 dark:border-indigo-900',
-      badgeStyle: 'bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800'
-    },
-    {
-      number: '02',
-      title: 'Pemetaan Jawaban ke 4 Sumbu Dimensi',
-      badge: 'Proses Data',
-      desc: 'Sistem memetakan intensitas persetujuan Anda ke masing-masing kutub preferensi MBTI secara seimbang dan terstruktur.',
-      details: [
-        `${perDimension} Butir mengukur sumbu E vs I (Orientasi Aliran Energi)`,
-        `${perDimension} Butir mengukur sumbu S vs N (Cara Pengolahan Informasi)`,
-        `${perDimension} Butir mengukur sumbu T vs F (Kriteria Pengambilan Keputusan)`,
-        `${perDimension} Butir mengukur sumbu J vs P (Gaya Hidup & Struktur Waktu)`,
-        'Setiap pernyataan mengukur kutub target secara langsung atau terbalik (reverse-scored) agar hasil lebih objektif.'
-      ],
-      rectBg: 'bg-violet-50/90 dark:bg-violet-950/60 text-violet-700 dark:text-violet-300 border-violet-100 dark:border-violet-900',
-      badgeStyle: 'bg-violet-50 dark:bg-violet-950/70 text-violet-700 dark:text-violet-300 border border-violet-200 dark:border-violet-800'
-    },
-    {
-      number: '03',
-      title: 'Kalkulasi Persentase Dinamis & Anti Duplikasi',
-      badge: 'Algoritma Scoring',
-      desc: 'Algoritma scoring menghitung akumulasi skor Likert dan persentase kedua kutub secara real-time.',
-      details: [
-        'Rumus: % Kutub A = (Skor Kutub A ÷ Total Skor Dimensi) × 100%.',
-        'Integritas Jawaban: Jika Anda kembali dan mengubah jawaban, skor lama otomatis ditimpa tanpa terhitung ganda.',
-        'Aturan Tie-Break: Jika skor kedua kutub seimbang sempurna (50% - 50%), sistem menerapkan konvensi tie-break standar yang transparan.'
-      ],
-      rectBg: 'bg-blue-50/90 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border-blue-100 dark:border-blue-900',
-      badgeStyle: 'bg-blue-50 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800'
-    },
-    {
-      number: '04',
-      title: 'Kompilasi 4 Huruf & Rekomendasi Karakter',
-      badge: 'Hasil Akhir',
-      desc: 'Empat kutub dominan digabungkan menjadi kode tipe MBTI unik Anda (contoh: INTJ, ENFP, dll).',
-      details: [
-        'Tampilan tipe 4 huruf lengkap dengan julukan dan gambaran kepribadian mendalam.',
-        'Visualisasi grafik persentase 4 dimensi memanjang ke samping.',
-        'Kartu analisis: Kekuatan Utama, Area Pengembangan, Gaya Komunikasi, dan Jalur Karier yang selaras.',
-        'Opsi mengunduh laporan PDF lengkap, membagikan hasil ke teman, atau menyalin ringkasan ke clipboard.'
-      ],
-      rectBg: 'bg-emerald-50/90 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border-emerald-100 dark:border-emerald-900',
-      badgeStyle: 'bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800'
-    }
-  ];
+  const fillVars = (text) =>
+    typeof text === 'string'
+      ? text
+          .replace(/\{total\}/g, String(totalQuestions))
+          .replace(/\{perDimension\}/g, String(perDimension))
+      : text;
 
-  const tips = [
-    {
-      type: 'do',
-      title: 'Yang Disarankan (DO)',
-      items: [
-        'Jawablah berdasarkan diri Anda yang sebenarnya hari ini, bukan siapa yang Anda inginkan menjadi di masa depan.',
-        'Percayai respon spontan pertama dalam 5-10 detik untuk setiap soal.',
-        'Kerjakan di tempat yang santai dan bebas dari gangguan bising.'
-      ]
-    },
-    {
-      type: 'dont',
-      title: 'Yang Perlu Dihindari (DON’T)',
-      items: [
-        'Jangan berpikir terlalu rumit seolah sedang mengerjakan ujian akademis.',
-        'Hindari memilih jawaban hanya untuk menyenangkan atasan, orang tua, atau pasangan.',
-        'Jangan terburu-buru; Anda dapat keluar kapan saja karena progres tersimpan otomatis di browser.'
-      ]
-    }
-  ];
+  const steps = (dict.howItWorks.stepsSection.steps || []).map((st, idx) => ({
+    ...st,
+    title: fillVars(st.title),
+    desc: fillVars(st.desc),
+    details: (st.details || []).map((d) => fillVars(d)),
+    ...(STEP_STYLE_VARIANTS[idx] || STEP_STYLE_VARIANTS[0])
+  }));
 
-  const faqs = [
-    {
-      q: `Berapa lama waktu yang dibutuhkan untuk menyelesaikan tes ${totalQuestions} soal ini?`,
-      a: `Rata-rata pengguna menyelesaikan seluruh ${totalQuestions} pernyataan dalam waktu 5 hingga 8 menit. Anda dapat mengerjakannya dengan santai karena sistem secara otomatis menyimpan jawaban setiap kali Anda memilih skala.`
-    },
-    {
-      q: 'Apakah tes ini benar-benar gratis dan tanpa registrasi?',
-      a: 'Ya, 100% gratis tanpa biaya tersembunyi dan tanpa perlu mendaftar email atau akun. Anda dapat langsung mengklik tombol "Mulai Tes" dan melihat hasil lengkap seketika.'
-    },
-    {
-      q: 'Apakah data jawaban dan hasil tes saya aman?',
-      a: 'Sangat aman. Seluruh progres dan hasil tes diproses dan disimpan secara eksklusif di penyimpanan lokal (LocalStorage) browser Anda. Tidak ada data pribadi yang dikirim atau dijual ke server eksternal.'
-    },
-    {
-      q: 'Bagaimana jika tab browser saya tidak sengaja tertutup saat tes sedang berlangsung?',
-      a: 'Jangan khawatir! Jawaban Anda tersimpan otomatis. Cukup buka kembali situs ini, dan di halaman utama akan muncul banner "Lanjutkan Tes" beserta informasi nomor soal terakhir yang Anda jawab.'
-    },
-    {
-      q: 'Apakah tipe kepribadian MBTI seseorang bisa berubah di kemudian hari?',
-      a: 'Preferensi dasar manusia umumnya cukup stabil, namun hasil tes dapat sedikit bergeser seiring pertumbuhan usia, perubahan fase hidup, atau pengalaman krisis yang mendewasakan cara kita berpikir dan bersikap.'
-    },
-    {
-      q: 'Apakah hasil tes ini bisa digunakan sebagai diagnosis medis atau psikologis klinis?',
-      a: 'Tidak. SiapaSih? adalah instrumen inventori refleksi diri untuk memetakan kecenderungan preferensi komunikasi dan gaya hidup. Ini bukan alat diagnosis gangguan kejiwaan atau penilaian mutlak batas kemampuan manusia.'
-    }
-  ];
+  const doItems = dict.howItWorks.tipsSection.doItems || [];
+  const dontItems = dict.howItWorks.tipsSection.dontItems || [];
+  const faqs = (dict.howItWorks.faqSection.items || []).map((faq) => ({
+    q: fillVars(faq.q),
+    a: fillVars(faq.a)
+  }));
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 pb-20 animate-fadeIn">
@@ -129,16 +66,16 @@ export default function HowItWorksPage({ onStartQuiz, totalQuestions = 40 }) {
         <div className="max-w-5xl mx-auto text-center space-y-4">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs font-semibold backdrop-blur-md">
             <Cpu className="w-4 h-4 text-emerald-400" />
-            <span>Metodologi &amp; Transparansi Sistem</span>
+            <span>{t('howItWorks.banner.badge')}</span>
           </div>
           <h1 className="text-3xl sm:text-5xl font-black tracking-tight leading-tight">
-            Bagaimana Tes MBTI {totalQuestions} Soal{' '}
+            {t('howItWorks.banner.titleBefore', { total: totalQuestions })}{' '}
             <span className="bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400 bg-clip-text text-transparent">
-              Bekerja &amp; Dihitung?
+              {t('howItWorks.banner.titleHighlight')}
             </span>
           </h1>
           <p className="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed pt-1">
-            Transparansi penuh mengenai cara pengumpulan respon, kalkulasi persentase spektrum, hingga pembentukan profil kepribadian 4 huruf Anda.
+            {t('howItWorks.banner.subtitle')}
           </p>
 
           <div className="pt-4 flex flex-wrap items-center justify-center gap-3">
@@ -147,13 +84,13 @@ export default function HowItWorksPage({ onStartQuiz, totalQuestions = 40 }) {
               className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-lg shadow-emerald-600/30 transition-all active:scale-95 cursor-pointer"
             >
               <Play className="w-4 h-4 fill-current" />
-              <span>Mulai Pengerjaan Tes</span>
+              <span>{t('howItWorks.banner.ctaStart')}</span>
             </button>
             <a
               href="#step-by-step"
               className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-slate-800/80 hover:bg-slate-800 text-slate-200 border border-slate-700 text-sm font-semibold transition-colors"
             >
-              <span>Pelajari 4 Tahapan</span>
+              <span>{t('howItWorks.banner.ctaLearn')}</span>
               <ArrowRight className="w-4 h-4" />
             </a>
           </div>
@@ -166,13 +103,13 @@ export default function HowItWorksPage({ onStartQuiz, totalQuestions = 40 }) {
         <section id="step-by-step" className="space-y-6 scroll-mt-24">
           <div className="text-center max-w-xl mx-auto space-y-2">
             <span className="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">
-              Alur Pengolahan
+              {t('howItWorks.stepsSection.badge')}
             </span>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
-              Empat Tahap Dari Pertanyaan ke Hasil
+              {t('howItWorks.stepsSection.title')}
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
-              Sistem bekerja secara otomatis dan konsisten dari awal hingga akhir tanpa intervensi data acak.
+              {t('howItWorks.stepsSection.subtitle')}
             </p>
           </div>
 
@@ -185,7 +122,7 @@ export default function HowItWorksPage({ onStartQuiz, totalQuestions = 40 }) {
                 {/* Step Number Vertical Rectangle (Persegi Panjang Vertikal dengan background berwarna) */}
                 <div className={`shrink-0 w-full md:w-28 py-4 md:py-8 px-4 flex flex-row md:flex-col items-center justify-between md:justify-center gap-1.5 md:gap-2 ${st.rectBg} border-b md:border-b-0 md:border-r border-slate-200/80 dark:border-slate-800`}>
                   <span className="text-[11px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">
-                    Tahap
+                    {t('howItWorks.stepsSection.stageLabel')}
                   </span>
                   <span className="text-2xl md:text-4xl font-mono font-black tracking-tight">
                     {st.number}
@@ -229,13 +166,13 @@ export default function HowItWorksPage({ onStartQuiz, totalQuestions = 40 }) {
         <section className="space-y-6">
           <div className="text-center max-w-xl mx-auto space-y-2">
             <span className="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-50 dark:bg-amber-950/70 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800">
-              Panduan Menjawab
+              {t('howItWorks.tipsSection.badge')}
             </span>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
-              Petunjuk Agar Hasil Maksimal & Autentik
+              {t('howItWorks.tipsSection.title')}
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
-              Hasil tes mencerminkan kejujuran respon Anda. Simak tips sederhana berikut:
+              {t('howItWorks.tipsSection.subtitle')}
             </p>
           </div>
 
@@ -247,12 +184,16 @@ export default function HowItWorksPage({ onStartQuiz, totalQuestions = 40 }) {
                   <ThumbsUp className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-base text-slate-900 dark:text-white">Yang Sangat Disarankan (DO)</h3>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">Membantu hasil merefleksikan diri asli Anda</p>
+                  <h3 className="font-bold text-base text-slate-900 dark:text-white">
+                    {t('howItWorks.tipsSection.doTitle')}
+                  </h3>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                    {t('howItWorks.tipsSection.doSubtitle')}
+                  </p>
                 </div>
               </div>
               <ul className="space-y-2.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
-                {tips[0].items.map((it, idx) => (
+                {doItems.map((it, idx) => (
                   <li key={idx} className="flex items-start gap-2.5">
                     <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
                     <span>{it}</span>
@@ -268,12 +209,16 @@ export default function HowItWorksPage({ onStartQuiz, totalQuestions = 40 }) {
                   <ThumbsDown className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-base text-slate-900 dark:text-white">Yang Perlu Dihindari (DON'T)</h3>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">Dapat membuat hasil menjadi bias</p>
+                  <h3 className="font-bold text-base text-slate-900 dark:text-white">
+                    {t('howItWorks.tipsSection.dontTitle')}
+                  </h3>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                    {t('howItWorks.tipsSection.dontSubtitle')}
+                  </p>
                 </div>
               </div>
               <ul className="space-y-2.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
-                {tips[1].items.map((it, idx) => (
+                {dontItems.map((it, idx) => (
                   <li key={idx} className="flex items-start gap-2.5">
                     <span className="w-4 h-4 rounded-full bg-rose-100 dark:bg-rose-950/70 text-rose-700 dark:text-rose-400 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">✕</span>
                     <span>{it}</span>
@@ -293,17 +238,17 @@ export default function HowItWorksPage({ onStartQuiz, totalQuestions = 40 }) {
               </div>
               <div>
                 <h3 className="font-bold text-lg text-slate-900 dark:text-white">
-                  Privasi 100% Terjaga di Browser Anda
+                  {t('howItWorks.privacyCard.title')}
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mt-1 max-w-2xl">
-                  Seluruh data pengerjaan, jawaban soal, dan hasil kepribadian disimpan langsung di penyimpanan lokal (LocalStorage) perangkat Anda. Kami tidak meminta nama lengkap, email, nomor HP, atau data pribadi lainnya.
+                  {t('howItWorks.privacyCard.desc')}
                 </p>
               </div>
             </div>
             <div className="flex items-center gap-3 shrink-0">
               <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
                 <Lock className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-                Tanpa Server Tracking
+                {t('howItWorks.privacyCard.badge')}
               </span>
             </div>
           </div>
@@ -313,13 +258,13 @@ export default function HowItWorksPage({ onStartQuiz, totalQuestions = 40 }) {
         <section className="space-y-6">
           <div className="text-center max-w-xl mx-auto space-y-2">
             <span className="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">
-              Tanya Jawab
+              {t('howItWorks.faqSection.badge')}
             </span>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
-              Pertanyaan yang Sering Diajukan
+              {t('howItWorks.faqSection.title')}
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
-              Jawaban seputar teknis pengerjaan dan interpretasi hasil tes SiapaSih?.
+              {t('howItWorks.faqSection.subtitle')}
             </p>
           </div>
 
@@ -355,17 +300,17 @@ export default function HowItWorksPage({ onStartQuiz, totalQuestions = 40 }) {
         {/* Bottom CTA Card */}
         <section className="p-8 sm:p-10 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-700 text-white text-center space-y-4 shadow-lg shadow-emerald-200 dark:shadow-emerald-950/60">
           <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-            Sudah Paham Caranya? Mari Mulai Tesnya!
+            {t('howItWorks.bottomCta.title')}
           </h3>
           <p className="text-emerald-100 text-xs sm:text-sm max-w-xl mx-auto leading-relaxed">
-            {totalQuestions} pertanyaan inventori kepribadian siap menanti Anda. Tidak perlu persiapan khusus, cukup luangkan 5-8 menit waktu santai Anda.
+            {t('howItWorks.bottomCta.subtitle', { total: totalQuestions })}
           </p>
           <div className="pt-2">
             <button
               onClick={onStartQuiz}
               className="px-8 py-3.5 rounded-xl bg-white text-emerald-800 font-bold text-sm hover:bg-emerald-50 shadow-md transition-all active:scale-95 cursor-pointer"
             >
-              Mulai Tes MBTI ({totalQuestions} Soal)
+              {t('howItWorks.bottomCta.button', { total: totalQuestions })}
             </button>
           </div>
         </section>

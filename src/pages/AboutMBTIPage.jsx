@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useMemo } from 'react';
 import {
   BookOpen,
   Brain,
@@ -16,16 +16,16 @@ import {
   Sparkles
 } from 'lucide-react';
 import { motion, useScroll, useSpring, useReducedMotion, AnimatePresence } from 'motion/react';
-import { PERSONALITY_TYPES, PERSONALITY_GROUPS } from '../data/personalityTypes.js';
 import SectionHeader from '../components/home/SectionHeader.jsx';
 import EditorialCurtainSection from '../components/home/EditorialCurtainSection.jsx';
 import PersonalityTypeModal from '../components/home/PersonalityTypeModal.jsx';
+import { useLanguage } from '../i18n/LanguageContext.jsx';
 
 const DIMENSION_TABS = [
-  { id: 'EI', label: 'E vs I', name: 'Orientasi Energi' },
-  { id: 'SN', label: 'S vs N', name: 'Pengolahan Informasi' },
-  { id: 'TF', label: 'T vs F', name: 'Pengambilan Keputusan' },
-  { id: 'JP', label: 'J vs P', name: 'Gaya Hidup & Kerja' }
+  { id: 'EI', label: 'E vs I' },
+  { id: 'SN', label: 'S vs N' },
+  { id: 'TF', label: 'T vs F' },
+  { id: 'JP', label: 'J vs P' }
 ];
 
 const DIMENSION_DETAILS = {
@@ -158,9 +158,7 @@ const DIMENSION_DETAILS = {
 const CATEGORY_ORDER = [
   {
     key: 'ANALYSTS',
-    label: 'Analis',
     codeTag: 'NT',
-    subtitle: 'Pemikir strategis, logis, dan konseptual',
     accentText: 'text-[#7C3AED] dark:text-[#C4B5FD]',
     accentDot: 'bg-[#8B5CF6] dark:bg-[#C4B5FD]',
     cardHover: 'hover:border-[#8B5CF6]/50 dark:hover:border-violet-400/40',
@@ -168,9 +166,7 @@ const CATEGORY_ORDER = [
   },
   {
     key: 'DIPLOMATS',
-    label: 'Diplomat',
     codeTag: 'NF',
-    subtitle: 'Berorientasi nilai, empati, dan harmoni',
     accentText: 'text-emerald-700 dark:text-[#6EE7B7]',
     accentDot: 'bg-emerald-500 dark:bg-[#6EE7B7]',
     cardHover: 'hover:border-emerald-400/60 dark:hover:border-[#6EE7B7]/40',
@@ -178,9 +174,7 @@ const CATEGORY_ORDER = [
   },
   {
     key: 'SENTINELS',
-    label: 'Pengawal',
     codeTag: 'SJ',
-    subtitle: 'Terstruktur, teliti, dan dapat diandalkan',
     accentText: 'text-[#4F46E5] dark:text-indigo-300',
     accentDot: 'bg-[#6366F1] dark:bg-indigo-400',
     cardHover: 'hover:border-[#6366F1]/50 dark:hover:border-indigo-400/40',
@@ -188,9 +182,7 @@ const CATEGORY_ORDER = [
   },
   {
     key: 'EXPLORERS',
-    label: 'Penjelajah',
     codeTag: 'SP',
-    subtitle: 'Adaptif, spontan, dan tanggap di lapangan',
     accentText: 'text-rose-700 dark:text-[#FB7185]',
     accentDot: 'bg-[#FB7185]',
     cardHover: 'hover:border-[#FB7185]/60 dark:hover:border-[#FB7185]/40',
@@ -198,38 +190,7 @@ const CATEGORY_ORDER = [
   }
 ];
 
-const TYPES_BY_CATEGORY = Object.values(PERSONALITY_TYPES).reduce((acc, type) => {
-  (acc[type.category] ||= []).push(type);
-  return acc;
-}, {});
-
-const FILTER_TABS = [
-  { key: 'ALL', label: 'Semua (16)' },
-  ...CATEGORY_ORDER.map(({ key, label }) => ({ key, label }))
-];
-
-const MYTHS_AND_FACTS = [
-  {
-    myth: 'MBTI menentukan batas kemampuan atau bakat intelijensi seseorang.',
-    fact: 'MBTI hanya memetakan preferensi kenyamanan alami, bukan kompetensi atau IQ. Orang dengan tipe apa pun bisa sukses di bidang profesi mana pun dengan latihan dan dedikasi.',
-    icon: Target
-  },
-  {
-    myth: 'Introvert pasti pemalu dan tidak memiliki jiwa kepemimpinan.',
-    fact: 'Introversion berkaitan dengan cara mengisi ulang energi (internal), bukan kecemasan sosial. Banyak pemimpin visioner dunia adalah introvert (seperti Abraham Lincoln, Bill Gates, dan Eleanor Roosevelt).',
-    icon: Users
-  },
-  {
-    myth: 'Tipe Thinking tidak punya perasaan dan tipe Feeling tidak bisa berpikir logis.',
-    fact: 'Semua manusia memiliki nalar dan emosi. Perbedaannya hanya pada kompas pertama yang diprioritaskan saat menimbang keputusan: logika objektif atau nilai empati kemanusiaan.',
-    icon: Brain
-  },
-  {
-    myth: 'Ada tipe kepribadian yang lebih unggul atau lebih sempurna dibanding yang lain.',
-    fact: 'Setiap dari 16 tipe MBTI memiliki kekuatan luhur sekaligus titik buta alami. Kunci kematangan emosional adalah mengenali kekuatan diri dan menghormati perspektif tipe lain.',
-    icon: ShieldCheck
-  }
-];
+const MYTH_ICONS = [Target, Users, Brain, ShieldCheck];
 
 const EDITORIAL_FRAME_CLASS =
   'w-full flex-1 max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-14 xl:border-x xl:border-[var(--border-subtle)] relative z-10';
@@ -246,6 +207,7 @@ function EditorialCrosshair({ className = '' }) {
 }
 
 export default function AboutMBTIPage({ onStartQuiz, totalQuestions = 40 }) {
+  const { t, dict, getDimensionDetails, getPersonalityGroup, getAllPersonalityTypes } = useLanguage();
   const [activeDimensionTab, setActiveDimensionTab] = useState('EI');
   const [activeCategory, setActiveCategory] = useState('ALL');
   const [selectedTypeModal, setSelectedTypeModal] = useState(null);
@@ -264,7 +226,32 @@ export default function AboutMBTIPage({ onStartQuiz, totalQuestions = 40 }) {
     restDelta: 0.001
   });
 
-  const currentDim = DIMENSION_DETAILS[activeDimensionTab];
+  const typesByCategory = useMemo(() => {
+    return getAllPersonalityTypes().reduce((acc, type) => {
+      (acc[type.category] ||= []).push(type);
+      return acc;
+    }, {});
+  }, [getAllPersonalityTypes]);
+
+  const categoryCopy = dict.landing.typesSection.categories;
+  const filterTabs = useMemo(
+    () => [
+      { key: 'ALL', label: t('about.typesSection.allTab') },
+      ...CATEGORY_ORDER.map(({ key }) => ({
+        key,
+        label: categoryCopy[key]?.label || key
+      }))
+    ],
+    [t, categoryCopy]
+  );
+
+  const heroMetaItems = dict.about.hero.meta || [];
+  const mythsAndFacts = (dict.about.mythsSection.items || []).map((item, idx) => ({
+    ...item,
+    icon: MYTH_ICONS[idx % MYTH_ICONS.length]
+  }));
+
+  const currentDim = getDimensionDetails(activeDimensionTab, DIMENSION_DETAILS);
   const visibleCategories =
     activeCategory === 'ALL'
       ? CATEGORY_ORDER
@@ -316,9 +303,9 @@ export default function AboutMBTIPage({ onStartQuiz, totalQuestions = 40 }) {
                   transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
                   className="flex items-center gap-3 text-xs font-semibold text-[#5B4FE0] dark:text-[#C4B5FD]"
                 >
-                  <span className="font-mono tabular-nums">01 · Ensiklopedi & Panduan</span>
+                  <span className="font-mono tabular-nums">{t('about.hero.eyebrow')}</span>
                   <span aria-hidden="true" className="h-px w-8 bg-[#C4B5FD] dark:bg-indigo-400/40" />
-                  <span className="text-[var(--text-secondary)] font-medium">Teori Kepribadian MBTI</span>
+                  <span className="text-[var(--text-secondary)] font-medium">{t('about.hero.eyebrowSub')}</span>
                 </motion.div>
 
                 <motion.h1
@@ -327,9 +314,9 @@ export default function AboutMBTIPage({ onStartQuiz, totalQuestions = 40 }) {
                   transition={{ duration: 0.55, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
                   className="font-extrabold tracking-tight text-[var(--text-primary)] leading-[1.12] text-[clamp(1.875rem,4.3vw,3.5rem)] max-w-2xl"
                 >
-                  Mengenal Teori &amp; 4 Dimensi{' '}
+                  {t('about.hero.titleBefore')}{' '}
                   <span className="bg-gradient-to-r from-[#6366F1] via-[#8B5CF6] to-[#6366F1] dark:from-[#C4B5FD] dark:via-indigo-400 dark:to-[#8B5CF6] bg-clip-text text-transparent">
-                    Kepribadian MBTI
+                    {t('about.hero.titleHighlight')}
                   </span>
                 </motion.h1>
 
@@ -339,7 +326,7 @@ export default function AboutMBTIPage({ onStartQuiz, totalQuestions = 40 }) {
                   transition={{ duration: 0.55, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
                   className="text-sm sm:text-lg text-[var(--text-secondary)] max-w-xl leading-relaxed"
                 >
-                  Pelajari konsep psikologi di balik preferensi alami manusia. Pahami bagaimana energi, cara menyerap informasi, pengambilan keputusan, dan gaya hidup Anda saling terhubung.
+                  {t('about.hero.subtitle')}
                 </motion.p>
 
                 <motion.div
@@ -354,26 +341,27 @@ export default function AboutMBTIPage({ onStartQuiz, totalQuestions = 40 }) {
                     className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl sm:rounded-2xl text-sm sm:text-base font-bold text-[#FCFBFE] bg-[#6366F1] hover:bg-[#5457E0] shadow-lg shadow-[#6366F1]/22 dark:shadow-indigo-950/70 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-150 cursor-pointer whitespace-nowrap shrink-0"
                   >
                     <Play className="w-4 h-4 fill-current" />
-                    <span>Ikuti Tes {totalQuestions} Soal Sekarang</span>
+                    <span>{t('about.hero.ctaQuiz', { total: totalQuestions })}</span>
                   </button>
 
                   <a
                     href="#interactive-dimensions"
                     className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl sm:rounded-2xl text-sm sm:text-base font-semibold text-[var(--text-primary)] hover:text-[#5B4FE0] dark:hover:text-[#C4B5FD] bg-[var(--bg-surface-muted)] hover:bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[#6366F1]/35 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-150 whitespace-nowrap shrink-0"
                   >
-                    <span>Eksplorasi 4 Dimensi</span>
+                    <span>{t('about.hero.ctaExplore')}</span>
                     <ArrowRight className="w-4 h-4" />
                   </a>
                 </motion.div>
 
                 <div className="pt-3 border-t border-[var(--border-subtle)] flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs sm:text-sm text-[var(--text-secondary)]">
-                  <span className="font-semibold text-[var(--text-primary)]">4 Dimensi Jung-Briggs</span>
-                  <span aria-hidden="true" className="opacity-50">·</span>
-                  <span className="tabular-nums">16 Tipe Profil</span>
-                  <span aria-hidden="true" className="opacity-50">·</span>
-                  <span>4 Rumpun Temperamen</span>
-                  <span aria-hidden="true" className="opacity-50">·</span>
-                  <span>Panduan Refleksi Diri</span>
+                  {heroMetaItems.map((metaItem, mIdx) => (
+                    <React.Fragment key={mIdx}>
+                      {mIdx > 0 && <span aria-hidden="true" className="opacity-50">·</span>}
+                      <span className={mIdx === 0 ? 'font-semibold text-[var(--text-primary)]' : 'tabular-nums'}>
+                        {metaItem}
+                      </span>
+                    </React.Fragment>
+                  ))}
                 </div>
               </div>
 
@@ -391,21 +379,17 @@ export default function AboutMBTIPage({ onStartQuiz, totalQuestions = 40 }) {
                     </div>
                     <div>
                       <span className="font-mono text-[11px] font-semibold text-[#6366F1] dark:text-[#C4B5FD]">
-                        Fondasi Sejarah · 1921
+                        {t('about.historyCard.badge')}
                       </span>
                       <h2 className="text-base sm:text-lg font-bold text-[var(--text-primary)] leading-snug">
-                        Dari Mana Asal Usul Teori MBTI?
+                        {t('about.historyCard.title')}
                       </h2>
                     </div>
                   </div>
 
                   <div className="p-6 space-y-3.5 text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
-                    <p>
-                      MBTI (<em>Myers-Briggs Type Indicator</em>) dikembangkan oleh psikolog ibu dan anak, <strong className="text-[var(--text-primary)]">Katharine Cook Briggs</strong> dan <strong className="text-[var(--text-primary)]">Isabel Briggs Myers</strong>, berlandaskan karya psikiater Swiss <strong className="text-[var(--text-primary)]">Carl Gustav Jung</strong> dalam buku <em>Psychological Types</em> (1921).
-                    </p>
-                    <p>
-                      Prinsip utamanya adalah bahwa <strong className="text-[var(--text-primary)]">perilaku manusia yang tampak acak sebenarnya memiliki pola konsisten</strong> karena perbedaan cara seseorang menyerap informasi dan mengambil keputusan. MBTI tidak menilai kecerdasan atau moralitas, melainkan memetakan kenyamanan alami Anda.
-                    </p>
+                    <p>{t('about.historyCard.p1')}</p>
+                    <p>{t('about.historyCard.p2')}</p>
                   </div>
                 </div>
               </motion.div>
@@ -442,15 +426,15 @@ export default function AboutMBTIPage({ onStartQuiz, totalQuestions = 40 }) {
 
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6">
               <SectionHeader
-                indexLabel="02 · Eksplorasi Mendalam"
-                title="Empat Dimensi Spektrum MBTI"
-                subtitle="Pilih salah satu pasangan dimensi untuk melihat perbedaan karakter, contoh situasi sehari-hari, dan penerapannya di dunia kerja."
+                indexLabel={t('about.dimensionsSection.indexLabel')}
+                title={t('about.dimensionsSection.title')}
+                subtitle={t('about.dimensionsSection.subtitle')}
               />
 
               {/* Segmented Dimension Selector with Sliding Pill */}
               <div
                 role="tablist"
-                aria-label="Pilih dimensi MBTI"
+                aria-label={t('about.dimensionsSection.tabAria')}
                 className="flex items-center gap-1 p-1 rounded-xl bg-[var(--bg-canvas)] border border-[var(--border-subtle)] overflow-x-auto no-scrollbar max-w-full self-start lg:self-end"
               >
                 {DIMENSION_TABS.map((tab) => {
@@ -476,7 +460,9 @@ export default function AboutMBTIPage({ onStartQuiz, totalQuestions = 40 }) {
                         />
                       )}
                       <span className="relative z-10 font-mono font-bold">{tab.label}</span>
-                      <span className="relative z-10 hidden sm:inline opacity-85">· {tab.name}</span>
+                      <span className="relative z-10 hidden sm:inline opacity-85">
+                        · {t(`about.dimensionsSection.tabNames.${tab.id}`)}
+                      </span>
                     </button>
                   );
                 })}
@@ -495,7 +481,7 @@ export default function AboutMBTIPage({ onStartQuiz, totalQuestions = 40 }) {
               >
                 <div className="pb-4 border-b border-[var(--border-subtle)] space-y-1.5">
                   <span className="font-mono text-xs font-bold text-[#6366F1] dark:text-[#C4B5FD]">
-                    Sumbu Dimensi · {activeDimensionTab}
+                    {t('about.dimensionsSection.axisPrefix', { axis: activeDimensionTab })}
                   </span>
                   <h3 className="text-xl sm:text-2xl font-extrabold text-[var(--text-primary)] tracking-tight">
                     {currentDim.title}
@@ -521,13 +507,13 @@ export default function AboutMBTIPage({ onStartQuiz, totalQuestions = 40 }) {
 
                     <div className="space-y-2 text-xs sm:text-sm text-[var(--text-secondary)]">
                       <span className="font-bold text-[var(--text-primary)] text-xs tracking-wide block">
-                        Karakteristik Utama
+                        {t('about.dimensionsSection.traitsHeading')}
                       </span>
                       <ul className="space-y-2">
-                        {currentDim.poleA.traits.map((t, idx) => (
+                        {currentDim.poleA.traits.map((trait, idx) => (
                           <li key={idx} className="flex items-start gap-2">
                             <CheckCircle2 className="w-4 h-4 text-[#6366F1] dark:text-[#C4B5FD] shrink-0 mt-0.5" />
-                            <span>{t}</span>
+                            <span>{trait}</span>
                           </li>
                         ))}
                       </ul>
@@ -535,10 +521,12 @@ export default function AboutMBTIPage({ onStartQuiz, totalQuestions = 40 }) {
 
                     <div className="pt-3 border-t border-[var(--border-subtle)] space-y-2 text-xs text-[var(--text-secondary)] leading-relaxed">
                       <p>
-                        <strong className="text-[var(--text-primary)]">Situasi Nyata:</strong> {currentDim.poleA.scenario}
+                        <strong className="text-[var(--text-primary)]">{t('about.dimensionsSection.scenarioLabel')}</strong>{' '}
+                        {currentDim.poleA.scenario}
                       </p>
                       <p>
-                        <strong className="text-[var(--text-primary)]">Di Lingkungan Kerja:</strong> {currentDim.poleA.workplace}
+                        <strong className="text-[var(--text-primary)]">{t('about.dimensionsSection.workplaceLabel')}</strong>{' '}
+                        {currentDim.poleA.workplace}
                       </p>
                     </div>
                   </div>
@@ -557,13 +545,13 @@ export default function AboutMBTIPage({ onStartQuiz, totalQuestions = 40 }) {
 
                     <div className="space-y-2 text-xs sm:text-sm text-[var(--text-secondary)]">
                       <span className="font-bold text-[var(--text-primary)] text-xs tracking-wide block">
-                        Karakteristik Utama
+                        {t('about.dimensionsSection.traitsHeading')}
                       </span>
                       <ul className="space-y-2">
-                        {currentDim.poleB.traits.map((t, idx) => (
+                        {currentDim.poleB.traits.map((trait, idx) => (
                           <li key={idx} className="flex items-start gap-2">
                             <CheckCircle2 className="w-4 h-4 text-[#8B5CF6] dark:text-[#C4B5FD] shrink-0 mt-0.5" />
-                            <span>{t}</span>
+                            <span>{trait}</span>
                           </li>
                         ))}
                       </ul>
@@ -571,10 +559,12 @@ export default function AboutMBTIPage({ onStartQuiz, totalQuestions = 40 }) {
 
                     <div className="pt-3 border-t border-[var(--border-subtle)] space-y-2 text-xs text-[var(--text-secondary)] leading-relaxed">
                       <p>
-                        <strong className="text-[var(--text-primary)]">Situasi Nyata:</strong> {currentDim.poleB.scenario}
+                        <strong className="text-[var(--text-primary)]">{t('about.dimensionsSection.scenarioLabel')}</strong>{' '}
+                        {currentDim.poleB.scenario}
                       </p>
                       <p>
-                        <strong className="text-[var(--text-primary)]">Di Lingkungan Kerja:</strong> {currentDim.poleB.workplace}
+                        <strong className="text-[var(--text-primary)]">{t('about.dimensionsSection.workplaceLabel')}</strong>{' '}
+                        {currentDim.poleB.workplace}
                       </p>
                     </div>
                   </div>
@@ -584,7 +574,8 @@ export default function AboutMBTIPage({ onStartQuiz, totalQuestions = 40 }) {
                 <div className="pt-4 border-t border-[var(--border-subtle)] text-xs sm:text-sm text-[var(--text-secondary)] flex items-start gap-3">
                   <Lightbulb className="w-5 h-5 text-amber-500 shrink-0 mt-0.5" />
                   <p>
-                    <strong className="text-[var(--text-primary)]">Intisari Dimensi:</strong> {currentDim.takeaway}
+                    <strong className="text-[var(--text-primary)]">{t('about.dimensionsSection.takeawayLabel')}</strong>{' '}
+                    {currentDim.takeaway}
                   </p>
                 </div>
               </motion.div>
@@ -623,18 +614,18 @@ export default function AboutMBTIPage({ onStartQuiz, totalQuestions = 40 }) {
 
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6">
               <SectionHeader
-                indexLabel="03 · Rumpun & 16 Tipe Kepribadian"
-                title="Empat Kelompok, Enam Belas Tipe"
-                subtitle="16 tipe kepribadian terbagi ke dalam 4 rumpun besar yang memiliki dorongan motivasi serupa. Klik kartu mana saja untuk membaca profil lengkapnya."
+                indexLabel={t('about.typesSection.indexLabel')}
+                title={t('about.typesSection.title')}
+                subtitle={t('about.typesSection.subtitle')}
               />
 
               {/* Interactive Category Filter Control */}
               <div
                 role="tablist"
-                aria-label="Filter kelompok kepribadian"
+                aria-label={t('about.typesSection.filterAria')}
                 className="flex items-center gap-1 p-1 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] overflow-x-auto no-scrollbar max-w-full self-start lg:self-end"
               >
-                {FILTER_TABS.map((tab) => {
+                {filterTabs.map((tab) => {
                   const isActive = activeCategory === tab.key;
                   return (
                     <button
@@ -666,7 +657,8 @@ export default function AboutMBTIPage({ onStartQuiz, totalQuestions = 40 }) {
             {/* 4 Temperament Overview Strip */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
               {CATEGORY_ORDER.map((cat) => {
-                const groupMeta = PERSONALITY_GROUPS[cat.key];
+                const groupMeta = getPersonalityGroup(cat.key);
+                const catCopy = categoryCopy[cat.key] || {};
                 const isSelected = activeCategory === cat.key;
                 return (
                   <button
@@ -681,17 +673,17 @@ export default function AboutMBTIPage({ onStartQuiz, totalQuestions = 40 }) {
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className={`font-mono text-xs font-bold ${cat.accentText}`}>
-                        {cat.label} · {cat.codeTag}
+                        {catCopy.label} · {cat.codeTag}
                       </span>
                       <span className="text-[11px] text-[var(--text-secondary)] font-mono tabular-nums">
-                        4 tipe
+                        {t('about.typesSection.typeCountLabel')}
                       </span>
                     </div>
                     <h4 className="font-bold text-sm sm:text-base text-[var(--text-primary)] mt-1.5">
-                      {groupMeta?.name || cat.label}
+                      {groupMeta?.name || catCopy.label}
                     </h4>
                     <p className="text-xs text-[var(--text-secondary)] mt-1 leading-relaxed">
-                      {cat.subtitle}
+                      {catCopy.subtitle}
                     </p>
                   </button>
                 );
@@ -709,19 +701,20 @@ export default function AboutMBTIPage({ onStartQuiz, totalQuestions = 40 }) {
                 className="space-y-6 sm:space-y-8"
               >
                 {visibleCategories.map((cat) => {
-                  const typesInGroup = TYPES_BY_CATEGORY[cat.key] || [];
+                  const typesInGroup = typesByCategory[cat.key] || [];
+                  const catCopy = categoryCopy[cat.key] || {};
                   return (
                     <div key={cat.key} className="space-y-3 sm:space-y-3.5">
                       <div className="flex flex-wrap items-baseline justify-between gap-1.5 sm:gap-2 pb-2 border-b border-[var(--border-subtle)]">
                         <div className="flex items-center gap-2">
                           <span aria-hidden="true" className={`w-2 h-2 rounded-full ${cat.accentDot}`} />
                           <h3 className={`text-sm sm:text-base font-bold ${cat.accentText}`}>
-                            {cat.label}{' '}
+                            {catCopy.label}{' '}
                             <span className="font-mono text-xs opacity-80">({cat.codeTag})</span>
                           </h3>
                         </div>
                         <span className="text-[11px] sm:text-xs text-[var(--text-secondary)]">
-                          {cat.subtitle}
+                          {catCopy.subtitle}
                         </span>
                       </div>
 
@@ -802,13 +795,13 @@ export default function AboutMBTIPage({ onStartQuiz, totalQuestions = 40 }) {
             <EditorialCrosshair className="absolute top-6 -right-1.5" />
 
             <SectionHeader
-              indexLabel="04 · Mitos vs Fakta"
-              title="Meluruskan Kesalahpahaman Seputar MBTI"
-              subtitle="Gunakan hasil tes secara bijak untuk memahami kecenderungan diri, bukan untuk mengotak-ngotakkan atau membatasi potensi seseorang."
+              indexLabel={t('about.mythsSection.indexLabel')}
+              title={t('about.mythsSection.title')}
+              subtitle={t('about.mythsSection.subtitle')}
             />
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
-              {MYTHS_AND_FACTS.map((item, idx) => {
+              {mythsAndFacts.map((item, idx) => {
                 const Icon = item.icon;
                 return (
                   <motion.article
@@ -825,14 +818,17 @@ export default function AboutMBTIPage({ onStartQuiz, totalQuestions = 40 }) {
                       </div>
                       <div className="flex items-start gap-2 text-xs sm:text-sm text-rose-700 dark:text-[#FB7185] font-semibold leading-relaxed">
                         <XCircle className="w-4 h-4 shrink-0 mt-0.5" />
-                        <span>Mitos: "{item.myth}"</span>
+                        <span>{t('about.mythsSection.mythPrefix')} &ldquo;{item.myth}&rdquo;</span>
                       </div>
                     </div>
 
                     <div className="pt-3 border-t border-[var(--border-subtle)] flex items-start gap-2.5 text-xs sm:text-sm text-emerald-800 dark:text-[#6EE7B7] font-medium leading-relaxed">
                       <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-emerald-600 dark:text-[#6EE7B7]" />
                       <span className="text-[var(--text-secondary)]">
-                        <strong className="text-emerald-700 dark:text-[#6EE7B7]">Fakta:</strong> {item.fact}
+                        <strong className="text-emerald-700 dark:text-[#6EE7B7]">
+                          {t('about.mythsSection.factPrefix')}
+                        </strong>{' '}
+                        {item.fact}
                       </span>
                     </div>
                   </motion.article>
@@ -875,15 +871,15 @@ export default function AboutMBTIPage({ onStartQuiz, totalQuestions = 40 }) {
             <div className="relative z-10 max-w-2xl mx-auto space-y-5">
               <div className="inline-flex items-center gap-2 text-xs font-mono font-semibold text-[#C4B5FD]">
                 <Layers className="w-3.5 h-3.5" />
-                <span>{totalQuestions} Pernyataan · Skala Likert 1–5</span>
+                <span>{t('about.ctaSection.badge', { total: totalQuestions })}</span>
               </div>
 
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[#F8FAFC] leading-tight">
-                Penasaran Seperti Apa Tipe Kepribadian Anda?
+                {t('about.ctaSection.title')}
               </h2>
 
               <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-                Ikuti tes MBTI {totalQuestions} pernyataan di SiapaSih. Gratis, cepat, tanpa login, dan hasil dihitung secara dinamis.
+                {t('about.ctaSection.subtitle', { total: totalQuestions })}
               </p>
 
               <div className="pt-3 flex flex-col sm:flex-row items-center justify-center gap-3.5">
@@ -893,7 +889,7 @@ export default function AboutMBTIPage({ onStartQuiz, totalQuestions = 40 }) {
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl text-sm sm:text-base font-bold text-[#FCFBFE] bg-gradient-to-r from-[#6366F1] to-[#8B5CF6] hover:from-[#5457E0] hover:to-[#7C4DFF] shadow-lg shadow-[#6366F1]/30 hover:scale-[1.02] hover:-translate-y-0.5 active:scale-[0.99] active:translate-y-0 transition-all duration-150 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C4B5FD]"
                 >
                   <Play className="w-4 h-4 fill-current" />
-                  <span>Mulai Tes {totalQuestions} Pertanyaan</span>
+                  <span>{t('about.ctaSection.button', { total: totalQuestions })}</span>
                 </button>
               </div>
             </div>

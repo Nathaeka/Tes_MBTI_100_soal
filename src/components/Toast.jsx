@@ -1,7 +1,10 @@
 import React, { useEffect } from 'react';
 import { CheckCircle2, AlertCircle, Info, X } from 'lucide-react';
+import { useLanguage } from '../i18n/LanguageContext.jsx';
 
 export default function Toast({ message, type = 'success', onClose, duration = 3000 }) {
+  const { t } = useLanguage();
+
   useEffect(() => {
     if (!message) return;
     const timer = setTimeout(() => {
@@ -37,7 +40,7 @@ export default function Toast({ message, type = 'success', onClose, duration = 3
         <button
           onClick={onClose}
           className="shrink-0 text-slate-300 hover:text-white p-0.5"
-          aria-label="Tutup notifikasi"
+          aria-label={t('toast.closeAria')}
         >
           <X className="w-4 h-4" />
         </button>

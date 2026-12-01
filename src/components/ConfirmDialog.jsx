@@ -1,17 +1,23 @@
 import React from 'react';
 import { AlertCircle, AlertTriangle, X } from 'lucide-react';
+import { useLanguage } from '../i18n/LanguageContext.jsx';
 
 export default function ConfirmDialog({
   isOpen,
   title,
   message,
-  confirmLabel = 'Ya, Lanjutkan',
-  cancelLabel = 'Batal',
+  confirmLabel,
+  cancelLabel,
   isDanger = false,
   onConfirm,
   onCancel
 }) {
+  const { t } = useLanguage();
+
   if (!isOpen) return null;
+
+  const resolvedConfirmLabel = confirmLabel ?? t('confirmDialog.defaultConfirm');
+  const resolvedCancelLabel = cancelLabel ?? t('confirmDialog.defaultCancel');
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 dark:bg-slate-950/75 backdrop-blur-xs animate-fadeIn">
@@ -45,7 +51,7 @@ export default function ConfirmDialog({
             <button
               onClick={onCancel}
               className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1 rounded-lg"
-              aria-label="Tutup"
+              aria-label={t('confirmDialog.closeAria')}
             >
               <X className="w-5 h-5" />
             </button>
@@ -57,7 +63,7 @@ export default function ConfirmDialog({
               onClick={onCancel}
               className="px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
             >
-              {cancelLabel}
+              {resolvedCancelLabel}
             </button>
             <button
               type="button"
@@ -68,7 +74,7 @@ export default function ConfirmDialog({
                   : 'bg-indigo-600 hover:bg-indigo-700 shadow-indigo-200 dark:shadow-indigo-950/50'
               }`}
             >
-              {confirmLabel}
+              {resolvedConfirmLabel}
             </button>
           </div>
         </div>

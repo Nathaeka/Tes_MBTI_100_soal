@@ -23,6 +23,55 @@
   --toggle-track-bg: rgba(239, 236, 246, 0.35);
   --toggle-track-bg-hover: rgba(239, 236, 246, 0.85);
   --toggle-focus-ring: #6366F1;
+  --lang-id-bg: #EFECF6;
+  --lang-id-border: #D9D3EA;
+  --lang-id-text: #28243A;
+  --lang-en-bg: #6366F1;
+  --lang-en-border: #4F46E5;
+  --lang-en-text: #FCFBFE;
+
+  /* Celestial Quiz Background — Soft Lavender Theme Tokens (~1%–2% Ultra-Dimmed) */
+  --celestial-bg-base: var(--bg-canvas);
+  --celestial-bg-gradient: linear-gradient(155deg, #FCFBFE 0%, #F4F2FA 55%, #EFECF6 100%);
+  --celestial-glow-primary: rgba(99, 102, 241, 0.06);
+  --celestial-glow-secondary: rgba(139, 92, 246, 0.05);
+  --celestial-glow-opacity: 0.015;
+
+  --celestial-layer-1-start: #C4B5FD;
+  --celestial-layer-1-end: #E3DFEB;
+  --celestial-layer-1-opacity: 0.018;
+  --celestial-layer-1-border: rgba(99, 102, 241, 0.01);
+  --celestial-layer-1-glow: rgba(99, 102, 241, 0.004);
+
+  --celestial-layer-2-start: #A78BFA;
+  --celestial-layer-2-end: #DDD6FE;
+  --celestial-layer-2-opacity: 0.014;
+  --celestial-layer-2-border: rgba(139, 92, 246, 0.01);
+  --celestial-layer-2-glow: rgba(139, 92, 246, 0.004);
+
+  --celestial-layer-3-start: #818CF8;
+  --celestial-layer-3-end: #C4B5FD;
+  --celestial-layer-3-opacity: 0.01;
+  --celestial-layer-3-border: rgba(99, 102, 241, 0.01);
+  --celestial-layer-3-glow: rgba(99, 102, 241, 0.004);
+
+  --celestial-layer-4-start: #FCFBFE;
+  --celestial-layer-4-end: #E3DFEB;
+  --celestial-layer-4-opacity: 0.012;
+  --celestial-layer-4-border: rgba(196, 181, 253, 0.012);
+
+  --celestial-orbit-stroke: #6366F1;
+  --celestial-orbit-stroke-secondary: #8B5CF6;
+  --celestial-orbit-opacity: 0.016;
+  --celestial-orbit-opacity-soft: 0.01;
+  --celestial-orbit-width: 1px;
+
+  --celestial-star-fill: #8B5CF6;
+  --celestial-star-stroke: #6366F1;
+  --celestial-star-opacity: 0.02;
+  --celestial-star-glow: none;
+  --celestial-dot-fill: #6366F1;
+  --celestial-dot-opacity: 0.015;
 }
 
 html.dark,
@@ -41,6 +90,55 @@ html.dark,
   --toggle-track-bg: rgba(29, 36, 66, 0.35);
   --toggle-track-bg-hover: rgba(29, 36, 66, 0.85);
   --toggle-focus-ring: #C4B5FD;
+  --lang-id-bg: #1D2442;
+  --lang-id-border: rgba(196, 181, 253, 0.24);
+  --lang-id-text: #E2E8F0;
+  --lang-en-bg: #4F46E5;
+  --lang-en-border: #6366F1;
+  --lang-en-text: #FCFBFE;
+
+  /* Celestial Quiz Background — Midnight Navy Theme Tokens (~1%–2% Ultra-Dimmed) */
+  --celestial-bg-base: var(--bg-canvas);
+  --celestial-bg-gradient: linear-gradient(155deg, #131830 0%, #101426 55%, #0C1020 100%);
+  --celestial-glow-primary: rgba(99, 102, 241, 0.06);
+  --celestial-glow-secondary: rgba(139, 92, 246, 0.05);
+  --celestial-glow-opacity: 0.015;
+
+  --celestial-layer-1-start: #2A3363;
+  --celestial-layer-1-end: #161B33;
+  --celestial-layer-1-opacity: 0.018;
+  --celestial-layer-1-border: rgba(196, 181, 253, 0.01);
+  --celestial-layer-1-glow: rgba(99, 102, 241, 0.005);
+
+  --celestial-layer-2-start: #4338CA;
+  --celestial-layer-2-end: #1D2442;
+  --celestial-layer-2-opacity: 0.014;
+  --celestial-layer-2-border: rgba(196, 181, 253, 0.01);
+  --celestial-layer-2-glow: rgba(139, 92, 246, 0.005);
+
+  --celestial-layer-3-start: #6D28D9;
+  --celestial-layer-3-end: #27255C;
+  --celestial-layer-3-opacity: 0.01;
+  --celestial-layer-3-border: rgba(221, 214, 254, 0.01);
+  --celestial-layer-3-glow: rgba(196, 181, 253, 0.005);
+
+  --celestial-layer-4-start: #A78BFA;
+  --celestial-layer-4-end: #1D2442;
+  --celestial-layer-4-opacity: 0.01;
+  --celestial-layer-4-border: rgba(196, 181, 253, 0.01);
+
+  --celestial-orbit-stroke: #C4B5FD;
+  --celestial-orbit-stroke-secondary: #8B5CF6;
+  --celestial-orbit-opacity: 0.016;
+  --celestial-orbit-opacity-soft: 0.01;
+  --celestial-orbit-width: 1px;
+
+  --celestial-star-fill: #DDD6FE;
+  --celestial-star-stroke: #C4B5FD;
+  --celestial-star-opacity: 0.022;
+  --celestial-star-glow: none;
+  --celestial-dot-fill: #C4B5FD;
+  --celestial-dot-opacity: 0.015;
 }
 
 @layer base {
@@ -320,6 +418,322 @@ html.theme-instant .toggle-monoline__dot {
   }
 }
 
+/* Celestial Quiz Background — subtle, dreamy, compositor-only animations */
+@keyframes celestialDriftTopLeft {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(10px, 12px, 0) scale(1.022);
+  }
+}
+
+@keyframes celestialDriftTopRight {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-12px, 9px, 0) scale(1.018);
+  }
+}
+
+@keyframes celestialDriftBottomLeft {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(11px, -10px, 0) scale(1.024);
+  }
+}
+
+@keyframes celestialDriftBottomRight {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-10px, -12px, 0) scale(1.02);
+  }
+}
+
+@keyframes celestialOrbitSway {
+  0%, 100% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(1.8deg) scale(1.01);
+  }
+}
+
+@keyframes celestialStarFloat {
+  0%, 100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: translate3d(0, -4px, 0) scale(0.88);
+  }
+}
+
+@keyframes celestialDotPulse {
+  0%, 100% {
+    opacity: var(--celestial-dot-opacity);
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    opacity: calc(var(--celestial-dot-opacity) * 0.35);
+    transform: translate3d(2px, -3px, 0);
+  }
+}
+
+.celestial-backdrop {
+  background-color: var(--celestial-bg-base);
+  background-image: var(--celestial-bg-gradient);
+}
+
+.celestial-ambient-glow-1 {
+  background: radial-gradient(circle at 16% 18%, var(--celestial-glow-primary) 0%, transparent 56%);
+  opacity: var(--celestial-glow-opacity);
+}
+
+.celestial-ambient-glow-2 {
+  background: radial-gradient(circle at 86% 84%, var(--celestial-glow-secondary) 0%, transparent 58%);
+  opacity: var(--celestial-glow-opacity);
+}
+
+.celestial-stop-1-start { stop-color: var(--celestial-layer-1-start); }
+.celestial-stop-1-end { stop-color: var(--celestial-layer-1-end); }
+.celestial-stop-2-start { stop-color: var(--celestial-layer-2-start); }
+.celestial-stop-2-end { stop-color: var(--celestial-layer-2-end); }
+.celestial-stop-3-start { stop-color: var(--celestial-layer-3-start); }
+.celestial-stop-3-end { stop-color: var(--celestial-layer-3-end); }
+.celestial-stop-4-start { stop-color: var(--celestial-layer-4-start); }
+.celestial-stop-4-end { stop-color: var(--celestial-layer-4-end); }
+
+.celestial-layer-1 {
+  opacity: var(--celestial-layer-1-opacity);
+  stroke: var(--celestial-layer-1-border);
+  stroke-width: 1;
+  filter: drop-shadow(0 12px 32px var(--celestial-layer-1-glow));
+}
+
+.celestial-layer-2 {
+  opacity: var(--celestial-layer-2-opacity);
+  stroke: var(--celestial-layer-2-border);
+  stroke-width: 1;
+  filter: drop-shadow(0 10px 26px var(--celestial-layer-2-glow));
+}
+
+.celestial-layer-2-solid {
+  fill: var(--celestial-layer-2-start);
+  opacity: var(--celestial-layer-2-opacity);
+  stroke: var(--celestial-layer-2-border);
+  stroke-width: 1;
+  filter: drop-shadow(0 10px 26px var(--celestial-layer-2-glow));
+}
+
+.celestial-layer-2-solid-end {
+  fill: var(--celestial-layer-2-end);
+  opacity: var(--celestial-layer-2-opacity);
+  stroke: var(--celestial-layer-2-border);
+  stroke-width: 1;
+  filter: drop-shadow(0 10px 26px var(--celestial-layer-2-glow));
+}
+
+.celestial-layer-3 {
+  opacity: var(--celestial-layer-3-opacity);
+  stroke: var(--celestial-layer-3-border);
+  stroke-width: 1;
+  filter: drop-shadow(0 8px 20px var(--celestial-layer-3-glow));
+}
+
+.celestial-layer-4 {
+  opacity: var(--celestial-layer-4-opacity);
+  stroke: var(--celestial-layer-4-border);
+  stroke-width: 1;
+}
+
+.celestial-orbit-primary {
+  stroke: var(--celestial-orbit-stroke);
+  stroke-opacity: var(--celestial-orbit-opacity);
+  stroke-width: var(--celestial-orbit-width);
+}
+
+.celestial-orbit-primary-soft {
+  stroke: var(--celestial-orbit-stroke);
+  stroke-opacity: var(--celestial-orbit-opacity-soft);
+  stroke-width: var(--celestial-orbit-width);
+}
+
+.celestial-orbit-secondary {
+  stroke: var(--celestial-orbit-stroke-secondary);
+  stroke-opacity: var(--celestial-orbit-opacity);
+  stroke-width: var(--celestial-orbit-width);
+}
+
+.celestial-orbit-secondary-soft {
+  stroke: var(--celestial-orbit-stroke-secondary);
+  stroke-opacity: var(--celestial-orbit-opacity-soft);
+  stroke-width: var(--celestial-orbit-width);
+}
+
+.celestial-star-shape {
+  fill: var(--celestial-star-fill);
+  stroke: var(--celestial-star-stroke);
+  stroke-width: 0.4;
+  opacity: var(--celestial-star-opacity);
+  filter: var(--celestial-star-glow);
+}
+
+.celestial-dot-shape {
+  fill: var(--celestial-dot-fill);
+  opacity: var(--celestial-dot-opacity);
+}
+
+.celestial-drift-tl {
+  animation: celestialDriftTopLeft 28s ease-in-out infinite;
+  will-change: transform;
+}
+
+.celestial-drift-tr {
+  animation: celestialDriftTopRight 32s ease-in-out infinite;
+  will-change: transform;
+}
+
+.celestial-drift-bl {
+  animation: celestialDriftBottomLeft 30s ease-in-out infinite;
+  will-change: transform;
+}
+
+.celestial-drift-br {
+  animation: celestialDriftBottomRight 34s ease-in-out infinite;
+  will-change: transform;
+}
+
+.celestial-orbit-sway {
+  animation: celestialOrbitSway 48s ease-in-out infinite;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.celestial-star-twinkle {
+  animation: celestialStarFloat 9s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.celestial-star-twinkle-slow {
+  animation: celestialStarFloat 13.5s ease-in-out 1.8s infinite;
+  will-change: transform, opacity;
+}
+
+.celestial-star-twinkle-alt {
+  animation: celestialStarFloat 11s ease-in-out 3.4s infinite;
+  will-change: transform, opacity;
+}
+
+.celestial-dot-drift {
+  animation: celestialDotPulse 11s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.celestial-dot-drift-slow {
+  animation: celestialDotPulse 15s ease-in-out 2.6s infinite;
+  will-change: transform, opacity;
+}
+
+/* Language Switcher — Organic Liquid Ink Reveal */
+@keyframes langInkBloomPrimary {
+  0% {
+    transform: translate(-50%, -50%) scale(0.03, 0.03) rotate(-18deg);
+    opacity: 0.92;
+  }
+  28% {
+    transform: translate(-50%, -50%) scale(0.46, 0.38) rotate(-8deg);
+    opacity: 1;
+  }
+  62% {
+    transform: translate(-50%, -50%) scale(0.98, 1.08) rotate(3deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.62, 1.62) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes langInkBloomSecondary {
+  0% {
+    transform: translate(-50%, -50%) scale(0.02, 0.02) rotate(16deg);
+    opacity: 0.45;
+  }
+  38% {
+    transform: translate(-50%, -50%) scale(0.58, 0.52) rotate(6deg);
+    opacity: 0.32;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.72, 1.72) rotate(-2deg);
+    opacity: 0;
+  }
+}
+
+@keyframes langContentSwap {
+  0% {
+    opacity: 0.35;
+    transform: scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.lang-ink-blob-primary {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 140%;
+  height: 220%;
+  transform-origin: center center;
+  animation: langInkBloomPrimary 560ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+.lang-ink-blob-secondary {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 150%;
+  height: 235%;
+  transform-origin: center center;
+  animation: langInkBloomSecondary 620ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+.lang-content-swap {
+  animation: langContentSwap 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.navbar-desktop-autohide {
+  transform: translate3d(0, 0, 0);
+  transition:
+    transform 360ms cubic-bezier(0.4, 0, 0.2, 1),
+    background-color 200ms ease,
+    border-color 200ms ease;
+  will-change: transform;
+}
+
+.navbar-desktop-autohide--visible {
+  transform: translate3d(0, 0, 0);
+  pointer-events: auto;
+}
+
+.navbar-desktop-autohide--hidden {
+  transform: translate3d(0, -102%, 0);
+  pointer-events: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .toggle-monoline__ring,
   .toggle-monoline__dot {
@@ -327,6 +741,29 @@ html.theme-instant .toggle-monoline__dot {
   }
 
   .toggle-monoline .toggle-monoline__link {
+    animation: none !important;
+  }
+
+  .lang-ink-blob-primary,
+  .lang-ink-blob-secondary,
+  .lang-content-swap {
+    animation: none !important;
+  }
+
+  .navbar-desktop-autohide {
+    transition: none !important;
+  }
+
+  .celestial-drift-tl,
+  .celestial-drift-tr,
+  .celestial-drift-bl,
+  .celestial-drift-br,
+  .celestial-orbit-sway,
+  .celestial-star-twinkle,
+  .celestial-star-twinkle-slow,
+  .celestial-star-twinkle-alt,
+  .celestial-dot-drift,
+  .celestial-dot-drift-slow {
     animation: none !important;
   }
 

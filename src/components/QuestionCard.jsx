@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { HelpCircle, ChevronLeft, Check, AlertCircle } from 'lucide-react';
+import { useLanguage } from '../i18n/LanguageContext.jsx';
 
 export const LIKERT_OPTIONS = [
   { value: 1, label: 'Sangat tidak sesuai' },
@@ -16,13 +17,17 @@ export default function QuestionCard({
   onPrev,
   hasPrev
 }) {
+  const { t, dict, getQuestionText } = useLanguage();
+  const statementText = getQuestionText(question);
+  const likertOptions = dict.quiz.questionCard.likertOptions || LIKERT_OPTIONS;
+
   // Keyboard shortcut listener for Likert options (keys 1-5)
   useEffect(() => {
     function handleKeyDown(e) {
       if (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
 
       const num = Number(e.key);
-      if (Number.isInteger(num) && num >= 1 && num <= 5 && question?.statement) {
+      if (Number.isInteger(num) && num >= 1 && num <= 5 && statementText) {
         e.preventDefault();
         onSelectOption(num);
       }
@@ -30,20 +35,19 @@ export default function QuestionCard({
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [question, onSelectOption]);
-
-  const statementText = typeof question?.statement === 'string' ? question.statement.trim() : '';
+  }, [statementText, onSelectOption]);
 
   if (!question || !statementText) {
     return (
       <div className="w-full max-w-2xl mx-auto bg-white dark:bg-slate-900 rounded-2xl border border-rose-200 dark:border-rose-900/70 p-8 text-center space-y-3 shadow-sm">
         <AlertCircle className="w-10 h-10 text-rose-500 mx-auto" />
         <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
-          Pernyataan Pertanyaan Tidak Tersedia
+          {t('quiz.questionCard.missingTitle')}
         </h3>
         <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
-          Data pernyataan (<code>statement</code>) tidak ditemukan atau kosong pada item{' '}
-          <span className="font-mono font-semibold">{question?.id || 'ini'}</span>. Pastikan format JSON pertanyaan valid.
+          {t('quiz.questionCard.missingDescBefore')}{' '}
+          <span className="font-mono font-semibold">{question?.id || '—'}</span>.{' '}
+          {t('quiz.questionCard.missingDescAfter')}
         </p>
       </div>
     );
@@ -54,7 +58,7 @@ export default function QuestionCard({
       ? selectedAnswer
       : null;
 
-  const selectedOptionMeta = LIKERT_OPTIONS.find((opt) => opt.value === numericSelected);
+  const selectedOptionMeta = likertOptions.find((opt) => opt.value === numericSelected);
 
   return (
     <div className="w-full max-w-2xl mx-auto bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 sm:p-8 md:p-9 transition-all">
@@ -66,21 +70,21 @@ export default function QuestionCard({
               type="button"
               onClick={onPrev}
               className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition-colors shadow-2xs cursor-pointer"
-              title="Kembali ke pertanyaan sebelumnya untuk mengubah jawaban"
+              title={t('quiz.questionCard.prevTitle')}
             >
               <ChevronLeft className="w-3.5 h-3.5" />
-              <span>Sebelumnya</span>
+              <span>{t('quiz.questionCard.prevLabel')}</span>
             </button>
           )}
 
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border border-indigo-100 dark:border-indigo-800/80">
             <span className="w-1.5 h-1.5 rounded-full bg-indigo-500" />
-            Preferensi MBTI
+            {t('quiz.questionCard.badge')}
           </span>
         </div>
 
         <span className="text-xs font-medium text-slate-500 dark:text-slate-400 hidden sm:inline">
-          Pilih respon yang paling alami untukmu
+          {t('quiz.questionCard.promptHint')}
         </span>
       </div>
 
@@ -93,7 +97,7 @@ export default function QuestionCard({
 
       {/* 5-Point Likert Scale Options */}
       <div className="space-y-2.5" role="radiogroup" aria-label={statementText}>
-        {LIKERT_OPTIONS.map((option) => {
+        {likertOptions.map((option) => {
           const isSelected = numericSelected === option.value;
           return (
             <button
@@ -149,14 +153,14 @@ export default function QuestionCard({
           <span className="flex items-center gap-1.5 font-medium">
             <Check className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0" />
             <span>
-              Jawaban tersimpan:{' '}
+              {t('quiz.questionCard.savedLabel')}{' '}
               <strong className="font-bold">
                 {selectedOptionMeta.value} — {selectedOptionMeta.label}
               </strong>
             </span>
           </span>
           <span className="text-slate-500 dark:text-slate-400 text-[11px]">
-            Kamu dapat memilih opsi lain jika ingin mengubah jawaban
+            {t('quiz.questionCard.changeHint')}
           </span>
         </div>
       )}
@@ -164,7 +168,7 @@ export default function QuestionCard({
       {/* Subtle Hint */}
       <div className="mt-6 flex items-center justify-center gap-1.5 text-[11px] text-slate-400 dark:text-slate-500">
         <HelpCircle className="w-3.5 h-3.5" />
-        <span>Jawab secara spontan berdasarkan kecenderungan alami, bukan apa yang dianggap ideal.</span>
+        <span>{t('quiz.questionCard.footerHint')}</span>
       </div>
     </div>
   );

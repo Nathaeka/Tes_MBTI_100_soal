@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { X, Play, CheckCircle2, Eye } from 'lucide-react';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
-import { PERSONALITY_GROUPS } from '../../data/personalityTypes.js';
+import { useLanguage } from '../../i18n/LanguageContext.jsx';
 
 export default function PersonalityTypeModal({
   type,
@@ -10,6 +10,7 @@ export default function PersonalityTypeModal({
   detailed = false
 }) {
   const shouldReduceMotion = useReducedMotion();
+  const { t, getPersonalityType, getPersonalityGroup } = useLanguage();
 
   useEffect(() => {
     if (!type) return undefined;
@@ -22,12 +23,13 @@ export default function PersonalityTypeModal({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [type, onClose]);
 
-  const group = type ? (PERSONALITY_GROUPS[type.category] || PERSONALITY_GROUPS.ANALYSTS) : null;
-  const strengthsList = detailed ? type?.strengths : type?.strengths?.slice(0, 3);
+  const localizedType = type ? getPersonalityType(type.code) : null;
+  const group = localizedType ? getPersonalityGroup(localizedType.category) : null;
+  const strengthsList = detailed ? localizedType?.strengths : localizedType?.strengths?.slice(0, 3);
 
   return (
     <AnimatePresence>
-      {type && (
+      {localizedType && (
         <motion.div
           initial={shouldReduceMotion ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -55,20 +57,20 @@ export default function PersonalityTypeModal({
                 </div>
                 <div className="mt-1 flex items-baseline gap-3">
                   <span className="font-mono text-3xl font-extrabold text-[#6366F1] dark:text-[#C4B5FD] tabular-nums">
-                    {type.code}
+                    {localizedType.code}
                   </span>
                   <h3 id="modal-type-title" className="text-lg font-bold text-[var(--text-primary)]">
-                    {type.name}
+                    {localizedType.name}
                   </h3>
                 </div>
                 <p className="mt-1 text-xs text-[var(--text-secondary)] italic">
-                  "{type.tagline}"
+                  "{localizedType.tagline}"
                 </p>
               </div>
               <button
                 type="button"
                 onClick={onClose}
-                aria-label="Tutup detail tipe kepribadian"
+                aria-label={t('personalityModal.closeAria')}
                 className="p-2 rounded-lg text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-muted)] transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
@@ -77,25 +79,25 @@ export default function PersonalityTypeModal({
 
             {/* Body */}
             <div className="p-6 space-y-5 overflow-y-auto text-sm text-[var(--text-secondary)] leading-relaxed">
-              {detailed && type.overview && type.overview.length > 0 ? (
+              {detailed && localizedType.overview && localizedType.overview.length > 0 ? (
                 <div className="space-y-2.5">
-                  {type.overview.map((para, pIdx) => (
+                  {localizedType.overview.map((para, pIdx) => (
                     <p key={pIdx}>{para}</p>
                   ))}
                 </div>
               ) : (
-                <p>{type.description}</p>
+                <p>{localizedType.description}</p>
               )}
 
-              {detailed && type.howOthersSeeYou && (
+              {detailed && localizedType.howOthersSeeYou && (
                 <div className="p-4 rounded-xl bg-[var(--bg-canvas)] border border-[var(--border-subtle)] flex items-start gap-3">
                   <Eye className="w-4 h-4 text-[#6366F1] dark:text-[#C4B5FD] shrink-0 mt-0.5" />
                   <div className="space-y-1 text-xs">
                     <span className="font-bold text-[var(--text-primary)] block">
-                      Di Mata Orang Sekitar
+                      {t('personalityModal.howOthersSeeYou')}
                     </span>
                     <p className="text-[var(--text-secondary)] leading-relaxed">
-                      {type.howOthersSeeYou}
+                      {localizedType.howOthersSeeYou}
                     </p>
                   </div>
                 </div>
@@ -104,7 +106,7 @@ export default function PersonalityTypeModal({
               {strengthsList && strengthsList.length > 0 && (
                 <div className="space-y-2">
                   <h4 className="text-xs font-bold uppercase tracking-wider text-[var(--text-primary)]">
-                    Kekuatan Utama
+                    {t('personalityModal.strengthsTitle')}
                   </h4>
                   <ul className="space-y-1.5">
                     {strengthsList.map((item, idx) => (
@@ -117,13 +119,13 @@ export default function PersonalityTypeModal({
                 </div>
               )}
 
-              {type.communicationStyle && (
+              {localizedType.communicationStyle && (
                 <div className="pt-3 border-t border-[var(--border-subtle)] space-y-1">
                   <h4 className="text-xs font-bold uppercase tracking-wider text-[var(--text-primary)]">
-                    Gaya Komunikasi
+                    {t('personalityModal.communicationTitle')}
                   </h4>
                   <p className="text-xs text-[var(--text-secondary)]">
-                    {type.communicationStyle}
+                    {localizedType.communicationStyle}
                   </p>
                 </div>
               )}
@@ -136,7 +138,7 @@ export default function PersonalityTypeModal({
                 onClick={onClose}
                 className="px-4 py-2 rounded-xl text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface)] border border-transparent hover:border-[var(--border-subtle)] transition-colors cursor-pointer whitespace-nowrap shrink-0"
               >
-                Tutup
+                {t('personalityModal.closeBtn')}
               </button>
               <button
                 type="button"
@@ -147,7 +149,7 @@ export default function PersonalityTypeModal({
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-[#FCFBFE] bg-[#6366F1] hover:bg-[#5457E0] shadow-sm transition-colors cursor-pointer whitespace-nowrap shrink-0"
               >
                 <Play className="w-3.5 h-3.5 fill-current" />
-                Mulai Tes Sekarang
+                {t('personalityModal.startBtn')}
               </button>
             </div>
           </motion.div>

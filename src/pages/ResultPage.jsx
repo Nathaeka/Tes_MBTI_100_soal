@@ -1,11 +1,9 @@
 import React, { useState, useRef, useEffect } from 'react';
-import {
-  getPersonalityType,
-  PERSONALITY_GROUPS
-} from '../data/personalityTypes.js';
+import { PERSONALITY_GROUPS } from '../data/personalityTypes.js';
 import DimensionBar from '../components/DimensionBar.jsx';
 import ConfirmDialog from '../components/ConfirmDialog.jsx';
 import Toast from '../components/Toast.jsx';
+import { useLanguage } from '../i18n/LanguageContext.jsx';
 import {
   Sparkles,
   Share2,
@@ -29,6 +27,7 @@ export default function ResultPage({
   onRetakeQuiz,
   onNavigateHome
 }) {
+  const { language, locale, t, dict, getPersonalityType, getDimensionInfo } = useLanguage();
   const [retakeConfirmOpen, setRetakeConfirmOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState('');
   const [toastType, setToastType] = useState('success');
@@ -47,15 +46,17 @@ export default function ResultPage({
   if (!result || !result.type) {
     return (
       <div className="max-w-xl mx-auto px-4 py-20 text-center">
-        <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-2">Hasil Belum Tersedia</h2>
+        <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-2">
+          {t('result.emptyState.title')}
+        </h2>
         <p className="text-sm text-slate-600 dark:text-slate-400 mb-6">
-          Silakan selesaikan seluruh pertanyaan tes terlebih dahulu untuk melihat hasil kepribadian.
+          {t('result.emptyState.desc')}
         </p>
         <button
           onClick={onNavigateHome}
           className="px-6 py-2.5 rounded-xl bg-indigo-600 text-white font-semibold text-sm hover:bg-indigo-700 cursor-pointer"
         >
-          Kembali ke Beranda
+          {t('result.emptyState.backBtn')}
         </button>
       </div>
     );
@@ -74,15 +75,20 @@ export default function ResultPage({
     const tf = result.dimensions?.TF;
     const jp = result.dimensions?.JP;
 
-    return `Hasil Tes Kepribadian MBTI SiapaSih?:\n` +
-      `Tipe: ${result.type} - ${profile.name}\n` +
-      `"${profile.tagline}"\n\n` +
-      `Distribusi 4 Dimensi:\n` +
-      `• E/I: ${ei?.poleA?.percent}% E vs ${ei?.poleB?.percent}% I\n` +
-      `• S/N: ${sn?.poleA?.percent}% S vs ${sn?.poleB?.percent}% N\n` +
-      `• T/F: ${tf?.poleA?.percent}% T vs ${tf?.poleB?.percent}% F\n` +
-      `• J/P: ${jp?.poleA?.percent}% J vs ${jp?.poleB?.percent}% P\n\n` +
-      `Ikuti tes MBTI ${totalCount} pertanyaan lengkap di SiapaSih?!`;
+    return t('result.share.text', {
+      type: result.type,
+      name: profile.name,
+      tagline: profile.tagline,
+      ePct: ei?.poleA?.percent ?? 0,
+      iPct: ei?.poleB?.percent ?? 0,
+      sPct: sn?.poleA?.percent ?? 0,
+      nPct: sn?.poleB?.percent ?? 0,
+      tPct: tf?.poleA?.percent ?? 0,
+      fPct: tf?.poleB?.percent ?? 0,
+      jPct: jp?.poleA?.percent ?? 0,
+      pPct: jp?.poleB?.percent ?? 0,
+      total: totalCount
+    });
   };
 
   const handleShare = async () => {
@@ -91,10 +97,10 @@ export default function ResultPage({
     if (navigator.share) {
       try {
         await navigator.share({
-          title: `Tipe MBTI Saya: ${result.type} (${profile.name})`,
+          title: t('result.share.title', { type: result.type, name: profile.name }),
           text: shareText
         });
-        setToastMessage('Berhasil membuka menu berbagi!');
+        setToastMessage(t('result.share.openedToast'));
         setToastType('success');
         return;
       } catch (err) {
@@ -110,12 +116,12 @@ export default function ResultPage({
   const copyToClipboard = (text) => {
     navigator.clipboard.writeText(text).then(() => {
       setCopied(true);
-      setToastMessage('Ringkasan hasil berhasil disalin ke clipboard!');
+      setToastMessage(t('result.share.copiedToast'));
       setToastType('success');
       if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
       copyTimerRef.current = setTimeout(() => setCopied(false), 2500);
     }).catch(() => {
-      setToastMessage('Gagal menyalin ke clipboard.');
+      setToastMessage(t('result.share.copyFailedToast'));
       setToastType('error');
     });
   };
@@ -125,17 +131,27 @@ export default function ResultPage({
     try {
       setIsDownloadingPdf(true);
       const { exportMbtiPdf } = await import('../utils/generatePdf.js');
-      exportMbtiPdf(result, profile);
-      setToastMessage('Laporan PDF berhasil diunduh ke perangkat Anda!');
+      exportMbtiPdf(result, profile, {
+        language,
+        locale,
+        dict,
+        getDimensionInfo
+      });
+      setToastMessage(t('result.pdf.downloadedToast'));
       setToastType('success');
     } catch (err) {
       console.error('Error generating PDF:', err);
-      setToastMessage('Gagal membuat dokumen PDF. Silakan coba lagi.');
+      setToastMessage(t('result.pdf.failedToast'));
       setToastType('error');
     } finally {
       setIsDownloadingPdf(false);
     }
   };
+
+  const formattedResultDate = new Date(result.calculatedAt || Date.now()).toLocaleDateString(
+    locale,
+    { day: 'numeric', month: 'long', year: 'numeric' }
+  );
 
   return (
     <div className="max-w-5xl mx-auto px-4 py-8 sm:py-12 space-y-10 animate-fadeIn">
@@ -150,13 +166,13 @@ export default function ResultPage({
       <div className="text-center space-y-2">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/70 border border-indigo-200 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300 text-xs font-semibold">
           <Sparkles className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
-          <span>Hasil Tes Kepribadian {totalCount} Pertanyaan</span>
+          <span>{t('result.header.badge', { total: totalCount })}</span>
         </div>
         <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-          Profil Kepribadian Anda
+          {t('result.header.title')}
         </h1>
         <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-          Dihitung berdasarkan {answeredCount} respons preferensi Anda • {new Date(result.calculatedAt || Date.now()).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}
+          {t('result.header.subtitle', { answered: answeredCount, date: formattedResultDate })}
         </p>
       </div>
 
@@ -169,7 +185,7 @@ export default function ResultPage({
                 {profile.groupName || profile.category}
               </span>
               <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                {answeredCount} / {totalCount} Soal Terjawab
+                {t('result.answeredOfTotal', { answered: answeredCount, total: totalCount })}
               </span>
             </div>
             <div className="flex flex-wrap items-baseline gap-3 pt-1">
@@ -193,10 +209,10 @@ export default function ResultPage({
               onClick={handleDownloadPdf}
               disabled={isDownloadingPdf}
               className="flex-1 lg:flex-initial flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold text-slate-800 dark:text-slate-100 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 shadow-2xs hover:shadow-xs active:scale-95 transition-all cursor-pointer"
-              title="Unduh laporan lengkap dalam format PDF"
+              title={t('result.buttons.pdfTitle')}
             >
               <Download className={`w-4 h-4 text-indigo-600 dark:text-indigo-400 ${isDownloadingPdf ? 'animate-bounce' : ''}`} />
-              <span>{isDownloadingPdf ? 'Membuat PDF...' : 'Unduh PDF'}</span>
+              <span>{isDownloadingPdf ? t('result.buttons.pdfCreating') : t('result.buttons.pdfDownload')}</span>
             </button>
 
             {/* Share Button */}
@@ -206,7 +222,7 @@ export default function ResultPage({
               className={`flex-1 lg:flex-initial flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white ${groupMeta.primaryButton} active:scale-95 transition-all cursor-pointer`}
             >
               {copied ? <Check className="w-4 h-4" /> : <Share2 className="w-4 h-4" />}
-              <span>{copied ? 'Tersalin' : 'Bagikan Hasil'}</span>
+              <span>{copied ? t('result.buttons.copied') : t('result.buttons.share')}</span>
             </button>
 
             {/* Copy Button */}
@@ -214,8 +230,8 @@ export default function ResultPage({
               type="button"
               onClick={() => copyToClipboard(generateShareText())}
               className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 hover:text-slate-800 dark:hover:text-white transition-colors shadow-xs cursor-pointer"
-              title="Salin ringkasan ke clipboard"
-              aria-label="Salin ringkasan"
+              title={t('result.buttons.copyTitle')}
+              aria-label={t('result.buttons.copyAria')}
             >
               <Copy className="w-4 h-4" />
             </button>
@@ -226,7 +242,7 @@ export default function ResultPage({
         <div className="pt-6 space-y-4">
           <div className="flex items-center gap-2">
             <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              Gambaran Karakter & Esensi Kepribadian
+              {t('result.sections.overviewTitle')}
             </span>
           </div>
 
@@ -251,7 +267,7 @@ export default function ResultPage({
               </div>
               <div className="space-y-1">
                 <span className="text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-slate-100 block">
-                  Bagaimana Orang Lain Memandang Anda
+                  {t('result.sections.howOthersSeeTitle')}
                 </span>
                 <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                   {profile.howOthersSeeYou}
@@ -266,10 +282,10 @@ export default function ResultPage({
       <div className="space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 pb-1">
           <h2 className="text-lg sm:text-xl font-bold text-slate-800 dark:text-white flex items-center gap-2">
-            <span>Distribusi Empat Dimensi Preferensi</span>
+            <span>{t('result.sections.distTitle')}</span>
           </h2>
           <span className="text-xs text-slate-500 dark:text-slate-400">
-            Dihitung dari {answeredCount} butir soal • Setiap sumbu bernilai total 100%
+            {t('result.sections.distSubtitle', { answered: answeredCount })}
           </span>
         </div>
 
@@ -280,10 +296,10 @@ export default function ResultPage({
           </div>
           <div className="space-y-1">
             <h3 className="font-bold text-sm text-indigo-950 dark:text-indigo-200">
-              Cara Membaca Persentase Spektrum Ini
+              {t('result.sections.guideTitle')}
             </h3>
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-              Persentase di bawah bukan nilai ujian, melainkan ukuran kekuatan preferensi alami Anda. Misalnya jika Anda memperoleh 65% Ekstrovert (E) dan 35% Introvert (I), ini berarti Anda lebih nyaman mengisi energi melalui interaksi luar, namun Anda tetap memiliki 35% kebutuhan untuk hening dan refleksi diri.
+              {t('result.sections.guideDesc')}
             </p>
           </div>
         </div>
@@ -306,8 +322,12 @@ export default function ResultPage({
               <Award className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="font-bold text-base text-slate-800 dark:text-white">Kekuatan Utama (Superpower)</h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400">Potensi alami yang menjadi modal keberhasilan Anda</p>
+              <h3 className="font-bold text-base text-slate-800 dark:text-white">
+                {t('result.sections.strengthsTitle')}
+              </h3>
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                {t('result.sections.strengthsSubtitle')}
+              </p>
             </div>
           </div>
           <ul className="space-y-3 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
@@ -327,8 +347,12 @@ export default function ResultPage({
               <TrendingUp className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="font-bold text-base text-slate-800 dark:text-white">Area Pengembangan Diri</h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400">Tantangan yang dapat ditingkatkan secara bertahap</p>
+              <h3 className="font-bold text-base text-slate-800 dark:text-white">
+                {t('result.sections.growthTitle')}
+              </h3>
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                {t('result.sections.growthSubtitle')}
+              </p>
             </div>
           </div>
           <ul className="space-y-3 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
@@ -348,8 +372,12 @@ export default function ResultPage({
               <MessageSquare className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="font-bold text-base text-slate-800 dark:text-white">Gaya Komunikasi & Interaksi</h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400">Bagaimana Anda menyampaikan pesan kepada orang lain</p>
+              <h3 className="font-bold text-base text-slate-800 dark:text-white">
+                {t('result.sections.commTitle')}
+              </h3>
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                {t('result.sections.commSubtitle')}
+              </p>
             </div>
           </div>
           <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
@@ -364,8 +392,12 @@ export default function ResultPage({
               <Briefcase className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="font-bold text-base text-slate-800 dark:text-white">Gaya Kerja & Rekomendasi Karier</h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400">Lingkungan yang mendukung produktivitas optimal</p>
+              <h3 className="font-bold text-base text-slate-800 dark:text-white">
+                {t('result.sections.workTitle')}
+              </h3>
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                {t('result.sections.workSubtitle')}
+              </p>
             </div>
           </div>
           <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
@@ -374,7 +406,7 @@ export default function ResultPage({
           {profile.careerPaths && profile.careerPaths.length > 0 && (
             <div>
               <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block mb-2">
-                Contoh Bidang yang Selaras:
+                {t('result.sections.careerPathsLabel')}
               </span>
               <div className="flex flex-wrap gap-1.5">
                 {profile.careerPaths.map((career, idx) => (
@@ -399,10 +431,10 @@ export default function ResultPage({
               </div>
               <div>
                 <h3 className="font-bold text-base text-slate-900 dark:text-white">
-                  Tips Praktis Keseharian untuk Tipe {profile.code}
+                  {t('result.sections.tipsTitle', { code: profile.code })}
                 </h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400">
-                  3 Langkah sederhana yang bisa langsung Anda praktekkan mulai hari ini
+                  {t('result.sections.tipsSubtitle')}
                 </p>
               </div>
             </div>
@@ -415,7 +447,7 @@ export default function ResultPage({
                       {idx + 1}
                     </span>
                     <span className="text-xs font-semibold text-indigo-700 dark:text-indigo-400 uppercase tracking-wide">
-                      Aksi #{idx + 1}
+                      {t('result.sections.actionLabel', { num: idx + 1 })}
                     </span>
                   </div>
                   <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
@@ -431,9 +463,11 @@ export default function ResultPage({
       {/* Bottom Actions */}
       <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-6 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
         <div>
-          <h4 className="font-bold text-sm text-slate-900 dark:text-white">Simpan atau Ulangi Tes</h4>
+          <h4 className="font-bold text-sm text-slate-900 dark:text-white">
+            {t('result.sections.bottomTitle')}
+          </h4>
           <p className="text-xs text-slate-500 dark:text-slate-400">
-            Anda dapat mengunduh dokumen laporan PDF atau mengulang tes dari soal pertama.
+            {t('result.sections.bottomDesc')}
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto">
@@ -445,7 +479,7 @@ export default function ResultPage({
             className="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-800 dark:text-slate-100 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 shadow-xs cursor-pointer"
           >
             <Download className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
-            <span>{isDownloadingPdf ? 'Mengunduh...' : 'Unduh PDF'}</span>
+            <span>{isDownloadingPdf ? t('result.buttons.pdfDownloading') : t('result.buttons.pdfDownload')}</span>
           </button>
 
           <button
@@ -454,16 +488,16 @@ export default function ResultPage({
             className="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 shadow-xs cursor-pointer"
           >
             <Home className="w-4 h-4" />
-            <span>Beranda</span>
+            <span>{t('result.buttons.home')}</span>
           </button>
-          
+
           <button
             type="button"
             onClick={() => setRetakeConfirmOpen(true)}
             className="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700 shadow-sm shadow-indigo-200 dark:shadow-indigo-950/50 cursor-pointer"
           >
             <RotateCcw className="w-4 h-4" />
-            <span>Tes Ulang</span>
+            <span>{t('result.buttons.retake')}</span>
           </button>
         </div>
       </div>
@@ -471,10 +505,10 @@ export default function ResultPage({
       {/* Retake Confirmation Dialog */}
       <ConfirmDialog
         isOpen={retakeConfirmOpen}
-        title="Ulangi Tes dari Awal?"
-        message={`Sesi jawaban saat ini akan di-reset dan Anda akan mulai mengerjakan ${totalCount} pertanyaan dari nomor 1. Skor lama tidak akan mempengaruhi sesi baru.`}
-        confirmLabel="Ya, Mulai Ulang"
-        cancelLabel="Batal"
+        title={t('result.retakeConfirm.title')}
+        message={t('result.retakeConfirm.message', { total: totalCount })}
+        confirmLabel={t('result.retakeConfirm.confirmLabel')}
+        cancelLabel={t('result.retakeConfirm.cancelLabel')}
         onConfirm={() => {
           setRetakeConfirmOpen(false);
           onRetakeQuiz();

@@ -1,14 +1,29 @@
 import { jsPDF } from 'jspdf';
+import { TRANSLATIONS } from '../i18n/translations.js';
+import { DIMENSION_INFO } from './scoring.js';
+
+function fillTemplate(template, params) {
+  if (typeof template !== 'string' || !params) return template || '';
+  return template.replace(/\{(\w+)\}/g, (_, key) =>
+    params[key] !== undefined && params[key] !== null ? String(params[key]) : `{${key}}`
+  );
+}
 
 /**
  * Generates and downloads a clean, professional PDF report of the user's MBTI result.
  * Designed with elegant typography, clear section layouts, spectrum visual bars, and multi-page safety.
  *
  * @param {Object} result - The scoring result object containing type, dimensions, calculatedAt
- * @param {Object} profile - Full personality type data from personalityTypes.js
+ * @param {Object} profile - Full personality type data from LanguageContext / personalityTypes
+ * @param {Object} options - Optional i18n options ({ language, locale, dict, getDimensionInfo })
  */
-export function exportMbtiPdf(result, profile) {
+export function exportMbtiPdf(result, profile, options = {}) {
   if (!result || !profile) return;
+
+  const language = options.language === 'en' ? 'en' : 'id';
+  const locale = options.locale || (language === 'en' ? 'en-US' : 'id-ID');
+  const pdfDict = options.dict?.pdf || TRANSLATIONS[language]?.pdf || TRANSLATIONS.id.pdf;
+  const resolveDimensionInfo = options.getDimensionInfo || ((axis) => DIMENSION_INFO[axis]);
 
   const doc = new jsPDF({
     orientation: 'portrait',
@@ -45,10 +60,10 @@ export function exportMbtiPdf(result, profile) {
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(10);
   doc.setTextColor(99, 102, 241);
-  doc.text(`SIAPASIH? • LAPORAN LENGKAP HASIL TES KEPRIBADIAN MBTI (${totalCount} SOAL)`, marginX, currentY);
+  doc.text(fillTemplate(pdfDict.headerTitle, { total: totalCount }), marginX, currentY);
   currentY += 5;
 
-  const formattedDate = new Date(result.calculatedAt || Date.now()).toLocaleDateString('id-ID', {
+  const formattedDate = new Date(result.calculatedAt || Date.now()).toLocaleDateString(locale, {
     day: 'numeric',
     month: 'long',
     year: 'numeric'
@@ -57,7 +72,11 @@ export function exportMbtiPdf(result, profile) {
   doc.setFontSize(8.5);
   doc.setTextColor(100, 116, 139);
   doc.text(
-    `Tanggal Pengerjaan: ${formattedDate}  |  Status: ${answeredCount} / ${totalCount} Pertanyaan Terjawab  |  Platform: SiapaSih? Web`,
+    fillTemplate(pdfDict.metaLine, {
+      date: formattedDate,
+      answered: answeredCount,
+      total: totalCount
+    }),
     marginX,
     currentY
   );
@@ -82,7 +101,7 @@ export function exportMbtiPdf(result, profile) {
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(8);
   doc.setTextColor(67, 56, 202);
-  doc.text(profile.groupName || profile.category || 'MBTI PROFILE', marginX + 7, heroBoxY + 9.2);
+  doc.text(profile.groupName || profile.category || pdfDict.defaultBadge, marginX + 7, heroBoxY + 9.2);
 
   // Big Personality Type Code
   doc.setFont('helvetica', 'bold');
@@ -110,7 +129,7 @@ export function exportMbtiPdf(result, profile) {
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(11);
   doc.setTextColor(30, 41, 59);
-  doc.text('1. GAMBARAN KARAKTER & KECENDERUNGAN ALAMI', marginX, currentY);
+  doc.text(pdfDict.section1, marginX, currentY);
   currentY += 5;
 
   doc.setFont('helvetica', 'normal');
@@ -135,24 +154,24 @@ export function exportMbtiPdf(result, profile) {
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(11);
   doc.setTextColor(30, 41, 59);
-  doc.text('2. DISTRIBUSI SPEKTRUM EMPAT DIMENSI JUNG-BRIGGS', marginX, currentY);
+  doc.text(pdfDict.section2, marginX, currentY);
   currentY += 4.5;
 
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(8);
   doc.setTextColor(100, 116, 139);
   doc.text(
-    `Skor dihitung dari akumulasi ${answeredCount} pernyataan skala Likert 1-5 (total 100% per sumbu).`,
+    fillTemplate(pdfDict.section2Sub, { answered: answeredCount }),
     marginX,
     currentY
   );
   currentY += 6;
 
   const dims = [
-    { key: 'EI', title: 'Orientasi Energi', data: result.dimensions?.EI },
-    { key: 'SN', title: 'Pemrosesan Informasi', data: result.dimensions?.SN },
-    { key: 'TF', title: 'Pengambilan Keputusan', data: result.dimensions?.TF },
-    { key: 'JP', title: 'Pola Hidup & Struktur', data: result.dimensions?.JP }
+    { key: 'EI', title: pdfDict.dimTitles?.EI || 'EI', data: result.dimensions?.EI },
+    { key: 'SN', title: pdfDict.dimTitles?.SN || 'SN', data: result.dimensions?.SN },
+    { key: 'TF', title: pdfDict.dimTitles?.TF || 'TF', data: result.dimensions?.TF },
+    { key: 'JP', title: pdfDict.dimTitles?.JP || 'JP', data: result.dimensions?.JP }
   ];
 
   dims.forEach((d) => {
@@ -161,8 +180,9 @@ export function exportMbtiPdf(result, profile) {
 
     const poleA = d.data.poleA;
     const poleB = d.data.poleB;
-    const poleAInfo = d.data.info?.poleA;
-    const poleBInfo = d.data.info?.poleB;
+    const dimInfo = resolveDimensionInfo(d.key) || d.data.info;
+    const poleAInfo = dimInfo?.poleA;
+    const poleBInfo = dimInfo?.poleB;
 
     const poleALabel = poleAInfo ? `${poleAInfo.indo} (${poleA.code})` : poleA.code;
     const poleBLabel = poleBInfo ? `${poleBInfo.indo} (${poleB.code})` : poleB.code;
@@ -212,7 +232,7 @@ export function exportMbtiPdf(result, profile) {
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(11);
   doc.setTextColor(30, 41, 59);
-  doc.text('3. KEKUATAN UTAMA (SUPERPOWER)', marginX, currentY);
+  doc.text(pdfDict.section3, marginX, currentY);
   currentY += 5;
 
   profile.strengths?.forEach((str) => {
@@ -235,7 +255,7 @@ export function exportMbtiPdf(result, profile) {
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(11);
   doc.setTextColor(30, 41, 59);
-  doc.text('4. AREA PENGEMBANGAN DIRI (TANTANGAN ALAMI)', marginX, currentY);
+  doc.text(pdfDict.section4, marginX, currentY);
   currentY += 5;
 
   profile.growthAreas?.forEach((ga) => {
@@ -259,7 +279,7 @@ export function exportMbtiPdf(result, profile) {
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(11);
   doc.setTextColor(30, 41, 59);
-  doc.text('5. GAYA KOMUNIKASI & POLA INTERAKSI SOSIAL', marginX, currentY);
+  doc.text(pdfDict.section5, marginX, currentY);
   currentY += 5;
 
   doc.setFont('helvetica', 'normal');
@@ -273,7 +293,7 @@ export function exportMbtiPdf(result, profile) {
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(11);
   doc.setTextColor(30, 41, 59);
-  doc.text('6. GAYA KERJA & REKOMENDASI LINGKUNGAN KARIER', marginX, currentY);
+  doc.text(pdfDict.section6, marginX, currentY);
   currentY += 5;
 
   doc.setFont('helvetica', 'normal');
@@ -289,7 +309,7 @@ export function exportMbtiPdf(result, profile) {
     doc.setFontSize(8.5);
     doc.setTextColor(71, 85, 105);
     const careerSplit = doc.splitTextToSize(
-      `Bidang Karier yang Selaras: ${profile.careerPaths.join(' • ')}`,
+      fillTemplate(pdfDict.careerPathsPrefix, { paths: profile.careerPaths.join(' • ') }),
       contentWidth
     );
     doc.text(careerSplit, marginX, currentY);
@@ -302,7 +322,7 @@ export function exportMbtiPdf(result, profile) {
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(11);
     doc.setTextColor(30, 41, 59);
-    doc.text('7. TIPS PRAKTIS KESEHARIAN (ACTIONABLE ADVICE)', marginX, currentY);
+    doc.text(pdfDict.section7, marginX, currentY);
     currentY += 5;
 
     profile.dailyTips.forEach((tip, idx) => {
@@ -330,15 +350,18 @@ export function exportMbtiPdf(result, profile) {
     doc.setTextColor(148, 163, 184);
     doc.line(marginX, pageHeight - 12, pageWidth - marginX, pageHeight - 12);
     doc.text(
-      `SiapaSih? MBTI Assessment • Hasil Bersifat Reflektif & Bimbingan Diri • Dihitung Dinamis ${totalCount} Pertanyaan`,
+      fillTemplate(pdfDict.footerLeft, { total: totalCount }),
       marginX,
       pageHeight - 8
     );
-    doc.text(`Halaman ${i} dari ${totalPages}`, pageWidth - marginX, pageHeight - 8, {
-      align: 'right'
-    });
+    doc.text(
+      fillTemplate(pdfDict.pageOfTotal, { page: i, totalPages }),
+      pageWidth - marginX,
+      pageHeight - 8,
+      { align: 'right' }
+    );
   }
 
-  const filename = `Hasil-MBTI-${profile.code}-SiapaSih.pdf`;
+  const filename = fillTemplate(pdfDict.filename, { code: profile.code });
   doc.save(filename);
 }

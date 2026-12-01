@@ -9,24 +9,25 @@ import {
   useReducedMotion
 } from 'motion/react';
 import { Compass, Sparkles } from 'lucide-react';
-import { PERSONALITY_TYPES } from '../../data/personalityTypes.js';
 import useMediaQuery from '../../hooks/useMediaQuery.js';
+import { useLanguage } from '../../i18n/LanguageContext.jsx';
 
 const DIMENSION_AXES = [
-  { axis: 'E / I', left: 'E', right: 'I', leftName: 'Ekstrovert', rightName: 'Introvert', colorClass: 'bg-[#6366F1]', dotRingClass: 'border-[#6366F1]', accentText: 'text-[#4F46E5] dark:text-[#C4B5FD]' },
-  { axis: 'S / N', left: 'S', right: 'N', leftName: 'Sensorik', rightName: 'Intuisi', colorClass: 'bg-[#8B5CF6]', dotRingClass: 'border-[#8B5CF6]', accentText: 'text-[#7C3AED] dark:text-[#C4B5FD]' },
-  { axis: 'T / F', left: 'T', right: 'F', leftName: 'Pemikir', rightName: 'Perasa', colorClass: 'bg-emerald-500 dark:bg-[#6EE7B7]', dotRingClass: 'border-emerald-500 dark:border-[#6EE7B7]', accentText: 'text-emerald-700 dark:text-[#6EE7B7]' },
-  { axis: 'J / P', left: 'J', right: 'P', leftName: 'Terencana', rightName: 'Fleksibel', colorClass: 'bg-[#FB7185]', dotRingClass: 'border-[#FB7185]', accentText: 'text-rose-600 dark:text-[#FB7185]' }
+  { axis: 'E / I', left: 'E', right: 'I', colorClass: 'bg-[#6366F1]', dotRingClass: 'border-[#6366F1]', accentText: 'text-[#4F46E5] dark:text-[#C4B5FD]' },
+  { axis: 'S / N', left: 'S', right: 'N', colorClass: 'bg-[#8B5CF6]', dotRingClass: 'border-[#8B5CF6]', accentText: 'text-[#7C3AED] dark:text-[#C4B5FD]' },
+  { axis: 'T / F', left: 'T', right: 'F', colorClass: 'bg-emerald-500 dark:bg-[#6EE7B7]', dotRingClass: 'border-emerald-500 dark:border-[#6EE7B7]', accentText: 'text-emerald-700 dark:text-[#6EE7B7]' },
+  { axis: 'J / P', left: 'J', right: 'P', colorClass: 'bg-[#FB7185]', dotRingClass: 'border-[#FB7185]', accentText: 'text-rose-600 dark:text-[#FB7185]' }
 ];
 
 const SAMPLE_PROFILES = [
-  { code: 'ENFP', groupLabel: 'Diplomat · NF', pcts: [72, 32, 36, 38] },
-  { code: 'INFJ', groupLabel: 'Diplomat · NF', pcts: [28, 26, 34, 68] },
-  { code: 'ISTJ', groupLabel: 'Pengawal · SJ', pcts: [30, 74, 70, 78] }
+  { code: 'ENFP', category: 'DIPLOMATS', pcts: [72, 32, 36, 38] },
+  { code: 'INFJ', category: 'DIPLOMATS', pcts: [28, 26, 34, 68] },
+  { code: 'ISTJ', category: 'SENTINELS', pcts: [30, 74, 70, 78] }
 ];
 
 export default function HeroPreviewCard() {
   const [selectedIdx, setSelectedIdx] = useState(0);
+  const { t, getPersonalityType } = useLanguage();
   const shouldReduceMotion = useReducedMotion();
   const enableDesktopMotion = useMediaQuery(
     '(hover: hover) and (pointer: fine) and (min-width: 768px)',
@@ -63,7 +64,7 @@ export default function HeroPreviewCard() {
   };
 
   const current = SAMPLE_PROFILES[selectedIdx];
-  const typeData = PERSONALITY_TYPES[current.code];
+  const typeData = getPersonalityType(current.code);
 
   return (
     <div
@@ -132,15 +133,12 @@ export default function HeroPreviewCard() {
                 <span className="w-1 h-2.5 rounded-full bg-emerald-500 dark:bg-[#6EE7B7]" />
                 <span className="w-1 h-3.5 rounded-full bg-[#FB7185]" />
               </div>
-              <span className="text-[11px] font-semibold tracking-wide text-[#4F46E5] dark:text-[#C4B5FD]">
-                Pratinjau Kartu Hasil · 4 Dimensi
-              </span>
             </div>
 
             {/* Interactive Sample Switcher with Sliding Pill */}
             <div
               role="tablist"
-              aria-label="Contoh profil MBTI"
+              aria-label={t('heroPreview.sampleAria')}
               className="flex items-center gap-1 p-0.5 rounded-lg bg-[var(--bg-surface-muted)] border border-[var(--border-subtle)]"
             >
               {SAMPLE_PROFILES.map((sample, idx) => {
@@ -185,9 +183,6 @@ export default function HeroPreviewCard() {
                   <span className="font-mono text-2xl sm:text-4xl font-extrabold tracking-tight text-[var(--text-primary)] tabular-nums">
                     {typeData.code}
                   </span>
-                  <span className="text-xs font-medium text-[var(--text-secondary)]">
-                    {current.groupLabel}
-                  </span>
                 </div>
                 <p className="mt-0.5 text-xs sm:text-sm font-semibold text-[#5B4FE0] dark:text-[#C4B5FD]">
                   {typeData.name}
@@ -205,6 +200,8 @@ export default function HeroPreviewCard() {
             const leftDominant = leftPct >= rightPct;
             const fillLeft = leftDominant ? 0 : leftPct;
             const fillWidth = leftDominant ? leftPct : rightPct;
+            const leftName = t(`heroPreview.poles.${bar.left}`);
+            const rightName = t(`heroPreview.poles.${bar.right}`);
             const barTransition = shouldReduceMotion
               ? { duration: 0 }
               : { type: 'spring', stiffness: 250, damping: 28 };
@@ -213,10 +210,10 @@ export default function HeroPreviewCard() {
               <div key={bar.axis} className="space-y-1.5">
                 <div className="flex items-center justify-between gap-2 text-[11px] sm:text-xs">
                   <span className={`font-semibold tabular-nums truncate transition-colors duration-200 ${leftDominant ? bar.accentText : 'text-[var(--text-secondary)] opacity-75'}`}>
-                    {bar.left} · {bar.leftName} ({leftPct}%)
+                    {bar.left} · {leftName} ({leftPct}%)
                   </span>
                   <span className={`font-semibold tabular-nums truncate text-right transition-colors duration-200 ${!leftDominant ? bar.accentText : 'text-[var(--text-secondary)] opacity-75'}`}>
-                    {bar.rightName} · {bar.right} ({rightPct}%)
+                    {rightName} · {bar.right} ({rightPct}%)
                   </span>
                 </div>
 
@@ -273,7 +270,7 @@ export default function HeroPreviewCard() {
 
       {/* Required Illustration Caption */}
       <p className="mt-3 text-center lg:text-left text-xs text-[var(--text-secondary)]">
-        Ilustrasi pratinjau kartu hasil — klik {SAMPLE_PROFILES.map((s) => s.code).join(' / ')} untuk melihat pergeseran spektrum.
+        {t('heroPreview.caption', { codes: SAMPLE_PROFILES.map((s) => s.code).join(' / ') })}
       </p>
     </div>
   );

@@ -84,6 +84,11 @@ export function normalizeQuestion(raw, index = 0) {
       ? raw.question.trim()
       : '';
 
+  const statementEn =
+    typeof raw.statementEn === 'string' && raw.statementEn.trim()
+      ? raw.statementEn.trim()
+      : undefined;
+
   const targetDimension = (raw.targetDimension || '').toUpperCase().trim();
   let dimensionPair = (raw.dimensionPair || raw.dimension || '').toUpperCase().trim();
   if (!dimensionPair || !VALID_PAIRS.includes(dimensionPair)) {
@@ -104,6 +109,7 @@ export function normalizeQuestion(raw, index = 0) {
     dimensionPair,
     targetDimension,
     statement,
+    ...(statementEn ? { statementEn } : {}),
     reverseScored,
     isActive
   };
@@ -121,7 +127,8 @@ export function normalizeQuestions(rawList) {
  * Validates a single normalized question.
  * Returns { isValid: boolean, errors: string[] }
  */
-export function validateQuestion(q) {
+export function validateQuestion(q, lang = 'id') {
+  const isEn = lang === 'en';
   const errors = [];
 
   if (
@@ -130,21 +137,21 @@ export function validateQuestion(q) {
     (typeof q.id === 'number' && isNaN(q.id)) ||
     (typeof q.id === 'string' && q.id.trim() === '')
   ) {
-    errors.push('ID pertanyaan tidak valid atau kosong');
+    errors.push(isEn ? 'Question ID is invalid or empty' : 'ID pertanyaan tidak valid atau kosong');
   }
 
   const text = q.statement ?? q.question ?? '';
   if (!text || typeof text !== 'string' || text.trim().length === 0) {
-    errors.push('Teks pernyataan tidak boleh kosong');
+    errors.push(isEn ? 'Statement text cannot be empty' : 'Teks pernyataan tidak boleh kosong');
   }
 
   const pair = q.dimensionPair ?? q.dimension;
   if (!VALID_PAIRS.includes(pair)) {
-    errors.push(`Pasangan dimensi ("${pair}") tidak valid`);
+    errors.push(isEn ? `Invalid dimension pair ("${pair}")` : `Pasangan dimensi ("${pair}") tidak valid`);
   }
 
   if (!VALID_POLES.includes(q.targetDimension)) {
-    errors.push(`Target dimensi ("${q.targetDimension}") tidak valid`);
+    errors.push(isEn ? `Invalid target pole ("${q.targetDimension}")` : `Target dimensi ("${q.targetDimension}") tidak valid`);
   }
 
   return {
@@ -157,7 +164,8 @@ export function validateQuestion(q) {
  * Validates a complete list of questions.
  * Returns comprehensive audit results.
  */
-export function validateQuestionList(list) {
+export function validateQuestionList(list, lang = 'id') {
+  const isEn = lang === 'en';
   const normalized = normalizeQuestions(list);
   const errors = [];
   const warnings = [];
@@ -202,9 +210,9 @@ export function validateQuestionList(list) {
     }
 
     // Validate single question
-    const singleValidation = validateQuestion(q);
+    const singleValidation = validateQuestion(q, lang);
     if (!singleValidation.isValid) {
-      errors.push(`Soal #${q.id}: ${singleValidation.errors.join(', ')}`);
+      errors.push(`${isEn ? 'Question' : 'Soal'} #${q.id}: ${singleValidation.errors.join(', ')}`);
     }
 
     if (q.isActive) {
@@ -225,15 +233,23 @@ export function validateQuestionList(list) {
   });
 
   if (duplicateIds.size > 0) {
-    errors.push(`Ditemukan ID duplikat: ${Array.from(duplicateIds).join(', ')}`);
+    errors.push(
+      isEn
+        ? `Duplicate IDs found: ${Array.from(duplicateIds).join(', ')}`
+        : `Ditemukan ID duplikat: ${Array.from(duplicateIds).join(', ')}`
+    );
   }
 
   if (duplicateTexts.size > 0) {
-    warnings.push(`Ditemukan teks pertanyaan serupa/duplikat pada ID: ${Array.from(duplicateTexts).join(', ')}`);
+    warnings.push(
+      isEn
+        ? `Similar/duplicate question statements found on IDs: ${Array.from(duplicateTexts).join(', ')}`
+        : `Ditemukan teks pertanyaan serupa/duplikat pada ID: ${Array.from(duplicateTexts).join(', ')}`
+    );
   }
 
   if (normalized.length === 0) {
-    warnings.push('Daftar pertanyaan masih kosong');
+    warnings.push(isEn ? 'Question list is currently empty' : 'Daftar pertanyaan masih kosong');
   }
 
   return {

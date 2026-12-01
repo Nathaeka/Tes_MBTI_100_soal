@@ -10,7 +10,8 @@ const STORAGE_KEYS = {
   QUESTIONS: 'mindtype_questions_v1',
   SESSION: 'mindtype_active_session_v1',
   LAST_RESULT: 'mindtype_last_result_v1',
-  THEME: 'mindtype_theme_v1'
+  THEME: 'mindtype_theme_v1',
+  LANGUAGE: 'mindtype_language_v1'
 };
 
 /**
@@ -171,4 +172,24 @@ export function getStoredTheme() {
  */
 export function saveTheme(theme) {
   return safeSet(STORAGE_KEYS.THEME, theme);
+}
+
+/**
+ * Retrieve stored language preference ('id' | 'en').
+ * Defaults to Indonesian ('id').
+ */
+export function getStoredLanguage() {
+  const stored = safeParse(STORAGE_KEYS.LANGUAGE, null);
+  if (stored === 'en' || stored === 'id') {
+    return stored;
+  }
+  return 'id';
+}
+
+/**
+ * Save language preference ('id' | 'en')
+ */
+export function saveLanguage(lang) {
+  const normalized = lang === 'en' ? 'en' : 'id';
+  return safeSet(STORAGE_KEYS.LANGUAGE, normalized);
 }

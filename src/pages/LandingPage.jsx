@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useMemo } from 'react';
 import {
   Play,
   ArrowRight,
@@ -18,18 +18,16 @@ import {
   Sparkles
 } from 'lucide-react';
 import { motion, useScroll, useTransform, useSpring, useReducedMotion, AnimatePresence } from 'motion/react';
-import { DIMENSION_INFO } from '../utils/scoring.js';
-import { PERSONALITY_TYPES } from '../data/personalityTypes.js';
 import HeroPreviewCard from '../components/home/HeroPreviewCard.jsx';
 import SectionHeader from '../components/home/SectionHeader.jsx';
 import PersonalityTypeModal from '../components/home/PersonalityTypeModal.jsx';
 import EditorialCurtainSection from '../components/home/EditorialCurtainSection.jsx';
 import useMediaQuery from '../hooks/useMediaQuery.js';
+import { useLanguage } from '../i18n/LanguageContext.jsx';
 
 const DIMENSION_CARDS = [
   {
     key: 'EI',
-    summary: 'Mengukur sumber pengisian energi mental Anda—dari interaksi luar yang aktif atau ketenangan refleksi batin.',
     icon: Zap,
     accent: {
       badge: 'text-[#4F46E5] dark:text-[#C4B5FD]',
@@ -42,7 +40,6 @@ const DIMENSION_CARDS = [
   },
   {
     key: 'SN',
-    summary: 'Menjelaskan fokus perhatian Anda saat menyerap informasi: fakta konkret yang nyata atau pola konseptual masa depan.',
     icon: Eye,
     accent: {
       badge: 'text-[#7C3AED] dark:text-[#C4B5FD]',
@@ -55,7 +52,6 @@ const DIMENSION_CARDS = [
   },
   {
     key: 'TF',
-    summary: 'Menggambarkan pertimbangan utama saat mengambil keputusan: analisis logis objektif atau nilai empati dan harmoni.',
     icon: Heart,
     accent: {
       badge: 'text-emerald-700 dark:text-[#6EE7B7]',
@@ -68,7 +64,6 @@ const DIMENSION_CARDS = [
   },
   {
     key: 'JP',
-    summary: 'Mencerminkan gaya menata keseharian dan pekerjaan: terstruktur dengan jadwal pasti atau fleksibel mengikuti situasi.',
     icon: Calendar,
     accent: {
       badge: 'text-rose-700 dark:text-[#FB7185]',
@@ -84,9 +79,7 @@ const DIMENSION_CARDS = [
 const CATEGORY_ORDER = [
   {
     key: 'ANALYSTS',
-    label: 'Analis',
     codeTag: 'NT',
-    subtitle: 'Pemikir strategis, logis, dan konseptual',
     accentText: 'text-[#7C3AED] dark:text-[#C4B5FD]',
     accentDot: 'bg-[#8B5CF6] dark:bg-[#C4B5FD]',
     cardHover: 'hover:border-[#8B5CF6]/50 dark:hover:border-violet-400/40',
@@ -94,9 +87,7 @@ const CATEGORY_ORDER = [
   },
   {
     key: 'DIPLOMATS',
-    label: 'Diplomat',
     codeTag: 'NF',
-    subtitle: 'Berorientasi nilai, empati, dan harmoni',
     accentText: 'text-emerald-700 dark:text-[#6EE7B7]',
     accentDot: 'bg-emerald-500 dark:bg-[#6EE7B7]',
     cardHover: 'hover:border-emerald-400/60 dark:hover:border-[#6EE7B7]/40',
@@ -104,9 +95,7 @@ const CATEGORY_ORDER = [
   },
   {
     key: 'SENTINELS',
-    label: 'Pengawal',
     codeTag: 'SJ',
-    subtitle: 'Terstruktur, teliti, dan dapat diandalkan',
     accentText: 'text-[#4F46E5] dark:text-indigo-300',
     accentDot: 'bg-[#6366F1] dark:bg-indigo-400',
     cardHover: 'hover:border-[#6366F1]/50 dark:hover:border-indigo-400/40',
@@ -114,24 +103,12 @@ const CATEGORY_ORDER = [
   },
   {
     key: 'EXPLORERS',
-    label: 'Penjelajah',
     codeTag: 'SP',
-    subtitle: 'Adaptif, spontan, dan tanggap di lapangan',
     accentText: 'text-rose-700 dark:text-[#FB7185]',
     accentDot: 'bg-[#FB7185]',
     cardHover: 'hover:border-[#FB7185]/60 dark:hover:border-[#FB7185]/40',
     codeClass: 'text-rose-700 dark:text-[#FB7185]'
   }
-];
-
-const TYPES_BY_CATEGORY = Object.values(PERSONALITY_TYPES).reduce((acc, type) => {
-  (acc[type.category] ||= []).push(type);
-  return acc;
-}, {});
-
-const FILTER_TABS = [
-  { key: 'ALL', label: 'Semua (16)' },
-  ...CATEGORY_ORDER.map(({ key, label }) => ({ key, label }))
 ];
 
 const HOW_IT_WORKS_STEPS = [
@@ -142,8 +119,8 @@ const HOW_IT_WORKS_STEPS = [
     hoverBorder: 'hover:border-[#6366F1]/40',
     iconBox: 'bg-[#6366F1] text-[#FCFBFE]',
     numColor: 'text-[#6366F1]/30 dark:text-[#C4B5FD]/25',
-    title: (total) => `01 — Jawab ${total} Pernyataan`,
-    desc: 'Pengguna memberikan respons pada lima tingkat skala Likert.',
+    titleKey: 'landing.howItWorksSection.steps.step1Title',
+    descKey: 'landing.howItWorksSection.steps.step1Desc',
     preview: (
       <div aria-hidden="true" className="py-3 px-3.5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] flex items-center justify-between gap-2">
         {[1, 2, 3, 4, 5].map((level) => (
@@ -168,8 +145,8 @@ const HOW_IT_WORKS_STEPS = [
     hoverBorder: 'hover:border-[#8B5CF6]/40',
     iconBox: 'bg-[#8B5CF6] text-[#FCFBFE]',
     numColor: 'text-[#8B5CF6]/30 dark:text-[#C4B5FD]/25',
-    title: () => '02 — Sistem Mengolah Jawaban',
-    desc: 'Jawaban dikelompokkan ke dalam empat pasangan dimensi preferensi.',
+    titleKey: 'landing.howItWorksSection.steps.step2Title',
+    descKey: 'landing.howItWorksSection.steps.step2Desc',
     preview: (
       <div aria-hidden="true" className="py-3 px-3.5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] space-y-1.5">
         {[
@@ -194,8 +171,8 @@ const HOW_IT_WORKS_STEPS = [
     hoverBorder: 'hover:border-emerald-400/50 dark:hover:border-[#6EE7B7]/40',
     iconBox: 'bg-emerald-600 dark:bg-[#6EE7B7] text-[#FCFBFE] dark:text-[#101426]',
     numColor: 'text-emerald-600/25 dark:text-[#6EE7B7]/25',
-    title: () => '03 — Kenali Kecenderunganmu',
-    desc: 'Pengguna mendapatkan gambaran tipe dan penjelasan hasil.',
+    titleKey: 'landing.howItWorksSection.steps.step3Title',
+    descKey: 'landing.howItWorksSection.steps.step3Desc',
     preview: (
       <div aria-hidden="true" className="py-2.5 px-3.5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] flex items-center justify-between">
         <div className="flex items-center gap-1.5 font-mono font-extrabold text-sm">
@@ -234,8 +211,28 @@ function LandingPage({
   onNavigate,
   totalQuestions = 40
 }) {
+  const { t, dict, locale, getDimensionInfo, getAllPersonalityTypes } = useLanguage();
   const [activeCategory, setActiveCategory] = useState('ALL');
   const [selectedType, setSelectedType] = useState(null);
+
+  const typesByCategory = useMemo(() => {
+    return getAllPersonalityTypes().reduce((acc, type) => {
+      (acc[type.category] ||= []).push(type);
+      return acc;
+    }, {});
+  }, [getAllPersonalityTypes]);
+
+  const categoryCopy = dict.landing.typesSection.categories;
+  const filterTabs = useMemo(
+    () => [
+      { key: 'ALL', label: t('landing.typesSection.allTab') },
+      ...CATEGORY_ORDER.map(({ key }) => ({
+        key,
+        label: categoryCopy[key]?.label || key
+      }))
+    ],
+    [t, categoryCopy]
+  );
 
   const shouldReduceMotion = useReducedMotion();
   const enableDesktopMotion = useMediaQuery(
@@ -338,10 +335,12 @@ function LandingPage({
                     </div>
                     <div>
                       <h2 className="text-sm font-bold text-[var(--text-primary)]">
-                        Sesi Tes Sebelumnya Tersimpan
+                        {t('landing.sessionBar.incompleteTitle')}
                       </h2>
                       <p className="text-xs text-[var(--text-secondary)] tabular-nums">
-                        Anda telah menjawab <span className="font-bold text-[#6366F1] dark:text-[#C4B5FD]">{answeredCount}</span> dari {totalQuestions} pernyataan.
+                        {t('landing.sessionBar.incompleteDescBefore')}{' '}
+                        <span className="font-bold text-[#6366F1] dark:text-[#C4B5FD]">{answeredCount}</span>{' '}
+                        {t('landing.sessionBar.incompleteDescAfter', { total: totalQuestions })}
                       </p>
                     </div>
                   </div>
@@ -351,14 +350,14 @@ function LandingPage({
                       onClick={onResetQuiz}
                       className="flex-1 sm:flex-initial px-4 py-2 rounded-xl text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] bg-[var(--bg-surface-muted)] hover:bg-[var(--bg-canvas)] border border-[var(--border-subtle)] transition-colors cursor-pointer whitespace-nowrap shrink-0"
                     >
-                      Mulai Ulang
+                      {t('landing.sessionBar.restart')}
                     </button>
                     <button
                       type="button"
                       onClick={onResumeQuiz}
                       className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-[#FCFBFE] bg-[#6366F1] hover:bg-[#5457E0] active:scale-[0.98] transition-all cursor-pointer whitespace-nowrap shrink-0"
                     >
-                      Lanjutkan Tes
+                      {t('landing.sessionBar.resume')}
                       <ArrowRight className="w-3.5 h-3.5" />
                     </button>
                   </div>
@@ -370,9 +369,9 @@ function LandingPage({
                       {lastResult.type}
                     </span>
                     <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
-                      Hasil tes terakhir Anda tersimpan{' '}
+                      {t('landing.sessionBar.lastResultText')}{' '}
                       <span className="hidden sm:inline opacity-75">
-                        ({new Date(lastResult.calculatedAt || Date.now()).toLocaleDateString('id-ID')})
+                        ({new Date(lastResult.calculatedAt || Date.now()).toLocaleDateString(locale)})
                       </span>
                     </p>
                   </div>
@@ -381,7 +380,7 @@ function LandingPage({
                     onClick={onViewResult}
                     className="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-[#6366F1] dark:text-[#C4B5FD] hover:text-[#4F46E5] dark:hover:text-white transition-colors cursor-pointer whitespace-nowrap shrink-0"
                   >
-                    Lihat Hasil
+                    {t('landing.sessionBar.viewResult')}
                     <ChevronRight className="w-4 h-4" />
                   </button>
                 </div>
@@ -407,9 +406,9 @@ function LandingPage({
                   transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
                   className="flex items-center gap-3 text-xs font-semibold text-[#5B4FE0] dark:text-[#C4B5FD]"
                 >
-                  <span className="font-mono tabular-nums">01 · Eksplorasi Kepribadian</span>
+                  <span className="font-mono tabular-nums">{t('landing.hero.eyebrow')}</span>
                   <span aria-hidden="true" className="h-px w-8 bg-[#C4B5FD] dark:bg-indigo-400/40" />
-                  <span className="text-[var(--text-secondary)] font-medium">SiapaSih MBTI</span>
+                  <span className="text-[var(--text-secondary)] font-medium">{t('landing.hero.brandTag')}</span>
                 </motion.div>
 
                 <motion.h1
@@ -418,9 +417,9 @@ function LandingPage({
                   transition={{ duration: 0.55, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
                   className="font-extrabold tracking-tight text-[var(--text-primary)] leading-[1.12] text-[clamp(1.875rem,4.5vw,3.65rem)] max-w-2xl"
                 >
-                  Pahami Pola Alami Dirimu Lewat{' '}
+                  {t('landing.hero.titleBefore')}{' '}
                   <span className="bg-gradient-to-r from-[#6366F1] via-[#8B5CF6] to-[#6366F1] dark:from-[#C4B5FD] dark:via-indigo-400 dark:to-[#8B5CF6] bg-clip-text text-transparent">
-                    Tes Kepribadian MBTI
+                    {t('landing.hero.titleHighlight')}
                   </span>
                 </motion.h1>
 
@@ -430,7 +429,7 @@ function LandingPage({
                   transition={{ duration: 0.55, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
                   className="text-sm sm:text-lg text-[var(--text-secondary)] max-w-xl leading-relaxed"
                 >
-                  SiapaSih membantu Anda memetakan cara memperoleh energi, memproses informasi, mengambil keputusan, dan menata keseharian melalui instrumen refleksi diri yang tenang dan terstruktur.
+                  {t('landing.hero.subtitle')}
                 </motion.p>
 
                 {/* Hero CTAs */}
@@ -438,7 +437,7 @@ function LandingPage({
                   initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
-                  className="grid grid-cols-2 sm:flex sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3.5 pt-1"
+                  className="grid grid-cols-1 min-[420px]:grid-cols-2 sm:flex sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3.5 pt-1"
                 >
                   <button
                     type="button"
@@ -446,7 +445,7 @@ function LandingPage({
                     className="inline-flex items-center justify-center gap-2 px-4 sm:px-7 py-3 sm:py-3.5 rounded-xl sm:rounded-2xl text-sm sm:text-base font-bold text-[#FCFBFE] bg-[#6366F1] hover:bg-[#5457E0] shadow-lg shadow-[#6366F1]/22 dark:shadow-indigo-950/70 hover:shadow-xl hover:shadow-[#6366F1]/30 hover:-translate-y-0.5 hover:scale-[1.01] active:translate-y-0 active:scale-[0.99] transition-all duration-150 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6366F1]"
                   >
                     <Play className="w-4 h-4 fill-current" />
-                    {hasIncompleteSession ? 'Lanjutkan Tes' : 'Mulai Tes'}
+                    {hasIncompleteSession ? t('landing.hero.ctaResume') : t('landing.hero.ctaStart')}
                   </button>
 
                   <button
@@ -455,7 +454,7 @@ function LandingPage({
                     className="inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-3 sm:py-3.5 rounded-xl sm:rounded-2xl text-sm sm:text-base font-semibold text-[var(--text-primary)] hover:text-[#5B4FE0] dark:hover:text-[#C4B5FD] bg-[var(--bg-surface-muted)] hover:bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[#6366F1]/35 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-150 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6366F1]"
                   >
                     <BookOpen className="w-4 h-4" />
-                    Pelajari MBTI
+                    {t('landing.hero.ctaLearn')}
                   </button>
                 </motion.div>
 
@@ -467,14 +466,14 @@ function LandingPage({
                   className="pt-3 border-t border-[var(--border-subtle)] flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs sm:text-sm text-[var(--text-secondary)]"
                 >
                   <span className="font-semibold text-[var(--text-primary)] tabular-nums">
-                    {totalQuestions} Pernyataan
+                    {t('landing.hero.metaStatements', { total: totalQuestions })}
                   </span>
                   <span aria-hidden="true" className="opacity-50">·</span>
-                  <span>Skala Likert 1–5</span>
+                  <span>{t('landing.hero.metaLikert')}</span>
                   <span aria-hidden="true" className="opacity-50">·</span>
-                  <span>4 Dimensi Preferensi</span>
+                  <span>{t('landing.hero.metaDimensions')}</span>
                   <span aria-hidden="true" className="opacity-50">·</span>
-                  <span>Tanpa Registrasi</span>
+                  <span>{t('landing.hero.metaNoReg')}</span>
                 </motion.div>
               </div>
 
@@ -520,16 +519,16 @@ function LandingPage({
             <EditorialCrosshair className="absolute top-6 -right-1.5" />
 
             <SectionHeader
-              indexLabel="02 · Empat Dimensi"
-              title="Empat Pasang Spektrum Preferensi"
-              subtitle="Setiap profil kepribadian terbentuk dari kecenderungan Anda di empat sumbu utama berikut."
+              indexLabel={t('landing.dimensionsSection.indexLabel')}
+              title={t('landing.dimensionsSection.title')}
+              subtitle={t('landing.dimensionsSection.subtitle')}
               action={
                 <button
                   type="button"
                   onClick={() => navigateAndScrollTop('about-mbti')}
                   className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#6366F1] dark:text-[#C4B5FD] hover:text-[#4F46E5] dark:hover:text-white transition-colors cursor-pointer whitespace-nowrap shrink-0 group"
                 >
-                  <span>Penjelasan Lengkap di Tentang MBTI</span>
+                  <span>{t('landing.dimensionsSection.learnMore')}</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-150" />
                 </button>
               }
@@ -538,7 +537,7 @@ function LandingPage({
             {/* 2x2 Dimension Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-5 lg:gap-6">
               {DIMENSION_CARDS.map((item, idx) => {
-                const info = DIMENSION_INFO[item.key];
+                const info = getDimensionInfo(item.key);
                 const Icon = item.icon;
                 return (
                   <motion.article
@@ -567,7 +566,7 @@ function LandingPage({
                       </div>
 
                       <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
-                        {item.summary}
+                        {t(`landing.dimensionsSection.summaries.${item.key}`)}
                       </p>
                     </div>
 
@@ -637,18 +636,18 @@ function LandingPage({
 
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6">
               <SectionHeader
-                indexLabel="03 · 16 Tipe Kepribadian"
-                title="Empat Kelompok, Enam Belas Tipe"
-                subtitle="Kenali ringkasan tiap tipe kepribadian dari empat kategori utama. Klik kartu untuk membaca profil lengkapnya."
+                indexLabel={t('landing.typesSection.indexLabel')}
+                title={t('landing.typesSection.title')}
+                subtitle={t('landing.typesSection.subtitle')}
               />
 
               {/* Interactive Category Filter Control */}
               <div
                 role="tablist"
-                aria-label="Filter kategori kepribadian"
+                aria-label={t('landing.typesSection.filterAria')}
                 className="flex items-center gap-1 p-1 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] overflow-x-auto no-scrollbar max-w-full self-start lg:self-end"
               >
-                {FILTER_TABS.map((tab) => {
+                {filterTabs.map((tab) => {
                   const isActive = activeCategory === tab.key;
                   return (
                     <button
@@ -688,7 +687,8 @@ function LandingPage({
                 className="space-y-6 sm:space-y-8"
               >
                 {visibleCategories.map((cat) => {
-                  const typesInGroup = TYPES_BY_CATEGORY[cat.key] || [];
+                  const typesInGroup = typesByCategory[cat.key] || [];
+                  const catCopy = categoryCopy[cat.key] || {};
 
                   return (
                     <div key={cat.key} className="space-y-3 sm:space-y-3.5">
@@ -696,12 +696,12 @@ function LandingPage({
                         <div className="flex items-center gap-2">
                           <span aria-hidden="true" className={`w-2 h-2 rounded-full ${cat.accentDot}`} />
                           <h3 className={`text-sm sm:text-base font-bold ${cat.accentText}`}>
-                            {cat.label}{' '}
+                            {catCopy.label}{' '}
                             <span className="font-mono text-xs opacity-80">({cat.codeTag})</span>
                           </h3>
                         </div>
                         <span className="text-[11px] sm:text-xs text-[var(--text-secondary)]">
-                          {cat.subtitle}
+                          {catCopy.subtitle}
                         </span>
                       </div>
 
@@ -782,16 +782,16 @@ function LandingPage({
             <EditorialCrosshair className="absolute top-6 -right-1.5" />
 
             <SectionHeader
-              indexLabel="04 · Cara Kerja"
-              title="Tiga Langkah Mengenal Kecenderunganmu"
-              subtitle="Alur tes dirancang ringkas agar Anda dapat menjawab secara reflektif dan memperoleh hasil tanpa proses berbelit."
+              indexLabel={t('landing.howItWorksSection.indexLabel')}
+              title={t('landing.howItWorksSection.title')}
+              subtitle={t('landing.howItWorksSection.subtitle')}
               action={
                 <button
                   type="button"
                   onClick={() => navigateAndScrollTop('how-it-works')}
                   className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#6366F1] dark:text-[#C4B5FD] hover:text-[#4F46E5] dark:hover:text-white transition-colors cursor-pointer whitespace-nowrap shrink-0 group"
                 >
-                  <span>Detail Metodologi & FAQ</span>
+                  <span>{t('landing.howItWorksSection.detailLink')}</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-150" />
                 </button>
               }
@@ -834,10 +834,10 @@ function LandingPage({
 
                       <div className="space-y-1.5">
                         <h3 className="text-base sm:text-lg font-bold text-[var(--text-primary)]">
-                          {step.title(totalQuestions)}
+                          {t(step.titleKey, { total: totalQuestions })}
                         </h3>
                         <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
-                          {step.desc}
+                          {t(step.descKey)}
                         </p>
                       </div>
                     </motion.div>
@@ -881,15 +881,15 @@ function LandingPage({
             <div className="relative z-10 max-w-2xl mx-auto space-y-5">
               <div className="inline-flex items-center gap-2 text-xs font-mono font-semibold text-[#C4B5FD]">
                 <Layers className="w-3.5 h-3.5" />
-                <span>{totalQuestions} Pernyataan · Skala Likert 1–5</span>
+                <span>{t('landing.ctaSection.badge', { total: totalQuestions })}</span>
               </div>
 
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[#F8FAFC] leading-tight">
-                Siap Mengenali Kecenderungan Kepribadianmu?
+                {t('landing.ctaSection.title')}
               </h2>
 
               <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-                Luangkan beberapa menit untuk menjawab {totalQuestions} pernyataan secara jujur dan lihat pemetaan preferensi Anda pada empat dimensi MBTI.
+                {t('landing.ctaSection.subtitle', { total: totalQuestions })}
               </p>
 
               <div className="pt-3 flex flex-col sm:flex-row items-center justify-center gap-3.5">
@@ -899,7 +899,7 @@ function LandingPage({
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl text-sm sm:text-base font-bold text-[#FCFBFE] bg-gradient-to-r from-[#6366F1] to-[#8B5CF6] hover:from-[#5457E0] hover:to-[#7C4DFF] shadow-lg shadow-[#6366F1]/30 hover:scale-[1.02] hover:-translate-y-0.5 active:scale-[0.99] active:translate-y-0 transition-all duration-150 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C4B5FD]"
                 >
                   <Play className="w-4 h-4 fill-current" />
-                  {hasIncompleteSession ? 'Lanjutkan Tes Sekarang' : 'Mulai Tes Sekarang'}
+                  {hasIncompleteSession ? t('landing.ctaSection.ctaResume') : t('landing.ctaSection.ctaStart')}
                 </button>
               </div>
             </div>

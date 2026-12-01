@@ -23,8 +23,10 @@ import {
   saveTheme
 } from './services/storageService.js';
 import { calculateMBTI } from './utils/scoring.js';
+import { useLanguage } from './i18n/LanguageContext.jsx';
 
 export default function App() {
+  const { t } = useLanguage();
   const [currentScreen, setCurrentScreen] = useState('landing');
   const [questions, setQuestions] = useState([]);
   const [activeSession, setActiveSession] = useState(null);
@@ -301,7 +303,7 @@ export default function App() {
       <div className="min-h-screen flex items-center justify-center bg-[var(--bg-canvas)] text-[var(--text-secondary)]">
         <div className="flex flex-col items-center gap-3">
           <div className="w-8 h-8 border-3 border-[#6366F1] dark:border-[#C4B5FD] border-t-transparent rounded-full animate-spin" />
-          <p className="text-sm font-medium">Memuat inventori 40 soal MBTI...</p>
+          <p className="text-sm font-medium">{t('common.appLoading')}</p>
         </div>
       </div>
     );
