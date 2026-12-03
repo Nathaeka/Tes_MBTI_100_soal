@@ -5,7 +5,7 @@ import { useLanguage } from '../i18n/LanguageContext.jsx';
 export const LIKERT_OPTIONS = [
   { value: 1, label: 'Sangat tidak sesuai' },
   { value: 2, label: 'Tidak sesuai' },
-  { value: 3, label: 'Tergantung situasi' },
+  { value: 3, label: 'Netral' },
   { value: 4, label: 'Sesuai' },
   { value: 5, label: 'Sangat sesuai' }
 ];

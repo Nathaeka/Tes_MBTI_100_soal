@@ -1,5 +1,5 @@
 import React from 'react';
-import { Sparkles } from 'lucide-react';
+import { Sparkles, Scale } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext.jsx';
 
 export default function DimensionBar({ dimensionData }) {
@@ -10,8 +10,16 @@ export default function DimensionBar({ dimensionData }) {
   const { axis, info: cachedInfo, poleA, poleB, dominant, isTie } = dimensionData;
   const info = getDimensionInfo(axis) || cachedInfo;
 
-  const isDominantA = dominant === poleA.code;
-  const isDominantB = dominant === poleB.code;
+  const isDominantA = !isTie && dominant === poleA.code;
+  const isDominantB = !isTie && dominant === poleB.code;
+
+  const hasAverageA = typeof poleA?.average === 'number';
+  const hasAverageB = typeof poleB?.average === 'number';
+  const hasAverages = hasAverageA && hasAverageB;
+  const avgAText = hasAverageA ? poleA.average.toFixed(2) : null;
+  const avgBText = hasAverageB ? poleB.average.toFixed(2) : null;
+
+  const axisItemsCount = dimensionData.answeredCount ?? dimensionData.totalVotes ?? 0;
 
   // Axis specific theme accents for visual delight
   const axisThemes = {
@@ -64,20 +72,30 @@ export default function DimensionBar({ dimensionData }) {
           </h3>
         </div>
 
-        <div className="flex items-center gap-3 text-xs">
+        <div className="flex flex-wrap items-center gap-2.5 text-xs">
           <span className="text-slate-500 dark:text-slate-400">
             {t('dimensionBar.totalQuestions')}{' '}
             <strong className="font-mono text-slate-700 dark:text-slate-200">
-              {t('dimensionBar.responses', { count: dimensionData.totalVotes || 0 })}
+              {t('dimensionBar.responses', { count: axisItemsCount })}
             </strong>
           </span>
-          {!isTie && (
+          {!isTie && dominant ? (
             <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800">
               <Sparkles className="w-3 h-3 text-indigo-500 dark:text-indigo-400" />
-              {t('dimensionBar.dominantBadge', {
-                name: isDominantA ? info?.poleA?.indo : info?.poleB?.indo,
-                percent: isDominantA ? poleA.percent : poleB.percent
-              })}
+              {hasAverages
+                ? t('dimensionBar.dominantBadgeAvg', {
+                    name: isDominantA ? info?.poleA?.indo : info?.poleB?.indo,
+                    avg: isDominantA ? avgAText : avgBText
+                  })
+                : t('dimensionBar.dominantBadge', {
+                    name: isDominantA ? info?.poleA?.indo : info?.poleB?.indo,
+                    percent: isDominantA ? poleA.percent : poleB.percent
+                  })}
+            </span>
+          ) : (
+            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800">
+              <Scale className="w-3 h-3" />
+              {t('dimensionBar.tieBadge')}
             </span>
           )}
         </div>
@@ -85,12 +103,18 @@ export default function DimensionBar({ dimensionData }) {
 
       {/* Comparison Progress Bar */}
       <div className="space-y-1.5 pt-1">
-        <div className="flex items-center justify-between text-xs font-bold font-mono">
+        <div className="flex items-center justify-between text-xs font-bold font-mono gap-2">
           <span className={isDominantA ? 'text-indigo-700 dark:text-indigo-400 font-extrabold' : 'text-slate-500 dark:text-slate-400'}>
-            {poleA.code} • {poleA.percent}%
+            {poleA.code} • {hasAverages ? `${avgAText}/5` : `${poleA.percent}%`}
+            {hasAverages && (
+              <span className="ml-1.5 font-medium opacity-75">({poleA.percent}%)</span>
+            )}
           </span>
           <span className={isDominantB ? 'text-purple-700 dark:text-purple-400 font-extrabold' : 'text-slate-500 dark:text-slate-400'}>
-            {poleB.percent}% • {poleB.code}
+            {hasAverages && (
+              <span className="mr-1.5 font-medium opacity-75">({poleB.percent}%)</span>
+            )}
+            {hasAverages ? `${avgBText}/5` : `${poleB.percent}%`} • {poleB.code}
           </span>
         </div>
 
@@ -125,7 +149,7 @@ export default function DimensionBar({ dimensionData }) {
               : 'bg-slate-50/70 dark:bg-slate-800/50 border-slate-200/70 dark:border-slate-800 text-slate-700 dark:text-slate-300'
           }`}
         >
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <span
                 className={`w-6 h-6 rounded-md flex items-center justify-center font-mono font-bold text-xs ${
@@ -148,11 +172,20 @@ export default function DimensionBar({ dimensionData }) {
                   {t('dimensionBar.dominantTag')}
                 </span>
               )}
-              <span className="font-mono font-extrabold text-base sm:text-lg">
-                {poleA.percent}%
+              <span className="font-mono font-extrabold text-base sm:text-lg tabular-nums">
+                {hasAverages ? `${avgAText}` : `${poleA.percent}%`}
               </span>
             </div>
           </div>
+
+          {hasAverages && (
+            <div className="mt-1.5 flex items-center justify-between text-[11px] font-mono text-slate-500 dark:text-slate-400">
+              <span>{t('dimensionBar.avgLabel', { avg: avgAText })}</span>
+              {typeof poleA.itemCount === 'number' && (
+                <span>{t('dimensionBar.itemCountLabel', { count: poleA.itemCount })}</span>
+              )}
+            </div>
+          )}
 
           {/* Full description - no line-clamp! */}
           <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mt-2.5">
@@ -168,7 +201,7 @@ export default function DimensionBar({ dimensionData }) {
               : 'bg-slate-50/70 dark:bg-slate-800/50 border-slate-200/70 dark:border-slate-800 text-slate-700 dark:text-slate-300'
           }`}
         >
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <span
                 className={`w-6 h-6 rounded-md flex items-center justify-center font-mono font-bold text-xs ${
@@ -191,11 +224,20 @@ export default function DimensionBar({ dimensionData }) {
                   {t('dimensionBar.dominantTag')}
                 </span>
               )}
-              <span className="font-mono font-extrabold text-base sm:text-lg">
-                {poleB.percent}%
+              <span className="font-mono font-extrabold text-base sm:text-lg tabular-nums">
+                {hasAverages ? `${avgBText}` : `${poleB.percent}%`}
               </span>
             </div>
           </div>
+
+          {hasAverages && (
+            <div className="mt-1.5 flex items-center justify-between text-[11px] font-mono text-slate-500 dark:text-slate-400">
+              <span>{t('dimensionBar.avgLabel', { avg: avgBText })}</span>
+              {typeof poleB.itemCount === 'number' && (
+                <span>{t('dimensionBar.itemCountLabel', { count: poleB.itemCount })}</span>
+              )}
+            </div>
+          )}
 
           {/* Full description - no line-clamp! */}
           <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mt-2.5">
@@ -205,10 +247,16 @@ export default function DimensionBar({ dimensionData }) {
       </div>
 
       {isTie && (
-        <div className="text-xs text-amber-800 dark:text-amber-200 bg-amber-50 dark:bg-amber-950/60 px-3.5 py-2 rounded-xl border border-amber-200 dark:border-amber-800 flex items-center gap-2">
-          <span>⚠️</span>
+        <div className="text-xs text-amber-800 dark:text-amber-200 bg-amber-50 dark:bg-amber-950/60 px-3.5 py-2.5 rounded-xl border border-amber-200 dark:border-amber-800 flex items-start gap-2.5">
+          <Scale className="w-4 h-4 shrink-0 mt-0.5 text-amber-600 dark:text-amber-400" />
           <span>
-            {t('dimensionBar.tieNotice', { dominant })}
+            {hasAverages
+              ? t('dimensionBar.tieNoticeBalanced', {
+                  avg: avgAText,
+                  poleA: info?.poleA?.indo || poleA.code,
+                  poleB: info?.poleB?.indo || poleB.code
+                })
+              : t('dimensionBar.tieNoticeLegacy')}
           </span>
         </div>
       )}

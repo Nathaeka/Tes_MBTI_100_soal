@@ -32,9 +32,17 @@ const STEP_STYLE_VARIANTS = [
   }
 ];
 
-export default function HowItWorksPage({ onStartQuiz, totalQuestions = 40 }) {
+export default function HowItWorksPage({
+  onStartQuiz,
+  totalQuestions = 93,
+  dimensionCounts = { EI: 24, SN: 24, TF: 22, JP: 23 }
+}) {
   const { t, dict } = useLanguage();
   const [openFaqIndex, setOpenFaqIndex] = useState(0);
+  const eiCount = dimensionCounts?.EI ?? 24;
+  const snCount = dimensionCounts?.SN ?? 24;
+  const tfCount = dimensionCounts?.TF ?? 22;
+  const jpCount = dimensionCounts?.JP ?? 23;
   const perDimension = Math.max(1, Math.round(totalQuestions / 4));
 
   const fillVars = (text) =>
@@ -42,6 +50,10 @@ export default function HowItWorksPage({ onStartQuiz, totalQuestions = 40 }) {
       ? text
           .replace(/\{total\}/g, String(totalQuestions))
           .replace(/\{perDimension\}/g, String(perDimension))
+          .replace(/\{eiCount\}/g, String(eiCount))
+          .replace(/\{snCount\}/g, String(snCount))
+          .replace(/\{tfCount\}/g, String(tfCount))
+          .replace(/\{jpCount\}/g, String(jpCount))
       : text;
 
   const steps = (dict.howItWorks.stepsSection.steps || []).map((st, idx) => ({

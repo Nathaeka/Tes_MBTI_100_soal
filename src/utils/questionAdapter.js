@@ -265,3 +265,54 @@ export function validateQuestionList(list, lang = 'id') {
     normalized
   };
 }
+
+/**
+ * Unbiased Fisher-Yates shuffle returning a new randomized array of active question IDs.
+ */
+export function createShuffledQuestionOrder(questionsList, rng = Math.random) {
+  const activeIds = (questionsList || [])
+    .filter((q) => q && q.isActive !== false && q.id !== undefined && q.id !== null)
+    .map((q) => q.id);
+
+  const shuffled = [...activeIds];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  return shuffled;
+}
+
+/**
+ * Orders active questions according to a stored session questionOrder array,
+ * appending any newly activated questions without losing or duplicating items.
+ */
+export function orderQuestionsBySession(questionsList, questionOrder) {
+  const activeQuestions = (questionsList || []).filter((q) => q && q.isActive !== false);
+  if (!Array.isArray(questionOrder) || questionOrder.length === 0) {
+    return activeQuestions;
+  }
+
+  const byId = new Map(activeQuestions.map((q) => [String(q.id), q]));
+  const ordered = [];
+  const usedIds = new Set();
+
+  questionOrder.forEach((rawId) => {
+    const key = String(rawId);
+    const match = byId.get(key);
+    if (match && !usedIds.has(key)) {
+      ordered.push(match);
+      usedIds.add(key);
+    }
+  });
+
+  activeQuestions.forEach((q) => {
+    const key = String(q.id);
+    if (!usedIds.has(key)) {
+      ordered.push(q);
+      usedIds.add(key);
+    }
+  });
+
+  return ordered;
+}
+

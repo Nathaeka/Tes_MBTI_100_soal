@@ -205,11 +205,14 @@ function LandingPage({
   onStartQuiz,
   onResumeQuiz,
   onResetQuiz,
+  onDismissLegacySession,
   activeSession,
+  hasLegacySession = false,
+  incompatibleSessionReason = null,
   lastResult,
   onViewResult,
   onNavigate,
-  totalQuestions = 40
+  totalQuestions = 93
 }) {
   const { t, dict, locale, getDimensionInfo, getAllPersonalityTypes } = useLanguage();
   const [activeCategory, setActiveCategory] = useState('ALL');
@@ -324,9 +327,52 @@ function LandingPage({
             </motion.div>
           </div>
 
-          {/* Active Session / Previous Result Quick Bar */}
-          {(hasIncompleteSession || (!hasIncompleteSession && lastResult && lastResult.type)) && (
-            <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-14 pt-6 relative z-10">
+          {/* Active Session / Legacy Migration / Previous Result Quick Bar */}
+          {(hasLegacySession || hasIncompleteSession || (!hasIncompleteSession && lastResult && lastResult.type)) && (
+            <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-14 pt-6 relative z-10 space-y-3">
+              {hasLegacySession && (
+                <div className="rounded-2xl bg-amber-50/90 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/80 p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-2xs">
+                  <div className="flex items-center gap-3.5">
+                    <div className="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0">
+                      <RotateCcw className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <h2 className="text-sm font-bold text-amber-950 dark:text-amber-100">
+                        {t(
+                          `landing.legacySessionBar.reasons.${incompatibleSessionReason || 'legacy_version'}.title`,
+                          { total: totalQuestions }
+                        )}
+                      </h2>
+                      <p className="text-xs text-amber-800 dark:text-amber-200/90 leading-relaxed">
+                        {t(
+                          `landing.legacySessionBar.reasons.${incompatibleSessionReason || 'legacy_version'}.desc`,
+                          { total: totalQuestions }
+                        )}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2.5 w-full sm:w-auto">
+                    {onDismissLegacySession && (
+                      <button
+                        type="button"
+                        onClick={onDismissLegacySession}
+                        className="flex-1 sm:flex-initial px-4 py-2 rounded-xl text-xs font-semibold text-amber-900 dark:text-amber-200 hover:bg-amber-100 dark:hover:bg-amber-900/50 border border-amber-300/80 dark:border-amber-700 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                      >
+                        {t('landing.legacySessionBar.dismiss')}
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      onClick={onResetQuiz}
+                      className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-[#FCFBFE] bg-[#6366F1] hover:bg-[#5457E0] active:scale-[0.98] transition-all cursor-pointer whitespace-nowrap shrink-0"
+                    >
+                      {t('landing.legacySessionBar.startFresh', { total: totalQuestions })}
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </div>
+              )}
+
               {hasIncompleteSession ? (
                 <div className="rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-2xs">
                   <div className="flex items-center gap-3.5">
@@ -363,27 +409,30 @@ function LandingPage({
                   </div>
                 </div>
               ) : (
-                <div className="rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] px-4 py-3.5 flex items-center justify-between gap-4 shadow-2xs">
-                  <div className="flex items-center gap-3">
-                    <span className="font-mono font-extrabold text-sm px-2.5 py-1 rounded-lg bg-[var(--bg-surface-muted)] text-[#5B4FE0] dark:text-[#C4B5FD] tabular-nums">
-                      {lastResult.type}
-                    </span>
-                    <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
-                      {t('landing.sessionBar.lastResultText')}{' '}
-                      <span className="hidden sm:inline opacity-75">
-                        ({new Date(lastResult.calculatedAt || Date.now()).toLocaleDateString(locale)})
+                lastResult &&
+                lastResult.type && (
+                  <div className="rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] px-4 py-3.5 flex items-center justify-between gap-4 shadow-2xs">
+                    <div className="flex items-center gap-3">
+                      <span className="font-mono font-extrabold text-sm px-2.5 py-1 rounded-lg bg-[var(--bg-surface-muted)] text-[#5B4FE0] dark:text-[#C4B5FD] tabular-nums">
+                        {lastResult.type}
                       </span>
-                    </p>
+                      <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
+                        {t('landing.sessionBar.lastResultText')}{' '}
+                        <span className="hidden sm:inline opacity-75">
+                          ({new Date(lastResult.calculatedAt || Date.now()).toLocaleDateString(locale)})
+                        </span>
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={onViewResult}
+                      className="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-[#6366F1] dark:text-[#C4B5FD] hover:text-[#4F46E5] dark:hover:text-white transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                    >
+                      {t('landing.sessionBar.viewResult')}
+                      <ChevronRight className="w-4 h-4" />
+                    </button>
                   </div>
-                  <button
-                    type="button"
-                    onClick={onViewResult}
-                    className="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-[#6366F1] dark:text-[#C4B5FD] hover:text-[#4F46E5] dark:hover:text-white transition-colors cursor-pointer whitespace-nowrap shrink-0"
-                  >
-                    {t('landing.sessionBar.viewResult')}
-                    <ChevronRight className="w-4 h-4" />
-                  </button>
-                </div>
+                )
               )}
             </div>
           )}

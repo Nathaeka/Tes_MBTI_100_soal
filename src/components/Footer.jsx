@@ -2,7 +2,7 @@ import React from 'react';
 import { ShieldCheck } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext.jsx';
 
-function Footer({ onNavigate, totalQuestions = 40 }) {
+function Footer({ onNavigate, totalQuestions = 93 }) {
   const { t } = useLanguage();
 
   const navigateTo = (screen) => {
@@ -95,15 +95,6 @@ function Footer({ onNavigate, totalQuestions = 40 }) {
                   className="text-[#C4B5FD] hover:text-white font-semibold transition-colors cursor-pointer text-left"
                 >
                   {t('footer.nav.startQuiz', { total: totalQuestions })}
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => navigateTo('admin')}
-                  className="hover:text-white transition-colors cursor-pointer text-left"
-                >
-                  {t('footer.nav.admin')}
                 </button>
               </li>
             </ul>

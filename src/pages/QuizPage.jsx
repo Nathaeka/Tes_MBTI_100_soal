@@ -5,12 +5,21 @@ import ConfirmDialog from '../components/ConfirmDialog.jsx';
 import CelestialQuizBackground from '../components/quiz/CelestialQuizBackground.jsx';
 import { useLanguage } from '../i18n/LanguageContext.jsx';
 import {
+  createShuffledQuestionOrder,
+  orderQuestionsBySession
+} from '../utils/questionAdapter.js';
+import {
+  getSessionCompatibility,
+  QUESTION_BANK_VERSION
+} from '../services/storageService.js';
+import {
   ChevronLeft,
   ChevronRight,
   CheckCircle,
   AlertCircle,
   X,
-  Save
+  Save,
+  RotateCcw
 } from 'lucide-react';
 
 export default function QuizPage({
@@ -18,18 +27,49 @@ export default function QuizPage({
   activeSession,
   onSaveSession,
   onFinishQuiz,
-  onExitQuiz
+  onExitQuiz,
+  onResetQuiz
 }) {
   const { t } = useLanguage();
-  const activeQuestions = useMemo(() => {
-    return (questions || []).filter(q => q.isActive !== false);
+
+  const rawActiveQuestions = useMemo(() => {
+    return (questions || []).filter((q) => q.isActive !== false);
   }, [questions]);
+
+  const sessionCompatibility = activeSession
+    ? getSessionCompatibility(activeSession, questions)
+    : { compatible: true, reason: null };
+  const hasLegacyIncompatibleSession = Boolean(
+    activeSession && !sessionCompatibility.compatible
+  );
+  const incompatibleReason = sessionCompatibility.reason || 'legacy_version';
+
+  // Fallback shuffled order if QuizPage is rendered before an activeSession object was initialized
+  const [fallbackOrder] = useState(() => {
+    if (Array.isArray(activeSession?.questionOrder) && activeSession.questionOrder.length > 0) {
+      return activeSession.questionOrder;
+    }
+    return createShuffledQuestionOrder(rawActiveQuestions);
+  });
+
+  const sessionOrder =
+    Array.isArray(activeSession?.questionOrder) && activeSession.questionOrder.length > 0
+      ? activeSession.questionOrder
+      : fallbackOrder;
+
+  const activeQuestions = useMemo(() => {
+    return orderQuestionsBySession(rawActiveQuestions, sessionOrder);
+  }, [rawActiveQuestions, sessionOrder]);
 
   const totalQuestions = activeQuestions.length;
 
   // Initialize state from existing active session or defaults
   const [currentIndex, setCurrentIndex] = useState(() => {
-    if (activeSession && typeof activeSession.currentQuestionIndex === 'number') {
+    if (
+      !hasLegacyIncompatibleSession &&
+      activeSession &&
+      typeof activeSession.currentQuestionIndex === 'number'
+    ) {
       const idx = activeSession.currentQuestionIndex;
       return idx >= 0 && idx < totalQuestions ? idx : 0;
     }
@@ -37,6 +77,7 @@ export default function QuizPage({
   });
 
   const [answers, setAnswers] = useState(() => {
+    if (hasLegacyIncompatibleSession) return {};
     return activeSession?.answers ? { ...activeSession.answers } : {};
   });
 
@@ -61,11 +102,21 @@ export default function QuizPage({
 
   // Total answered count
   const answeredCount = useMemo(() => {
-    return activeQuestions.filter(q => isAnsweredValue(answers[q.id])).length;
+    return activeQuestions.filter((q) => isAnsweredValue(answers[q.id])).length;
   }, [activeQuestions, answers]);
 
   const isAllAnswered = answeredCount === totalQuestions && totalQuestions > 0;
   const isLastQuestion = currentIndex === totalQuestions - 1;
+
+  const buildSessionPayload = (nextIndex, nextAnswers) => ({
+    sessionId: activeSession?.sessionId || `session_${Date.now()}`,
+    bankVersion: activeSession?.bankVersion || QUESTION_BANK_VERSION,
+    questionOrder: sessionOrder,
+    startTime: activeSession?.startTime || new Date().toISOString(),
+    currentQuestionIndex: nextIndex,
+    answers: nextAnswers,
+    isComplete: false
+  });
 
   // Handle Likert option selection (1-5)
   const handleSelectOption = (value) => {
@@ -80,13 +131,8 @@ export default function QuizPage({
 
     setAnswers(updatedAnswers);
 
-    // Save session automatically
-    onSaveSession({
-      sessionId: activeSession?.sessionId || `session_${Date.now()}`,
-      currentQuestionIndex: currentIndex,
-      answers: updatedAnswers,
-      isComplete: false
-    });
+    // Save session automatically while preserving shuffled questionOrder & bankVersion
+    onSaveSession(buildSessionPayload(currentIndex, updatedAnswers));
   };
 
   // Navigations
@@ -94,12 +140,7 @@ export default function QuizPage({
     if (currentIndex > 0) {
       const newIdx = currentIndex - 1;
       setCurrentIndex(newIdx);
-      onSaveSession({
-        sessionId: activeSession?.sessionId || `session_${Date.now()}`,
-        currentQuestionIndex: newIdx,
-        answers,
-        isComplete: false
-      });
+      onSaveSession(buildSessionPayload(newIdx, answers));
     }
   };
 
@@ -107,12 +148,7 @@ export default function QuizPage({
     if (currentAnswer && currentIndex < totalQuestions - 1) {
       const newIdx = currentIndex + 1;
       setCurrentIndex(newIdx);
-      onSaveSession({
-        sessionId: activeSession?.sessionId || `session_${Date.now()}`,
-        currentQuestionIndex: newIdx,
-        answers,
-        isComplete: false
-      });
+      onSaveSession(buildSessionPayload(newIdx, answers));
     }
   };
 
@@ -120,12 +156,7 @@ export default function QuizPage({
     if (targetIndex >= 0 && targetIndex < totalQuestions) {
       setCurrentIndex(targetIndex);
       setIsGridOpen(false);
-      onSaveSession({
-        sessionId: activeSession?.sessionId || `session_${Date.now()}`,
-        currentQuestionIndex: targetIndex,
-        answers,
-        isComplete: false
-      });
+      onSaveSession(buildSessionPayload(targetIndex, answers));
     }
   };
 
@@ -139,7 +170,7 @@ export default function QuizPage({
 
   const handleJumpToFirstUnanswered = () => {
     const firstUnansweredIndex = activeQuestions.findIndex(
-      q => !isAnsweredValue(answers[q.id])
+      (q) => !isAnsweredValue(answers[q.id])
     );
     if (firstUnansweredIndex !== -1) {
       setCurrentIndex(firstUnansweredIndex);
@@ -150,6 +181,7 @@ export default function QuizPage({
   // Global key bindings: Left Arrow = Prev, Right Arrow = Next (disabled when modals are open)
   useEffect(() => {
     function handleKeyDown(e) {
+      if (hasLegacyIncompatibleSession) return;
       if (isGridOpen) {
         if (e.key === 'Escape') {
           setIsGridOpen(false);
@@ -167,7 +199,52 @@ export default function QuizPage({
     }
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [currentIndex, currentAnswer, answers, isGridOpen, confirmExitOpen, incompleteWarningOpen, totalQuestions]);
+  }, [
+    currentIndex,
+    currentAnswer,
+    answers,
+    isGridOpen,
+    confirmExitOpen,
+    incompleteWarningOpen,
+    totalQuestions,
+    hasLegacyIncompatibleSession
+  ]);
+
+  if (hasLegacyIncompatibleSession) {
+    return (
+      <div className="relative min-h-[calc(100vh-4rem)] flex items-center justify-center px-4 py-16 overflow-x-clip">
+        <CelestialQuizBackground />
+        <div className="relative z-10 max-w-lg w-full bg-white dark:bg-slate-900 rounded-2xl border border-amber-200 dark:border-amber-800/80 p-7 sm:p-8 shadow-sm text-center space-y-4">
+          <div className="w-12 h-12 rounded-2xl bg-amber-100 dark:bg-amber-950/70 text-amber-700 dark:text-amber-300 flex items-center justify-center mx-auto">
+            <AlertCircle className="w-6 h-6" />
+          </div>
+          <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+            {t(`quiz.legacySession.reasons.${incompatibleReason}.title`, { total: totalQuestions })}
+          </h2>
+          <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            {t(`quiz.legacySession.reasons.${incompatibleReason}.desc`, { total: totalQuestions })}
+          </p>
+          <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+            <button
+              type="button"
+              onClick={onExitQuiz}
+              className="w-full sm:w-auto px-5 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 cursor-pointer"
+            >
+              {t('quiz.legacySession.backBtn')}
+            </button>
+            <button
+              type="button"
+              onClick={onResetQuiz}
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700 shadow-sm cursor-pointer"
+            >
+              <RotateCcw className="w-4 h-4" />
+              <span>{t('quiz.legacySession.startFreshBtn', { total: totalQuestions })}</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   if (totalQuestions === 0) {
     return (

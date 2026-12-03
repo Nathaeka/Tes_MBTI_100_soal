@@ -1,13 +1,16 @@
 /**
  * LocalStorage Service for SiapaSih? MBTI Application.
- * Handles storage of questions (CRUD), quiz active sessions, and test results.
+ * Handles storage of questions (CRUD), bank version migration, quiz active sessions, and test results.
  */
 
 import defaultQuestions from '../data/questions.json';
 import { normalizeQuestions } from '../utils/questionAdapter.js';
 
+export const QUESTION_BANK_VERSION = 'psychora-93-v1';
+
 const STORAGE_KEYS = {
   QUESTIONS: 'mindtype_questions_v1',
+  QUESTION_BANK_VERSION: 'mindtype_question_bank_version_v1',
   SESSION: 'mindtype_active_session_v1',
   LAST_RESULT: 'mindtype_last_result_v1',
   THEME: 'mindtype_theme_v1',
@@ -43,11 +46,13 @@ function safeSet(key, value) {
 
 /**
  * Get the current question dataset.
- * Falls back to default 100 questions from questions.json if nothing stored.
+ * Automatically upgrades legacy cached datasets (e.g. 40-item bank) to the latest built-in 93-item bank.
  */
 export function getStoredQuestions() {
+  const storedVersion = safeParse(STORAGE_KEYS.QUESTION_BANK_VERSION, null);
   const stored = safeParse(STORAGE_KEYS.QUESTIONS, null);
-  if (Array.isArray(stored) && stored.length > 0) {
+
+  if (storedVersion === QUESTION_BANK_VERSION && Array.isArray(stored) && stored.length > 0) {
     const normalized = normalizeQuestions(stored);
     const hasBrokenItems = normalized.some(
       (q) => !q.statement || !q.dimensionPair || !q.targetDimension
@@ -57,9 +62,10 @@ export function getStoredQuestions() {
     }
   }
 
-  // First time initialization or recovery from incompatible cached schema
+  // First time initialization, version upgrade from legacy 40-item bank, or recovery from incompatible schema
   const normalizedDefault = normalizeQuestions(defaultQuestions);
   safeSet(STORAGE_KEYS.QUESTIONS, normalizedDefault);
+  safeSet(STORAGE_KEYS.QUESTION_BANK_VERSION, QUESTION_BANK_VERSION);
   return normalizedDefault;
 }
 
@@ -68,16 +74,88 @@ export function getStoredQuestions() {
  */
 export function saveQuestions(questionsList) {
   const normalized = normalizeQuestions(questionsList);
+  safeSet(STORAGE_KEYS.QUESTION_BANK_VERSION, QUESTION_BANK_VERSION);
   return safeSet(STORAGE_KEYS.QUESTIONS, normalized);
 }
 
 /**
- * Reset question list back to pristine default 100 questions
+ * Reset question list back to pristine default questions
  */
 export function resetQuestionsToDefault() {
   const normalizedDefault = normalizeQuestions(defaultQuestions);
   safeSet(STORAGE_KEYS.QUESTIONS, normalizedDefault);
+  safeSet(STORAGE_KEYS.QUESTION_BANK_VERSION, QUESTION_BANK_VERSION);
   return normalizedDefault;
+}
+
+/**
+ * Classifies whether a stored session matches the current bank version, schema, and active questions.
+ * Returns { compatible: boolean, reason: 'legacy_version' | 'active_bank_changed' | 'invalid_session' | null }.
+ */
+export function getSessionCompatibility(session, currentQuestions = defaultQuestions) {
+  if (!session || typeof session !== 'object' || Array.isArray(session)) {
+    return { compatible: false, reason: 'invalid_session' };
+  }
+
+  const activeIds = new Set(
+    (currentQuestions || [])
+      .filter((q) => q && q.isActive !== false)
+      .map((q) => String(q.id))
+  );
+
+  // Separate explicit/identifiable legacy bank sessions from structurally corrupted sessions
+  if (session.bankVersion !== QUESTION_BANK_VERSION) {
+    const hasExplicitOtherVersion =
+      typeof session.bankVersion === 'string' && session.bankVersion.trim() !== '';
+    const hasLegacyProgressShape =
+      typeof session.currentQuestionIndex === 'number' ||
+      (session.answers &&
+        typeof session.answers === 'object' &&
+        !Array.isArray(session.answers) &&
+        Object.keys(session.answers).length > 0);
+
+    if (hasExplicitOtherVersion || hasLegacyProgressShape) {
+      return { compatible: false, reason: 'legacy_version' };
+    }
+    return { compatible: false, reason: 'invalid_session' };
+  }
+
+  // Validate required structure for current-version sessions
+  const hasValidOrder = Array.isArray(session.questionOrder) && session.questionOrder.length > 0;
+  const hasValidAnswersObject =
+    session.answers !== undefined &&
+    session.answers !== null &&
+    typeof session.answers === 'object' &&
+    !Array.isArray(session.answers);
+  const hasValidIndex =
+    typeof session.currentQuestionIndex === 'number' &&
+    Number.isInteger(session.currentQuestionIndex) &&
+    session.currentQuestionIndex >= 0;
+
+  if (!hasValidOrder || !hasValidAnswersObject || !hasValidIndex) {
+    return { compatible: false, reason: 'invalid_session' };
+  }
+
+  const answerKeys = Object.keys(session.answers);
+  if (answerKeys.some((id) => !activeIds.has(String(id)))) {
+    return { compatible: false, reason: 'active_bank_changed' };
+  }
+
+  if (
+    activeIds.size > 0 &&
+    !session.questionOrder.some((id) => activeIds.has(String(id)))
+  ) {
+    return { compatible: false, reason: 'active_bank_changed' };
+  }
+
+  return { compatible: true, reason: null };
+}
+
+/**
+ * Checks whether a stored session matches the current 93-item bank & shuffled order format.
+ */
+export function isSessionCompatible(session, currentQuestions = defaultQuestions) {
+  return getSessionCompatibility(session, currentQuestions).compatible;
 }
 
 /**
@@ -110,6 +188,7 @@ export function getStoredSession() {
 export function saveSession(sessionData) {
   const payload = {
     ...sessionData,
+    bankVersion: sessionData?.bankVersion || QUESTION_BANK_VERSION,
     lastUpdated: new Date().toISOString()
   };
   return safeSet(STORAGE_KEYS.SESSION, payload);

@@ -206,7 +206,7 @@ function EditorialCrosshair({ className = '' }) {
   );
 }
 
-export default function AboutMBTIPage({ onStartQuiz, totalQuestions = 40 }) {
+export default function AboutMBTIPage({ onStartQuiz, totalQuestions = 93 }) {
   const { t, dict, getDimensionDetails, getPersonalityGroup, getAllPersonalityTypes } = useLanguage();
   const [activeDimensionTab, setActiveDimensionTab] = useState('EI');
   const [activeCategory, setActiveCategory] = useState('ALL');

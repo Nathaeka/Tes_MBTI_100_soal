@@ -3,10 +3,10 @@ export const TRANSLATIONS = {
     meta: {
       title: 'SiapaSih? - Tes Kepribadian MBTI',
       description:
-        'Aplikasi tes kepribadian MBTI interaktif dengan 40 pernyataan skala Likert 1–5, analisis 4 dimensi, deskripsi 16 tipe kepribadian, dan manajemen soal.'
+        'Aplikasi tes kepribadian MBTI interaktif dengan 93 pernyataan skala Likert 1–5, analisis 4 dimensi, deskripsi 16 tipe kepribadian, dan manajemen soal.'
     },
     common: {
-      appLoading: 'Memuat inventori 40 soal MBTI...',
+      appLoading: 'Memuat inventori 93 soal MBTI...',
       close: 'Tutup',
       cancel: 'Batal',
       backToHome: 'Kembali ke Beranda',
@@ -95,6 +95,26 @@ export const TRANSLATIONS = {
       startBtn: 'Mulai Tes Sekarang'
     },
     landing: {
+      legacySessionBar: {
+        title: 'Pembaruan Bank Soal ke {total} Pernyataan',
+        desc: 'Ditemukan sesi tes lama dari bank soal versi sebelumnya. Agar hasil akurat, silakan mulai sesi baru dengan {total} pernyataan.',
+        reasons: {
+          legacy_version: {
+            title: 'Pembaruan Bank Soal ke {total} Pernyataan',
+            desc: 'Ditemukan sesi tes lama dari bank soal versi sebelumnya. Agar hasil akurat, silakan mulai sesi baru dengan {total} pernyataan.'
+          },
+          active_bank_changed: {
+            title: 'Bank Soal Aktif Mengalami Perubahan',
+            desc: 'Sebagian pertanyaan yang sudah dijawab pada sesi tersimpan kini dinonaktifkan atau dihapus melalui Kelola Soal. Silakan mulai sesi baru agar sesuai dengan {total} pernyataan aktif.'
+          },
+          invalid_session: {
+            title: 'Data Sesi Tersimpan Tidak Lengkap',
+            desc: 'Sesi tes tersimpan memiliki struktur data yang tidak lengkap atau tidak valid sehingga tidak dapat dilanjutkan. Silakan mulai sesi baru dengan {total} pernyataan.'
+          }
+        },
+        dismiss: 'Abaikan',
+        startFresh: 'Mulai Sesi Baru ({total} Soal)'
+      },
       sessionBar: {
         incompleteTitle: 'Sesi Tes Sebelumnya Tersimpan',
         incompleteDescBefore: 'Anda telah menjawab',
@@ -288,22 +308,22 @@ export const TRANSLATIONS = {
             badge: 'Proses Data',
             desc: 'Sistem memetakan intensitas persetujuan Anda ke masing-masing kutub preferensi MBTI secara seimbang dan terstruktur.',
             details: [
-              '{perDimension} Butir mengukur sumbu E vs I (Orientasi Aliran Energi)',
-              '{perDimension} Butir mengukur sumbu S vs N (Cara Pengolahan Informasi)',
-              '{perDimension} Butir mengukur sumbu T vs F (Kriteria Pengambilan Keputusan)',
-              '{perDimension} Butir mengukur sumbu J vs P (Gaya Hidup & Struktur Waktu)',
-              'Setiap pernyataan mengukur kutub target secara langsung atau terbalik (reverse-scored) agar hasil lebih objektif.'
+              '{eiCount} Butir mengukur sumbu E vs I (Orientasi Aliran Energi)',
+              '{snCount} Butir mengukur sumbu S vs N (Cara Pengolahan Informasi)',
+              '{tfCount} Butir mengukur sumbu T vs F (Kriteria Pengambilan Keputusan)',
+              '{jpCount} Butir mengukur sumbu J vs P (Gaya Hidup & Struktur Waktu)',
+              'Urutan pernyataan diacak per sesi (Fisher–Yates) dan jawaban tersimpan tetap merujuk pada ID soal masing-masing.'
             ]
           },
           {
             number: '03',
-            title: 'Kalkulasi Persentase Dinamis & Anti Duplikasi',
+            title: 'Kalkulasi Rata-Rata Kutub & Anti Duplikasi',
             badge: 'Algoritma Scoring',
-            desc: 'Algoritma scoring menghitung akumulasi skor Likert dan persentase kedua kutub secara real-time.',
+            desc: 'Algoritma scoring menghitung nilai rata-rata (mean) pada tiap kutub dimensi agar perbandingan tetap adil meski jumlah butir antarkutub berbeda.',
             details: [
-              'Rumus: % Kutub A = (Skor Kutub A ÷ Total Skor Dimensi) × 100%.',
+              'Rumus: Rata-rata Kutub = Total Skor Kutub ÷ Jumlah Butir Kutub Terjawab (skala 1.00–5.00).',
               'Integritas Jawaban: Jika Anda kembali dan mengubah jawaban, skor lama otomatis ditimpa tanpa terhitung ganda.',
-              'Aturan Tie-Break: Jika skor kedua kutub seimbang sempurna (50% - 50%), sistem menerapkan konvensi tie-break standar yang transparan.'
+              'Skor Seimbang (?): Jika rata-rata kedua kutub sama persis, dimensi ditandai "?" sebagai kecenderungan seimbang tanpa memaksa satu huruf dominan.'
             ]
           },
           {
@@ -389,6 +409,26 @@ export const TRANSLATIONS = {
         desc: 'Daftar pertanyaan belum dimuat atau seluruh pertanyaan dalam status non-aktif.',
         backBtn: 'Kembali ke Beranda'
       },
+      legacySession: {
+        title: 'Sesi Tes Lama Perlu Diperbarui',
+        desc: 'Tersimpan sesi dari versi bank soal sebelumnya. Karena Psychora kini menggunakan instrumen {total} pernyataan yang diperbarui, sesi lama tidak dapat digabungkan dengan sistem penilaian terbaru.',
+        reasons: {
+          legacy_version: {
+            title: 'Sesi Tes Lama Perlu Diperbarui',
+            desc: 'Tersimpan sesi dari versi bank soal sebelumnya. Karena Psychora kini menggunakan instrumen {total} pernyataan yang diperbarui, sesi lama tidak dapat digabungkan dengan sistem penilaian terbaru.'
+          },
+          active_bank_changed: {
+            title: 'Bank Soal Aktif Telah Berubah',
+            desc: 'Pertanyaan yang sebelumnya Anda jawab pada sesi ini kini dinonaktifkan atau dihapus melalui Kelola Soal. Untuk menjaga keakuratan skor, silakan mulai sesi baru dengan {total} pernyataan aktif.'
+          },
+          invalid_session: {
+            title: 'Data Sesi Tidak Valid atau Tidak Lengkap',
+            desc: 'Sesi yang tersimpan memiliki data tidak lengkap (seperti urutan soal atau indeks yang rusak) sehingga tidak dapat dilanjutkan. Silakan mulai sesi baru dengan {total} pernyataan.'
+          }
+        },
+        backBtn: 'Kembali ke Beranda',
+        startFreshBtn: 'Mulai Sesi Baru ({total} Soal)'
+      },
       progressBar: {
         prevTitle: 'Kembali ke soal sebelumnya',
         prevLabel: 'Sebelumnya',
@@ -413,7 +453,7 @@ export const TRANSLATIONS = {
         likertOptions: [
           { value: 1, label: 'Sangat tidak sesuai' },
           { value: 2, label: 'Tidak sesuai' },
-          { value: 3, label: 'Tergantung situasi' },
+          { value: 3, label: 'Netral' },
           { value: 4, label: 'Sesuai' },
           { value: 5, label: 'Sangat sesuai' }
         ]
@@ -466,16 +506,26 @@ export const TRANSLATIONS = {
       answeredOfTotal: '{answered} / {total} Soal Terjawab',
       share: {
         title: 'Tipe MBTI Saya: {type} ({name})',
+        balancedTitle: 'Hasil Preferensi Psychora Saya: {type}',
         text:
-          'Hasil Tes Kepribadian MBTI SiapaSih?:\n' +
-          'Tipe: {type} - {name}\n' +
+          'Hasil Eksplorasi Preferensi Psychora (SiapaSih?):\n' +
+          'Profil: {type} - {name}\n' +
           '"{tagline}"\n\n' +
-          'Distribusi 4 Dimensi:\n' +
+          'Perbandingan 4 Dimensi:\n' +
           '• E/I: {ePct}% E vs {iPct}% I\n' +
           '• S/N: {sPct}% S vs {nPct}% N\n' +
           '• T/F: {tPct}% T vs {fPct}% F\n' +
           '• J/P: {jPct}% J vs {pPct}% P\n\n' +
-          'Ikuti tes MBTI {total} pertanyaan lengkap di SiapaSih?!',
+          'Ikuti asesmen reflektif {total} pernyataan di SiapaSih?!',
+        balancedText:
+          'Hasil Eksplorasi Preferensi Psychora (SiapaSih?):\n' +
+          'Kode Preferensi: {type} (memiliki dimensi seimbang)\n\n' +
+          'Rata-rata Skor per Kutub (skala 1–5):\n' +
+          '• E/I: {eiLine}\n' +
+          '• S/N: {snLine}\n' +
+          '• T/F: {tfLine}\n' +
+          '• J/P: {jpLine}\n\n' +
+          'Ikuti asesmen reflektif {total} pernyataan di SiapaSih?!',
         openedToast: 'Berhasil membuka menu berbagi!',
         copiedToast: 'Ringkasan hasil berhasil disalin ke clipboard!',
         copyFailedToast: 'Gagal menyalin ke clipboard.'
@@ -496,14 +546,40 @@ export const TRANSLATIONS = {
         home: 'Beranda',
         retake: 'Tes Ulang'
       },
+      tieResult: {
+        badge: 'Preferensi Seimbang (?)',
+        title: 'Kecenderungan Belum Mengerucut pada Satu Tipe',
+        tagline: 'Salah satu atau beberapa dimensi Anda menunjukkan skor rata-rata yang sama kuat di kedua kutub.',
+        overviewTitle: 'Penjelasan Hasil Preferensi Seimbang',
+        overviewP1:
+          'Kode {type} menunjukkan adanya dimensi dengan skor rata-rata yang persis seimbang pada sumbu: {axes}. Artinya, pada dimensi tersebut respon Anda saat ini belum menunjukkan kecenderungan yang lebih kuat ke salah satu kutub.',
+        overviewP2:
+          'Agar tetap objektif, Psychora menandai dimensi seimbang tersebut dengan tanda "?" dan tidak memaksakan pemilihan salah satu dari 16 profil kepribadian tetap.',
+        calloutTitle: 'Mengapa Profil Tunggal Tidak Dipaksakan?',
+        calloutDesc:
+          'Memilih huruf secara acak atau memaksa aturan bawaan saat kedua kutub bernilai sama persis berisiko menghasilkan deskripsi yang kurang mewakili respon Anda yang sebenarnya. Anda tetap dapat meninjau rincian skor rata-rata per dimensi di bawah.',
+        axisSummaryTitle: 'Ringkasan Kecenderungan per Dimensi',
+        axisSummarySubtitle: 'Perbandingan skor rata-rata skala 1.00–5.00 pada tiap sumbu',
+        clearAvgNote: 'Rata-rata: {avgA}/5 ({codeA}) vs {avgB}/5 ({codeB})',
+        balancedTag: 'Seimbang (?) — Belum menunjukkan kecenderungan dominan',
+        balancedAvgNote: 'Rata-rata sama kuat: {avgA}/5 ({codeA}) vs {avgB}/5 ({codeB})',
+        guidanceTitle: 'Panduan Refleksi Hasil Seimbang',
+        guidanceSubtitle: 'Cara memaknai dimensi yang bertanda "?"',
+        guidanceItems: [
+          'Kondisi seimbang berarti Anda nyaman menggunakan kedua kutub secara situasional sesuai konteks yang dihadapi.',
+          'Tinjau skor rata-rata pada tiap kartu dimensi di bawah untuk melihat perbedaan di masing-masing sumbu.',
+          'Jika ingin meninjau ulang pernyataan tertentu secara lebih tenang, Anda dapat mengulang sesi tes kapan saja.',
+          'Instrumen ini merupakan eksplorasi preferensi independen yang terinspirasi kerangka MBTI, bukan instrumen MBTI resmi atau diagnosis psikologis klinis.'
+        ]
+      },
       sections: {
         overviewTitle: 'Gambaran Karakter & Esensi Kepribadian',
         howOthersSeeTitle: 'Bagaimana Orang Lain Memandang Anda',
-        distTitle: 'Distribusi Empat Dimensi Preferensi',
-        distSubtitle: 'Dihitung dari {answered} butir soal • Setiap sumbu bernilai total 100%',
-        guideTitle: 'Cara Membaca Persentase Spektrum Ini',
+        distTitle: 'Perbandingan Rata-Rata Empat Dimensi Preferensi',
+        distSubtitle: 'Dihitung dari {answered} butir soal • Perbandingan skor rata-rata (1.00–5.00)',
+        guideTitle: 'Cara Membaca Skor Rata-Rata & Rasio Spektrum',
         guideDesc:
-          'Persentase di bawah bukan nilai ujian, melainkan ukuran kekuatan preferensi alami Anda. Misalnya jika Anda memperoleh 65% Ekstrovert (E) dan 35% Introvert (I), ini berarti Anda lebih nyaman mengisi energi melalui interaksi luar, namun Anda tetap memiliki 35% kebutuhan untuk hening dan refleksi diri.',
+          'Skor tiap kutub dihitung dari rata-rata jawaban Anda (skala 1.00–5.00), bukan probabilitas atau nilai benar-salah. Persentase pada batang spektrum hanya menggambarkan proporsi perbandingan rata-rata antarkutub dalam satu dimensi. Jika kedua kutub memiliki rata-rata sama persis, dimensi ditandai "?" sebagai hasil seimbang.',
         strengthsTitle: 'Kekuatan Utama (Superpower)',
         strengthsSubtitle: 'Potensi alami yang menjadi modal keberhasilan Anda',
         growthTitle: 'Area Pengembangan Diri',
@@ -516,6 +592,8 @@ export const TRANSLATIONS = {
         tipsTitle: 'Tips Praktis Keseharian untuk Tipe {code}',
         tipsSubtitle: '3 Langkah sederhana yang bisa langsung Anda praktekkan mulai hari ini',
         actionLabel: 'Aksi #{num}',
+        instrumentDisclaimer:
+          'Catatan Metodologi: Psychora menggunakan instrumen eksplorasi preferensi independen yang terinspirasi oleh kerangka preferensi MBTI—bukan instrumen MBTI resmi dan tidak ditujukan sebagai diagnosis klinis atau validasi psikometrik formal.',
         bottomTitle: 'Simpan atau Ulangi Tes',
         bottomDesc:
           'Anda dapat mengunduh dokumen laporan PDF atau mengulang tes dari soal pertama.'
@@ -523,17 +601,25 @@ export const TRANSLATIONS = {
       retakeConfirm: {
         title: 'Ulangi Tes dari Awal?',
         message:
-          'Sesi jawaban saat ini akan di-reset dan Anda akan mulai mengerjakan {total} pertanyaan dari nomor 1. Skor lama tidak akan mempengaruhi sesi baru.',
+          'Sesi jawaban saat ini akan di-reset dan Anda akan mulai mengerjakan {total} pertanyaan acak dari nomor 1. Skor lama tidak akan mempengaruhi sesi baru.',
         confirmLabel: 'Ya, Mulai Ulang',
         cancelLabel: 'Batal'
       }
     },
     dimensionBar: {
-      totalQuestions: 'Total pertanyaan:',
-      responses: '{count} respons',
+      totalQuestions: 'Total butir:',
+      responses: '{count} butir',
       dominantBadge: 'Dominan: {name} ({percent}%)',
-      dominantTag: 'Dominan',
-      tieNotice: 'Skor seimbang (50% – 50%). Menggunakan konvensi penentuan standar ({dominant}).'
+      dominantBadgeAvg: 'Cenderung: {name} ({avg}/5)',
+      tieBadge: 'Seimbang (?)',
+      dominantTag: 'Cenderung',
+      avgLabel: 'Rata-rata: {avg} / 5.00',
+      itemCountLabel: '{count} butir terjawab',
+      tieNotice: 'Skor seimbang (50% – 50%).',
+      tieNoticeBalanced:
+        'Skor rata-rata antara {poleA} dan {poleB} sama kuat ({avg} / 5.00). Dimensi ini ditandai "?" karena belum menunjukkan kecenderungan yang jelas ke salah satu kutub.',
+      tieNoticeLegacy:
+        'Skor kedua kutub pada dimensi ini berada pada posisi seimbang sehingga ditandai "?".'
     },
     admin: {
       backToHome: 'Kembali ke Beranda',
@@ -545,13 +631,13 @@ export const TRANSLATIONS = {
         importTitle: 'Import file JSON pertanyaan',
         exportJson: 'Export JSON',
         exportTitle: 'Unduh seluruh pertanyaan saat ini sebagai JSON',
-        resetDefault: 'Reset ke 40 Soal Bawaan',
-        resetTitle: 'Pulihkan kembali ke 40 pertanyaan standar',
+        resetDefault: 'Reset ke {total} Soal Bawaan',
+        resetTitle: 'Pulihkan kembali ke {total} pertanyaan standar',
         addQuestion: 'Tambah Soal'
       },
       stats: {
         totalQuestions: 'Total Pertanyaan',
-        standardMatch: '✓ Sesuai standar 40 soal',
+        standardMatch: '✓ Sesuai standar {total} soal',
         registeredCount: '{count} terdaftar',
         activeQuestions: 'Soal Aktif',
         usedInTest: 'Digunakan dalam tes',
@@ -649,10 +735,10 @@ export const TRANSLATIONS = {
         cancelLabel: 'Batal'
       },
       resetConfirm: {
-        title: 'Kembalikan ke 40 Soal Bawaan?',
+        title: 'Kembalikan ke {total} Soal Bawaan?',
         message:
-          'Seluruh modifikasi pertanyaan akan di-reset kembali ke 40 soal MBTI terverifikasi bawaan aplikasi. Tindakan ini tidak dapat dibatalkan.',
-        confirmLabel: 'Ya, Pulihkan 40 Soal',
+          'Seluruh modifikasi pertanyaan akan di-reset kembali ke {total} soal standar bawaan aplikasi. Tindakan ini tidak dapat dibatalkan.',
+        confirmLabel: 'Ya, Pulihkan {total} Soal',
         cancelLabel: 'Batal'
       },
       messages: {
@@ -667,18 +753,31 @@ export const TRANSLATIONS = {
         importReadError: 'Gagal membaca file JSON: {error}',
         importReplaced: '{count} pertanyaan berhasil diimpor (menggantikan data lama).',
         importMerged: '{count} pertanyaan baru berhasil digabungkan.',
-        resetSuccess: 'Data pertanyaan berhasil dikembalikan ke 40 soal standar!'
+        resetSuccess: 'Data pertanyaan berhasil dikembalikan ke {total} soal standar!'
       }
     },
     pdf: {
-      headerTitle: 'SIAPASIH? • LAPORAN LENGKAP HASIL TES KEPRIBADIAN MBTI ({total} SOAL)',
+      headerTitle: 'SIAPASIH? • LAPORAN HASIL EKSPLORASI PREFERENSI ({total} SOAL)',
       metaLine:
-        'Tanggal Pengerjaan: {date}  |  Status: {answered} / {total} Pertanyaan Terjawab  |  Platform: SiapaSih? Web',
-      defaultBadge: 'PROFIL MBTI',
+        'Tanggal Pengerjaan: {date}  |  Status: {answered} / {total} Pernyataan Terjawab  |  Platform: SiapaSih? Web',
+      defaultBadge: 'PROFIL PREFERENSI',
+      balancedBadge: 'PREFERENSI SEIMBANG (?)',
+      balancedTitle: 'Kecenderungan Campuran / Seimbang',
+      balancedTagline:
+        'Satu atau beberapa dimensi menunjukkan rata-rata yang seimbang; profil tunggal 16 tipe tidak dipaksakan.',
+      balancedOverview: [
+        'Kode preferensi {type} menunjukkan bahwa terdapat dimensi yang memiliki skor rata-rata sama persis di kedua kutubnya (ditandai dengan "?").',
+        'Untuk menjaga objektivitas hasil eksplorasi, Psychora tidak menetapkan huruf pemenang secara sepihak ataupun memaksakan salah satu deskripsi dari 16 profil kepribadian tetap.',
+        'Instrumen ini merupakan sarana refleksi diri independen yang terinspirasi dari kerangka MBTI, bukan instrumen MBTI resmi maupun alat diagnosis klinis.'
+      ],
+      tieAxisNote: 'Skor rata-rata kedua kutub sama kuat ({avg}/5) — ditandai "?" tanpa penetapan sepihak.',
+      balancedSummaryTitle: '3. RINGKASAN KECENDERUNGAN PER DIMENSI',
+      balancedAxisStatusTie: 'Seimbang (?) — {avgInfo}',
+      balancedAxisStatusClear: 'Cenderung ke {dominant} ({avgInfo})',
       section1: '1. GAMBARAN KARAKTER & KECENDERUNGAN ALAMI',
-      section2: '2. DISTRIBUSI SPEKTRUM EMPAT DIMENSI JUNG-BRIGGS',
+      section2: '2. PERBANDINGAN RATA-RATA EMPAT DIMENSI PREFERENSI',
       section2Sub:
-        'Skor dihitung dari akumulasi {answered} pernyataan skala Likert 1-5 (total 100% per sumbu).',
+        'Dihitung dari rata-rata skor Likert 1–5 per kutub pada {answered} pernyataan terjawab (skala 1.00–5.00).',
       dimTitles: {
         EI: 'Orientasi Energi',
         SN: 'Pemrosesan Informasi',
@@ -692,9 +791,9 @@ export const TRANSLATIONS = {
       careerPathsPrefix: 'Bidang Karier yang Selaras: {paths}',
       section7: '7. TIPS PRAKTIS KESEHARIAN (ACTIONABLE ADVICE)',
       footerLeft:
-        'SiapaSih? MBTI Assessment • Hasil Bersifat Reflektif & Bimbingan Diri • Dihitung Dinamis {total} Pertanyaan',
+        'SiapaSih? Psychora • Eksplorasi Preferensi Reflektif Independen (Bukan Diagnosis Klinis) • {total} Pernyataan',
       pageOfTotal: 'Halaman {page} dari {totalPages}',
-      filename: 'Hasil-MBTI-{code}-SiapaSih.pdf'
+      filename: 'Hasil-Preferensi-{code}-SiapaSih.pdf'
     }
   },
 
@@ -702,10 +801,10 @@ export const TRANSLATIONS = {
     meta: {
       title: 'SiapaSih? - Interactive MBTI Personality Test',
       description:
-        'Interactive MBTI personality assessment with 40 5-point Likert statements, 4-dimension analysis, 16 personality type profiles, and question management.'
+        'Interactive MBTI personality exploration with 93 5-point Likert statements, 4-dimension mean analysis, 16 personality type profiles, and question management.'
     },
     common: {
-      appLoading: 'Loading 40-item MBTI inventory...',
+      appLoading: 'Loading 93-item Psychora inventory...',
       close: 'Close',
       cancel: 'Cancel',
       backToHome: 'Back to Home',
@@ -794,6 +893,26 @@ export const TRANSLATIONS = {
       startBtn: 'Start Test Now'
     },
     landing: {
+      legacySessionBar: {
+        title: 'Question Bank Updated to {total} Statements',
+        desc: 'A saved draft from the previous question bank was found. Please start a fresh session to be scored under the updated {total}-item bank.',
+        reasons: {
+          legacy_version: {
+            title: 'Question Bank Updated to {total} Statements',
+            desc: 'A saved draft from the previous question bank was found. Please start a fresh session to be scored under the updated {total}-item bank.'
+          },
+          active_bank_changed: {
+            title: 'Active Question Bank Changed',
+            desc: 'Some questions already answered in your saved session were deactivated or removed in Manage Questions. Please start a new session matching the {total} active statements.'
+          },
+          invalid_session: {
+            title: 'Saved Session Data Incomplete',
+            desc: 'Your saved session has incomplete or invalid data and cannot be resumed safely. Please start a fresh session with {total} statements.'
+          }
+        },
+        dismiss: 'Dismiss',
+        startFresh: 'Start New Session ({total} Items)'
+      },
       sessionBar: {
         incompleteTitle: 'Previous Test Session Saved',
         incompleteDescBefore: 'You have answered',
@@ -987,22 +1106,22 @@ export const TRANSLATIONS = {
             badge: 'Data Mapping',
             desc: 'The system maps your agreement intensity evenly across each MBTI preference pole.',
             details: [
-              '{perDimension} items measure the E vs I axis (Energy Orientation)',
-              '{perDimension} items measure the S vs N axis (Information Processing)',
-              '{perDimension} items measure the T vs F axis (Decision-Making Criteria)',
-              '{perDimension} items measure the J vs P axis (Lifestyle & Time Structure)',
-              'Each statement measures its target pole either directly or reverse-scored for balanced accuracy.'
+              '{eiCount} items measure the E vs I axis (Energy Orientation)',
+              '{snCount} items measure the S vs N axis (Information Processing)',
+              '{tfCount} items measure the T vs F axis (Decision-Making Criteria)',
+              '{jpCount} items measure the J vs P axis (Lifestyle & Time Structure)',
+              'Statements are shuffled per session (Fisher–Yates) while answers stay mapped strictly to each item ID.'
             ]
           },
           {
             number: '03',
-            title: 'Dynamic Percentage & Duplicate-Safe Scoring',
+            title: 'Per-Pole Mean Scoring & Duplicate-Safe Engine',
             badge: 'Scoring Engine',
-            desc: 'The scoring algorithm sums Likert points and computes both poles’ percentages in real time.',
+            desc: 'The scoring engine calculates the mean Likert score for each preference pole so axes remain comparable even when pole counts differ.',
             details: [
-              'Formula: Pole A % = (Pole A Score ÷ Dimension Total Score) × 100%.',
+              'Formula: Pole Average = Pole Total Score ÷ Answered Items in Pole (1.00–5.00 scale).',
               'Answer Integrity: If you go back and change an answer, the previous value is cleanly replaced without double-counting.',
-              'Tie-Break Rule: If both poles tie at exactly 50% – 50%, a transparent standard tie-break convention resolves the letter.'
+              'Balanced Ties (?): When both poles have identical averages, the axis is marked "?" as balanced without forcing a default winner.'
             ]
           },
           {
@@ -1088,6 +1207,26 @@ export const TRANSLATIONS = {
         desc: 'The question list has not loaded yet or all questions are currently set to inactive.',
         backBtn: 'Back to Home'
       },
+      legacySession: {
+        title: 'Previous Session Needs an Update',
+        desc: 'A saved draft from the previous question bank was detected. Psychora now uses the updated {total}-item bank, so old session answers cannot be scored with the new calculation engine.',
+        reasons: {
+          legacy_version: {
+            title: 'Previous Session Needs an Update',
+            desc: 'A saved draft from the previous question bank was detected. Psychora now uses the updated {total}-item bank, so old session answers cannot be scored with the new calculation engine.'
+          },
+          active_bank_changed: {
+            title: 'Active Question Bank Has Changed',
+            desc: 'One or more questions you previously answered in this session were deactivated or deleted via Manage Questions. To keep scoring accurate, please start a new session with the {total} active statements.'
+          },
+          invalid_session: {
+            title: 'Saved Session Data Is Incomplete or Invalid',
+            desc: 'The stored session contains incomplete or corrupted data (such as a missing question order or invalid index) and cannot be resumed. Please start a fresh session with {total} statements.'
+          }
+        },
+        backBtn: 'Back to Home',
+        startFreshBtn: 'Start New Session ({total} Items)'
+      },
       progressBar: {
         prevTitle: 'Go back to the previous question',
         prevLabel: 'Previous',
@@ -1112,7 +1251,7 @@ export const TRANSLATIONS = {
         likertOptions: [
           { value: 1, label: 'Strongly disagree' },
           { value: 2, label: 'Disagree' },
-          { value: 3, label: 'Depends on the situation' },
+          { value: 3, label: 'Neutral' },
           { value: 4, label: 'Agree' },
           { value: 5, label: 'Strongly agree' }
         ]
@@ -1165,16 +1304,26 @@ export const TRANSLATIONS = {
       answeredOfTotal: '{answered} / {total} Items Answered',
       share: {
         title: 'My MBTI Type: {type} ({name})',
+        balancedTitle: 'My Psychora Preference Profile: {type}',
         text:
-          'SiapaSih? MBTI Personality Test Result:\n' +
-          'Type: {type} - {name}\n' +
+          'SiapaSih? Psychora Preference Assessment Result:\n' +
+          'Profile: {type} - {name}\n' +
           '"{tagline}"\n\n' +
-          '4-Dimension Breakdown:\n' +
+          '4-Dimension Comparison:\n' +
           '• E/I: {ePct}% E vs {iPct}% I\n' +
           '• S/N: {sPct}% S vs {nPct}% N\n' +
           '• T/F: {tPct}% T vs {fPct}% F\n' +
           '• J/P: {jPct}% J vs {pPct}% P\n\n' +
-          'Take the full {total}-question MBTI test on SiapaSih?!',
+          'Take the full {total}-statement reflection assessment on SiapaSih?!',
+        balancedText:
+          'SiapaSih? Psychora Preference Assessment Result:\n' +
+          'Preference Code: {type} (contains balanced dimension)\n\n' +
+          'Mean Score per Pole (1–5 scale):\n' +
+          '• E/I: {eiLine}\n' +
+          '• S/N: {snLine}\n' +
+          '• T/F: {tfLine}\n' +
+          '• J/P: {jpLine}\n\n' +
+          'Take the full {total}-statement reflection assessment on SiapaSih?!',
         openedToast: 'Share menu opened!',
         copiedToast: 'Result summary copied to clipboard!',
         copyFailedToast: 'Failed to copy to clipboard.'
@@ -1195,14 +1344,40 @@ export const TRANSLATIONS = {
         home: 'Home',
         retake: 'Retake Test'
       },
+      tieResult: {
+        badge: 'Balanced Preference (?)',
+        title: 'No Single Fixed Type Forced',
+        tagline: 'One or more dimensions showed identical average scores on both poles.',
+        overviewTitle: 'About Your Balanced Preference Result',
+        overviewP1:
+          'Your code {type} shows an exact balance of mean scores across: {axes}. On those dimensions, your responses do not yet lean clearly toward one pole over the other.',
+        overviewP2:
+          'To stay transparent and accurate, Psychora marks balanced axes with "?" rather than forcing one of the 16 fixed personality profiles.',
+        calloutTitle: 'Why No Single 16-Type Profile Was Forced',
+        calloutDesc:
+          'Picking a letter arbitrarily when both poles have equal averages would misrepresent your actual responses. You can review the exact per-pole averages across all four dimensions below.',
+        axisSummaryTitle: 'Dimension-by-Dimension Summary',
+        axisSummarySubtitle: 'Mean score comparison on the 1.00–5.00 Likert scale',
+        clearAvgNote: 'Average: {avgA}/5 ({codeA}) vs {avgB}/5 ({codeB})',
+        balancedTag: 'Balanced (?) — No clear lean toward either pole',
+        balancedAvgNote: 'Equal averages: {avgA}/5 ({codeA}) vs {avgB}/5 ({codeB})',
+        guidanceTitle: 'How to Interpret a Balanced Result',
+        guidanceSubtitle: 'Understanding dimensions marked with "?"',
+        guidanceItems: [
+          'A balanced score suggests both poles feel equally natural depending on the context.',
+          'Review the mean score per pole in each dimension card below to see exact differences.',
+          'You can retake the assessment anytime if you want to revisit your responses in a calm setting.',
+          'Psychora uses an independent preference exploration instrument inspired by the MBTI framework—not an official MBTI test or clinical diagnosis.'
+        ]
+      },
       sections: {
         overviewTitle: 'Character Overview & Core Essence',
         howOthersSeeTitle: 'How Others Perceive You',
-        distTitle: 'Four-Dimension Preference Distribution',
-        distSubtitle: 'Computed from {answered} items • Each axis totals 100%',
-        guideTitle: 'How to Read These Spectrum Percentages',
+        distTitle: 'Four-Dimension Mean Score Comparison',
+        distSubtitle: 'Computed from {answered} items • Mean preference scores (1.00–5.00 scale)',
+        guideTitle: 'How to Read Mean Scores & Spectrum Ratios',
         guideDesc:
-          'These percentages are not exam grades—they show the relative strength of your natural preferences. For example, scoring 65% Extravert (E) and 35% Introvert (I) means you gain energy more naturally through outward interaction while still valuing 35% quiet reflection time.',
+          'Each pole is scored by taking the average of your Likert responses (1.00–5.00), not as an exam grade or statistical probability. The bar percentages simply reflect the relative ratio of the two pole averages. If both poles have identical averages, the axis is marked "?" as balanced.',
         strengthsTitle: 'Core Strengths (Superpowers)',
         strengthsSubtitle: 'Natural capabilities that support your success',
         growthTitle: 'Growth Areas',
@@ -1215,6 +1390,8 @@ export const TRANSLATIONS = {
         tipsTitle: 'Practical Daily Tips for {code}',
         tipsSubtitle: '3 simple habits you can put into practice starting today',
         actionLabel: 'Action #{num}',
+        instrumentDisclaimer:
+          'Methodology Note: Psychora uses an independent preference exploration instrument inspired by the MBTI framework—it is not an official MBTI assessment and does not provide formal psychometric validation or clinical diagnosis.',
         bottomTitle: 'Save or Retake the Test',
         bottomDesc:
           'You can download a full PDF report or start the assessment again from question 1.'
@@ -1222,18 +1399,25 @@ export const TRANSLATIONS = {
       retakeConfirm: {
         title: 'Retake the Test From the Start?',
         message:
-          'Your current quiz session will be reset and you will start from question 1 of {total}. Previous scores will not affect the new session.',
+          'Your current quiz session will be reset and you will start from question 1 of {total} shuffled statements. Previous scores will not affect the new session.',
         confirmLabel: 'Yes, Start Over',
         cancelLabel: 'Cancel'
       }
     },
     dimensionBar: {
       totalQuestions: 'Total items:',
-      responses: '{count} responses',
+      responses: '{count} items',
       dominantBadge: 'Dominant: {name} ({percent}%)',
-      dominantTag: 'Dominant',
-      tieNotice:
-        'Balanced score (50% – 50%). Resolved using the standard tie-break convention ({dominant}).'
+      dominantBadgeAvg: 'Leans: {name} ({avg}/5)',
+      tieBadge: 'Balanced (?)',
+      dominantTag: 'Leans',
+      avgLabel: 'Mean: {avg} / 5.00',
+      itemCountLabel: '{count} items answered',
+      tieNotice: 'Balanced score (50% – 50%).',
+      tieNoticeBalanced:
+        'Mean scores between {poleA} and {poleB} are equal ({avg} / 5.00). Marked "?" because neither pole shows a clear dominant lean yet.',
+      tieNoticeLegacy:
+        'Both poles on this dimension are evenly balanced and marked "?".'
     },
     admin: {
       backToHome: 'Back to Home',
@@ -1245,13 +1429,13 @@ export const TRANSLATIONS = {
         importTitle: 'Import questions JSON file',
         exportJson: 'Export JSON',
         exportTitle: 'Download all current questions as JSON',
-        resetDefault: 'Reset to 40 Default Items',
-        resetTitle: 'Restore the 40 standard built-in questions',
+        resetDefault: 'Reset to {total} Default Items',
+        resetTitle: 'Restore the {total} standard built-in questions',
         addQuestion: 'Add Question'
       },
       stats: {
         totalQuestions: 'Total Questions',
-        standardMatch: '✓ Matches 40-item standard',
+        standardMatch: '✓ Matches {total}-item standard',
         registeredCount: '{count} registered',
         activeQuestions: 'Active Items',
         usedInTest: 'Included in quiz',
@@ -1349,10 +1533,10 @@ export const TRANSLATIONS = {
         cancelLabel: 'Cancel'
       },
       resetConfirm: {
-        title: 'Restore 40 Default Questions?',
+        title: 'Restore {total} Default Questions?',
         message:
-          'All custom modifications will be reset back to the 40 built-in verified MBTI questions. This action cannot be undone.',
-        confirmLabel: 'Yes, Restore 40 Items',
+          'All custom modifications will be reset back to the {total} built-in default questions. This action cannot be undone.',
+        confirmLabel: 'Yes, Restore {total} Items',
         cancelLabel: 'Cancel'
       },
       messages: {
@@ -1367,18 +1551,31 @@ export const TRANSLATIONS = {
         importReadError: 'Failed to read JSON file: {error}',
         importReplaced: '{count} questions imported (replaced existing data).',
         importMerged: '{count} new questions merged successfully.',
-        resetSuccess: 'Question dataset restored to the 40 default items!'
+        resetSuccess: 'Question dataset restored to the {total} default items!'
       }
     },
     pdf: {
-      headerTitle: 'SIAPASIH? • FULL MBTI PERSONALITY ASSESSMENT REPORT ({total} ITEMS)',
+      headerTitle: 'SIAPASIH? • PREFERENCE EXPLORATION REPORT ({total} ITEMS)',
       metaLine:
-        'Assessment Date: {date}  |  Completion: {answered} / {total} Items Answered  |  Platform: SiapaSih? Web',
-      defaultBadge: 'MBTI PROFILE',
+        'Assessment Date: {date}  |  Completion: {answered} / {total} Statements Answered  |  Platform: SiapaSih? Web',
+      defaultBadge: 'PREFERENCE PROFILE',
+      balancedBadge: 'BALANCED PREFERENCE (?)',
+      balancedTitle: 'Mixed / Balanced Tendencies',
+      balancedTagline:
+        'One or more dimensions showed equal pole averages; no single 16-type label is forced.',
+      balancedOverview: [
+        'Your preference code {type} indicates that at least one dimension produced identical mean scores across both poles (marked with "?").',
+        'To remain objective, Psychora does not pick an arbitrary tie-break letter or force one of the 16 fixed personality descriptions.',
+        'This instrument is an independent self-reflection tool inspired by the MBTI framework—not an official MBTI assessment or clinical diagnosis.'
+      ],
+      tieAxisNote: 'Both pole averages are equal ({avg}/5) — marked "?" without forcing a winner.',
+      balancedSummaryTitle: '3. DIMENSION-BY-DIMENSION SUMMARY',
+      balancedAxisStatusTie: 'Balanced (?) — {avgInfo}',
+      balancedAxisStatusClear: 'Leans toward {dominant} ({avgInfo})',
       section1: '1. CHARACTER OVERVIEW & NATURAL TENDENCIES',
-      section2: '2. JUNG-BRIGGS FOUR-DIMENSION SPECTRUM DISTRIBUTION',
+      section2: '2. FOUR-DIMENSION MEAN PREFERENCE COMPARISON',
       section2Sub:
-        'Scores are computed from {answered} 5-point Likert statements (totaling 100% per axis).',
+        'Calculated from per-pole Likert 1–5 mean scores across {answered} answered items (1.00–5.00 scale).',
       dimTitles: {
         EI: 'Energy Orientation',
         SN: 'Information Processing',
@@ -1392,9 +1589,9 @@ export const TRANSLATIONS = {
       careerPathsPrefix: 'Aligned Career Fields: {paths}',
       section7: '7. PRACTICAL DAILY TIPS (ACTIONABLE ADVICE)',
       footerLeft:
-        'SiapaSih? MBTI Assessment • Reflective Self-Discovery Report • Dynamically Scored ({total} Items)',
+        'SiapaSih? Psychora • Independent Reflective Preference Report (Non-Clinical) • {total} Items',
       pageOfTotal: 'Page {page} of {totalPages}',
-      filename: 'MBTI-Result-{code}-SiapaSih.pdf'
+      filename: 'Preference-Result-{code}-SiapaSih.pdf'
     }
   }
 };

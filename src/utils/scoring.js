@@ -1,18 +1,8 @@
 /**
- * MBTI Scoring Engine
- * Calculates 4-letter type, dimension percentages, vote counts, and tie-breakers.
+ * MBTI Scoring Engine (Mean-Based Preference Comparison)
+ * Computes per-pole averages across Likert 1–5 items, compares opposite poles,
+ * and marks exact ties with '?' without forcing a tie-breaker profile.
  */
-
-/**
- * Default conventional tie-breaker mapping if scores are equal.
- * Documented explicitly as an implementation choice, not scientific proof.
- */
-export const TIE_BREAKER_DEFAULTS = {
-  EI: 'I', // Default toward reflective focus when perfectly even
-  SN: 'N', // Default toward conceptual synthesis
-  TF: 'T', // Default toward objective analysis
-  JP: 'J'  // Default toward closure
-};
 
 /**
  * Dimension labels and descriptive metadata in Indonesian
@@ -40,20 +30,30 @@ export const DIMENSION_INFO = {
   }
 };
 
+function roundAvg(val) {
+  return Math.round(val * 100) / 100;
+}
+
 /**
- * Calculates MBTI results based on questions and user answers.
+ * Calculates MBTI results based on questions and user answers (Likert 1–5).
  *
  * @param {Array} questions - Array of normalized questions
- * @param {Object} answers - Object mapping questionId -> selectedOptionId ('A'/'B') or option object
+ * @param {Object} answers - Object mapping questionId -> numeric Likert choice (1..5)
  * @returns {Object} MBTI calculation summary
  */
 export function calculateMBTI(questions, answers = {}) {
+  const emptyPoles = { E: 0, I: 0, S: 0, N: 0, T: 0, F: 0, J: 0, P: 0 };
+
   if (!Array.isArray(questions) || questions.length === 0) {
     return {
       isValid: false,
       error: 'Data pertanyaan tidak tersedia',
       type: '----',
-      scores: { E: 0, I: 0, S: 0, N: 0, T: 0, F: 0, J: 0, P: 0 },
+      hasTie: false,
+      tieAxes: [],
+      scores: { ...emptyPoles },
+      itemCounts: { ...emptyPoles },
+      averages: { ...emptyPoles },
       dimensions: {},
       answeredCount: 0,
       totalCount: 0,
@@ -62,20 +62,17 @@ export function calculateMBTI(questions, answers = {}) {
     };
   }
 
-  const activeQuestions = questions.filter(q => q.isActive !== false);
+  const activeQuestions = questions.filter((q) => q.isActive !== false);
   const totalCount = activeQuestions.length;
 
-  const scores = {
-    E: 0, I: 0,
-    S: 0, N: 0,
-    T: 0, F: 0,
-    J: 0, P: 0
-  };
+  const scores = { ...emptyPoles };
+  const itemCounts = { ...emptyPoles };
+  const averages = { ...emptyPoles };
 
   let answeredCount = 0;
   const recordedAnswers = {};
 
-  activeQuestions.forEach(q => {
+  activeQuestions.forEach((q) => {
     const rawAnswer = answers[q.id];
     if (rawAnswer === undefined || rawAnswer === null || rawAnswer === '') {
       return;
@@ -92,6 +89,7 @@ export function calculateMBTI(questions, answers = {}) {
     ) {
       const itemScore = q.reverseScored ? 6 - numericValue : numericValue;
       scores[targetPole] += itemScore;
+      itemCounts[targetPole] += 1;
       answeredCount += 1;
       recordedAnswers[q.id] = {
         value: numericValue,
@@ -102,7 +100,10 @@ export function calculateMBTI(questions, answers = {}) {
     }
   });
 
-  // Calculate pairs
+  Object.keys(averages).forEach((pole) => {
+    averages[pole] = itemCounts[pole] > 0 ? roundAvg(scores[pole] / itemCounts[pole]) : 0;
+  });
+
   const dimensionPairs = [
     { key: 'EI', poleA: 'E', poleB: 'I' },
     { key: 'SN', poleA: 'S', poleB: 'N' },
@@ -112,40 +113,68 @@ export function calculateMBTI(questions, answers = {}) {
 
   const dimensions = {};
   const dominantLetters = [];
-  const tieBreaks = [];
+  const tieAxes = [];
 
   dimensionPairs.forEach(({ key, poleA, poleB }) => {
     const scoreA = scores[poleA] || 0;
     const scoreB = scores[poleB] || 0;
-    const totalVotes = scoreA + scoreB;
+    const countA = itemCounts[poleA] || 0;
+    const countB = itemCounts[poleB] || 0;
+    const exactAvgA = countA > 0 ? scoreA / countA : 0;
+    const exactAvgB = countB > 0 ? scoreB / countB : 0;
+    const avgA = roundAvg(exactAvgA);
+    const avgB = roundAvg(exactAvgB);
+    const axisAnswered = countA + countB;
+    const totalScore = scoreA + scoreB;
 
     let percentA = 50;
     let percentB = 50;
-    let dominant = poleA;
+    let dominant = null;
     let isTie = false;
 
-    if (totalVotes > 0) {
-      percentA = Math.round((scoreA / totalVotes) * 100);
-      percentB = 100 - percentA;
-
-      if (scoreA > scoreB) {
-        dominant = poleA;
-      } else if (scoreB > scoreA) {
-        dominant = poleB;
-      } else {
-        // Equal scores: Apply documented tie-breaker rule
-        isTie = true;
-        dominant = TIE_BREAKER_DEFAULTS[key] || poleA;
-        tieBreaks.push({
-          dimension: key,
-          scores: { [poleA]: scoreA, [poleB]: scoreB },
-          resolvedTo: dominant,
-          rule: `Skor seimbang (${scoreA}-${scoreB}). Sistem menetapkan preferensi ${dominant} berdasarkan kebijakan konvensi tie-break standar.`
-        });
+    if (axisAnswered > 0) {
+      const avgSum = exactAvgA + exactAvgB;
+      if (avgSum > 0) {
+        percentA = Math.round((exactAvgA / avgSum) * 100);
+        percentB = 100 - percentA;
       }
+
+      if (countA > 0 && countB > 0) {
+        // Exact rational comparison avoids floating-point rounding drift
+        const crossA = scoreA * countB;
+        const crossB = scoreB * countA;
+
+        if (crossA > crossB) {
+          dominant = poleA;
+        } else if (crossB > crossA) {
+          dominant = poleB;
+        } else {
+          isTie = true;
+          dominant = null;
+          percentA = 50;
+          percentB = 50;
+        }
+      } else if (countA > 0) {
+        dominant = poleA;
+      } else {
+        dominant = poleB;
+      }
+    } else {
+      isTie = true;
+      dominant = null;
     }
 
-    dominantLetters.push(dominant);
+    if (isTie) {
+      tieAxes.push({
+        dimension: key,
+        poles: [poleA, poleB],
+        averages: { [poleA]: avgA, [poleB]: avgB },
+        scores: { [poleA]: scoreA, [poleB]: scoreB },
+        itemCounts: { [poleA]: countA, [poleB]: countB }
+      });
+    }
+
+    dominantLetters.push(dominant || '?');
 
     dimensions[key] = {
       axis: key,
@@ -153,17 +182,24 @@ export function calculateMBTI(questions, answers = {}) {
       poleA: {
         code: poleA,
         score: scoreA,
+        itemCount: countA,
+        average: avgA,
         percent: percentA
       },
       poleB: {
         code: poleB,
         score: scoreB,
+        itemCount: countB,
+        average: avgB,
         percent: percentB
       },
-      totalVotes,
+      totalVotes: axisAnswered,
+      answeredCount: axisAnswered,
+      totalScore,
       dominant,
       isTie,
-      margin: Math.abs(percentA - percentB)
+      margin: Math.abs(percentA - percentB),
+      averageDiff: roundAvg(Math.abs(exactAvgA - exactAvgB))
     };
   });
 
@@ -175,13 +211,17 @@ export function calculateMBTI(questions, answers = {}) {
     isValid: answeredCount > 0,
     isComplete,
     type: fourLetterType,
+    hasTie: tieAxes.length > 0,
+    tieAxes,
     scores,
+    itemCounts,
+    averages,
     dimensions,
     answeredCount,
     totalCount,
     completionRate,
     recordedAnswers,
-    tieBreaks,
+    scoringMethod: 'mean-per-pole',
     calculatedAt: new Date().toISOString()
   };
 }

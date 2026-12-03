@@ -3,7 +3,7 @@
     "id": "EI_001",
     "dimensionPair": "EI",
     "targetDimension": "E",
-    "statement": "Saya biasanya merasa lebih bersemangat setelah menghabiskan waktu bersama banyak orang.",
+    "statement": "Setelah menjalani aktivitas yang padat, berinteraksi dengan orang lain sering membuat saya kembali bersemangat.",
     "reverseScored": false,
     "isActive": true
   },
@@ -11,7 +11,7 @@
     "id": "EI_002",
     "dimensionPair": "EI",
     "targetDimension": "I",
-    "statement": "Saya biasanya membutuhkan waktu sendirian untuk memulihkan energi setelah banyak berinteraksi dengan orang lain.",
+    "statement": "Setelah banyak berinteraksi dengan orang lain, saya biasanya membutuhkan waktu sendiri untuk memulihkan energi.",
     "reverseScored": false,
     "isActive": true
   },
@@ -19,7 +19,7 @@
     "id": "EI_003",
     "dimensionPair": "EI",
     "targetDimension": "E",
-    "statement": "Saya cenderung lebih mudah memahami ide saya sendiri ketika membicarakannya dengan orang lain.",
+    "statement": "Saya merasa berenergi ketika hari saya diisi dengan pertemuan atau percakapan bersama orang lain.",
     "reverseScored": false,
     "isActive": true
   },
@@ -27,7 +27,7 @@
     "id": "EI_004",
     "dimensionPair": "EI",
     "targetDimension": "I",
-    "statement": "Saya cenderung memikirkan sesuatu dengan matang terlebih dahulu sebelum menyampaikannya kepada orang lain.",
+    "statement": "Saya merasa lebih siap menjalani aktivitas setelah mendapatkan waktu tenang tanpa interaksi.",
     "reverseScored": false,
     "isActive": true
   },
@@ -35,7 +35,7 @@
     "id": "EI_005",
     "dimensionPair": "EI",
     "targetDimension": "E",
-    "statement": "Saya biasanya mudah memulai percakapan dengan orang yang baru saya kenal.",
+    "statement": "Saat berada di lingkungan baru, saya cenderung memahami suasana dengan ikut terlibat langsung.",
     "reverseScored": false,
     "isActive": true
   },
@@ -43,7 +43,7 @@
     "id": "EI_006",
     "dimensionPair": "EI",
     "targetDimension": "I",
-    "statement": "Saya biasanya lebih menikmati percakapan mendalam dengan satu atau dua orang daripada obrolan dalam kelompok besar.",
+    "statement": "Saat berada di lingkungan baru, saya lebih suka mengamati keadaan terlebih dahulu sebelum ikut terlibat.",
     "reverseScored": false,
     "isActive": true
   },
@@ -51,7 +51,7 @@
     "id": "EI_007",
     "dimensionPair": "EI",
     "targetDimension": "E",
-    "statement": "Saya biasanya merasa nyaman menyampaikan pendapat secara spontan dalam diskusi kelompok.",
+    "statement": "Perhatian saya mudah tertuju pada aktivitas dan percakapan yang berlangsung di sekitar saya.",
     "reverseScored": false,
     "isActive": true
   },
@@ -59,7 +59,7 @@
     "id": "EI_008",
     "dimensionPair": "EI",
     "targetDimension": "I",
-    "statement": "Saya cenderung mengamati situasi terlebih dahulu sebelum ikut terlibat di lingkungan sosial yang baru.",
+    "statement": "Dalam situasi ramai, saya sering lebih memperhatikan pemikiran sendiri daripada hal-hal yang sedang berlangsung di sekitar.",
     "reverseScored": false,
     "isActive": true
   },
@@ -67,7 +67,7 @@
     "id": "EI_009",
     "dimensionPair": "EI",
     "targetDimension": "E",
-    "statement": "Saya cenderung memilih mengisi waktu luang dengan kegiatan bersama orang lain.",
+    "statement": "Saya sering menemukan kejelasan gagasan ketika mendiskusikannya dengan orang lain.",
     "reverseScored": false,
     "isActive": true
   },
@@ -75,7 +75,119 @@
     "id": "EI_010",
     "dimensionPair": "EI",
     "targetDimension": "I",
-    "statement": "Saya cenderung memilih mengisi waktu luang dengan kegiatan yang saya lakukan sendiri.",
+    "statement": "Saya lebih mudah mengembangkan gagasan ketika memikirkannya sendiri terlebih dahulu.",
+    "reverseScored": false,
+    "isActive": true
+  },
+  {
+    "id": "EI_011",
+    "dimensionPair": "EI",
+    "targetDimension": "E",
+    "statement": "Bertukar pikiran dengan orang lain membantu saya menemukan arah dari gagasan yang sebelumnya masih samar.",
+    "reverseScored": false,
+    "isActive": true
+  },
+  {
+    "id": "EI_012",
+    "dimensionPair": "EI",
+    "targetDimension": "I",
+    "statement": "Saya cenderung mematangkan gagasan sendiri sebelum membagikannya kepada orang lain.",
+    "reverseScored": false,
+    "isActive": true
+  },
+  {
+    "id": "EI_013",
+    "dimensionPair": "EI",
+    "targetDimension": "E",
+    "statement": "Dalam diskusi, saya cenderung menyampaikan tanggapan ketika ide itu muncul di pikiran.",
+    "reverseScored": false,
+    "isActive": true
+  },
+  {
+    "id": "EI_014",
+    "dimensionPair": "EI",
+    "targetDimension": "I",
+    "statement": "Saya biasanya menyusun tanggapan dalam pikiran sebelum menyampaikannya.",
+    "reverseScored": false,
+    "isActive": true
+  },
+  {
+    "id": "EI_015",
+    "dimensionPair": "EI",
+    "targetDimension": "E",
+    "statement": "Saya nyaman mengembangkan pendapat secara lisan selama percakapan berlangsung.",
+    "reverseScored": false,
+    "isActive": true
+  },
+  {
+    "id": "EI_016",
+    "dimensionPair": "EI",
+    "targetDimension": "I",
+    "statement": "Saya lebih nyaman menyampaikan pendapat setelah mendapat jeda untuk memikirkannya.",
+    "reverseScored": false,
+    "isActive": true
+  },
+  {
+    "id": "EI_017",
+    "dimensionPair": "EI",
+    "targetDimension": "E",
+    "statement": "Saya menikmati kesempatan berbincang dengan orang-orang dari berbagai latar belakang.",
+    "reverseScored": false,
+    "isActive": true
+  },
+  {
+    "id": "EI_018",
+    "dimensionPair": "EI",
+    "targetDimension": "I",
+    "statement": "Saya lebih menikmati percakapan mendalam dengan satu atau dua orang.",
+    "reverseScored": false,
+    "isActive": true
+  },
+  {
+    "id": "EI_019",
+    "dimensionPair": "EI",
+    "targetDimension": "E",
+    "statement": "Dalam suatu pertemuan, saya senang berpindah dari satu kelompok percakapan ke kelompok lain.",
+    "reverseScored": false,
+    "isActive": true
+  },
+  {
+    "id": "EI_020",
+    "dimensionPair": "EI",
+    "targetDimension": "I",
+    "statement": "Dalam pertemuan ramai, saya lebih nyaman bertahan dalam satu percakapan yang akrab.",
+    "reverseScored": false,
+    "isActive": true
+  },
+  {
+    "id": "EI_021",
+    "dimensionPair": "EI",
+    "targetDimension": "E",
+    "statement": "Saya cenderung memilih kegiatan yang memberi kesempatan untuk beraktivitas bersama orang lain.",
+    "reverseScored": false,
+    "isActive": true
+  },
+  {
+    "id": "EI_022",
+    "dimensionPair": "EI",
+    "targetDimension": "I",
+    "statement": "Saya menikmati kegiatan yang dapat saya lakukan sendiri tanpa interaksi terus-menerus.",
+    "reverseScored": false,
+    "isActive": true
+  },
+  {
+    "id": "EI_023",
+    "dimensionPair": "EI",
+    "targetDimension": "E",
+    "statement": "Saat mencoba kegiatan baru, saya sering ingin mengajak orang lain untuk mengalaminya bersama.",
+    "reverseScored": false,
+    "isActive": true
+  },
+  {
+    "id": "EI_024",
+    "dimensionPair": "EI",
+    "targetDimension": "I",
+    "statement": "Saya merasa nyaman mengeksplorasi minat atau kegiatan baru secara mandiri.",
     "reverseScored": false,
     "isActive": true
   },
@@ -83,7 +195,7 @@
     "id": "SN_001",
     "dimensionPair": "SN",
     "targetDimension": "S",
-    "statement": "Saya cenderung memperhatikan detail konkret sebelum menarik kesimpulan.",
+    "statement": "Saya lebih mudah memahami penjelasan ketika disertai contoh spesifik dari kehidupan nyata.",
     "reverseScored": false,
     "isActive": true
   },
@@ -91,23 +203,23 @@
     "id": "SN_002",
     "dimensionPair": "SN",
     "targetDimension": "N",
-    "statement": "Saya cenderung lebih dulu menangkap pola atau keterkaitan antargagasan sebelum memperhatikan detailnya.",
+    "statement": "Saya tertarik memahami gagasan umum yang menghubungkan beberapa informasi berbeda.",
     "reverseScored": false,
     "isActive": true
   },
   {
     "id": "SN_003",
     "dimensionPair": "SN",
-    "targetDimension": "S",
-    "statement": "Saya lebih mudah memahami sesuatu ketika melihat contoh nyata atau mencobanya langsung.",
+    "targetDimension": "N",
+    "statement": "Ketika menerima informasi, saya sering memikirkan kemungkinan atau makna yang belum disebutkan secara langsung.",
     "reverseScored": false,
     "isActive": true
   },
   {
     "id": "SN_004",
     "dimensionPair": "SN",
-    "targetDimension": "N",
-    "statement": "Saya lebih mudah memahami sesuatu ketika mengetahui konsep atau gambaran besarnya terlebih dahulu.",
+    "targetDimension": "S",
+    "statement": "Saya cenderung mengandalkan informasi yang dapat diamati atau diperiksa secara langsung.",
     "reverseScored": false,
     "isActive": true
   },
@@ -115,7 +227,7 @@
     "id": "SN_005",
     "dimensionPair": "SN",
     "targetDimension": "S",
-    "statement": "Saya biasanya lebih memilih menggunakan cara yang sudah terbukti berjalan baik.",
+    "statement": "Saat mengingat pengalaman, saya cenderung mengingat rincian spesifik yang terjadi.",
     "reverseScored": false,
     "isActive": true
   },
@@ -123,39 +235,151 @@
     "id": "SN_006",
     "dimensionPair": "SN",
     "targetDimension": "N",
-    "statement": "Saya biasanya tertarik mencoba cara baru meskipun hasilnya belum jelas.",
+    "statement": "Saat mengingat pengalaman, saya lebih mudah menangkap kesan umum daripada rincian kecil.",
     "reverseScored": false,
     "isActive": true
   },
   {
     "id": "SN_007",
     "dimensionPair": "SN",
-    "targetDimension": "S",
-    "statement": "Perhatian saya lebih sering tertuju pada hal-hal nyata yang sedang terjadi saat ini.",
+    "targetDimension": "N",
+    "statement": "Ketika melihat beberapa kejadian, saya spontan mencari pola atau hubungan di antaranya.",
     "reverseScored": false,
     "isActive": true
   },
   {
     "id": "SN_008",
     "dimensionPair": "SN",
-    "targetDimension": "N",
-    "statement": "Perhatian saya lebih sering tertuju pada berbagai kemungkinan yang dapat terjadi di masa depan.",
+    "targetDimension": "S",
+    "statement": "Saat memeriksa suatu hasil, saya memperhatikan bagian-bagian konkretnya satu per satu.",
     "reverseScored": false,
     "isActive": true
   },
   {
     "id": "SN_009",
     "dimensionPair": "SN",
-    "targetDimension": "S",
-    "statement": "Saya cenderung menangkap ucapan orang sesuai dengan makna yang disampaikannya secara langsung.",
+    "targetDimension": "N",
+    "statement": "Saya menikmati memikirkan konsep meskipun penerapannya belum terlihat.",
     "reverseScored": false,
     "isActive": true
   },
   {
     "id": "SN_010",
     "dimensionPair": "SN",
+    "targetDimension": "S",
+    "statement": "Saya lebih mudah memahami suatu proses dengan mengamati contoh konkret dan hasil yang dihasilkannya.",
+    "reverseScored": false,
+    "isActive": true
+  },
+  {
+    "id": "SN_011",
+    "dimensionPair": "SN",
     "targetDimension": "N",
-    "statement": "Saya cenderung memperhatikan makna tersirat atau maksud di balik ucapan orang.",
+    "statement": "Saat membahas suatu ide, saya tertarik memikirkan kemungkinan pengembangan di luar penerapan yang sudah ada.",
+    "reverseScored": false,
+    "isActive": true
+  },
+  {
+    "id": "SN_012",
+    "dimensionPair": "SN",
+    "targetDimension": "S",
+    "statement": "Ketika mempertimbangkan sebuah gagasan, saya ingin mengetahui bagaimana gagasan itu diterapkan dalam situasi nyata.",
+    "reverseScored": false,
+    "isActive": true
+  },
+  {
+    "id": "SN_013",
+    "dimensionPair": "SN",
+    "targetDimension": "S",
+    "statement": "Saat mempelajari keterampilan baru, saya lebih suka mencoba langkah-langkahnya secara langsung.",
+    "reverseScored": false,
+    "isActive": true
+  },
+  {
+    "id": "SN_014",
+    "dimensionPair": "SN",
+    "targetDimension": "N",
+    "statement": "Sebelum mendalami rincian topik baru, saya ingin memahami prinsip umum yang mendasarinya.",
+    "reverseScored": false,
+    "isActive": true
+  },
+  {
+    "id": "SN_015",
+    "dimensionPair": "SN",
+    "targetDimension": "S",
+    "statement": "Petunjuk bertahap dengan contoh spesifik memudahkan saya mengikuti kegiatan yang belum familiar.",
+    "reverseScored": false,
+    "isActive": true
+  },
+  {
+    "id": "SN_016",
+    "dimensionPair": "SN",
+    "targetDimension": "N",
+    "statement": "Gambaran besar suatu topik membantu saya menghubungkan informasi yang baru saya pelajari.",
+    "reverseScored": false,
+    "isActive": true
+  },
+  {
+    "id": "SN_017",
+    "dimensionPair": "SN",
+    "targetDimension": "N",
+    "statement": "Ketika mengunjungi tempat baru, saya sering memikirkan kesan keseluruhan atau kemungkinan yang ditawarkan tempat itu.",
+    "reverseScored": false,
+    "isActive": true
+  },
+  {
+    "id": "SN_018",
+    "dimensionPair": "SN",
+    "targetDimension": "S",
+    "statement": "Ketika mengunjungi tempat baru, perhatian saya tertuju pada ciri-ciri spesifik yang dapat saya amati.",
+    "reverseScored": false,
+    "isActive": true
+  },
+  {
+    "id": "SN_019",
+    "dimensionPair": "SN",
+    "targetDimension": "S",
+    "statement": "Ketika seseorang menceritakan suatu kejadian, saya cenderung mengingat urutan peristiwa yang disampaikan.",
+    "reverseScored": false,
+    "isActive": true
+  },
+  {
+    "id": "SN_020",
+    "dimensionPair": "SN",
+    "targetDimension": "N",
+    "statement": "Ketika mendengar cerita, saya cenderung menangkap tema atau pesan besarnya.",
+    "reverseScored": false,
+    "isActive": true
+  },
+  {
+    "id": "SN_021",
+    "dimensionPair": "SN",
+    "targetDimension": "S",
+    "statement": "Saya lebih nyaman menyampaikan gagasan secara langsung dengan istilah yang spesifik.",
+    "reverseScored": false,
+    "isActive": true
+  },
+  {
+    "id": "SN_022",
+    "dimensionPair": "SN",
+    "targetDimension": "S",
+    "statement": "Saya cenderung memperhatikan fakta dan rincian spesifik sebelum membentuk gambaran umum tentang suatu hal.",
+    "reverseScored": false,
+    "isActive": true
+  },
+  {
+    "id": "SN_023",
+    "dimensionPair": "SN",
+    "targetDimension": "N",
+    "statement": "Saya menikmati menemukan hubungan antara gagasan yang berasal dari bidang atau topik berbeda.",
+    "reverseScored": false,
+    "isActive": true
+  },
+  {
+    "id": "SN_024",
+    "dimensionPair": "SN",
+    "targetDimension": "S",
+    "statement": "Saya lebih mudah memahami penjelasan yang menyebutkan objek atau kejadian secara spesifik.",
     "reverseScored": false,
     "isActive": true
   },
@@ -163,7 +387,7 @@
     "id": "TF_001",
     "dimensionPair": "TF",
     "targetDimension": "T",
-    "statement": "Ketika membuat keputusan, saya mempertimbangkan konsistensi alasan dan konsekuensi logisnya.",
+    "statement": "Saat membandingkan beberapa pilihan, saya cenderung menggunakan kriteria yang jelas untuk menilai kelebihan dan kekurangannya.",
     "reverseScored": false,
     "isActive": true
   },
@@ -171,7 +395,7 @@
     "id": "TF_002",
     "dimensionPair": "TF",
     "targetDimension": "F",
-    "statement": "Ketika membuat keputusan, saya mempertimbangkan dampaknya terhadap perasaan dan kesejahteraan orang-orang yang terlibat.",
+    "statement": "Saat keputusan memengaruhi orang lain, saya mempertimbangkan bagaimana keputusan tersebut akan dirasakan oleh mereka.",
     "reverseScored": false,
     "isActive": true
   },
@@ -179,7 +403,7 @@
     "id": "TF_003",
     "dimensionPair": "TF",
     "targetDimension": "T",
-    "statement": "Saya cenderung menilai sebuah gagasan dari kekuatan argumennya, terlepas dari siapa yang mengusulkannya.",
+    "statement": "Sebelum menerima suatu kesimpulan, saya memeriksa apakah alasan-alasan yang mendukungnya saling konsisten.",
     "reverseScored": false,
     "isActive": true
   },
@@ -187,7 +411,7 @@
     "id": "TF_004",
     "dimensionPair": "TF",
     "targetDimension": "F",
-    "statement": "Saya cenderung mempertimbangkan latar belakang dan keadaan pribadi seseorang ketika menilai tindakannya.",
+    "statement": "Saya mempertimbangkan nilai dan kebutuhan orang-orang yang akan terkena dampak suatu keputusan.",
     "reverseScored": false,
     "isActive": true
   },
@@ -195,7 +419,7 @@
     "id": "TF_005",
     "dimensionPair": "TF",
     "targetDimension": "T",
-    "statement": "Saya merasa keputusan yang adil adalah yang menerapkan kriteria yang sama kepada semua orang.",
+    "statement": "Bagi saya, keputusan yang adil sebaiknya menggunakan standar penilaian yang konsisten.",
     "reverseScored": false,
     "isActive": true
   },
@@ -203,7 +427,7 @@
     "id": "TF_006",
     "dimensionPair": "TF",
     "targetDimension": "F",
-    "statement": "Saya cenderung mengambil keputusan yang selaras dengan nilai-nilai pribadi yang saya yakini.",
+    "statement": "Dalam menilai tindakan seseorang, saya berusaha memahami keadaan dan latar belakang yang memengaruhinya.",
     "reverseScored": false,
     "isActive": true
   },
@@ -211,7 +435,7 @@
     "id": "TF_007",
     "dimensionPair": "TF",
     "targetDimension": "T",
-    "statement": "Ketika berbeda pendapat, saya cenderung fokus menguji ketepatan argumen dari masing-masing pihak.",
+    "statement": "Saat menilai suatu usulan, saya mencari bukti dan alasan yang mendukungnya.",
     "reverseScored": false,
     "isActive": true
   },
@@ -219,23 +443,119 @@
     "id": "TF_008",
     "dimensionPair": "TF",
     "targetDimension": "F",
-    "statement": "Ketika berbeda pendapat, saya cenderung fokus menjaga agar hubungan dan suasana tetap baik.",
+    "statement": "Nilai-nilai pribadi menjadi pertimbangan penting ketika saya menentukan pilihan.",
     "reverseScored": false,
     "isActive": true
   },
   {
     "id": "TF_009",
     "dimensionPair": "TF",
-    "targetDimension": "T",
-    "statement": "Saat memberi masukan, saya cenderung fokus pada hal-hal yang perlu diperbaiki secara objektif.",
+    "targetDimension": "F",
+    "statement": "Ketika seseorang menceritakan kesulitannya, saya berusaha memahami perasaannya sebelum menentukan tanggapan.",
     "reverseScored": false,
     "isActive": true
   },
   {
     "id": "TF_010",
     "dimensionPair": "TF",
+    "targetDimension": "T",
+    "statement": "Saat menghadapi persoalan, saya cenderung mengurai penyebabnya dan membandingkan beberapa solusi.",
+    "reverseScored": false,
+    "isActive": true
+  },
+  {
+    "id": "TF_011",
+    "dimensionPair": "TF",
     "targetDimension": "F",
-    "statement": "Saat memberi masukan, saya cenderung memikirkan dulu bagaimana perasaan orang tersebut akan menerimanya.",
+    "statement": "Dalam mengambil keputusan bersama, saya memperhatikan apakah kebutuhan setiap anggota telah dipertimbangkan.",
+    "reverseScored": false,
+    "isActive": true
+  },
+  {
+    "id": "TF_012",
+    "dimensionPair": "TF",
+    "targetDimension": "T",
+    "statement": "Saya merasa lebih yakin pada penilaian yang didasarkan pada fakta dan alasan yang dapat diperiksa.",
+    "reverseScored": false,
+    "isActive": true
+  },
+  {
+    "id": "TF_013",
+    "dimensionPair": "TF",
+    "targetDimension": "T",
+    "statement": "Saat memberikan masukan, saya lebih berfokus pada bagian pekerjaan yang perlu diperbaiki beserta alasannya.",
+    "reverseScored": false,
+    "isActive": true
+  },
+  {
+    "id": "TF_014",
+    "dimensionPair": "TF",
+    "targetDimension": "F",
+    "statement": "Saya menyesuaikan cara menyampaikan kritik agar pesan tetap dapat diterima tanpa mengabaikan perasaan penerimanya.",
+    "reverseScored": false,
+    "isActive": true
+  },
+  {
+    "id": "TF_015",
+    "dimensionPair": "TF",
+    "targetDimension": "T",
+    "statement": "Dalam perbedaan pendapat, saya menguji konsistensi alasan dari setiap pandangan sebelum menentukan kesimpulan.",
+    "reverseScored": false,
+    "isActive": true
+  },
+  {
+    "id": "TF_016",
+    "dimensionPair": "TF",
+    "targetDimension": "F",
+    "statement": "Ketika terjadi konflik, saya berusaha memahami sudut pandang dan kepentingan setiap pihak sebelum mencari penyelesaian.",
+    "reverseScored": false,
+    "isActive": true
+  },
+  {
+    "id": "TF_017",
+    "dimensionPair": "TF",
+    "targetDimension": "T",
+    "statement": "Saya berusaha memisahkan penilaian terhadap suatu gagasan dari kesukaan atau ketidaksukaan saya terhadap orang yang menyampaikannya.",
+    "reverseScored": false,
+    "isActive": true
+  },
+  {
+    "id": "TF_018",
+    "dimensionPair": "TF",
+    "targetDimension": "F",
+    "statement": "Saya mempertimbangkan apakah suatu pilihan selaras dengan nilai-nilai yang saya anggap penting.",
+    "reverseScored": false,
+    "isActive": true
+  },
+  {
+    "id": "TF_019",
+    "dimensionPair": "TF",
+    "targetDimension": "T",
+    "statement": "Ketika pendapat pribadi saya berbeda dengan hasil analisis, saya menilai kembali pendapat tersebut berdasarkan alasan yang tersedia.",
+    "reverseScored": false,
+    "isActive": true
+  },
+  {
+    "id": "TF_020",
+    "dimensionPair": "TF",
+    "targetDimension": "F",
+    "statement": "Dalam kerja sama, saya memperhatikan apakah setiap anggota merasa didengar dan dihargai.",
+    "reverseScored": false,
+    "isActive": true
+  },
+  {
+    "id": "TF_021",
+    "dimensionPair": "TF",
+    "targetDimension": "T",
+    "statement": "Saya cenderung memperjelas peran, tanggung jawab, dan kriteria keberhasilan sebelum kerja sama dimulai.",
+    "reverseScored": false,
+    "isActive": true
+  },
+  {
+    "id": "TF_022",
+    "dimensionPair": "TF",
+    "targetDimension": "F",
+    "statement": "Saat mencari kesepakatan, saya berusaha mempertimbangkan kebutuhan dan kepentingan semua pihak yang terlibat.",
     "reverseScored": false,
     "isActive": true
   },
@@ -243,7 +563,7 @@
     "id": "JP_001",
     "dimensionPair": "JP",
     "targetDimension": "J",
-    "statement": "Saya merasa lebih nyaman ketika memiliki gambaran dan rencana yang jelas mengenai kegiatan saya.",
+    "statement": "Saya cenderung menentukan urutan kegiatan sebelum memulai aktivitas sehari-hari.",
     "reverseScored": false,
     "isActive": true
   },
@@ -251,7 +571,7 @@
     "id": "JP_002",
     "dimensionPair": "JP",
     "targetDimension": "P",
-    "statement": "Saya merasa lebih nyaman ketika kegiatan saya dibiarkan fleksibel dan tidak ditentukan terlalu jauh hari sebelumnya.",
+    "statement": "Saya lebih nyaman menentukan kegiatan berikutnya berdasarkan situasi yang sedang berlangsung.",
     "reverseScored": false,
     "isActive": true
   },
@@ -259,7 +579,7 @@
     "id": "JP_003",
     "dimensionPair": "JP",
     "targetDimension": "J",
-    "statement": "Saya cenderung segera memutuskan pilihan agar urusannya bisa dianggap selesai.",
+    "statement": "Saya menyukai rencana kegiatan yang memiliki jadwal dan alur pelaksanaan yang jelas.",
     "reverseScored": false,
     "isActive": true
   },
@@ -267,7 +587,7 @@
     "id": "JP_004",
     "dimensionPair": "JP",
     "targetDimension": "P",
-    "statement": "Saya cenderung membiarkan pilihan tetap terbuka selama masih ada kemungkinan lain yang ingin saya pertimbangkan.",
+    "statement": "Saya lebih menyukai agenda yang memberikan ruang untuk mengubah kegiatan sesuai keadaan.",
     "reverseScored": false,
     "isActive": true
   },
@@ -275,7 +595,7 @@
     "id": "JP_005",
     "dimensionPair": "JP",
     "targetDimension": "J",
-    "statement": "Saya biasanya menyusun langkah dan urutan kerja sebelum memulai sebuah tugas atau proyek.",
+    "statement": "Ketika informasi yang diperlukan sudah cukup, saya cenderung segera menetapkan pilihan.",
     "reverseScored": false,
     "isActive": true
   },
@@ -283,7 +603,7 @@
     "id": "JP_006",
     "dimensionPair": "JP",
     "targetDimension": "P",
-    "statement": "Saya biasanya mulai mengerjakan tugas atau proyek lebih dulu, lalu menyesuaikan caranya sambil berjalan.",
+    "statement": "Saya lebih suka mempertahankan beberapa pilihan terbuka sebelum menentukan keputusan akhir.",
     "reverseScored": false,
     "isActive": true
   },
@@ -291,7 +611,7 @@
     "id": "JP_007",
     "dimensionPair": "JP",
     "targetDimension": "J",
-    "statement": "Saya lebih suka menjalani rutinitas harian yang teratur dan dapat diperkirakan.",
+    "statement": "Saya merasa lebih nyaman ketika suatu keputusan sudah ditetapkan sebelum melangkah ke tahap berikutnya.",
     "reverseScored": false,
     "isActive": true
   },
@@ -299,23 +619,127 @@
     "id": "JP_008",
     "dimensionPair": "JP",
     "targetDimension": "P",
-    "statement": "Saya lebih suka hari-hari yang bervariasi dan tidak terikat pada pola rutin yang sama.",
+    "statement": "Meskipun sudah menemukan pilihan yang menarik, saya masih senang mempertimbangkan kemungkinan lainnya.",
     "reverseScored": false,
     "isActive": true
   },
   {
     "id": "JP_009",
     "dimensionPair": "JP",
-    "targetDimension": "J",
-    "statement": "Saya biasanya mempersiapkan sesuatu lebih awal agar tidak perlu terburu-buru mendekati hari pelaksanaannya.",
+    "targetDimension": "P",
+    "statement": "Saya mudah menyesuaikan rencana ketika muncul perubahan situasi yang tidak terduga.",
     "reverseScored": false,
     "isActive": true
   },
   {
     "id": "JP_010",
     "dimensionPair": "JP",
+    "targetDimension": "J",
+    "statement": "Ketika rencana berubah, saya cenderung menyusun kembali langkah-langkah agar arah kegiatan tetap jelas.",
+    "reverseScored": false,
+    "isActive": true
+  },
+  {
+    "id": "JP_011",
+    "dimensionPair": "JP",
     "targetDimension": "P",
-    "statement": "Saya biasanya merasa cukup nyaman menyesuaikan diri ketika rencana berubah mendadak.",
+    "statement": "Saya lebih nyaman membiarkan keputusan tetap terbuka ketika masih ada informasi yang mungkin mengubah pilihan saya.",
+    "reverseScored": false,
+    "isActive": true
+  },
+  {
+    "id": "JP_012",
+    "dimensionPair": "JP",
+    "targetDimension": "J",
+    "statement": "Saya lebih nyaman ketika perubahan kegiatan disertai kejelasan mengenai langkah selanjutnya.",
+    "reverseScored": false,
+    "isActive": true
+  },
+  {
+    "id": "JP_013",
+    "dimensionPair": "JP",
+    "targetDimension": "J",
+    "statement": "Saya biasanya menentukan alokasi waktu untuk kegiatan sebelum mulai mengerjakannya.",
+    "reverseScored": false,
+    "isActive": true
+  },
+  {
+    "id": "JP_014",
+    "dimensionPair": "JP",
+    "targetDimension": "P",
+    "statement": "Saya cenderung menyesuaikan penggunaan waktu seiring perkembangan kegiatan.",
+    "reverseScored": false,
+    "isActive": true
+  },
+  {
+    "id": "JP_015",
+    "dimensionPair": "JP",
+    "targetDimension": "J",
+    "statement": "Sebelum mengerjakan sesuatu, saya biasanya menentukan urutan waktu untuk setiap tahapnya.",
+    "reverseScored": false,
+    "isActive": true
+  },
+  {
+    "id": "JP_016",
+    "dimensionPair": "JP",
+    "targetDimension": "P",
+    "statement": "Saya membiarkan durasi dan urutan kegiatan berkembang sesuai kebutuhan selama proses berlangsung.",
+    "reverseScored": false,
+    "isActive": true
+  },
+  {
+    "id": "JP_017",
+    "dimensionPair": "JP",
+    "targetDimension": "J",
+    "statement": "Sebelum memulai pekerjaan, saya cenderung menyusun tahapan yang akan dilalui.",
+    "reverseScored": false,
+    "isActive": true
+  },
+  {
+    "id": "JP_018",
+    "dimensionPair": "JP",
+    "targetDimension": "P",
+    "statement": "Saya lebih suka menentukan langkah pekerjaan secara bertahap sambil menjalani prosesnya.",
+    "reverseScored": false,
+    "isActive": true
+  },
+  {
+    "id": "JP_019",
+    "dimensionPair": "JP",
+    "targetDimension": "J",
+    "statement": "Saya cenderung menyelesaikan satu tahap pekerjaan sebelum beralih ke tahap berikutnya.",
+    "reverseScored": false,
+    "isActive": true
+  },
+  {
+    "id": "JP_020",
+    "dimensionPair": "JP",
+    "targetDimension": "P",
+    "statement": "Saya nyaman berpindah ke bagian pekerjaan lain ketika situasi atau perkembangan baru membutuhkannya.",
+    "reverseScored": false,
+    "isActive": true
+  },
+  {
+    "id": "JP_021",
+    "dimensionPair": "JP",
+    "targetDimension": "P",
+    "statement": "Saya senang menyisakan ruang dalam rencana agar dapat mengikuti peluang spontan yang muncul.",
+    "reverseScored": false,
+    "isActive": true
+  },
+  {
+    "id": "JP_022",
+    "dimensionPair": "JP",
+    "targetDimension": "J",
+    "statement": "Sebelum menerima kegiatan baru, saya mempertimbangkan kesesuaiannya dengan rencana dan komitmen yang sudah ada.",
+    "reverseScored": false,
+    "isActive": true
+  },
+  {
+    "id": "JP_023",
+    "dimensionPair": "JP",
+    "targetDimension": "P",
+    "statement": "Saya lebih menikmati kegiatan yang tidak seluruh rangkaiannya ditentukan sejak awal.",
     "reverseScored": false,
     "isActive": true
   }

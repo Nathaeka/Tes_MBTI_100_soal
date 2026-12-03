@@ -10,15 +10,68 @@ function fillTemplate(template, params) {
 }
 
 /**
+ * Resolves visual highlight state for a dimension row in the PDF report based on dominant pole
+ * (not rounded percentages), matching ResultPage / DimensionBar behavior.
+ *
+ * @param {Object} dimData - Single dimension entry from result.dimensions
+ * @returns {Object} Visual colors and active side ('A' | 'B' | 'none')
+ */
+export function getPdfDimensionVisualState(dimData) {
+  const poleACode = dimData?.poleA?.code;
+  const poleBCode = dimData?.poleB?.code;
+  const isTie = Boolean(dimData?.isTie || !dimData?.dominant);
+
+  if (isTie) {
+    return {
+      isTie: true,
+      activeSide: 'none',
+      summaryTextColor: [100, 116, 139],
+      leftBarColor: [203, 213, 225],
+      rightBarColor: [203, 213, 225]
+    };
+  }
+
+  if (dimData.dominant === poleACode) {
+    return {
+      isTie: false,
+      activeSide: 'A',
+      summaryTextColor: [79, 70, 229],
+      leftBarColor: [99, 102, 241],
+      rightBarColor: [226, 232, 240]
+    };
+  }
+
+  if (dimData.dominant === poleBCode) {
+    return {
+      isTie: false,
+      activeSide: 'B',
+      summaryTextColor: [124, 58, 237],
+      leftBarColor: [226, 232, 240],
+      rightBarColor: [139, 92, 246]
+    };
+  }
+
+  return {
+    isTie: true,
+    activeSide: 'none',
+    summaryTextColor: [100, 116, 139],
+    leftBarColor: [203, 213, 225],
+    rightBarColor: [203, 213, 225]
+  };
+}
+
+/**
  * Generates and downloads a clean, professional PDF report of the user's MBTI result.
- * Designed with elegant typography, clear section layouts, spectrum visual bars, and multi-page safety.
+ * Supports both full 4-letter profiles and balanced/tied results containing '?' without forcing a 16-type label.
  *
  * @param {Object} result - The scoring result object containing type, dimensions, calculatedAt
- * @param {Object} profile - Full personality type data from LanguageContext / personalityTypes
+ * @param {Object|null} profile - Full personality type data (null when result has tied '?' dimension)
  * @param {Object} options - Optional i18n options ({ language, locale, dict, getDimensionInfo })
  */
 export function exportMbtiPdf(result, profile, options = {}) {
-  if (!result || !profile) return;
+  if (!result || !result.type) return;
+
+  const isBalancedResult = Boolean(result.hasTie || String(result.type).includes('?') || !profile);
 
   const language = options.language === 'en' ? 'en' : 'id';
   const locale = options.locale || (language === 'en' ? 'en-US' : 'id-ID');
@@ -37,7 +90,7 @@ export function exportMbtiPdf(result, profile, options = {}) {
   const contentWidth = pageWidth - marginX * 2;
   let currentY = 18;
 
-  const totalCount = result.totalCount || 40;
+  const totalCount = result.totalCount || 93;
   const answeredCount = result.answeredCount || totalCount;
 
   const drawPageBorder = () => {
@@ -97,34 +150,45 @@ export function exportMbtiPdf(result, profile, options = {}) {
   // Badge category
   doc.setFillColor(238, 242, 255);
   doc.setDrawColor(199, 210, 254);
-  doc.roundedRect(marginX + 5, heroBoxY + 5, 45, 6, 1.5, 1.5, 'FD');
+  doc.roundedRect(marginX + 5, heroBoxY + 5, 52, 6, 1.5, 1.5, 'FD');
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(8);
   doc.setTextColor(67, 56, 202);
-  doc.text(profile.groupName || profile.category || pdfDict.defaultBadge, marginX + 7, heroBoxY + 9.2);
+  doc.text(
+    isBalancedResult
+      ? pdfDict.balancedBadge
+      : profile.groupName || profile.category || pdfDict.defaultBadge,
+    marginX + 7,
+    heroBoxY + 9.2
+  );
 
   // Big Personality Type Code
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(24);
   doc.setTextColor(15, 23, 42);
-  doc.text(profile.code, marginX + 5, heroBoxY + 20);
+  doc.text(String(result.type), marginX + 5, heroBoxY + 20);
 
   // Title Name
   doc.setFont('helvetica', 'bold');
-  doc.setFontSize(14);
+  doc.setFontSize(13.5);
   doc.setTextColor(79, 70, 229);
-  doc.text(`—  ${profile.name}`, marginX + 38, heroBoxY + 18.5);
+  doc.text(
+    isBalancedResult ? `—  ${pdfDict.balancedTitle}` : `—  ${profile.name}`,
+    marginX + 38,
+    heroBoxY + 18.5
+  );
 
   // Tagline
   doc.setFont('helvetica', 'italic');
-  doc.setFontSize(9.5);
+  doc.setFontSize(9);
   doc.setTextColor(71, 85, 105);
-  const taglineLines = doc.splitTextToSize(`"${profile.tagline}"`, contentWidth - 10);
+  const taglineText = isBalancedResult ? pdfDict.balancedTagline : `"${profile.tagline}"`;
+  const taglineLines = doc.splitTextToSize(taglineText, contentWidth - 10);
   doc.text(taglineLines, marginX + 5, heroBoxY + 27);
 
   currentY = heroBoxY + 39;
 
-  // --- SECTION: GAMBARAN KARAKTER MENDALAM ---
+  // --- SECTION 1: OVERVIEW ---
   checkPageBreak(30);
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(11);
@@ -136,20 +200,24 @@ export function exportMbtiPdf(result, profile, options = {}) {
   doc.setFontSize(9);
   doc.setTextColor(51, 65, 85);
 
-  const fullDescription = profile.overview || profile.expandedDescription || profile.description;
-  const descParagraphs = Array.isArray(fullDescription) ? fullDescription : [fullDescription || ''];
+  const descParagraphs = isBalancedResult
+    ? pdfDict.balancedOverview || []
+    : (() => {
+        const fullDescription = profile.overview || profile.expandedDescription || profile.description;
+        return Array.isArray(fullDescription) ? fullDescription : [fullDescription || ''];
+      })();
 
   descParagraphs.forEach((p) => {
     if (!p) return;
     checkPageBreak(15);
-    const splitDesc = doc.splitTextToSize(p, contentWidth);
+    const splitDesc = doc.splitTextToSize(fillTemplate(p, { type: result.type }), contentWidth);
     doc.text(splitDesc, marginX, currentY);
     currentY += splitDesc.length * 4.2 + 2;
   });
 
   currentY += 3;
 
-  // --- SECTION: DISTRIBUSI 4 DIMENSI PREFERENSI (SPEKTRUM BARS) ---
+  // --- SECTION 2: 4-DIMENSION PREFERENCES ---
   checkPageBreak(55);
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(11);
@@ -176,7 +244,7 @@ export function exportMbtiPdf(result, profile, options = {}) {
 
   dims.forEach((d) => {
     if (!d.data) return;
-    checkPageBreak(14);
+    checkPageBreak(d.data.isTie ? 18 : 14);
 
     const poleA = d.data.poleA;
     const poleB = d.data.poleB;
@@ -187,158 +255,220 @@ export function exportMbtiPdf(result, profile, options = {}) {
     const poleALabel = poleAInfo ? `${poleAInfo.indo} (${poleA.code})` : poleA.code;
     const poleBLabel = poleBInfo ? `${poleBInfo.indo} (${poleB.code})` : poleB.code;
 
-    // Row 1: Dimension title on the left, pole summary on the right
+    const hasAverages = typeof poleA.average === 'number' && typeof poleB.average === 'number';
+    const summaryText = hasAverages
+      ? `${poleALabel} ${poleA.average.toFixed(2)}/5 (${poleA.percent}%)  vs  (${poleB.percent}%) ${poleB.average.toFixed(2)}/5 ${poleBLabel}`
+      : `${poleALabel} ${poleA.percent}%  vs  ${poleB.percent}% ${poleBLabel}`;
+
+    const visual = getPdfDimensionVisualState(d.data);
+
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(8.5);
     doc.setTextColor(15, 23, 42);
     doc.text(d.title, marginX, currentY);
 
-    doc.setFontSize(8);
-    doc.setTextColor(
-      poleA.percent >= poleB.percent ? 79 : 71,
-      poleA.percent >= poleB.percent ? 70 : 85,
-      poleA.percent >= poleB.percent ? 229 : 105
-    );
-    doc.text(
-      `${poleALabel} ${poleA.percent}%  vs  ${poleB.percent}% ${poleBLabel}`,
-      pageWidth - marginX,
-      currentY,
-      { align: 'right' }
-    );
+    doc.setFontSize(7.8);
+    doc.setTextColor(...visual.summaryTextColor);
+    doc.text(summaryText, pageWidth - marginX, currentY, { align: 'right' });
 
-    // Row 2: Full-width spectrum bar below text (no text overlap)
     const barY = currentY + 2;
     const barHeight = 4.2;
-    doc.setFillColor(241, 245, 249);
-    doc.roundedRect(marginX, barY, contentWidth, barHeight, 2, 2, 'F');
+    const leftWidth = Math.max(0, Math.min(contentWidth, (poleA.percent / 100) * contentWidth));
+    const rightWidth = Math.max(0, contentWidth - leftWidth);
 
-    const leftWidth = (poleA.percent / 100) * contentWidth;
-    if (leftWidth > 0) {
-      doc.setFillColor(
-        poleA.percent >= 50 ? 99 : 148,
-        poleA.percent >= 50 ? 102 : 163,
-        poleA.percent >= 50 ? 241 : 184
-      );
-      doc.roundedRect(marginX, barY, leftWidth, barHeight, 2, 2, 'F');
+    if (visual.isTie) {
+      doc.setFillColor(...visual.leftBarColor);
+      doc.roundedRect(marginX, barY, contentWidth, barHeight, 2, 2, 'F');
+    } else if (visual.activeSide === 'A') {
+      doc.setFillColor(...visual.rightBarColor);
+      doc.roundedRect(marginX, barY, contentWidth, barHeight, 2, 2, 'F');
+      if (leftWidth > 0) {
+        doc.setFillColor(...visual.leftBarColor);
+        doc.roundedRect(marginX, barY, leftWidth, barHeight, 2, 2, 'F');
+      }
+    } else {
+      doc.setFillColor(...visual.leftBarColor);
+      doc.roundedRect(marginX, barY, contentWidth, barHeight, 2, 2, 'F');
+      if (rightWidth > 0) {
+        doc.setFillColor(...visual.rightBarColor);
+        doc.roundedRect(marginX + leftWidth, barY, rightWidth, barHeight, 2, 2, 'F');
+      }
     }
 
-    currentY += 12;
+    if (d.data.isTie) {
+      doc.setFont('helvetica', 'italic');
+      doc.setFontSize(7.5);
+      doc.setTextColor(180, 83, 9);
+      doc.text(
+        fillTemplate(pdfDict.tieAxisNote, {
+          avg: hasAverages ? poleA.average.toFixed(2) : '50%'
+        }),
+        marginX,
+        barY + 8
+      );
+      currentY += 15;
+    } else {
+      currentY += 12;
+    }
   });
 
   currentY += 3;
 
-  // --- SECTION: KEKUATAN & AREA PENGEMBANGAN DIRI ---
-  checkPageBreak(40);
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(11);
-  doc.setTextColor(30, 41, 59);
-  doc.text(pdfDict.section3, marginX, currentY);
-  currentY += 5;
-
-  profile.strengths?.forEach((str) => {
-    checkPageBreak(12);
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(9);
-    doc.setTextColor(16, 185, 129);
-    doc.text('+', marginX, currentY);
-
-    doc.setFont('helvetica', 'normal');
-    doc.setTextColor(51, 65, 85);
-    const splitStr = doc.splitTextToSize(str, contentWidth - 6);
-    doc.text(splitStr, marginX + 5, currentY);
-    currentY += splitStr.length * 4.2 + 1.5;
-  });
-
-  currentY += 4;
-
-  checkPageBreak(40);
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(11);
-  doc.setTextColor(30, 41, 59);
-  doc.text(pdfDict.section4, marginX, currentY);
-  currentY += 5;
-
-  profile.growthAreas?.forEach((ga) => {
-    checkPageBreak(12);
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(9);
-    doc.setTextColor(245, 158, 11);
-    doc.text('•', marginX, currentY);
-
-    doc.setFont('helvetica', 'normal');
-    doc.setTextColor(51, 65, 85);
-    const splitGa = doc.splitTextToSize(ga, contentWidth - 6);
-    doc.text(splitGa, marginX + 5, currentY);
-    currentY += splitGa.length * 4.2 + 1.5;
-  });
-
-  currentY += 4;
-
-  // --- SECTION: GAYA KOMUNIKASI & LINGKUNGAN KERJA ---
-  checkPageBreak(35);
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(11);
-  doc.setTextColor(30, 41, 59);
-  doc.text(pdfDict.section5, marginX, currentY);
-  currentY += 5;
-
-  doc.setFont('helvetica', 'normal');
-  doc.setFontSize(9);
-  doc.setTextColor(51, 65, 85);
-  const commSplit = doc.splitTextToSize(profile.communicationStyle || '', contentWidth);
-  doc.text(commSplit, marginX, currentY);
-  currentY += commSplit.length * 4.2 + 5;
-
-  checkPageBreak(35);
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(11);
-  doc.setTextColor(30, 41, 59);
-  doc.text(pdfDict.section6, marginX, currentY);
-  currentY += 5;
-
-  doc.setFont('helvetica', 'normal');
-  doc.setFontSize(9);
-  doc.setTextColor(51, 65, 85);
-  const workSplit = doc.splitTextToSize(profile.workStyle || '', contentWidth);
-  doc.text(workSplit, marginX, currentY);
-  currentY += workSplit.length * 4.2 + 3;
-
-  if (profile.careerPaths && profile.careerPaths.length > 0) {
-    checkPageBreak(14);
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(8.5);
-    doc.setTextColor(71, 85, 105);
-    const careerSplit = doc.splitTextToSize(
-      fillTemplate(pdfDict.careerPathsPrefix, { paths: profile.careerPaths.join(' • ') }),
-      contentWidth
-    );
-    doc.text(careerSplit, marginX, currentY);
-    currentY += careerSplit.length * 4 + 3;
-  }
-
-  // --- SECTION: TIPS PRAKTIS KESEHARIAN ---
-  if (profile.dailyTips && profile.dailyTips.length > 0) {
+  if (isBalancedResult) {
+    // --- BALANCED RESULT SUMMARY SECTION (NO FORCED 16-TYPE PROFILE) ---
     checkPageBreak(30);
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(11);
     doc.setTextColor(30, 41, 59);
-    doc.text(pdfDict.section7, marginX, currentY);
+    doc.text(pdfDict.balancedSummaryTitle, marginX, currentY);
     currentY += 5;
 
-    profile.dailyTips.forEach((tip, idx) => {
-      checkPageBreak(12);
+    dims.forEach((d) => {
+      if (!d.data) return;
+      checkPageBreak(10);
+      const dimInfo = resolveDimensionInfo(d.key) || d.data.info;
+      const poleA = d.data.poleA;
+      const poleB = d.data.poleB;
+      const avgInfo =
+        typeof poleA.average === 'number' && typeof poleB.average === 'number'
+          ? `${poleA.code} ${poleA.average.toFixed(2)}/5 vs ${poleB.code} ${poleB.average.toFixed(2)}/5`
+          : `${poleA.code} ${poleA.percent}% vs ${poleB.code} ${poleB.percent}%`;
+
+      const statusText = d.data.isTie
+        ? fillTemplate(pdfDict.balancedAxisStatusTie, { avgInfo })
+        : fillTemplate(pdfDict.balancedAxisStatusClear, {
+            dominant:
+              d.data.dominant === poleA.code
+                ? `${dimInfo?.poleA?.indo || poleA.code} (${poleA.code})`
+                : `${dimInfo?.poleB?.indo || poleB.code} (${poleB.code})`,
+            avgInfo
+          });
+
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(9);
-      doc.setTextColor(79, 70, 229);
-      doc.text(`${idx + 1}.`, marginX, currentY);
+      doc.setTextColor(30, 41, 59);
+      doc.text(`• ${d.title}:`, marginX, currentY);
 
       doc.setFont('helvetica', 'normal');
       doc.setTextColor(51, 65, 85);
-      const splitTip = doc.splitTextToSize(tip, contentWidth - 8);
-      doc.text(splitTip, marginX + 6, currentY);
-      currentY += splitTip.length * 4.2 + 2;
+      const splitLine = doc.splitTextToSize(statusText, contentWidth - 42);
+      doc.text(splitLine, marginX + 42, currentY);
+      currentY += splitLine.length * 4.2 + 2;
     });
+  } else {
+    // --- SECTION: KEKUATAN & AREA PENGEMBANGAN DIRI ---
+    checkPageBreak(40);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(11);
+    doc.setTextColor(30, 41, 59);
+    doc.text(pdfDict.section3, marginX, currentY);
+    currentY += 5;
+
+    profile.strengths?.forEach((str) => {
+      checkPageBreak(12);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(9);
+      doc.setTextColor(16, 185, 129);
+      doc.text('+', marginX, currentY);
+
+      doc.setFont('helvetica', 'normal');
+      doc.setTextColor(51, 65, 85);
+      const splitStr = doc.splitTextToSize(str, contentWidth - 6);
+      doc.text(splitStr, marginX + 5, currentY);
+      currentY += splitStr.length * 4.2 + 1.5;
+    });
+
     currentY += 4;
+
+    checkPageBreak(40);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(11);
+    doc.setTextColor(30, 41, 59);
+    doc.text(pdfDict.section4, marginX, currentY);
+    currentY += 5;
+
+    profile.growthAreas?.forEach((ga) => {
+      checkPageBreak(12);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(9);
+      doc.setTextColor(245, 158, 11);
+      doc.text('•', marginX, currentY);
+
+      doc.setFont('helvetica', 'normal');
+      doc.setTextColor(51, 65, 85);
+      const splitGa = doc.splitTextToSize(ga, contentWidth - 6);
+      doc.text(splitGa, marginX + 5, currentY);
+      currentY += splitGa.length * 4.2 + 1.5;
+    });
+
+    currentY += 4;
+
+    // --- SECTION: GAYA KOMUNIKASI & LINGKUNGAN KERJA ---
+    checkPageBreak(35);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(11);
+    doc.setTextColor(30, 41, 59);
+    doc.text(pdfDict.section5, marginX, currentY);
+    currentY += 5;
+
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(9);
+    doc.setTextColor(51, 65, 85);
+    const commSplit = doc.splitTextToSize(profile.communicationStyle || '', contentWidth);
+    doc.text(commSplit, marginX, currentY);
+    currentY += commSplit.length * 4.2 + 5;
+
+    checkPageBreak(35);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(11);
+    doc.setTextColor(30, 41, 59);
+    doc.text(pdfDict.section6, marginX, currentY);
+    currentY += 5;
+
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(9);
+    doc.setTextColor(51, 65, 85);
+    const workSplit = doc.splitTextToSize(profile.workStyle || '', contentWidth);
+    doc.text(workSplit, marginX, currentY);
+    currentY += workSplit.length * 4.2 + 3;
+
+    if (profile.careerPaths && profile.careerPaths.length > 0) {
+      checkPageBreak(14);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(8.5);
+      doc.setTextColor(71, 85, 105);
+      const careerSplit = doc.splitTextToSize(
+        fillTemplate(pdfDict.careerPathsPrefix, { paths: profile.careerPaths.join(' • ') }),
+        contentWidth
+      );
+      doc.text(careerSplit, marginX, currentY);
+      currentY += careerSplit.length * 4 + 3;
+    }
+
+    // --- SECTION: TIPS PRAKTIS KESEHARIAN ---
+    if (profile.dailyTips && profile.dailyTips.length > 0) {
+      checkPageBreak(30);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(11);
+      doc.setTextColor(30, 41, 59);
+      doc.text(pdfDict.section7, marginX, currentY);
+      currentY += 5;
+
+      profile.dailyTips.forEach((tip, idx) => {
+        checkPageBreak(12);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(9);
+        doc.setTextColor(79, 70, 229);
+        doc.text(`${idx + 1}.`, marginX, currentY);
+
+        doc.setFont('helvetica', 'normal');
+        doc.setTextColor(51, 65, 85);
+        const splitTip = doc.splitTextToSize(tip, contentWidth - 8);
+        doc.text(splitTip, marginX + 6, currentY);
+        currentY += splitTip.length * 4.2 + 2;
+      });
+      currentY += 4;
+    }
   }
 
   // --- FOOTER ON ALL PAGES ---
@@ -362,6 +492,7 @@ export function exportMbtiPdf(result, profile, options = {}) {
     );
   }
 
-  const filename = fillTemplate(pdfDict.filename, { code: profile.code });
+  const safeCode = String(profile?.code || result.type).replace(/\?/g, 'X');
+  const filename = fillTemplate(pdfDict.filename, { code: safeCode });
   doc.save(filename);
 }

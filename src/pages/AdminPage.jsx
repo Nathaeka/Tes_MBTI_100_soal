@@ -22,6 +22,9 @@ import {
 } from '../utils/questionAdapter.js';
 import { useLanguage } from '../i18n/LanguageContext.jsx';
 import { DEFAULT_QUESTIONS_EN } from '../i18n/questionsEn.js';
+import defaultQuestions from '../data/questions.json';
+
+const DEFAULT_QUESTION_COUNT = defaultQuestions.length;
 
 const PAIR_POLE_CODES = {
   EI: ['E', 'I'],
@@ -338,10 +341,10 @@ export default function AdminPage({
     setImportPreview(null);
   };
 
-  // Reset to Pristine 40 Questions
+  // Reset to Pristine Default Questions
   const handleResetToDefault = () => {
     onResetQuestionsToDefault();
-    setToastMessage(t('admin.messages.resetSuccess'));
+    setToastMessage(t('admin.messages.resetSuccess', { total: DEFAULT_QUESTION_COUNT }));
     setToastType('success');
     setResetConfirmOpen(false);
   };
@@ -415,10 +418,10 @@ export default function AdminPage({
             type="button"
             onClick={() => setResetConfirmOpen(true)}
             className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/60 hover:bg-rose-100 dark:hover:bg-rose-900/70 border border-rose-200 dark:border-rose-800 shadow-xs cursor-pointer"
-            title={t('admin.buttons.resetTitle')}
+            title={t('admin.buttons.resetTitle', { total: DEFAULT_QUESTION_COUNT })}
           >
             <RotateCcw className="w-3.5 h-3.5" />
-            <span>{t('admin.buttons.resetDefault')}</span>
+            <span>{t('admin.buttons.resetDefault', { total: DEFAULT_QUESTION_COUNT })}</span>
           </button>
 
           <button
@@ -442,8 +445,8 @@ export default function AdminPage({
             {audit.totalCount}
           </span>
           <span className="text-[10px] text-slate-400 dark:text-slate-500 mt-0.5 block">
-            {audit.totalCount === 40
-              ? t('admin.stats.standardMatch')
+            {audit.totalCount === DEFAULT_QUESTION_COUNT
+              ? t('admin.stats.standardMatch', { total: DEFAULT_QUESTION_COUNT })
               : t('admin.stats.registeredCount', { count: audit.totalCount })}
           </span>
         </div>
@@ -1000,12 +1003,12 @@ export default function AdminPage({
         onCancel={() => setDeleteConfirmOpen(false)}
       />
 
-      {/* Reset to Default 40 Questions Confirmation */}
+      {/* Reset to Default Questions Confirmation */}
       <ConfirmDialog
         isOpen={resetConfirmOpen}
-        title={t('admin.resetConfirm.title')}
-        message={t('admin.resetConfirm.message')}
-        confirmLabel={t('admin.resetConfirm.confirmLabel')}
+        title={t('admin.resetConfirm.title', { total: DEFAULT_QUESTION_COUNT })}
+        message={t('admin.resetConfirm.message', { total: DEFAULT_QUESTION_COUNT })}
+        confirmLabel={t('admin.resetConfirm.confirmLabel', { total: DEFAULT_QUESTION_COUNT })}
         cancelLabel={t('admin.resetConfirm.cancelLabel')}
         isDanger={true}
         onConfirm={handleResetToDefault}

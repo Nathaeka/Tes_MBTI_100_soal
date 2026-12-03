@@ -1,0 +1,148 @@
+# PSYCHORA
+## Master Bank Soal — Draft Final 1.0
+
+**Jenis instrumen:** Tes preferensi kepribadian terinspirasi kerangka MBTI  
+**Jumlah pernyataan:** 93  
+**Dimensi:** E–I, S–N, T–F, J–P  
+**Format jawaban:** Skala Likert 5 tingkat
+
+### Petunjuk Pengisian
+
+Bacalah setiap pernyataan dengan saksama. Pilih jawaban yang paling menggambarkan kecenderungan diri sendiri secara umum, bukan berdasarkan keadaan sesaat atau perilaku yang dianggap ideal.
+
+Gunakan skala berikut:
+
+| Skor | Jawaban |
+|---:|---|
+| 1 | Sangat tidak sesuai |
+| 2 | Tidak sesuai |
+| 3 | Netral |
+| 4 | Sesuai |
+| 5 | Sangat sesuai |
+
+---
+
+# BAGIAN 1 — EXTRAVERSION (E) – INTROVERSION (I)
+
+**Jumlah: 24 pernyataan**
+
+### A. Pemulihan Energi
+
+1. Setelah menjalani aktivitas yang padat, berinteraksi dengan orang lain sering membuat saya kembali bersemangat.
+2. Setelah banyak berinteraksi dengan orang lain, saya biasanya membutuhkan waktu sendiri untuk memulihkan energi.
+3. Saya merasa berenergi ketika hari saya diisi dengan pertemuan atau percakapan bersama orang lain.
+4. Saya merasa lebih siap menjalani aktivitas setelah mendapatkan waktu tenang tanpa interaksi.
+
+### B. Orientasi Perhatian
+
+5. Saat berada di lingkungan baru, saya cenderung memahami suasana dengan ikut terlibat langsung.
+6. Saat berada di lingkungan baru, saya lebih suka mengamati keadaan terlebih dahulu sebelum ikut terlibat.
+7. Perhatian saya mudah tertuju pada aktivitas dan percakapan yang berlangsung di sekitar saya.
+8. Dalam situasi ramai, saya sering lebih memperhatikan pemikiran sendiri daripada hal-hal yang sedang berlangsung di sekitar.
+
+### C. Pemrosesan Gagasan
+
+9. Saya sering menemukan kejelasan gagasan ketika mendiskusikannya dengan orang lain.
+10. Saya lebih mudah mengembangkan gagasan ketika memikirkannya sendiri terlebih dahulu.
+11. Bertukar pikiran dengan orang lain membantu saya menemukan arah dari gagasan yang sebelumnya masih samar.
+12. Saya cenderung mematangkan gagasan sendiri sebelum membagikannya kepada orang lain.
+
+### D. Ekspresi dan Komunikasi
+
+13. Dalam diskusi, saya cenderung menyampaikan tanggapan ketika ide itu muncul di pikiran.
+14. Saya biasanya menyusun tanggapan dalam pikiran sebelum menyampaikannya.
+15. Saya nyaman mengembangkan pendapat secara lisan selama percakapan berlangsung.
+16. Saya lebih nyaman menyampaikan pendapat setelah mendapat jeda untuk memikirkannya.
+
+### E. Preferensi Interaksi
+
+17. Saya menikmati kesempatan berbincang dengan orang-orang dari berbagai latar belakang.
+18. Saya lebih menikmati percakapan mendalam dengan satu atau dua orang.
+19. Dalam suatu pertemuan, saya senang berpindah dari satu kelompok percakapan ke kelompok lain.
+20. Dalam pertemuan ramai, saya lebih nyaman bertahan dalam satu percakapan yang akrab.
+
+### F. Aktivitas Sosial dan Mandiri
+
+21. Saya cenderung memilih kegiatan yang memberi kesempatan untuk beraktivitas bersama orang lain.
+22. Saya menikmati kegiatan yang dapat saya lakukan sendiri tanpa interaksi terus-menerus.
+23. Saat mencoba kegiatan baru, saya sering ingin mengajak orang lain untuk mengalaminya bersama.
+24. Saya merasa nyaman mengeksplorasi minat atau kegiatan baru secara mandiri.
+
+---
+
+# BAGIAN 2 — SENSING (S) – INTUITION (N)
+
+**Jumlah: 24 pernyataan**
+
+### A. Informasi Konkret dan Abstrak
+
+25. Saya lebih mudah memahami suatu penjelasan ketika disertai contoh konkret dari situasi nyata.
+26. Saya tertarik menemukan gagasan umum yang menghubungkan beberapa informasi berbeda.
+27. Ketika menerima informasi, saya sering memikirkan makna atau kemungkinan yang belum disampaikan secara langsung.
+28. Saya cenderung mengutamakan informasi yang dapat diamati atau diperiksa secara langsung.
+
+### B. Detail dan Pola
+
+29. Saat mengingat suatu pengalaman, saya cenderung mengingat rincian spesifik yang terjadi.
+30. Ketika melihat beberapa kejadian, saya tertarik mencari pola atau hubungan di antara kejadian tersebut.
+31. Saya lebih suka memahami cara kerja sesuatu dengan mengamati prosesnya secara langsung.
+32. Sebelum mempelajari rincian, saya ingin memahami prinsip umum yang mendasari suatu topik.
+
+### C. Praktis dan Konseptual
+
+33. Saat membahas suatu gagasan, saya tertarik memikirkan kemungkinan pengembangannya di luar penerapan yang sudah ada.
+34. Saya lebih mudah memahami suatu proses dengan mengamati contoh konkret dan hasil yang dihasilkannya.
+35. Gambaran besar suatu topik membantu saya menghubungkan informasi baru dengan gagasan lain.
+36. Ketika mengunjungi tempat baru, perhatian saya sering tertuju pada ciri-ciri spesifik yang dapat diamati.
+
+### D. Preferensi Pembelajaran dan Pemrosesan Informasi
+
+37. Saat mengikuti penjelasan, saya memperhatikan urutan kejadian atau langkah yang disampaikan.
+38. Ketika mendengar cerita, saya cenderung menangkap tema atau pesan besarnya.
+39. Saya tertarik pada pengetahuan yang dapat diterapkan untuk menangani kebutuhan sehari-hari.
+40. Saya menikmati memikirkan konsep meskipun penerapan praktisnya belum terlihat.
+
+### E. Pengamatan dan Representasi Informasi
+
+41. Saya lebih nyaman menjelaskan gagasan menggunakan istilah yang spesifik dan langsung.
+42. Saya kerap menggunakan analogi untuk menjelaskan ide yang sulit digambarkan secara langsung.
+43. Saya menikmati menemukan hubungan antara gagasan dari bidang atau topik yang berbeda.
+44. Saat memeriksa suatu hasil, saya memperhatikan bagian-bagian konkretnya satu per satu.
+
+### F. Pola Pemahaman dan Kemungkinan
+
+45. Ketika informasi belum lengkap, saya sering membayangkan beberapa kemungkinan penjelasan.
+46. Saya cenderung memperhatikan fakta dan rincian spesifik sebelum membentuk gambaran umum tentang suatu hal.
+47. Saya cenderung memperhatikan perubahan kecil yang terjadi pada objek atau situasi di sekitar saya.
+48. Saya tertarik memikirkan implikasi suatu informasi terhadap kemungkinan yang dapat terjadi di masa depan.
+
+---
+
+# BAGIAN 3 — THINKING (T) – FEELING (F)
+
+**Jumlah: 22 pernyataan**
+
+### A. Dasar Pengambilan Keputusan
+
+49. Saat membandingkan beberapa pilihan, saya cenderung menggunakan kriteria yang jelas untuk menilai kelebihan dan kekurangannya.
+50. Ketika keputusan memengaruhi orang lain, saya mempertimbangkan bagaimana keputusan tersebut akan dirasakan oleh mereka.
+51. Sebelum menerima suatu kesimpulan, saya memeriksa apakah alasan yang mendukungnya saling konsisten.
+52. Saya mempertimbangkan nilai dan kebutuhan orang-orang yang akan terkena dampak suatu keputusan.
+
+### B. Kriteria Evaluasi dan Keadilan
+
+53. Bagi saya, penilaian yang adil perlu menggunakan standar yang konsisten untuk situasi yang sebanding.
+54. Saat menilai tindakan seseorang, saya berusaha memahami keadaan dan latar belakang yang memengaruhinya.
+55. Ketika mengevaluasi suatu usulan, saya lebih memperhatikan kekuatan bukti dan alasan yang mendukungnya.
+56. Nilai-nilai pribadi menjadi pertimbangan penting ketika saya menentukan pilihan.
+
+### C. Pertimbangan Interpersonal
+
+57. Ketika seseorang menceritakan kesulitannya, saya berusaha memahami perasaannya sebelum memberikan tanggapan.
+58. Saat menghadapi persoalan, saya cenderung menguraikan penyebabnya dan membandingkan beberapa kemungkinan solusi.
+59. Dalam mengambil keputusan bersama, saya memperhatikan apakah kebutuhan setiap anggota telah dipertimbangkan.
+60. Saya merasa lebih yakin pada kesimpulan yang didukung fakta dan alasan yang dapat diperiksa.
+
+### D. Kritik dan Penyelesaian Konflik
+
+61. Saat memberikan masukan, saya berfokus

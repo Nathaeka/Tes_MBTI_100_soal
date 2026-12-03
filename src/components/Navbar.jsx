@@ -1,5 +1,5 @@
 import React from 'react';
-import { Compass, BookOpen, HelpCircle, Settings, Play, RefreshCw, Menu, X } from 'lucide-react';
+import { Compass, BookOpen, HelpCircle, Play, RefreshCw, Menu, X } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext.jsx';
 import useMediaQuery from '../hooks/useMediaQuery.js';
 
@@ -199,18 +199,18 @@ function MonolineThemeToggle({ isDark, onToggle, t }) {
 const NAV_ITEMS = [
   { id: 'landing', icon: Compass },
   { id: 'about-mbti', icon: BookOpen },
-  { id: 'how-it-works', icon: HelpCircle },
-  { id: 'admin', icon: Settings }
+  { id: 'how-it-works', icon: HelpCircle }
 ];
 
 export default function Navbar({
   currentScreen,
   onNavigate,
+  onStartQuiz,
   activeSession,
   onResetSession,
   theme,
   onToggleTheme,
-  totalQuestions = 40
+  totalQuestions = 93
 }) {
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
   const { language, setLanguage, t } = useLanguage();
@@ -404,7 +404,7 @@ export default function Navbar({
 
               {activeSession && currentScreen !== 'quiz' && (
                 <button
-                  onClick={() => onNavigate('quiz')}
+                  onClick={() => (onStartQuiz ? onStartQuiz() : onNavigate('quiz'))}
                   className="flex items-center gap-1.5 text-xs font-semibold px-2 xl:px-3 py-2 rounded-lg text-[#5B4FE0] dark:text-[#C4B5FD] bg-[var(--bg-surface-muted)] hover:bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[#6366F1]/40 transition-colors cursor-pointer whitespace-nowrap shrink-0 tabular-nums"
                   title={t('navbar.continueTitle')}
                 >
@@ -415,7 +415,7 @@ export default function Navbar({
 
               {currentScreen !== 'quiz' && (
                 <button
-                  onClick={() => onNavigate('quiz')}
+                  onClick={() => (onStartQuiz ? onStartQuiz() : onNavigate('quiz'))}
                   className="flex items-center gap-1.5 xl:gap-2 px-3 xl:px-4 py-2 rounded-xl text-[13px] xl:text-sm font-semibold text-[#FCFBFE] bg-[#6366F1] hover:bg-[#5457E0] shadow-md shadow-indigo-500/20 dark:shadow-indigo-950/50 active:scale-95 transition-all cursor-pointer whitespace-nowrap shrink-0"
                 >
                   <Play className="w-4 h-4 fill-current" />
@@ -455,7 +455,7 @@ export default function Navbar({
 
               {currentScreen !== 'quiz' && (
                 <button
-                  onClick={() => onNavigate('quiz')}
+                  onClick={() => (onStartQuiz ? onStartQuiz() : onNavigate('quiz'))}
                   className="hidden min-[420px]:inline-flex text-xs font-semibold px-2.5 py-1.5 rounded-lg text-[#FCFBFE] bg-[#6366F1] hover:bg-[#5457E0] shadow-sm whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   {t('navbar.mobileStart')}
@@ -498,7 +498,11 @@ export default function Navbar({
               <button
                 onClick={() => {
                   setMobileMenuOpen(false);
-                  onNavigate('quiz');
+                  if (onStartQuiz) {
+                    onStartQuiz();
+                  } else {
+                    onNavigate('quiz');
+                  }
                 }}
                 className="w-full flex items-center justify-center gap-2 mt-2 px-3 py-2.5 rounded-lg text-sm font-semibold text-[#5B4FE0] dark:text-[#C4B5FD] bg-[var(--bg-surface-muted)] border border-[var(--border-subtle)] tabular-nums cursor-pointer"
               >
@@ -513,7 +517,11 @@ export default function Navbar({
               <button
                 onClick={() => {
                   setMobileMenuOpen(false);
-                  onNavigate('quiz');
+                  if (onStartQuiz) {
+                    onStartQuiz();
+                  } else {
+                    onNavigate('quiz');
+                  }
                 }}
                 className="sm:hidden w-full flex items-center justify-center gap-2 mt-2 px-3 py-2.5 rounded-lg text-sm font-semibold text-[#FCFBFE] bg-[#6366F1] hover:bg-[#5457E0] shadow-sm cursor-pointer"
               >

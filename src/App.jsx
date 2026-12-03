@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useRef, useCallback, lazy, Suspense } from 'react';
 import Navbar from './components/Navbar.jsx';
 import Footer from './components/Footer.jsx';
 import LandingPage from './pages/LandingPage.jsx';
@@ -6,11 +6,9 @@ import AboutMBTIPage from './pages/AboutMBTIPage.jsx';
 import HowItWorksPage from './pages/HowItWorksPage.jsx';
 import QuizPage from './pages/QuizPage.jsx';
 import ResultPage from './pages/ResultPage.jsx';
-import AdminPage from './pages/AdminPage.jsx';
 import SmoothFollower from './components/SmoothFollower.jsx';
 import WaterRippleOverlay from './components/WaterRippleOverlay.jsx';
 import PageTransitionLoader from './components/PageTransitionLoader.jsx';
-
 import {
   getStoredQuestions,
   saveQuestions,
@@ -22,14 +20,29 @@ import {
   saveLastResult,
   clearLastResult,
   getStoredTheme,
-  saveTheme
+  saveTheme,
+  QUESTION_BANK_VERSION,
+  getSessionCompatibility
 } from './services/storageService.js';
+import { createShuffledQuestionOrder } from './utils/questionAdapter.js';
 import { calculateMBTI } from './utils/scoring.js';
 import { useLanguage } from './i18n/LanguageContext.jsx';
 
+const AdminPage = lazy(() => import('./pages/AdminPage.jsx'));
+
+function getScreenFromLocation() {
+  if (typeof window === 'undefined') return 'landing';
+  const pathname = (window.location.pathname || '/').replace(/\/+$/, '') || '/';
+  const hash = window.location.hash || '';
+  if (pathname === '/admin' || hash === '#/admin') {
+    return 'admin';
+  }
+  return 'landing';
+}
+
 export default function App() {
   const { t } = useLanguage();
-  const [currentScreen, setCurrentScreen] = useState('landing');
+  const [currentScreen, setCurrentScreen] = useState(getScreenFromLocation);
   const [loaderPhase, setLoaderPhase] = useState('idle');
   const [questions, setQuestions] = useState([]);
   const [activeSession, setActiveSession] = useState(null);
@@ -41,7 +54,7 @@ export default function App() {
   const appShellRef = useRef(null);
   const pendingThemeRef = useRef(null);
   const revealCleanupRef = useRef(null);
-  const currentScreenRef = useRef('landing');
+  const currentScreenRef = useRef(currentScreen);
   const lastResultRef = useRef(null);
   const transitionTimersRef = useRef([]);
 
@@ -262,7 +275,8 @@ export default function App() {
       clearTransitionTimers();
 
       if (pushHistory && typeof window !== 'undefined' && window.history?.pushState) {
-        window.history.pushState({ psychoraScreen: targetScreen }, '');
+        const nextUrl = targetScreen === 'admin' ? '/admin' : fromScreen === 'admin' ? '/' : undefined;
+        window.history.pushState({ psychoraScreen: targetScreen }, '', nextUrl);
       }
 
       const involvesAdmin = fromScreen === 'admin' || targetScreen === 'admin';
@@ -310,7 +324,7 @@ export default function App() {
     [clearTransitionTimers]
   );
 
-  // Sync browser Back / Forward navigation with screen transitions
+  // Sync browser Back / Forward and direct #/admin hash navigation
   useEffect(() => {
     if (typeof window === 'undefined' || !window.history) return undefined;
 
@@ -319,20 +333,33 @@ export default function App() {
     }
 
     const handlePopState = (event) => {
-      const requested = event.state?.psychoraScreen || 'landing';
+      const requested = event.state?.psychoraScreen || getScreenFromLocation();
       const safeTarget = requested === 'result' && !lastResultRef.current ? 'landing' : requested;
       navigateToScreen(safeTarget, { pushHistory: false, scrollTop: true });
     };
 
+    const handleHashChange = () => {
+      if (window.location.hash === '#/admin' && currentScreenRef.current !== 'admin') {
+        navigateToScreen('admin', { pushHistory: false, scrollTop: true });
+      }
+    };
+
     window.addEventListener('popstate', handlePopState);
-    return () => window.removeEventListener('popstate', handlePopState);
+    window.addEventListener('hashchange', handleHashChange);
+    return () => {
+      window.removeEventListener('popstate', handlePopState);
+      window.removeEventListener('hashchange', handleHashChange);
+    };
   }, [navigateToScreen]);
 
   const startFreshSession = useCallback(
     (scrollTop = true) => {
       clearSession();
+      const questionOrder = createShuffledQuestionOrder(questions);
       const newSession = {
         sessionId: `session_${Date.now()}`,
+        bankVersion: QUESTION_BANK_VERSION,
+        questionOrder,
         currentQuestionIndex: 0,
         answers: {},
         startTime: new Date().toISOString(),
@@ -342,8 +369,15 @@ export default function App() {
       setActiveSession(newSession);
       navigateToScreen('quiz', { scrollTop });
     },
-    [navigateToScreen]
+    [questions, navigateToScreen]
   );
+
+  const sessionCompatibility = activeSession
+    ? getSessionCompatibility(activeSession, questions)
+    : { compatible: false, reason: null };
+  const isActiveSessionCompatible = Boolean(activeSession && sessionCompatibility.compatible);
+  const hasLegacySession = Boolean(activeSession && !isActiveSessionCompatible);
+  const incompatibleSessionReason = hasLegacySession ? sessionCompatibility.reason : null;
 
   // Handlers for Navigation & Quiz Flow
   const handleStartQuiz = useCallback(() => {
@@ -360,9 +394,18 @@ export default function App() {
 
   const handleResetQuiz = useCallback(() => startFreshSession(true), [startFreshSession]);
 
+  const handleDismissLegacySession = useCallback(() => {
+    clearSession();
+    setActiveSession(null);
+  }, []);
+
   const handleSaveSession = useCallback((sessionData) => {
-    saveSession(sessionData);
-    setActiveSession(sessionData);
+    const payload = {
+      ...sessionData,
+      bankVersion: sessionData?.bankVersion || QUESTION_BANK_VERSION
+    };
+    saveSession(payload);
+    setActiveSession(payload);
   }, []);
 
   const handleFinishQuiz = useCallback(
@@ -391,9 +434,13 @@ export default function App() {
 
   const handleNavigate = useCallback(
     (screen) => {
+      if (screen === 'quiz') {
+        handleStartQuiz();
+        return;
+      }
       navigateToScreen(screen, { scrollTop: true });
     },
-    [navigateToScreen]
+    [handleStartQuiz, navigateToScreen]
   );
 
   const handleNavigateHome = useCallback(() => {
@@ -404,7 +451,14 @@ export default function App() {
     navigateToScreen('result', { scrollTop: true });
   }, [navigateToScreen]);
 
-  const totalQuestions = questions.length || 40;
+  const activeQuestionsList = questions.filter((q) => q.isActive !== false);
+  const totalQuestions = activeQuestionsList.length || questions.length || 93;
+  const dimensionCounts = {
+    EI: activeQuestionsList.filter((q) => q.dimensionPair === 'EI').length || 24,
+    SN: activeQuestionsList.filter((q) => q.dimensionPair === 'SN').length || 24,
+    TF: activeQuestionsList.filter((q) => q.dimensionPair === 'TF').length || 22,
+    JP: activeQuestionsList.filter((q) => q.dimensionPair === 'JP').length || 23
+  };
 
   if (!isInitialized) {
     return (
@@ -438,7 +492,8 @@ export default function App() {
       <Navbar
         currentScreen={currentScreen}
         onNavigate={handleNavigate}
-        activeSession={activeSession}
+        onStartQuiz={handleStartQuiz}
+        activeSession={isActiveSessionCompatible ? activeSession : null}
         onResetSession={handleResetQuiz}
         theme={effectiveTheme}
         onToggleTheme={handleToggleTheme}
@@ -452,7 +507,10 @@ export default function App() {
             onStartQuiz={handleStartQuiz}
             onResumeQuiz={handleResumeQuiz}
             onResetQuiz={handleResetQuiz}
-            activeSession={activeSession}
+            onDismissLegacySession={handleDismissLegacySession}
+            activeSession={isActiveSessionCompatible ? activeSession : null}
+            hasLegacySession={hasLegacySession}
+            incompatibleSessionReason={incompatibleSessionReason}
             lastResult={lastResult}
             onViewResult={handleNavigateResult}
             onNavigate={handleNavigate}
@@ -471,6 +529,7 @@ export default function App() {
           <HowItWorksPage
             onStartQuiz={handleStartQuiz}
             totalQuestions={totalQuestions}
+            dimensionCounts={dimensionCounts}
           />
         )}
 
@@ -481,6 +540,7 @@ export default function App() {
             onSaveSession={handleSaveSession}
             onFinishQuiz={handleFinishQuiz}
             onExitQuiz={handleNavigateHome}
+            onResetQuiz={handleResetQuiz}
           />
         )}
 
@@ -493,12 +553,20 @@ export default function App() {
         )}
 
         {currentScreen === 'admin' && (
-          <AdminPage
-            questions={questions}
-            onSaveQuestions={handleSaveQuestions}
-            onResetQuestionsToDefault={handleResetQuestionsToDefault}
-            onBackToHome={handleNavigateHome}
-          />
+          <Suspense
+            fallback={
+              <div className="min-h-[60vh] flex items-center justify-center">
+                <div className="w-8 h-8 border-3 border-[#6366F1] dark:border-[#C4B5FD] border-t-transparent rounded-full animate-spin" />
+              </div>
+            }
+          >
+            <AdminPage
+              questions={questions}
+              onSaveQuestions={handleSaveQuestions}
+              onResetQuestionsToDefault={handleResetQuestionsToDefault}
+              onBackToHome={handleNavigateHome}
+            />
+          </Suspense>
         )}
       </div>
 
