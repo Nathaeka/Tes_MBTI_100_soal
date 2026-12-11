@@ -2,9 +2,9 @@
 import React, { useState, useEffect } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { User, Sparkles } from 'lucide-react';
-import { FAMOUS_FIGURES_BY_TYPE } from '../../data/famousFigures.js';
 
 const portraitCache = new Map();
+let figuresByTypeCache = null;
 
 function getInitials(name = '') {
   return name
@@ -55,6 +55,8 @@ function FigurePortrait({ name, wikiSlug }) {
         src={imgUrl}
         alt={name}
         loading="lazy"
+        decoding="async"
+        referrerPolicy="no-referrer"
         onError={() => setFailed(true)}
         className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
       />
@@ -81,7 +83,42 @@ export default function FamousFiguresDossier({
 }) {
   const shouldReduceMotion = useReducedMotion();
   const [selectedIdx, setSelectedIdx] = useState(0);
-  const figures = FAMOUS_FIGURES_BY_TYPE[typeCode] || [];
+  const [figuresByType, setFiguresByType] = useState(() => figuresByTypeCache);
+  const [loadFailed, setLoadFailed] = useState(false);
+
+  useEffect(() => {
+    if (figuresByTypeCache) return undefined;
+    let active = true;
+    import('../../data/famousFigures.js')
+      .then((mod) => {
+        figuresByTypeCache = mod.FAMOUS_FIGURES_BY_TYPE;
+        if (active) setFiguresByType(mod.FAMOUS_FIGURES_BY_TYPE);
+      })
+      .catch((err) => {
+        console.error('[FamousFiguresDossier] Failed to load figures:', err);
+        if (active) setLoadFailed(true);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  if (loadFailed) return null;
+
+  if (!figuresByType) {
+    return (
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5" aria-busy="true">
+        {[0, 1, 2].map((i) => (
+          <div
+            key={i}
+            className="h-52 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] animate-pulse"
+          />
+        ))}
+      </div>
+    );
+  }
+
+  const figures = figuresByType[typeCode] || [];
 
   if (figures.length === 0) return null;
 
@@ -115,11 +152,20 @@ export default function FamousFiguresDossier({
           return (
             <motion.article
               key={fig.name}
+              role="button"
+              tabIndex={0}
+              aria-pressed={isSelected}
               initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.35, delay: idx * 0.06, ease: [0.16, 1, 0.3, 1] }}
               onClick={() => setSelectedIdx(idx)}
-              className={`group rounded-2xl border overflow-hidden transition-all duration-200 cursor-pointer flex flex-col ${
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  setSelectedIdx(idx);
+                }
+              }}
+              className={`group rounded-2xl border overflow-hidden transition-all duration-200 cursor-pointer flex flex-col focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6D2E46] ${
                 isSelected
                   ? 'bg-[var(--bg-canvas)] border-[#6D2E46] dark:border-[#D8A1B4]/60 shadow-md -translate-y-0.5'
                   : 'bg-[var(--bg-canvas)] border-[var(--border-subtle)] hover:border-[#6D2E46]/45 dark:hover:border-[#D8A1B4]/40 hover:-translate-y-0.5'

@@ -1,4 +1,4 @@
-﻿import React, { useEffect } from 'react';
+﻿import React, { useEffect, useRef } from 'react';
 import { X, Play, CheckCircle2, Eye } from 'lucide-react';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { useLanguage } from '../../i18n/LanguageContext.jsx';
@@ -11,16 +11,26 @@ export default function PersonalityTypeModal({
 }) {
   const shouldReduceMotion = useReducedMotion();
   const { t, getPersonalityType, getPersonalityGroup } = useLanguage();
+  const closeBtnRef = useRef(null);
+  const previousFocusRef = useRef(null);
 
   useEffect(() => {
     if (!type) return undefined;
+    previousFocusRef.current = document.activeElement;
+    closeBtnRef.current?.focus();
+
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
         onClose();
       }
     };
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      if (previousFocusRef.current && typeof previousFocusRef.current.focus === 'function') {
+        previousFocusRef.current.focus();
+      }
+    };
   }, [type, onClose]);
 
   const localizedType = type ? getPersonalityType(type.code) : null;
@@ -68,6 +78,7 @@ export default function PersonalityTypeModal({
                 </p>
               </div>
               <button
+                ref={closeBtnRef}
                 type="button"
                 onClick={onClose}
                 aria-label={t('personalityModal.closeAria')}

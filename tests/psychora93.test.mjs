@@ -42,7 +42,7 @@ if (typeof globalThis.document === 'undefined') {
 import questions from '../src/data/questions.json' with { type: 'json' };
 import { DEFAULT_QUESTIONS_EN, getLocalizedQuestionStatement } from '../src/i18n/questionsEn.js';
 import { TRANSLATIONS } from '../src/i18n/translations.js';
-import { LanguageProvider } from '../src/i18n/LanguageContext.jsx';
+import { LanguageProvider, preloadLanguagePack } from '../src/i18n/LanguageContext.jsx';
 import { calculateMBTI } from '../src/utils/scoring.js';
 import {
   validateQuestionList,
@@ -70,6 +70,8 @@ import QuizPage from '../src/pages/QuizPage.jsx';
 import LandingPage from '../src/pages/LandingPage.jsx';
 import HowItWorksPage from '../src/pages/HowItWorksPage.jsx';
 import AdminPage from '../src/pages/AdminPage.jsx';
+
+await preloadLanguagePack('en');
 
 function parseSourceBank(filePath) {
   const raw = fs.readFileSync(filePath, 'utf8');
@@ -105,7 +107,7 @@ function buildAnswersForTargetType(targetCode, neutralAxes = new Set()) {
 }
 
 test('1. Question bank matches revised 93-item source verbatim with exact IDs and pole distribution', () => {
-  const sourcePath = path.resolve(process.cwd(), 'public/assets/aistudio/__PSYCHORA_soal_77109514.txt');
+  const sourcePath = path.resolve(process.cwd(), 'tests/fixtures/__PSYCHORA_soal_77109514.txt');
   const sourceItems = parseSourceBank(sourcePath);
 
   assert.equal(sourceItems.length, 93, 'Source document must contain exactly 93 statements');

@@ -1,13 +1,5 @@
 import React, { createContext, useContext, useState, useEffect, useCallback, useMemo } from 'react';
-import { TRANSLATIONS } from './translations.js';
-import { getLocalizedQuestionStatement } from './questionsEn.js';
-import {
-  DIMENSION_INFO_EN,
-  PERSONALITY_GROUPS_EN,
-  PERSONALITY_TYPES_EN,
-  FALLBACK_TYPE_EN,
-  DIMENSION_DETAILS_EN
-} from './personalityTypesEn.js';
+import { TRANSLATIONS_ID } from './translationsId.js';
 import {
   PERSONALITY_GROUPS,
   PERSONALITY_TYPES,
@@ -17,6 +9,27 @@ import { DIMENSION_INFO } from '../utils/scoring.js';
 import { getStoredLanguage, saveLanguage } from '../services/storageService.js';
 
 const LanguageContext = createContext(null);
+
+let enBundleCache = null;
+let enBundlePromise = null;
+
+// Assisted-by: Antigravity:gemini-4-hydrogen (2026-12-11)
+export async function preloadLanguagePack(lang) {
+  if (lang !== 'en') return null;
+  if (enBundleCache) return enBundleCache;
+  if (!enBundlePromise) {
+    enBundlePromise = import('./enBundle.js')
+      .then((mod) => {
+        enBundleCache = mod;
+        return mod;
+      })
+      .catch((err) => {
+        enBundlePromise = null;
+        throw err;
+      });
+  }
+  return enBundlePromise;
+}
 
 function resolvePath(obj, path) {
   if (!obj || !path) return undefined;
@@ -32,9 +45,35 @@ function interpolate(template, params) {
 
 export function LanguageProvider({ children }) {
   const [language, setLanguageState] = useState(() => getStoredLanguage());
+  const [enBundle, setEnBundle] = useState(() => enBundleCache);
 
-  const setLanguage = useCallback((nextLang) => {
+  useEffect(() => {
+    if (language === 'en' && !enBundle) {
+      let active = true;
+      preloadLanguagePack('en')
+        .then((mod) => {
+          if (active && mod) setEnBundle(mod);
+        })
+        .catch((err) => {
+          console.error('[LanguageContext] Failed to load English pack:', err);
+        });
+      return () => {
+        active = false;
+      };
+    }
+    return undefined;
+  }, [language, enBundle]);
+
+  const setLanguage = useCallback(async (nextLang) => {
     const normalized = nextLang === 'en' ? 'en' : 'id';
+    if (normalized === 'en' && !enBundleCache) {
+      try {
+        const mod = await preloadLanguagePack('en');
+        if (mod) setEnBundle(mod);
+      } catch (err) {
+        console.error('[LanguageContext] Failed to load English pack:', err);
+      }
+    }
     setLanguageState(normalized);
     saveLanguage(normalized);
   }, []);
@@ -42,14 +81,25 @@ export function LanguageProvider({ children }) {
   const toggleLanguage = useCallback(() => {
     setLanguageState((prev) => {
       const next = prev === 'en' ? 'id' : 'en';
+      if (next === 'en' && !enBundleCache) {
+        preloadLanguagePack('en')
+          .then((mod) => {
+            if (mod) setEnBundle(mod);
+          })
+          .catch((err) => {
+            console.error('[LanguageContext] Failed to load English pack:', err);
+          });
+      }
       saveLanguage(next);
       return next;
     });
   }, []);
 
+  const activeEnBundle = language === 'en' ? enBundle || enBundleCache : null;
+  const dict = activeEnBundle ? activeEnBundle.TRANSLATIONS_EN : TRANSLATIONS_ID;
+
   // Keep <html lang> and page metadata synced without reload
   useEffect(() => {
-    const dict = TRANSLATIONS[language] || TRANSLATIONS.id;
     document.documentElement.lang = language;
     document.title = dict.meta.title;
 
@@ -59,78 +109,84 @@ export function LanguageProvider({ children }) {
     if (ogTitle) ogTitle.setAttribute('content', dict.meta.title);
     const ogDesc = document.querySelector('meta[property="og:description"]');
     if (ogDesc) ogDesc.setAttribute('content', dict.meta.description);
-  }, [language]);
+  }, [language, dict]);
 
-  const dict = TRANSLATIONS[language] || TRANSLATIONS.id;
   const locale = language === 'en' ? 'en-US' : 'id-ID';
 
   const t = useCallback(
     (path, params) => {
-      let value = resolvePath(TRANSLATIONS[language], path);
+      let value = activeEnBundle ? resolvePath(activeEnBundle.TRANSLATIONS_EN, path) : undefined;
       if (value === undefined || value === null) {
-        value = resolvePath(TRANSLATIONS.id, path);
+        value = resolvePath(TRANSLATIONS_ID, path);
       }
       if (value === undefined || value === null) return path;
       return typeof value === 'string' ? interpolate(value, params) : value;
     },
-    [language]
+    [activeEnBundle]
   );
 
   const getQuestionText = useCallback(
-    (question) => getLocalizedQuestionStatement(question, language),
-    [language]
+    (question) => {
+      if (!question) return '';
+      if (language === 'en' && activeEnBundle) {
+        return activeEnBundle.getLocalizedQuestionStatement(question, 'en');
+      }
+      return typeof question.statement === 'string' ? question.statement.trim() : '';
+    },
+    [language, activeEnBundle]
   );
 
   const getPersonalityType = useCallback(
     (code) => {
       const cleanCode = (code || '').toUpperCase().trim();
-      if (language === 'en') {
-        return PERSONALITY_TYPES_EN[cleanCode] || FALLBACK_TYPE_EN(cleanCode);
+      if (language === 'en' && activeEnBundle) {
+        return activeEnBundle.PERSONALITY_TYPES_EN[cleanCode] || activeEnBundle.FALLBACK_TYPE_EN(cleanCode);
       }
       return getPersonalityTypeId(cleanCode);
     },
-    [language]
+    [language, activeEnBundle]
   );
 
   const getAllPersonalityTypes = useCallback(() => {
-    if (language === 'en') {
+    if (language === 'en' && activeEnBundle) {
       return Object.keys(PERSONALITY_TYPES).map(
-        (code) => PERSONALITY_TYPES_EN[code] || PERSONALITY_TYPES[code]
+        (code) => activeEnBundle.PERSONALITY_TYPES_EN[code] || PERSONALITY_TYPES[code]
       );
     }
     return Object.values(PERSONALITY_TYPES);
-  }, [language]);
+  }, [language, activeEnBundle]);
 
   const getPersonalityGroup = useCallback(
     (category) => {
       const base = PERSONALITY_GROUPS[category] || PERSONALITY_GROUPS.ANALYSTS;
-      if (language === 'en') {
-        const enGroup = PERSONALITY_GROUPS_EN[category] || PERSONALITY_GROUPS_EN.ANALYSTS;
+      if (language === 'en' && activeEnBundle) {
+        const enGroup =
+          activeEnBundle.PERSONALITY_GROUPS_EN[category] || activeEnBundle.PERSONALITY_GROUPS_EN.ANALYSTS;
         return { ...base, ...enGroup };
       }
       return base;
     },
-    [language]
+    [language, activeEnBundle]
   );
 
   const getDimensionInfo = useCallback(
     (axis) => {
-      if (language === 'en') {
-        return DIMENSION_INFO_EN[axis] || DIMENSION_INFO[axis];
+      if (language === 'en' && activeEnBundle) {
+        return activeEnBundle.DIMENSION_INFO_EN[axis] || DIMENSION_INFO[axis];
       }
       return DIMENSION_INFO[axis];
     },
-    [language]
+    [language, activeEnBundle]
   );
 
   const getDimensionDetails = useCallback(
     (axis, idDetailsMap) => {
-      if (language === 'en') {
-        return DIMENSION_DETAILS_EN[axis] || idDetailsMap?.[axis];
+      if (language === 'en' && activeEnBundle) {
+        return activeEnBundle.DIMENSION_DETAILS_EN[axis] || idDetailsMap?.[axis];
       }
       return idDetailsMap?.[axis];
     },
-    [language]
+    [language, activeEnBundle]
   );
 
   const value = useMemo(

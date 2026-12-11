@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useRef } from 'react';
+import React, { useState, useMemo, useRef, useEffect } from 'react';
 import {
   Plus,
   Search,
@@ -95,6 +95,18 @@ export default function AdminPage({
   // Toast
   const [toastMessage, setToastMessage] = useState('');
   const [toastType, setToastType] = useState('success');
+
+  useEffect(() => {
+    if (!isEditModalOpen && !isImportModalOpen) return undefined;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        if (isEditModalOpen) setIsEditModalOpen(false);
+        if (isImportModalOpen) setIsImportModalOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isEditModalOpen, isImportModalOpen]);
 
   // Audit current questions
   const audit = useMemo(() => {
@@ -248,7 +260,17 @@ export default function AdminPage({
       setToastMessage(t('admin.messages.added', { id: normalized.id }));
     }
 
-    onSaveQuestions(updatedList);
+    const saved = onSaveQuestions(updatedList);
+    if (saved === false) {
+      setToastMessage(t('common.storageSaveError'));
+      setToastType('error');
+      return;
+    }
+    setToastMessage(
+      editingQuestion
+        ? t('admin.messages.updated', { id: normalized.id })
+        : t('admin.messages.added', { id: normalized.id })
+    );
     setToastType('success');
     setIsEditModalOpen(false);
   };
@@ -261,7 +283,12 @@ export default function AdminPage({
       }
       return q;
     });
-    onSaveQuestions(updated);
+    const saved = onSaveQuestions(updated);
+    if (saved === false) {
+      setToastMessage(t('common.storageSaveError'));
+      setToastType('error');
+      return;
+    }
     setToastMessage(t('admin.messages.statusUpdated', { id: qId }));
     setToastType('success');
   };
@@ -270,20 +297,26 @@ export default function AdminPage({
   const handleDeleteQuestion = () => {
     if (!questionToDelete) return;
     const updated = (questions || []).filter((q) => q.id !== questionToDelete.id);
-    onSaveQuestions(updated);
-    setToastMessage(t('admin.messages.deleted', { id: questionToDelete.id }));
-    setToastType('success');
+    const saved = onSaveQuestions(updated);
     setDeleteConfirmOpen(false);
     setQuestionToDelete(null);
+    if (saved === false) {
+      setToastMessage(t('common.storageSaveError'));
+      setToastType('error');
+      return;
+    }
+    setToastMessage(t('admin.messages.deleted', { id: questionToDelete.id }));
+    setToastType('success');
   };
 
   // Export questions to JSON
   const handleExportJSON = () => {
-    const dataStr =
-      'data:text/json;charset=utf-8,' +
-      encodeURIComponent(JSON.stringify(questions, null, 2));
+    const blob = new Blob([JSON.stringify(questions, null, 2)], {
+      type: 'application/json;charset=utf-8'
+    });
+    const url = URL.createObjectURL(blob);
     const downloadAnchor = document.createElement('a');
-    downloadAnchor.setAttribute('href', dataStr);
+    downloadAnchor.setAttribute('href', url);
     downloadAnchor.setAttribute(
       'download',
       t('admin.messages.exportFilename', { count: questions.length })
@@ -291,6 +324,7 @@ export default function AdminPage({
     document.body.appendChild(downloadAnchor);
     downloadAnchor.click();
     downloadAnchor.remove();
+    URL.revokeObjectURL(url);
 
     setToastMessage(t('admin.messages.exported'));
     setToastType('success');
@@ -300,6 +334,16 @@ export default function AdminPage({
   const handleFileChange = (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
+
+    const MAX_IMPORT_BYTES = 2 * 1024 * 1024;
+    if (file.size > MAX_IMPORT_BYTES) {
+      setToastMessage(
+        t('admin.messages.importReadError', { error: 'File exceeds 2 MB limit' })
+      );
+      setToastType('error');
+      e.target.value = '';
+      return;
+    }
 
     const reader = new FileReader();
     reader.onload = (event) => {
@@ -322,7 +366,12 @@ export default function AdminPage({
     if (!importPreview) return;
 
     if (mode === 'replace') {
-      onSaveQuestions(importPreview.normalized);
+      const saved = onSaveQuestions(importPreview.normalized);
+      if (saved === false) {
+        setToastMessage(t('common.storageSaveError'));
+        setToastType('error');
+        return;
+      }
       setToastMessage(t('admin.messages.importReplaced', { count: importPreview.totalCount }));
     } else {
       const existingIds = new Set((questions || []).map((q) => String(q.id)));
@@ -332,7 +381,12 @@ export default function AdminPage({
       const merged = [...(questions || []), ...newItems].sort((a, b) =>
         String(a.id).localeCompare(String(b.id), undefined, { numeric: true })
       );
-      onSaveQuestions(merged);
+      const saved = onSaveQuestions(merged);
+      if (saved === false) {
+        setToastMessage(t('common.storageSaveError'));
+        setToastType('error');
+        return;
+      }
       setToastMessage(t('admin.messages.importMerged', { count: newItems.length }));
     }
 
@@ -713,11 +767,15 @@ export default function AdminPage({
       {/* Add / Edit Question Modal */}
       {isEditModalOpen && (
         <div
+          onClick={() => setIsEditModalOpen(false)}
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 dark:bg-slate-950/75 backdrop-blur-xs animate-fadeIn"
           role="dialog"
           aria-modal="true"
         >
-          <div className="w-full max-w-xl bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden max-h-[90vh] flex flex-col">
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-xl bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden max-h-[90vh] flex flex-col"
+          >
             <div className="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50 dark:bg-slate-800/70">
               <h3 className="font-bold text-slate-900 dark:text-white text-base">
                 {editingQuestion
@@ -901,11 +959,15 @@ export default function AdminPage({
       {/* Import Preview Modal */}
       {isImportModalOpen && importPreview && (
         <div
+          onClick={() => setIsImportModalOpen(false)}
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 dark:bg-slate-950/75 backdrop-blur-xs animate-fadeIn"
           role="dialog"
           aria-modal="true"
         >
-          <div className="w-full max-w-lg bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-lg bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden"
+          >
             <div className="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50 dark:bg-slate-800/70">
               <h3 className="font-bold text-slate-900 dark:text-white text-base">
                 {t('admin.importModal.title')}

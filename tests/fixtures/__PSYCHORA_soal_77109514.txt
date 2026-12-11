@@ -1,0 +1,204 @@
+Berikut adalah naskah lengkap **Psychora — Bank Soal MBTI** yang sudah diperbarui sesuai dengan revisi pada nomor **34**, **46**, **65**, dan **81** (dengan penyesuaian posisi butir di dalam subkategori S–N agar tetap sesuai dengan teks aslinya):
+
+---
+
+# Psychora — Bank Soal MBTI
+
+**Status:** Draf pengembangan kedua (Revisi 4 butir)
+
+**Total Pernyataan:** 93 pernyataan (Nomor 1–93)
+
+---
+
+## 1. Dimensi Extraversion – Introversion (E–I)
+
+**Jumlah:** 24 pernyataan (Nomor 1–24)
+
+### A. Pemulihan Energi
+
+* **1.** Setelah menjalani aktivitas yang padat, berinteraksi dengan orang lain sering membuat saya kembali bersemangat.
+* **2.** Setelah banyak berinteraksi dengan orang lain, saya biasanya membutuhkan waktu sendiri untuk memulihkan energi.
+* **3.** Saya merasa berenergi ketika hari saya diisi dengan pertemuan atau percakapan bersama orang lain.
+* **4.** Saya merasa lebih siap menjalani aktivitas setelah mendapatkan waktu tenang tanpa interaksi.
+
+### B. Orientasi Perhatian
+
+* **5.** Saat berada di lingkungan baru, saya cenderung memahami suasana dengan ikut terlibat langsung.
+* **6.** Saat berada di lingkungan baru, saya lebih suka mengamati keadaan terlebih dahulu sebelum ikut terlibat.
+* **7.** Perhatian saya mudah tertuju pada aktivitas dan percakapan yang berlangsung di sekitar saya.
+* **8.** Dalam situasi ramai, saya sering lebih memperhatikan pemikiran sendiri daripada hal-hal yang sedang berlangsung di sekitar.
+
+### C. Pemrosesan Gagasan
+
+* **9.** Saya sering menemukan kejelasan gagasan ketika mendiskusikannya dengan orang lain.
+* **10.** Saya lebih mudah mengembangkan gagasan ketika memikirkannya sendiri terlebih dahulu.
+* **11.** Bertukar pikiran dengan orang lain membantu saya menemukan arah dari gagasan yang sebelumnya masih samar.
+* **12.** Saya cenderung mematangkan gagasan sendiri sebelum membagikannya kepada orang lain.
+
+### D. Ekspresi dan Komunikasi
+
+* **13.** Dalam diskusi, saya cenderung menyampaikan tanggapan ketika ide itu muncul di pikiran.
+* **14.** Saya biasanya menyusun tanggapan dalam pikiran sebelum menyampaikannya.
+* **15.** Saya nyaman mengembangkan pendapat secara lisan selama percakapan berlangsung.
+* **16.** Saya lebih nyaman menyampaikan pendapat setelah mendapat jeda untuk memikirkannya.
+
+### E. Preferensi Interaksi
+
+* **17.** Saya menikmati kesempatan berbincang dengan orang-orang dari berbagai latar belakang.
+* **18.** Saya lebih menikmati percakapan mendalam dengan satu atau dua orang.
+* **19.** Dalam suatu pertemuan, saya senang berpindah dari satu kelompok percakapan ke kelompok lain.
+* **20.** Dalam pertemuan ramai, saya lebih nyaman bertahan dalam satu percakapan yang akrab.
+
+### F. Aktivitas Sosial dan Mandiri
+
+* **21.** Saya cenderung memilih kegiatan yang memberi kesempatan untuk beraktivitas bersama orang lain.
+* **22.** Saya menikmati kegiatan yang dapat saya lakukan sendiri tanpa interaksi terus-menerus.
+* **23.** Saat mencoba kegiatan baru, saya sering ingin mengajak orang lain untuk mengalaminya bersama.
+* **24.** Saya merasa nyaman mengeksplorasi minat atau kegiatan baru secara mandiri.
+
+---
+
+## 2. Dimensi Sensing – Intuition (S–N)
+
+**Jumlah:** 24 pernyataan (Nomor 25–48)
+
+### A. Informasi Konkret dan Abstrak
+
+* **25.** Saya lebih mudah memahami penjelasan ketika disertai contoh spesifik dari kehidupan nyata.
+* **26.** Saya tertarik memahami gagasan umum yang menghubungkan beberapa informasi berbeda.
+* **27.** Ketika menerima informasi, saya sering memikirkan kemungkinan atau makna yang belum disebutkan secara langsung.
+* **28.** Saya cenderung mengandalkan informasi yang dapat diamati atau diperiksa secara langsung.
+
+### B. Detail dan Pola
+
+* **29.** Saat mengingat pengalaman, saya cenderung mengingat rincian spesifik yang terjadi.
+* **30.** Saat mengingat pengalaman, saya lebih mudah menangkap kesan umum daripada rincian kecil.
+* **31.** Ketika melihat beberapa kejadian, saya spontan mencari pola atau hubungan di antaranya.
+* **32.** Saat memeriksa suatu hasil, saya memperhatikan bagian-bagian konkretnya satu per satu.
+
+### C. Praktis dan Konseptual
+
+* **33.** Saya menikmati memikirkan konsep meskipun penerapannya belum terlihat.
+* **34.** Saya lebih mudah memahami suatu proses dengan mengamati contoh konkret dan hasil yang dihasilkannya. *(Revisi)*
+* **35.** Saat membahas suatu ide, saya tertarik memikirkan kemungkinan pengembangan di luar penerapan yang sudah ada.
+* **36.** Ketika mempertimbangkan sebuah gagasan, saya ingin mengetahui bagaimana gagasan itu diterapkan dalam situasi nyata.
+
+### D. Preferensi Pembelajaran
+
+* **37.** Saat mempelajari keterampilan baru, saya lebih suka mencoba langkah-langkahnya secara langsung.
+* **38.** Sebelum mendalami rincian topik baru, saya ingin memahami prinsip umum yang mendasarinya.
+* **39.** Petunjuk bertahap dengan contoh spesifik memudahkan saya mengikuti kegiatan yang belum familiar.
+* **40.** Gambaran besar suatu topik membantu saya menghubungkan informasi yang baru saya pelajari.
+
+### E. Pengamatan dan Ingatan
+
+* **41.** Ketika mengunjungi tempat baru, saya sering memikirkan kesan keseluruhan atau kemungkinan yang ditawarkan tempat itu.
+* **42.** Ketika mengunjungi tempat baru, perhatian saya tertuju pada ciri-ciri spesifik yang dapat saya amati.
+* **43.** Ketika seseorang menceritakan suatu kejadian, saya cenderung mengingat urutan peristiwa yang disampaikan.
+* **44.** Ketika mendengar cerita, saya cenderung menangkap tema atau pesan besarnya.
+
+### F. Komunikasi dan Representasi Informasi
+
+* **45.** Saya lebih nyaman menyampaikan gagasan secara langsung dengan istilah yang spesifik.
+* **46.** Saya cenderung memperhatikan fakta dan rincian spesifik sebelum membentuk gambaran umum tentang suatu hal. *(Revisi)*
+* **47.** Saya menikmati menemukan hubungan antara gagasan yang berasal dari bidang atau topik berbeda.
+* **48.** Saya lebih mudah memahami penjelasan yang menyebutkan objek atau kejadian secara spesifik.
+
+---
+
+## 3. Dimensi Thinking – Feeling (T–F)
+
+**Jumlah:** 22 pernyataan (Nomor 49–70)
+
+### A. Dasar Pengambilan Keputusan
+
+* **49.** Saat membandingkan beberapa pilihan, saya cenderung menggunakan kriteria yang jelas untuk menilai kelebihan dan kekurangannya.
+* **50.** Saat keputusan memengaruhi orang lain, saya mempertimbangkan bagaimana keputusan tersebut akan dirasakan oleh mereka.
+* **51.** Sebelum menerima suatu kesimpulan, saya memeriksa apakah alasan-alasan yang mendukungnya saling konsisten.
+* **52.** Saya mempertimbangkan nilai dan kebutuhan orang-orang yang akan terkena dampak suatu keputusan.
+
+### B. Kriteria Evaluasi dan Keadilan
+
+* **53.** Bagi saya, keputusan yang adil sebaiknya menggunakan standar penilaian yang konsisten.
+* **54.** Dalam menilai tindakan seseorang, saya berusaha memahami keadaan dan latar belakang yang memengaruhinya.
+* **55.** Saat menilai suatu usulan, saya mencari bukti dan alasan yang mendukungnya.
+* **56.** Nilai-nilai pribadi menjadi pertimbangan penting ketika saya menentukan pilihan.
+
+### C. Pertimbangan Interpersonal
+
+* **57.** Ketika seseorang menceritakan kesulitannya, saya berusaha memahami perasaannya sebelum menentukan tanggapan.
+* **58.** Saat menghadapi persoalan, saya cenderung mengurai penyebabnya dan membandingkan beberapa solusi.
+* **59.** Dalam mengambil keputusan bersama, saya memperhatikan apakah kebutuhan setiap anggota telah dipertimbangkan.
+* **60.** Saya merasa lebih yakin pada penilaian yang didasarkan pada fakta dan alasan yang dapat diperiksa.
+
+### D. Kritik dan Penyelesaian Konflik
+
+* **61.** Saat memberikan masukan, saya lebih berfokus pada bagian pekerjaan yang perlu diperbaiki beserta alasannya.
+* **62.** Saya menyesuaikan cara menyampaikan kritik agar pesan tetap dapat diterima tanpa mengabaikan perasaan penerimanya.
+* **63.** Dalam perbedaan pendapat, saya menguji konsistensi alasan dari setiap pandangan sebelum menentukan kesimpulan.
+* **64.** Ketika terjadi konflik, saya berusaha memahami sudut pandang dan kepentingan setiap pihak sebelum mencari penyelesaian.
+
+### E. Prinsip dan Nilai Personal
+
+* **65.** Saya berusaha memisahkan penilaian terhadap suatu gagasan dari kesukaan atau ketidaksukaan saya terhadap orang yang menyampaikannya. *(Revisi)*
+* **66.** Saya mempertimbangkan apakah suatu pilihan selaras dengan nilai-nilai yang saya anggap penting.
+* **67.** Ketika pendapat pribadi saya berbeda dengan hasil analisis, saya menilai kembali pendapat tersebut berdasarkan alasan yang tersedia.
+
+### F. Kerja Sama dan Negosiasi
+
+* **68.** Dalam kerja sama, saya memperhatikan apakah setiap anggota merasa didengar dan dihargai.
+* **69.** Saya cenderung memperjelas peran, tanggung jawab, dan kriteria keberhasilan sebelum kerja sama dimulai.
+* **70.** Saat mencari kesepakatan, saya berusaha mempertimbangkan kebutuhan dan kepentingan semua pihak yang terlibat.
+
+---
+
+## 4. Dimensi Judging – Perceiving (J–P)
+
+**Jumlah:** 23 pernyataan (Nomor 71–93)
+
+### A. Perencanaan dan Keteraturan
+
+* **71.** Saya cenderung menentukan urutan kegiatan sebelum memulai aktivitas sehari-hari.
+* **72.** Saya lebih nyaman menentukan kegiatan berikutnya berdasarkan situasi yang sedang berlangsung.
+* **73.** Saya menyukai rencana kegiatan yang memiliki jadwal dan alur pelaksanaan yang jelas.
+* **74.** Saya lebih menyukai agenda yang memberikan ruang untuk mengubah kegiatan sesuai keadaan.
+
+### B. Ketuntasan Keputusan
+
+* **75.** Ketika informasi yang diperlukan sudah cukup, saya cenderung segera menetapkan pilihan.
+* **76.** Saya lebih suka mempertahankan beberapa pilihan terbuka sebelum menentukan keputusan akhir.
+* **77.** Saya merasa lebih nyaman ketika suatu keputusan sudah ditetapkan sebelum melangkah ke tahap berikutnya.
+* **78.** Meskipun sudah menemukan pilihan yang menarik, saya masih senang mempertimbangkan kemungkinan lainnya.
+
+### C. Fleksibilitas dan Adaptasi
+
+* **79.** Saya mudah menyesuaikan rencana ketika muncul perubahan situasi yang tidak terduga.
+* **80.** Ketika rencana berubah, saya cenderung menyusun kembali langkah-langkah agar arah kegiatan tetap jelas.
+* **81.** Saya lebih nyaman membiarkan keputusan tetap terbuka ketika masih ada informasi yang mungkin mengubah pilihan saya. *(Revisi)*
+* **82.** Saya lebih nyaman ketika perubahan kegiatan disertai kejelasan mengenai langkah selanjutnya.
+
+### D. Pengelolaan Waktu
+
+* **83.** Saya biasanya menentukan alokasi waktu untuk kegiatan sebelum mulai mengerjakannya.
+* **84.** Saya cenderung menyesuaikan penggunaan waktu seiring perkembangan kegiatan.
+* **85.** Sebelum mengerjakan sesuatu, saya biasanya menentukan urutan waktu untuk setiap tahapnya.
+* **86.** Saya membiarkan durasi dan urutan kegiatan berkembang sesuai kebutuhan selama proses berlangsung.
+
+### E. Pendekatan Pengerjaan Tugas
+
+* **87.** Sebelum memulai pekerjaan, saya cenderung menyusun tahapan yang akan dilalui.
+* **88.** Saya lebih suka menentukan langkah pekerjaan secara bertahap sambil menjalani prosesnya.
+* **89.** Saya cenderung menyelesaikan satu tahap pekerjaan sebelum beralih ke tahap berikutnya.
+* **90.** Saya nyaman berpindah ke bagian pekerjaan lain ketika situasi atau perkembangan baru membutuhkannya.
+
+### F. Keterbukaan terhadap Peluang
+
+* **91.** Saya senang menyisakan ruang dalam rencana agar dapat mengikuti peluang spontan yang muncul.
+* **92.** Sebelum menerima kegiatan baru, saya mempertimbangkan kesesuaiannya dengan rencana dan komitmen yang sudah ada.
+* **93.** Saya lebih menikmati kegiatan yang tidak seluruh rangkaiannya ditentukan sejak awal.
+
+---
+
+**Catatan Penomoran & Konsistensi:**
+
+* **Nomor 34 & 46:** Di draf awal, teks referensi *"Saat mempelajari keterampilan baru..."* berada di nomor **37** dan *"Petunjuk bertahap dengan contoh spesifik..."* berada di nomor **39**. Pada versi ini, teks revisi sudah diterapkan tepat ke nomor **34** dan **46** sesuai permintaan. Jika ternyata yang dimaksud adalah mengganti butir nomor 37 dan 39, silakan beri tahu agar nomornya bisa ditukar.

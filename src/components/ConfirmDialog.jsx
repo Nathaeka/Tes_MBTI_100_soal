@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { AlertCircle, AlertTriangle, X } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext.jsx';
 
@@ -13,6 +13,29 @@ export default function ConfirmDialog({
   onCancel
 }) {
   const { t } = useLanguage();
+  const cancelBtnRef = useRef(null);
+  const previousFocusRef = useRef(null);
+
+  useEffect(() => {
+    if (!isOpen) return undefined;
+
+    previousFocusRef.current = document.activeElement;
+    cancelBtnRef.current?.focus();
+
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        e.stopPropagation();
+        onCancel();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      if (previousFocusRef.current && typeof previousFocusRef.current.focus === 'function') {
+        previousFocusRef.current.focus();
+      }
+    };
+  }, [isOpen, onCancel]);
 
   if (!isOpen) return null;
 
@@ -20,8 +43,12 @@ export default function ConfirmDialog({
   const resolvedCancelLabel = cancelLabel ?? t('confirmDialog.defaultCancel');
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#161318]/60 backdrop-blur-xs animate-fadeIn">
-      <div 
+    <div
+      onClick={onCancel}
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#161318]/60 backdrop-blur-xs animate-fadeIn"
+    >
+      <div
+        onClick={(e) => e.stopPropagation()}
         className="w-full max-w-md bg-[var(--bg-surface)] rounded-2xl shadow-xl border border-[var(--border-subtle)] overflow-hidden transform transition-all animate-scaleUp"
         role="dialog"
         aria-modal="true"
@@ -49,6 +76,7 @@ export default function ConfirmDialog({
             </div>
 
             <button
+              type="button"
               onClick={onCancel}
               className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] p-1 rounded-lg cursor-pointer"
               aria-label={t('confirmDialog.closeAria')}
@@ -59,6 +87,7 @@ export default function ConfirmDialog({
 
           <div className="mt-6 flex items-center justify-end gap-3 pt-4 border-t border-[var(--border-subtle)]">
             <button
+              ref={cancelBtnRef}
               type="button"
               onClick={onCancel}
               className="px-4 py-2 rounded-xl text-sm font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-muted)] transition-colors cursor-pointer"

@@ -731,31 +731,26 @@ export default function AboutMBTIPage({ onStartQuiz, totalQuestions = 93 }) {
                               ease: [0.16, 1, 0.3, 1]
                             }}
                           >
-                            <div
-                              style={{ animationDelay: `${typeIdx * 0.35}s` }}
-                              className={`h-full ${typeIdx % 2 === 0 ? 'editorial-float-card-even' : 'editorial-float-card-odd'}`}
+                            <button
+                              type="button"
+                              onClick={() => setSelectedTypeModal(type)}
+                              className={`w-full h-full group text-left rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] ${cat.cardHover} p-3.5 sm:p-4 transition-all duration-150 hover:-translate-y-1 hover:scale-[1.01] hover:shadow-md active:scale-[0.99] cursor-pointer flex flex-col justify-between gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6D2E46]`}
                             >
-                              <button
-                                type="button"
-                                onClick={() => setSelectedTypeModal(type)}
-                                className={`w-full h-full group text-left rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] ${cat.cardHover} p-3.5 sm:p-4 transition-all duration-150 hover:-translate-y-1 hover:scale-[1.01] hover:shadow-md active:scale-[0.99] cursor-pointer flex flex-col justify-between gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6D2E46]`}
-                              >
-                                <div>
-                                  <div className="flex items-baseline justify-between gap-1.5">
-                                    <span className={`font-mono text-base sm:text-lg font-extrabold tracking-tight tabular-nums ${cat.codeClass}`}>
-                                      {type.code}
-                                    </span>
-                                    <ChevronRight className="w-3.5 h-3.5 text-[var(--text-secondary)] opacity-45 group-hover:opacity-100 group-hover:text-[#6D2E46] dark:group-hover:text-[#D8A1B4] group-hover:translate-x-0.5 transition-all shrink-0" />
-                                  </div>
-                                  <h4 className="mt-1 text-xs sm:text-sm font-bold text-[var(--text-primary)] line-clamp-1">
-                                    {type.name}
-                                  </h4>
-                                  <p className="mt-1 text-[11px] sm:text-xs text-[var(--text-secondary)] leading-relaxed line-clamp-2">
-                                    {type.tagline}
-                                  </p>
+                              <div>
+                                <div className="flex items-baseline justify-between gap-1.5">
+                                  <span className={`font-mono text-base sm:text-lg font-extrabold tracking-tight tabular-nums ${cat.codeClass}`}>
+                                    {type.code}
+                                  </span>
+                                  <ChevronRight className="w-3.5 h-3.5 text-[var(--text-secondary)] opacity-45 group-hover:opacity-100 group-hover:text-[#6D2E46] dark:group-hover:text-[#D8A1B4] group-hover:translate-x-0.5 transition-all shrink-0" />
                                 </div>
-                              </button>
-                            </div>
+                                <h4 className="mt-1 text-xs sm:text-sm font-bold text-[var(--text-primary)] line-clamp-1">
+                                  {type.name}
+                                </h4>
+                                <p className="mt-1 text-[11px] sm:text-xs text-[var(--text-secondary)] leading-relaxed line-clamp-2">
+                                  {type.tagline}
+                                </p>
+                              </div>
+                            </button>
                           </motion.div>
                         ))}
                       </div>

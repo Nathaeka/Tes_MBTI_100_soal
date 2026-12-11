@@ -143,50 +143,62 @@ export function exportMbtiPdf(result, profile, options = {}) {
 
   // --- HERO PROFILE BOX ---
   const heroBoxY = currentY;
+  const typeText = String(result.type);
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(24);
+  const typeWidth = doc.getTextWidth(typeText);
+  const titleOffsetX = Math.max(38, typeWidth + 10);
+
+  const titleText = isBalancedResult ? `—  ${pdfDict.balancedTitle}` : `—  ${profile.name}`;
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(13.5);
+  const titleLines = doc.splitTextToSize(titleText, Math.max(40, contentWidth - titleOffsetX - 5));
+
+  doc.setFont('helvetica', 'italic');
+  doc.setFontSize(9);
+  const taglineText = isBalancedResult ? pdfDict.balancedTagline : `"${profile.tagline}"`;
+  const taglineLines = doc.splitTextToSize(taglineText, contentWidth - 10);
+
+  const titleBottomY = heroBoxY + 18.5 + (titleLines.length - 1) * 5.2;
+  const taglineStartY = Math.max(heroBoxY + 27, titleBottomY + 6.5);
+  const heroBoxHeight = Math.max(34, taglineStartY - heroBoxY + taglineLines.length * 4 + 3);
+
   doc.setFillColor(248, 250, 252);
   doc.setDrawColor(203, 213, 225);
-  doc.roundedRect(marginX, heroBoxY, contentWidth, 34, 3, 3, 'FD');
+  doc.roundedRect(marginX, heroBoxY, contentWidth, heroBoxHeight, 3, 3, 'FD');
 
   // Badge category
-  doc.setFillColor(238, 242, 255);
-  doc.setDrawColor(199, 210, 254);
-  doc.roundedRect(marginX + 5, heroBoxY + 5, 52, 6, 1.5, 1.5, 'FD');
+  const badgeText = isBalancedResult
+    ? pdfDict.balancedBadge
+    : profile.groupName || profile.category || pdfDict.defaultBadge;
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(8);
+  const badgeWidth = Math.max(52, doc.getTextWidth(badgeText) + 6);
+  doc.setFillColor(238, 242, 255);
+  doc.setDrawColor(199, 210, 254);
+  doc.roundedRect(marginX + 5, heroBoxY + 5, badgeWidth, 6, 1.5, 1.5, 'FD');
   doc.setTextColor(67, 56, 202);
-  doc.text(
-    isBalancedResult
-      ? pdfDict.balancedBadge
-      : profile.groupName || profile.category || pdfDict.defaultBadge,
-    marginX + 7,
-    heroBoxY + 9.2
-  );
+  doc.text(badgeText, marginX + 7.5, heroBoxY + 9.2);
 
   // Big Personality Type Code
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(24);
   doc.setTextColor(15, 23, 42);
-  doc.text(String(result.type), marginX + 5, heroBoxY + 20);
+  doc.text(typeText, marginX + 5, heroBoxY + 20);
 
   // Title Name
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(13.5);
   doc.setTextColor(79, 70, 229);
-  doc.text(
-    isBalancedResult ? `—  ${pdfDict.balancedTitle}` : `—  ${profile.name}`,
-    marginX + 38,
-    heroBoxY + 18.5
-  );
+  doc.text(titleLines, marginX + titleOffsetX, heroBoxY + 18.5);
 
   // Tagline
   doc.setFont('helvetica', 'italic');
   doc.setFontSize(9);
   doc.setTextColor(71, 85, 105);
-  const taglineText = isBalancedResult ? pdfDict.balancedTagline : `"${profile.tagline}"`;
-  const taglineLines = doc.splitTextToSize(taglineText, contentWidth - 10);
-  doc.text(taglineLines, marginX + 5, heroBoxY + 27);
+  doc.text(taglineLines, marginX + 5, taglineStartY);
 
-  currentY = heroBoxY + 39;
+  currentY = heroBoxY + heroBoxHeight + 5;
 
   // --- SECTION 1: OVERVIEW ---
   checkPageBreak(30);
@@ -264,12 +276,29 @@ export function exportMbtiPdf(result, profile, options = {}) {
 
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(8.5);
+    const titleWidth = doc.getTextWidth(d.title);
+
+    doc.setFontSize(7.8);
+    const summaryWidth = doc.getTextWidth(summaryText);
+    const stackSummaryLine = titleWidth + summaryWidth + 6 > contentWidth;
+
+    if (stackSummaryLine) {
+      checkPageBreak(d.data.isTie ? 22 : 18);
+    }
+
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(8.5);
     doc.setTextColor(15, 23, 42);
     doc.text(d.title, marginX, currentY);
 
     doc.setFontSize(7.8);
     doc.setTextColor(...visual.summaryTextColor);
-    doc.text(summaryText, pageWidth - marginX, currentY, { align: 'right' });
+    if (stackSummaryLine) {
+      currentY += 4;
+      doc.text(summaryText, marginX, currentY);
+    } else {
+      doc.text(summaryText, pageWidth - marginX, currentY, { align: 'right' });
+    }
 
     const barY = currentY + 2;
     const barHeight = 4.2;
@@ -344,16 +373,26 @@ export function exportMbtiPdf(result, profile, options = {}) {
             avgInfo
           });
 
+      const axisLabel = `• ${d.title}:`;
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(9);
       doc.setTextColor(30, 41, 59);
-      doc.text(`• ${d.title}:`, marginX, currentY);
+      const axisLabelWidth = doc.getTextWidth(axisLabel);
+      const textOffset = Math.min(contentWidth * 0.45, Math.max(44, axisLabelWidth + 3));
+      doc.text(axisLabel, marginX, currentY);
 
       doc.setFont('helvetica', 'normal');
       doc.setTextColor(51, 65, 85);
-      const splitLine = doc.splitTextToSize(statusText, contentWidth - 42);
-      doc.text(splitLine, marginX + 42, currentY);
-      currentY += splitLine.length * 4.2 + 2;
+      const splitLine = doc.splitTextToSize(statusText, contentWidth - textOffset);
+      if (axisLabelWidth + 3 > textOffset) {
+        currentY += 4.2;
+        const fullSplit = doc.splitTextToSize(statusText, contentWidth - 4);
+        doc.text(fullSplit, marginX + 4, currentY);
+        currentY += fullSplit.length * 4.2 + 2;
+      } else {
+        doc.text(splitLine, marginX + textOffset, currentY);
+        currentY += splitLine.length * 4.2 + 2;
+      }
     });
   } else {
     // --- SECTION: KEKUATAN & AREA PENGEMBANGAN DIRI ---
@@ -475,6 +514,8 @@ export function exportMbtiPdf(result, profile, options = {}) {
   const totalPages = doc.internal.getNumberOfPages();
   for (let i = 1; i <= totalPages; i++) {
     doc.setPage(i);
+    doc.setDrawColor(226, 232, 240);
+    doc.setLineWidth(0.3);
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(7.5);
     doc.setTextColor(148, 163, 184);

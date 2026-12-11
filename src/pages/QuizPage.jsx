@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import ProgressBar from '../components/ProgressBar.jsx';
 import QuestionCard from '../components/QuestionCard.jsx';
 import ConfirmDialog from '../components/ConfirmDialog.jsx';
@@ -108,15 +108,18 @@ export default function QuizPage({
   const isAllAnswered = answeredCount === totalQuestions && totalQuestions > 0;
   const isLastQuestion = currentIndex === totalQuestions - 1;
 
-  const buildSessionPayload = (nextIndex, nextAnswers) => ({
-    sessionId: activeSession?.sessionId || `session_${Date.now()}`,
-    bankVersion: activeSession?.bankVersion || QUESTION_BANK_VERSION,
-    questionOrder: sessionOrder,
-    startTime: activeSession?.startTime || new Date().toISOString(),
-    currentQuestionIndex: nextIndex,
-    answers: nextAnswers,
-    isComplete: false
-  });
+  const buildSessionPayload = useCallback(
+    (nextIndex, nextAnswers) => ({
+      sessionId: activeSession?.sessionId || `session_${Date.now()}`,
+      bankVersion: activeSession?.bankVersion || QUESTION_BANK_VERSION,
+      questionOrder: sessionOrder,
+      startTime: activeSession?.startTime || new Date().toISOString(),
+      currentQuestionIndex: nextIndex,
+      answers: nextAnswers,
+      isComplete: false
+    }),
+    [activeSession?.sessionId, activeSession?.bankVersion, activeSession?.startTime, sessionOrder]
+  );
 
   // Handle Likert option selection (1-5)
   const handleSelectOption = (value) => {
@@ -136,21 +139,21 @@ export default function QuizPage({
   };
 
   // Navigations
-  const handlePrev = () => {
+  const handlePrev = useCallback(() => {
     if (currentIndex > 0) {
       const newIdx = currentIndex - 1;
       setCurrentIndex(newIdx);
       onSaveSession(buildSessionPayload(newIdx, answers));
     }
-  };
+  }, [currentIndex, answers, onSaveSession, buildSessionPayload]);
 
-  const handleNext = () => {
+  const handleNext = useCallback(() => {
     if (currentAnswer && currentIndex < totalQuestions - 1) {
       const newIdx = currentIndex + 1;
       setCurrentIndex(newIdx);
       onSaveSession(buildSessionPayload(newIdx, answers));
     }
-  };
+  }, [currentAnswer, currentIndex, totalQuestions, answers, onSaveSession, buildSessionPayload]);
 
   const handleJumpToQuestion = (targetIndex) => {
     if (targetIndex >= 0 && targetIndex < totalQuestions) {
@@ -200,13 +203,12 @@ export default function QuizPage({
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [
-    currentIndex,
+    handlePrev,
+    handleNext,
     currentAnswer,
-    answers,
     isGridOpen,
     confirmExitOpen,
     incompleteWarningOpen,
-    totalQuestions,
     hasLegacyIncompatibleSession
   ]);
 
@@ -248,20 +250,24 @@ export default function QuizPage({
 
   if (totalQuestions === 0) {
     return (
-      <div className="max-w-2xl mx-auto px-4 py-20 text-center">
-        <AlertCircle className="w-12 h-12 text-[#C85A32] mx-auto mb-4" />
-        <h2 className="text-xl font-bold text-[var(--text-primary)] mb-2">
-          {t('quiz.emptyState.title')}
-        </h2>
-        <p className="text-sm text-[var(--text-secondary)] mb-6">
-          {t('quiz.emptyState.desc')}
-        </p>
-        <button
-          onClick={onExitQuiz}
-          className="px-6 py-2.5 rounded-xl bg-[#6D2E46] text-[#FAF7F0] font-semibold text-sm hover:bg-[#592338] cursor-pointer"
-        >
-          {t('quiz.emptyState.backBtn')}
-        </button>
+      <div className="relative min-h-[calc(100vh-4rem)] flex items-center justify-center px-4 py-16 overflow-x-clip">
+        <CelestialQuizBackground />
+        <div className="relative z-10 max-w-2xl mx-auto px-4 py-10 text-center bg-[var(--bg-surface)] rounded-2xl border border-[var(--border-subtle)] shadow-sm">
+          <AlertCircle className="w-12 h-12 text-[#C85A32] mx-auto mb-4" />
+          <h2 className="text-xl font-bold text-[var(--text-primary)] mb-2">
+            {t('quiz.emptyState.title')}
+          </h2>
+          <p className="text-sm text-[var(--text-secondary)] mb-6">
+            {t('quiz.emptyState.desc')}
+          </p>
+          <button
+            type="button"
+            onClick={onExitQuiz}
+            className="px-6 py-2.5 rounded-xl bg-[#6D2E46] text-[#FAF7F0] font-semibold text-sm hover:bg-[#592338] cursor-pointer"
+          >
+            {t('quiz.emptyState.backBtn')}
+          </button>
+        </div>
       </div>
     );
   }
@@ -354,8 +360,17 @@ export default function QuizPage({
 
       {/* Question Grid Modal / Drawer */}
       {isGridOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#161318]/55 backdrop-blur-xs animate-fadeIn">
-          <div className="w-full max-w-2xl bg-[var(--bg-surface)] rounded-2xl shadow-xl border border-[var(--border-subtle)] overflow-hidden max-h-[85vh] flex flex-col">
+        <div
+          onClick={() => setIsGridOpen(false)}
+          role="dialog"
+          aria-modal="true"
+          aria-label={t('quiz.gridModal.title')}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#161318]/55 backdrop-blur-xs animate-fadeIn"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-2xl bg-[var(--bg-surface)] rounded-2xl shadow-xl border border-[var(--border-subtle)] overflow-hidden max-h-[85vh] flex flex-col"
+          >
             <div className="px-6 py-4 border-b border-[var(--border-subtle)] flex items-center justify-between bg-[var(--bg-surface-muted)]/60">
               <div>
                 <h3 className="font-bold text-[var(--text-primary)] text-base">

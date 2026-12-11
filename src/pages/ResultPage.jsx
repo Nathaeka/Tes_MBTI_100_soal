@@ -6,7 +6,6 @@ import Toast from '../components/Toast.jsx';
 import SectionHeader from '../components/home/SectionHeader.jsx';
 import EditorialCurtainSection from '../components/home/EditorialCurtainSection.jsx';
 import FamousFiguresDossier from '../components/result/FamousFiguresDossier.jsx';
-import { FAMOUS_FIGURES_BY_TYPE } from '../data/famousFigures.js';
 import { useLanguage } from '../i18n/LanguageContext.jsx';
 import { motion, useScroll, useSpring, useReducedMotion, AnimatePresence } from 'motion/react';
 import {
@@ -277,7 +276,7 @@ export default function ResultPage({
     .join(', ');
 
   const letters = String(result.type).split('');
-  const figuresCount = profile?.code ? (FAMOUS_FIGURES_BY_TYPE[profile.code]?.length || 0) : 0;
+  const figuresCount = profile?.code ? 6 : 0;
   const dossierTabs = [
     { id: 'strengths', label: t('result.interactive.dossierTabs.strengths'), icon: Award },
     { id: 'work', label: t('result.interactive.dossierTabs.work'), icon: Briefcase },

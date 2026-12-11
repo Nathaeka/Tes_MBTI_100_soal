@@ -1,4 +1,4 @@
-﻿import React, { useState, useRef } from 'react';
+﻿import React, { useState, useRef, useMemo, useCallback } from 'react';
 import {
   Play,
   ArrowRight,
@@ -372,6 +372,7 @@ export default function HowItWorksPage({
   const shouldReduceMotion = useReducedMotion();
   const [activeStage, setActiveStage] = useState(0);
   const [openFaqIndex, setOpenFaqIndex] = useState(0);
+  const programmaticScrollUntilRef = useRef(0);
 
   const layer2Ref = useRef(null);
   const layer3Ref = useRef(null);
@@ -391,40 +392,56 @@ export default function HowItWorksPage({
   const jpCount = dimensionCounts?.JP ?? 23;
   const perDimension = Math.max(1, Math.round(totalQuestions / 4));
 
-  const fillVars = (text) =>
-    typeof text === 'string'
-      ? text
-          .replace(/\{total\}/g, String(totalQuestions))
-          .replace(/\{perDimension\}/g, String(perDimension))
-          .replace(/\{eiCount\}/g, String(eiCount))
-          .replace(/\{snCount\}/g, String(snCount))
-          .replace(/\{tfCount\}/g, String(tfCount))
-          .replace(/\{jpCount\}/g, String(jpCount))
-      : text;
+  const fillVars = useCallback(
+    (text) =>
+      typeof text === 'string'
+        ? text
+            .replace(/\{total\}/g, String(totalQuestions))
+            .replace(/\{perDimension\}/g, String(perDimension))
+            .replace(/\{eiCount\}/g, String(eiCount))
+            .replace(/\{snCount\}/g, String(snCount))
+            .replace(/\{tfCount\}/g, String(tfCount))
+            .replace(/\{jpCount\}/g, String(jpCount))
+        : text,
+    [totalQuestions, perDimension, eiCount, snCount, tfCount, jpCount]
+  );
 
-  const steps = (dict.howItWorks.stepsSection.steps || []).map((st, idx) => ({
-    ...st,
-    title: fillVars(st.title),
-    desc: fillVars(st.desc),
-    details: (st.details || []).map((d) => fillVars(d)),
-    accent: STAGE_ACCENTS[idx] || STAGE_ACCENTS[0]
-  }));
+  const steps = useMemo(
+    () =>
+      (dict.howItWorks.stepsSection.steps || []).map((st, idx) => ({
+        ...st,
+        title: fillVars(st.title),
+        desc: fillVars(st.desc),
+        details: (st.details || []).map((d) => fillVars(d)),
+        accent: STAGE_ACCENTS[idx] || STAGE_ACCENTS[0]
+      })),
+    [dict.howItWorks.stepsSection.steps, fillVars]
+  );
 
   const doItems = dict.howItWorks.tipsSection.doItems || [];
   const dontItems = dict.howItWorks.tipsSection.dontItems || [];
-  const pairedTips = Array.from({ length: Math.max(doItems.length, dontItems.length) }, (_, i) => ({
-    doText: doItems[i] || '',
-    dontText: dontItems[i] || ''
-  }));
+  const pairedTips = useMemo(
+    () =>
+      Array.from({ length: Math.max(doItems.length, dontItems.length) }, (_, i) => ({
+        doText: doItems[i] || '',
+        dontText: dontItems[i] || ''
+      })),
+    [doItems, dontItems]
+  );
 
-  const faqs = (dict.howItWorks.faqSection.items || []).map((faq) => ({
-    q: fillVars(faq.q),
-    a: fillVars(faq.a)
-  }));
+  const faqs = useMemo(
+    () =>
+      (dict.howItWorks.faqSection.items || []).map((faq) => ({
+        q: fillVars(faq.q),
+        a: fillVars(faq.a)
+      })),
+    [dict.howItWorks.faqSection.items, fillVars]
+  );
 
   const simDict = dict.howItWorks.simulator || {};
 
   const handlePipelineSelect = (idx) => {
+    programmaticScrollUntilRef.current = Date.now() + 700;
     setActiveStage(idx);
     const el = document.getElementById('step-by-step');
     if (el) {
@@ -601,7 +618,11 @@ export default function HowItWorksPage({
                   return (
                     <motion.article
                       key={idx}
-                      onViewportEnter={() => setActiveStage(idx)}
+                      onViewportEnter={() => {
+                        if (Date.now() >= programmaticScrollUntilRef.current) {
+                          setActiveStage(idx);
+                        }
+                      }}
                       viewport={{ amount: 0.55 }}
                       onClick={() => setActiveStage(idx)}
                       className={`py-6 sm:py-8 px-2 sm:px-4 transition-colors cursor-pointer ${
