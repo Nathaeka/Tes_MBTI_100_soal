@@ -4,166 +4,204 @@
 
 :root,
 .theme-lock-light {
-  --bg-canvas: #F4F2FA;
-  --bg-surface: #FCFBFE;
-  --bg-surface-muted: #EFECF6;
-  --bg-header: rgba(252, 251, 254, 0.90);
-  --text-primary: #28243A;
-  --text-secondary: #6F6A80;
-  --text-muted: #6F6A80;
-  --border-subtle: #E3DFEB;
-  --grid-line: rgba(99, 102, 241, 0.06);
-  --accent-indigo: #6366F1;
-  --accent-violet: #8B5CF6;
-  --accent-lavender: #C4B5FD;
-  --accent-mint: #6EE7B7;
-  --accent-coral: #FB7185;
-  --toggle-frame-stroke: #B8B0CA;
-  --toggle-mono-stroke: #565070;
-  --toggle-track-bg: rgba(239, 236, 246, 0.35);
-  --toggle-track-bg-hover: rgba(239, 236, 246, 0.85);
-  --toggle-focus-ring: #6366F1;
-  --lang-id-bg: #EFECF6;
-  --lang-id-border: #D9D3EA;
-  --lang-id-text: #28243A;
-  --lang-en-bg: #6366F1;
-  --lang-en-border: #4F46E5;
-  --lang-en-text: #FCFBFE;
-  --uiverse-card-bg: rgba(252, 251, 254, 0.86);
+  --bg-canvas: #F3EFE6;
+  --bg-surface: #FAF7F0;
+  --bg-surface-muted: #EAE4D7;
+  --bg-header: rgba(250, 247, 240, 0.90);
+  --text-primary: #1F2421;
+  --text-secondary: #5C615D;
+  --text-muted: #5C615D;
+  --border-subtle: #DCD5C7;
+  --grid-line: rgba(109, 46, 70, 0.055);
+  --accent-indigo: #6D2E46;
+  --accent-violet: #2E6F73;
+  --accent-lavender: #D8A1B4;
+  --accent-mint: #4FA89B;
+  --accent-coral: #C85A32;
+  --toggle-frame-stroke: #C4BBA8;
+  --toggle-mono-stroke: #4A4F4B;
+  --toggle-track-bg: rgba(234, 228, 215, 0.45);
+  --toggle-track-bg-hover: rgba(234, 228, 215, 0.9);
+  --toggle-focus-ring: #6D2E46;
+  --lang-id-bg: #EAE4D7;
+  --lang-id-border: #D2C9B6;
+  --lang-id-text: #1F2421;
+  --lang-en-bg: #6D2E46;
+  --lang-en-border: #592338;
+  --lang-en-text: #FAF7F0;
+  --uiverse-card-bg: rgba(250, 247, 240, 0.88);
   --uiverse-card-border-top: var(--border-subtle);
   --uiverse-card-border-right: var(--border-subtle);
-  --uiverse-card-border-bottom: rgba(99, 102, 241, 0.24);
-  --uiverse-card-border-left: rgba(196, 181, 253, 0.60);
+  --uiverse-card-border-bottom: rgba(109, 46, 70, 0.24);
+  --uiverse-card-border-left: rgba(46, 111, 115, 0.45);
   --uiverse-card-shadow:
-    -18px 24px 44px -14px rgba(40, 36, 58, 0.16),
-    0 10px 26px -12px rgba(99, 102, 241, 0.12);
-  --uiverse-card-border-bottom-expanded: rgba(99, 102, 241, 0.38);
-  --uiverse-card-border-left-expanded: rgba(139, 92, 246, 0.45);
+    -18px 24px 44px -14px rgba(31, 36, 33, 0.14),
+    0 10px 26px -12px rgba(109, 46, 70, 0.10);
+  --uiverse-card-border-bottom-expanded: rgba(109, 46, 70, 0.38);
+  --uiverse-card-border-left-expanded: rgba(46, 111, 115, 0.45);
   --uiverse-card-shadow-expanded:
-    0 24px 52px -18px rgba(40, 36, 58, 0.20),
-    0 12px 30px -12px rgba(99, 102, 241, 0.18);
+    0 24px 52px -18px rgba(31, 36, 33, 0.18),
+    0 12px 30px -12px rgba(109, 46, 70, 0.16);
 
-  /* Celestial Quiz Background — Soft Lavender Theme Tokens (~1%–2% Ultra-Dimmed) */
+  /* Metallic Identity Passport Card — Light Theme Tokens */
+  --passport-hover-shadow: 0 24px 50px -12px rgba(31, 36, 33, 0.28);
+  --passport-border-bg: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.85) 0%,
+    rgba(109, 46, 70, 0.18) 50%,
+    rgba(46, 111, 115, 0.22) 100%
+  );
+  --passport-card-bg: linear-gradient(135deg, #f3efe6 0%, #eae4d7 52%, #e1d9c9 100%);
+  --passport-bezel-border: rgba(109, 46, 70, 0.18);
+  --passport-bezel-corner: rgba(255, 255, 255, 0.55);
+  --passport-bezel-diag-a: rgba(255, 255, 255, 0.35);
+  --passport-bezel-diag-b: rgba(109, 46, 70, 0.08);
+  --passport-content-bg: linear-gradient(135deg, #fdfbf7 0%, #f6f2e9 50%, #ede7da 100%);
+  --passport-content-border: rgba(109, 46, 70, 0.16);
+  --passport-content-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 8px 24px -8px rgba(31, 36, 33, 0.12);
+  --passport-noise-opacity: 0.07;
+  --passport-glare-color: rgba(255, 255, 255, 0.38);
+
+  /* Celestial Quiz Background — Warm Paper Theme Tokens */
   --celestial-bg-base: var(--bg-canvas);
-  --celestial-bg-gradient: linear-gradient(155deg, #FCFBFE 0%, #F4F2FA 55%, #EFECF6 100%);
-  --celestial-glow-primary: rgba(99, 102, 241, 0.06);
-  --celestial-glow-secondary: rgba(139, 92, 246, 0.05);
+  --celestial-bg-gradient: linear-gradient(155deg, #FAF7F0 0%, #F3EFE6 55%, #EAE4D7 100%);
+  --celestial-glow-primary: rgba(109, 46, 70, 0.06);
+  --celestial-glow-secondary: rgba(46, 111, 115, 0.05);
   --celestial-glow-opacity: 0.015;
 
-  --celestial-layer-1-start: #C4B5FD;
-  --celestial-layer-1-end: #E3DFEB;
+  --celestial-layer-1-start: #D8A1B4;
+  --celestial-layer-1-end: #DCD5C7;
   --celestial-layer-1-opacity: 0.018;
-  --celestial-layer-1-border: rgba(99, 102, 241, 0.01);
-  --celestial-layer-1-glow: rgba(99, 102, 241, 0.004);
+  --celestial-layer-1-border: rgba(109, 46, 70, 0.01);
+  --celestial-layer-1-glow: rgba(109, 46, 70, 0.004);
 
-  --celestial-layer-2-start: #A78BFA;
-  --celestial-layer-2-end: #DDD6FE;
+  --celestial-layer-2-start: #2E6F73;
+  --celestial-layer-2-end: #DCD5C7;
   --celestial-layer-2-opacity: 0.014;
-  --celestial-layer-2-border: rgba(139, 92, 246, 0.01);
-  --celestial-layer-2-glow: rgba(139, 92, 246, 0.004);
+  --celestial-layer-2-border: rgba(46, 111, 115, 0.01);
+  --celestial-layer-2-glow: rgba(46, 111, 115, 0.004);
 
-  --celestial-layer-3-start: #818CF8;
-  --celestial-layer-3-end: #C4B5FD;
+  --celestial-layer-3-start: #6D2E46;
+  --celestial-layer-3-end: #D8A1B4;
   --celestial-layer-3-opacity: 0.01;
-  --celestial-layer-3-border: rgba(99, 102, 241, 0.01);
-  --celestial-layer-3-glow: rgba(99, 102, 241, 0.004);
+  --celestial-layer-3-border: rgba(109, 46, 70, 0.01);
+  --celestial-layer-3-glow: rgba(109, 46, 70, 0.004);
 
-  --celestial-layer-4-start: #FCFBFE;
-  --celestial-layer-4-end: #E3DFEB;
+  --celestial-layer-4-start: #FAF7F0;
+  --celestial-layer-4-end: #DCD5C7;
   --celestial-layer-4-opacity: 0.012;
-  --celestial-layer-4-border: rgba(196, 181, 253, 0.012);
+  --celestial-layer-4-border: rgba(216, 161, 180, 0.012);
 
-  --celestial-orbit-stroke: #6366F1;
-  --celestial-orbit-stroke-secondary: #8B5CF6;
+  --celestial-orbit-stroke: #6D2E46;
+  --celestial-orbit-stroke-secondary: #2E6F73;
   --celestial-orbit-opacity: 0.016;
   --celestial-orbit-opacity-soft: 0.01;
   --celestial-orbit-width: 1px;
 
-  --celestial-star-fill: #8B5CF6;
-  --celestial-star-stroke: #6366F1;
+  --celestial-star-fill: #2E6F73;
+  --celestial-star-stroke: #6D2E46;
   --celestial-star-opacity: 0.02;
   --celestial-star-glow: none;
-  --celestial-dot-fill: #6366F1;
+  --celestial-dot-fill: #6D2E46;
   --celestial-dot-opacity: 0.015;
 }
 
 html.dark,
 .theme-lock-dark {
-  --bg-canvas: #101426;
-  --bg-surface: #161B33;
-  --bg-surface-muted: #1D2442;
-  --bg-header: rgba(16, 20, 38, 0.90);
-  --text-primary: #F8FAFC;
-  --text-secondary: #CBD5E1;
-  --text-muted: #94A3B8;
-  --border-subtle: rgba(196, 181, 253, 0.14);
-  --grid-line: rgba(196, 181, 253, 0.06);
-  --toggle-frame-stroke: rgba(196, 181, 253, 0.34);
-  --toggle-mono-stroke: #DDD6FE;
-  --toggle-track-bg: rgba(29, 36, 66, 0.35);
-  --toggle-track-bg-hover: rgba(29, 36, 66, 0.85);
-  --toggle-focus-ring: #C4B5FD;
-  --lang-id-bg: #1D2442;
-  --lang-id-border: rgba(196, 181, 253, 0.24);
-  --lang-id-text: #E2E8F0;
-  --lang-en-bg: #4F46E5;
-  --lang-en-border: #6366F1;
-  --lang-en-text: #FCFBFE;
-  --uiverse-card-bg: rgba(22, 27, 51, 0.86);
-  --uiverse-card-border-top: rgba(196, 181, 253, 0.16);
-  --uiverse-card-border-right: rgba(196, 181, 253, 0.16);
-  --uiverse-card-border-bottom: rgba(139, 92, 246, 0.38);
-  --uiverse-card-border-left: rgba(196, 181, 253, 0.30);
+  --bg-canvas: #161318;
+  --bg-surface: #1F1A22;
+  --bg-surface-muted: #29222D;
+  --bg-header: rgba(22, 19, 24, 0.90);
+  --text-primary: #E6E1E8;
+  --text-secondary: #AEA6B5;
+  --text-muted: #908898;
+  --border-subtle: rgba(230, 225, 232, 0.12);
+  --grid-line: rgba(216, 161, 180, 0.055);
+  --toggle-frame-stroke: rgba(216, 161, 180, 0.34);
+  --toggle-mono-stroke: #E6E1E8;
+  --toggle-track-bg: rgba(41, 34, 45, 0.45);
+  --toggle-track-bg-hover: rgba(41, 34, 45, 0.85);
+  --toggle-focus-ring: #D8A1B4;
+  --lang-id-bg: #29222D;
+  --lang-id-border: rgba(230, 225, 232, 0.22);
+  --lang-id-text: #E6E1E8;
+  --lang-en-bg: #823854;
+  --lang-en-border: #6D2E46;
+  --lang-en-text: #FAF7F0;
+  --uiverse-card-bg: rgba(31, 26, 34, 0.88);
+  --uiverse-card-border-top: rgba(230, 225, 232, 0.14);
+  --uiverse-card-border-right: rgba(230, 225, 232, 0.14);
+  --uiverse-card-border-bottom: rgba(130, 56, 84, 0.42);
+  --uiverse-card-border-left: rgba(111, 179, 184, 0.30);
   --uiverse-card-shadow:
-    -18px 24px 48px -14px rgba(4, 7, 18, 0.68),
-    0 12px 28px -12px rgba(99, 102, 241, 0.16);
-  --uiverse-card-border-bottom-expanded: rgba(167, 139, 250, 0.54);
-  --uiverse-card-border-left-expanded: rgba(196, 181, 253, 0.42);
+    -18px 24px 48px -14px rgba(10, 8, 12, 0.68),
+    0 12px 28px -12px rgba(109, 46, 70, 0.18);
+  --uiverse-card-border-bottom-expanded: rgba(216, 161, 180, 0.54);
+  --uiverse-card-border-left-expanded: rgba(111, 179, 184, 0.42);
   --uiverse-card-shadow-expanded:
-    0 26px 58px -16px rgba(2, 4, 14, 0.82),
-    0 10px 30px -10px rgba(99, 102, 241, 0.24);
+    0 26px 58px -16px rgba(8, 6, 10, 0.82),
+    0 10px 30px -10px rgba(109, 46, 70, 0.24);
 
-  /* Celestial Quiz Background — Midnight Navy Theme Tokens (~1%–2% Ultra-Dimmed) */
+  /* Metallic Identity Passport Card — Dark Theme Tokens */
+  --passport-hover-shadow: 0 24px 54px rgba(0, 0, 0, 0.9);
+  --passport-border-bg: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(255, 255, 255, 0.06) 50%,
+    rgba(255, 255, 255, 0.14) 100%
+  );
+  --passport-card-bg: linear-gradient(135deg, #2b2b2b 0%, #151515 50%, #090909 100%);
+  --passport-bezel-border: rgba(255, 255, 255, 0.14);
+  --passport-bezel-corner: rgba(255, 255, 255, 0.18);
+  --passport-bezel-diag-a: rgba(255, 255, 255, 0.08);
+  --passport-bezel-diag-b: rgba(0, 0, 0, 0.5);
+  --passport-content-bg: linear-gradient(135deg, #2b262d 0%, #161318 52%, #0a080c 100%);
+  --passport-content-border: rgba(255, 255, 255, 0.15);
+  --passport-content-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 20px 50px rgba(0, 0, 0, 0.85);
+  --passport-noise-opacity: 0.15;
+  --passport-glare-color: rgba(255, 255, 255, 0.15);
+
+  /* Celestial Quiz Background — Plum Charcoal Theme Tokens */
   --celestial-bg-base: var(--bg-canvas);
-  --celestial-bg-gradient: linear-gradient(155deg, #131830 0%, #101426 55%, #0C1020 100%);
-  --celestial-glow-primary: rgba(99, 102, 241, 0.06);
-  --celestial-glow-secondary: rgba(139, 92, 246, 0.05);
+  --celestial-bg-gradient: linear-gradient(155deg, #1B161E 0%, #161318 55%, #110E13 100%);
+  --celestial-glow-primary: rgba(130, 56, 84, 0.07);
+  --celestial-glow-secondary: rgba(111, 179, 184, 0.05);
   --celestial-glow-opacity: 0.015;
 
-  --celestial-layer-1-start: #2A3363;
-  --celestial-layer-1-end: #161B33;
+  --celestial-layer-1-start: #3A2530;
+  --celestial-layer-1-end: #1F1A22;
   --celestial-layer-1-opacity: 0.018;
-  --celestial-layer-1-border: rgba(196, 181, 253, 0.01);
-  --celestial-layer-1-glow: rgba(99, 102, 241, 0.005);
+  --celestial-layer-1-border: rgba(216, 161, 180, 0.01);
+  --celestial-layer-1-glow: rgba(130, 56, 84, 0.005);
 
-  --celestial-layer-2-start: #4338CA;
-  --celestial-layer-2-end: #1D2442;
+  --celestial-layer-2-start: #2E6F73;
+  --celestial-layer-2-end: #29222D;
   --celestial-layer-2-opacity: 0.014;
-  --celestial-layer-2-border: rgba(196, 181, 253, 0.01);
-  --celestial-layer-2-glow: rgba(139, 92, 246, 0.005);
+  --celestial-layer-2-border: rgba(111, 179, 184, 0.01);
+  --celestial-layer-2-glow: rgba(111, 179, 184, 0.005);
 
-  --celestial-layer-3-start: #6D28D9;
-  --celestial-layer-3-end: #27255C;
+  --celestial-layer-3-start: #6D2E46;
+  --celestial-layer-3-end: #29222D;
   --celestial-layer-3-opacity: 0.01;
-  --celestial-layer-3-border: rgba(221, 214, 254, 0.01);
-  --celestial-layer-3-glow: rgba(196, 181, 253, 0.005);
+  --celestial-layer-3-border: rgba(230, 225, 232, 0.01);
+  --celestial-layer-3-glow: rgba(216, 161, 180, 0.005);
 
-  --celestial-layer-4-start: #A78BFA;
-  --celestial-layer-4-end: #1D2442;
+  --celestial-layer-4-start: #D8A1B4;
+  --celestial-layer-4-end: #29222D;
   --celestial-layer-4-opacity: 0.01;
-  --celestial-layer-4-border: rgba(196, 181, 253, 0.01);
+  --celestial-layer-4-border: rgba(216, 161, 180, 0.01);
 
-  --celestial-orbit-stroke: #C4B5FD;
-  --celestial-orbit-stroke-secondary: #8B5CF6;
+  --celestial-orbit-stroke: #D8A1B4;
+  --celestial-orbit-stroke-secondary: #6FB3B8;
   --celestial-orbit-opacity: 0.016;
   --celestial-orbit-opacity-soft: 0.01;
   --celestial-orbit-width: 1px;
 
-  --celestial-star-fill: #DDD6FE;
-  --celestial-star-stroke: #C4B5FD;
+  --celestial-star-fill: #E6E1E8;
+  --celestial-star-stroke: #D8A1B4;
   --celestial-star-opacity: 0.022;
   --celestial-star-glow: none;
-  --celestial-dot-fill: #C4B5FD;
+  --celestial-dot-fill: #D8A1B4;
   --celestial-dot-opacity: 0.015;
 }
 
@@ -513,8 +551,7 @@ html.theme-instant .toggle-monoline__dot {
 }
 
 .celestial-backdrop {
-  background-color: var(--celestial-bg-base);
-  background-image: var(--celestial-bg-gradient);
+  background-color: transparent;
 }
 
 .celestial-ambient-glow-1 {
@@ -540,14 +577,12 @@ html.theme-instant .toggle-monoline__dot {
   opacity: var(--celestial-layer-1-opacity);
   stroke: var(--celestial-layer-1-border);
   stroke-width: 1;
-  filter: drop-shadow(0 12px 32px var(--celestial-layer-1-glow));
 }
 
 .celestial-layer-2 {
   opacity: var(--celestial-layer-2-opacity);
   stroke: var(--celestial-layer-2-border);
   stroke-width: 1;
-  filter: drop-shadow(0 10px 26px var(--celestial-layer-2-glow));
 }
 
 .celestial-layer-2-solid {
@@ -555,7 +590,6 @@ html.theme-instant .toggle-monoline__dot {
   opacity: var(--celestial-layer-2-opacity);
   stroke: var(--celestial-layer-2-border);
   stroke-width: 1;
-  filter: drop-shadow(0 10px 26px var(--celestial-layer-2-glow));
 }
 
 .celestial-layer-2-solid-end {
@@ -563,14 +597,12 @@ html.theme-instant .toggle-monoline__dot {
   opacity: var(--celestial-layer-2-opacity);
   stroke: var(--celestial-layer-2-border);
   stroke-width: 1;
-  filter: drop-shadow(0 10px 26px var(--celestial-layer-2-glow));
 }
 
 .celestial-layer-3 {
   opacity: var(--celestial-layer-3-opacity);
   stroke: var(--celestial-layer-3-border);
   stroke-width: 1;
-  filter: drop-shadow(0 8px 20px var(--celestial-layer-3-glow));
 }
 
 .celestial-layer-4 {
@@ -1125,7 +1157,146 @@ html.theme-instant .toggle-monoline__dot {
   }
 }
 
+/*
+ * Adapted from Uiverse.io by mihocsaszilard - https://uiverse.io/mihocsaszilard/rare-fox-73
+ * MIT License, Copyright (c) mihocsaszilard (Mihocsa Szilard)
+ * Metallic obsidian & noise texture adapted from Uiverse.io by ommanav_2060 - https://uiverse.io/ommanav_2060/odd-falcon-79
+ * MIT License, Copyright (c) ommanav_2060 (Om Manav)
+ */
+/* Assisted-by: Antigravity:gemini-4-hydrogen (2026-12-11) */
+.mbti-passport-shell {
+  --passport-rx: 0deg;
+  --passport-ry: 0deg;
+  --passport-scale: 1;
+  --passport-mx: 50%;
+  --passport-my: 50%;
+  position: relative;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  display: flex;
+  transform: perspective(1200px) rotateX(var(--passport-rx)) rotateY(var(--passport-ry)) scale(var(--passport-scale));
+  transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.4s ease;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.mbti-passport-shell[data-tilting="true"] {
+  transition: transform 80ms ease-out, box-shadow 0.35s ease;
+  box-shadow: var(--passport-hover-shadow);
+}
+
+.mbti-passport-border {
+  position: relative;
+  width: 100%;
+  display: flex;
+  padding: 1.5px;
+  border-radius: 1.25rem;
+  background: var(--passport-border-bg);
+}
+
+.mbti-passport-shell:hover .mbti-passport-border::after {
+  position: absolute;
+  content: "";
+  inset: -120%;
+  background: linear-gradient(
+    115deg,
+    rgba(0, 0, 0, 1) 42%,
+    rgba(255, 255, 255, 1) 47%,
+    rgba(255, 255, 255, 1) 51%,
+    rgba(0, 0, 0, 1) 52%
+  );
+  animation: mbti-passport-sheen 4s linear infinite;
+  z-index: 2;
+  opacity: 0.05;
+  pointer-events: none;
+}
+
+.mbti-passport-card {
+  position: relative;
+  width: 100%;
+  border-radius: 1.15rem;
+  background: var(--passport-card-bg);
+  padding: 4px;
+}
+
+.mbti-passport-bezel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 1rem;
+  border: 1px solid var(--passport-bezel-border);
+  padding: 3px;
+  background:
+    radial-gradient(circle at 100% 100%, var(--passport-bezel-corner) 0, var(--passport-bezel-corner) 5px, transparent 5px) 0% 0% / 11px 11px no-repeat,
+    radial-gradient(circle at 0 100%, var(--passport-bezel-corner) 0, var(--passport-bezel-corner) 5px, transparent 5px) 100% 0% / 11px 11px no-repeat,
+    radial-gradient(circle at 100% 0, var(--passport-bezel-corner) 0, var(--passport-bezel-corner) 5px, transparent 5px) 0% 100% / 11px 11px no-repeat,
+    radial-gradient(circle at 0 0, var(--passport-bezel-corner) 0, var(--passport-bezel-corner) 5px, transparent 5px) 100% 100% / 11px 11px no-repeat,
+    linear-gradient(
+      135deg,
+      var(--passport-bezel-diag-a) 0%,
+      transparent 24%,
+      transparent 72%,
+      var(--passport-bezel-diag-b) 100%
+    );
+}
+
+.mbti-passport-content {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  border-radius: 0.85rem;
+  border: 1px solid var(--passport-content-border);
+  box-shadow: var(--passport-content-shadow);
+  background-image:
+    radial-gradient(
+      circle 280px at var(--passport-mx) var(--passport-my),
+      var(--passport-glare-color),
+      transparent 65%
+    ),
+    var(--passport-content-bg);
+  overflow: hidden;
+}
+
+/* Noise texture for metallic obsidian realism */
+.mbti-passport-content::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: var(--passport-noise-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1;
+}
+
+.mbti-passport-content > * {
+  position: relative;
+  z-index: 2;
+}
+
+@keyframes mbti-passport-sheen {
+  0% {
+    transform: translate(-25em, -15em);
+  }
+  20% {
+    transform: translate(25em, 15em);
+  }
+  100% {
+    transform: translate(25em, 15em);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .mbti-passport-shell,
+  .mbti-passport-shell:hover {
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .mbti-passport-shell:hover .mbti-passport-border::after {
+    animation: none !important;
+  }
+
   .toggle-monoline__ring,
   .toggle-monoline__dot {
     transition: none !important;

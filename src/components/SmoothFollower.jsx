@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+﻿import { useEffect, useRef, useState } from 'react';
 
 export default function SmoothFollower({ isDark = false }) {
   const dotRef = useRef(null);
@@ -135,7 +135,7 @@ export default function SmoothFollower({ isDark = false }) {
       <div
         ref={dotRef}
         className="fixed top-0 left-0 w-1.5 h-1.5 rounded-full
-                   bg-[#28243A] dark:bg-[#F8FAFC] opacity-0"
+                   bg-[#28243A] dark:bg-[#E6E1E8] opacity-0"
         style={{
           transform: 'translate3d(0, 0, 0) translate(-50%, -50%)',
           willChange: 'transform',
@@ -146,7 +146,7 @@ export default function SmoothFollower({ isDark = false }) {
       <div
         ref={ringRef}
         className={`fixed top-0 left-0 rounded-full border
-          border-[#6366F1]/75 dark:border-[#C4B5FD]/85 opacity-0
+          border-[#6D2E46]/75 dark:border-[#D8A1B4]/85 opacity-0
           transition-[width,height] duration-300 ease-out
           ${isHovering ? 'w-8 h-8' : 'w-5 h-5'}`}
         style={{

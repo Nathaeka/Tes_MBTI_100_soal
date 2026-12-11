@@ -1,4 +1,4 @@
-import React, { useState, useRef, useMemo } from 'react';
+﻿import React, { useState, useRef, useMemo } from 'react';
 import {
   BookOpen,
   Brain,
@@ -159,34 +159,34 @@ const CATEGORY_ORDER = [
   {
     key: 'ANALYSTS',
     codeTag: 'NT',
-    accentText: 'text-[#7C3AED] dark:text-[#C4B5FD]',
-    accentDot: 'bg-[#8B5CF6] dark:bg-[#C4B5FD]',
-    cardHover: 'hover:border-[#8B5CF6]/50 dark:hover:border-violet-400/40',
-    codeClass: 'text-[#7C3AED] dark:text-[#C4B5FD]'
+    accentText: 'text-[#255B5E] dark:text-[#D8A1B4]',
+    accentDot: 'bg-[#2E6F73] dark:bg-[#D8A1B4]',
+    cardHover: 'hover:border-[#2E6F73]/50 dark:hover:border-[#6FB3B8]/40',
+    codeClass: 'text-[#255B5E] dark:text-[#D8A1B4]'
   },
   {
     key: 'DIPLOMATS',
     codeTag: 'NF',
-    accentText: 'text-emerald-700 dark:text-[#6EE7B7]',
-    accentDot: 'bg-emerald-500 dark:bg-[#6EE7B7]',
-    cardHover: 'hover:border-emerald-400/60 dark:hover:border-[#6EE7B7]/40',
-    codeClass: 'text-emerald-700 dark:text-[#6EE7B7]'
+    accentText: 'text-emerald-700 dark:text-[#4FA89B]',
+    accentDot: 'bg-emerald-500 dark:bg-[#4FA89B]',
+    cardHover: 'hover:border-emerald-400/60 dark:hover:border-[#4FA89B]/40',
+    codeClass: 'text-emerald-700 dark:text-[#4FA89B]'
   },
   {
     key: 'SENTINELS',
     codeTag: 'SJ',
-    accentText: 'text-[#4F46E5] dark:text-indigo-300',
-    accentDot: 'bg-[#6366F1] dark:bg-indigo-400',
-    cardHover: 'hover:border-[#6366F1]/50 dark:hover:border-indigo-400/40',
-    codeClass: 'text-[#4F46E5] dark:text-indigo-300'
+    accentText: 'text-[#6D2E46] dark:text-[#D8A1B4]',
+    accentDot: 'bg-[#6D2E46] dark:bg-[#D8A1B4]',
+    cardHover: 'hover:border-[#6D2E46]/50 dark:hover:border-[#D8A1B4]/40',
+    codeClass: 'text-[#6D2E46] dark:text-[#D8A1B4]'
   },
   {
     key: 'EXPLORERS',
     codeTag: 'SP',
-    accentText: 'text-rose-700 dark:text-[#FB7185]',
-    accentDot: 'bg-[#FB7185]',
-    cardHover: 'hover:border-[#FB7185]/60 dark:hover:border-[#FB7185]/40',
-    codeClass: 'text-rose-700 dark:text-[#FB7185]'
+    accentText: 'text-rose-700 dark:text-[#C85A32]',
+    accentDot: 'bg-[#C85A32]',
+    cardHover: 'hover:border-[#C85A32]/60 dark:hover:border-[#C85A32]/40',
+    codeClass: 'text-rose-700 dark:text-[#C85A32]'
   }
 ];
 
@@ -199,7 +199,7 @@ function EditorialCrosshair({ className = '' }) {
   return (
     <span
       aria-hidden="true"
-      className={`hidden xl:flex items-center justify-center w-3 h-3 text-[#6366F1]/35 dark:text-[#C4B5FD]/30 select-none pointer-events-none font-mono text-xs leading-none ${className}`}
+      className={`hidden xl:flex items-center justify-center w-3 h-3 text-[#6D2E46]/35 dark:text-[#D8A1B4]/30 select-none pointer-events-none font-mono text-xs leading-none ${className}`}
     >
       +
     </span>
@@ -264,7 +264,7 @@ export default function AboutMBTIPage({ onStartQuiz, totalQuestions = 93 }) {
         <motion.div
           aria-hidden="true"
           style={{ scaleX }}
-          className="fixed top-0 left-0 right-0 h-[2px] origin-left bg-gradient-to-r from-[#6366F1] via-[#8B5CF6] to-[#6EE7B7] z-50 pointer-events-none"
+          className="fixed top-0 left-0 right-0 h-[2px] origin-left bg-gradient-to-r from-[#6D2E46] via-[#2E6F73] to-[#4FA89B] z-50 pointer-events-none"
         />
       )}
 
@@ -280,8 +280,8 @@ export default function AboutMBTIPage({ onStartQuiz, totalQuestions = 93 }) {
         <div className="relative flex-1 flex flex-col">
           {/* Decorative backdrop */}
           <div aria-hidden="true" className="absolute inset-0 overflow-hidden pointer-events-none">
-            <div className="hidden md:block absolute -top-24 right-[10%] w-[420px] h-[420px] rounded-full bg-gradient-to-br from-[#6366F1]/14 via-[#8B5CF6]/12 to-[#6EE7B7]/10 dark:from-indigo-500/16 dark:via-violet-500/12 dark:to-transparent blur-3xl editorial-float-slow" />
-            <div className="hidden xl:flex items-center justify-center absolute top-20 left-[4%] w-9 h-9 rounded-xl bg-[var(--bg-surface)]/80 border border-[var(--border-subtle)] text-[#8B5CF6] dark:text-[#C4B5FD] opacity-70 editorial-float-slow">
+            <div className="hidden md:block absolute -top-24 right-[10%] w-[420px] h-[420px] rounded-full bg-gradient-to-br from-[#6D2E46]/14 via-[#2E6F73]/12 to-[#4FA89B]/10 dark:from-[#6D2E46]/20 dark:via-[#2E6F73]/15 dark:to-transparent blur-3xl editorial-float-slow" />
+            <div className="hidden xl:flex items-center justify-center absolute top-20 left-[4%] w-9 h-9 rounded-xl bg-[var(--bg-surface)]/80 border border-[var(--border-subtle)] text-[#2E6F73] dark:text-[#D8A1B4] opacity-70 editorial-float-slow">
               <BookOpen className="w-4 h-4" />
             </div>
           </div>
@@ -301,10 +301,10 @@ export default function AboutMBTIPage({ onStartQuiz, totalQuestions = 93 }) {
                   initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                  className="flex items-center gap-3 text-xs font-semibold text-[#5B4FE0] dark:text-[#C4B5FD]"
+                  className="flex items-center gap-3 text-xs font-semibold text-[#6D2E46] dark:text-[#D8A1B4]"
                 >
                   <span className="font-mono tabular-nums">{t('about.hero.eyebrow')}</span>
-                  <span aria-hidden="true" className="h-px w-8 bg-[#C4B5FD] dark:bg-indigo-400/40" />
+                  <span aria-hidden="true" className="h-px w-8 bg-[#D8A1B4] dark:bg-[#D8A1B4]/40" />
                   <span className="text-[var(--text-secondary)] font-medium">{t('about.hero.eyebrowSub')}</span>
                 </motion.div>
 
@@ -315,7 +315,7 @@ export default function AboutMBTIPage({ onStartQuiz, totalQuestions = 93 }) {
                   className="font-extrabold tracking-tight text-[var(--text-primary)] leading-[1.12] text-[clamp(1.875rem,4.3vw,3.5rem)] max-w-2xl"
                 >
                   {t('about.hero.titleBefore')}{' '}
-                  <span className="bg-gradient-to-r from-[#6366F1] via-[#8B5CF6] to-[#6366F1] dark:from-[#C4B5FD] dark:via-indigo-400 dark:to-[#8B5CF6] bg-clip-text text-transparent">
+                  <span className="bg-gradient-to-r from-[#6D2E46] via-[#2E6F73] to-[#6D2E46] dark:from-[#D8A1B4] dark:via-[#6FB3B8] dark:to-[#2E6F73] bg-clip-text text-transparent">
                     {t('about.hero.titleHighlight')}
                   </span>
                 </motion.h1>
@@ -338,7 +338,7 @@ export default function AboutMBTIPage({ onStartQuiz, totalQuestions = 93 }) {
                   <button
                     type="button"
                     onClick={onStartQuiz}
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl sm:rounded-2xl text-sm sm:text-base font-bold text-[#FCFBFE] bg-[#6366F1] hover:bg-[#5457E0] shadow-lg shadow-[#6366F1]/22 dark:shadow-indigo-950/70 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-150 cursor-pointer whitespace-nowrap shrink-0"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl sm:rounded-2xl text-sm sm:text-base font-bold text-[#FAF7F0] bg-[#6D2E46] hover:bg-[#592338] shadow-lg shadow-[#6D2E46]/22 dark:shadow-[#161318]/80 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-150 cursor-pointer whitespace-nowrap shrink-0"
                   >
                     <Play className="w-4 h-4 fill-current" />
                     <span>{t('about.hero.ctaQuiz', { total: totalQuestions })}</span>
@@ -346,7 +346,7 @@ export default function AboutMBTIPage({ onStartQuiz, totalQuestions = 93 }) {
 
                   <a
                     href="#interactive-dimensions"
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl sm:rounded-2xl text-sm sm:text-base font-semibold text-[var(--text-primary)] hover:text-[#5B4FE0] dark:hover:text-[#C4B5FD] bg-[var(--bg-surface-muted)] hover:bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[#6366F1]/35 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-150 whitespace-nowrap shrink-0"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl sm:rounded-2xl text-sm sm:text-base font-semibold text-[var(--text-primary)] hover:text-[#6D2E46] dark:hover:text-[#D8A1B4] bg-[var(--bg-surface-muted)] hover:bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[#6D2E46]/35 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-150 whitespace-nowrap shrink-0"
                   >
                     <span>{t('about.hero.ctaExplore')}</span>
                     <ArrowRight className="w-4 h-4" />
@@ -373,12 +373,12 @@ export default function AboutMBTIPage({ onStartQuiz, totalQuestions = 93 }) {
                 className="lg:col-span-5"
               >
                 <div className="rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] shadow-[0_18px_42px_-22px_rgba(40,36,58,0.16)] dark:shadow-[0_20px_50px_-20px_rgba(0,0,0,0.65)] overflow-hidden">
-                  <div className="px-6 pt-5 pb-4 border-b border-[var(--border-subtle)] bg-gradient-to-br from-[#6366F1]/10 via-[#8B5CF6]/6 to-transparent dark:from-indigo-500/18 dark:via-violet-500/10 flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-[#6366F1]/12 dark:bg-indigo-500/20 text-[#4F46E5] dark:text-[#C4B5FD] flex items-center justify-center shrink-0">
+                  <div className="px-6 pt-5 pb-4 border-b border-[var(--border-subtle)] bg-gradient-to-br from-[#6D2E46]/10 via-[#2E6F73]/6 to-transparent dark:from-[#6D2E46]/22 dark:via-[#2E6F73]/12 flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-xl bg-[#6D2E46]/12 dark:bg-[#6D2E46]/25 text-[#6D2E46] dark:text-[#D8A1B4] flex items-center justify-center shrink-0">
                       <Compass className="w-5 h-5" />
                     </div>
                     <div>
-                      <span className="font-mono text-[11px] font-semibold text-[#6366F1] dark:text-[#C4B5FD]">
+                      <span className="font-mono text-[11px] font-semibold text-[#6D2E46] dark:text-[#D8A1B4]">
                         {t('about.historyCard.badge')}
                       </span>
                       <h2 className="text-base sm:text-lg font-bold text-[var(--text-primary)] leading-snug">
@@ -412,7 +412,7 @@ export default function AboutMBTIPage({ onStartQuiz, totalQuestions = 93 }) {
           <div aria-hidden="true" className="absolute inset-0 overflow-hidden rounded-t-[28px] sm:rounded-t-[36px] pointer-events-none">
             <div
               style={{ animationDuration: '10s' }}
-              className="hidden md:block absolute -top-24 left-[8%] w-72 h-72 rounded-full bg-[#6366F1]/[0.05] dark:bg-indigo-500/[0.08] blur-3xl editorial-float-slow"
+              className="hidden md:block absolute -top-24 left-[8%] w-72 h-72 rounded-full bg-[#6D2E46]/[0.05] dark:bg-[#6D2E46]/[0.10] blur-3xl editorial-float-slow"
             />
           </div>
 
@@ -448,7 +448,7 @@ export default function AboutMBTIPage({ onStartQuiz, totalQuestions = 93 }) {
                       onClick={() => setActiveDimensionTab(tab.id)}
                       className={`relative px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 flex items-center gap-1.5 ${
                         isActive
-                          ? 'text-[#FCFBFE]'
+                          ? 'text-[#FAF7F0]'
                           : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                       }`}
                     >
@@ -456,7 +456,7 @@ export default function AboutMBTIPage({ onStartQuiz, totalQuestions = 93 }) {
                         <motion.span
                           layoutId="aboutDimensionPill"
                           transition={shouldReduceMotion ? { duration: 0 } : { type: 'spring', stiffness: 400, damping: 32 }}
-                          className="absolute inset-0 rounded-lg bg-[#6366F1] shadow-2xs"
+                          className="absolute inset-0 rounded-lg bg-[#6D2E46] shadow-2xs"
                         />
                       )}
                       <span className="relative z-10 font-mono font-bold">{tab.label}</span>
@@ -480,7 +480,7 @@ export default function AboutMBTIPage({ onStartQuiz, totalQuestions = 93 }) {
                 className="rounded-2xl bg-[var(--bg-canvas)] border border-[var(--border-subtle)] p-5 sm:p-8 space-y-6"
               >
                 <div className="pb-4 border-b border-[var(--border-subtle)] space-y-1.5">
-                  <span className="font-mono text-xs font-bold text-[#6366F1] dark:text-[#C4B5FD]">
+                  <span className="font-mono text-xs font-bold text-[#6D2E46] dark:text-[#D8A1B4]">
                     {t('about.dimensionsSection.axisPrefix', { axis: activeDimensionTab })}
                   </span>
                   <h3 className="text-xl sm:text-2xl font-extrabold text-[var(--text-primary)] tracking-tight">
@@ -496,12 +496,12 @@ export default function AboutMBTIPage({ onStartQuiz, totalQuestions = 93 }) {
                   {/* Pole A */}
                   <div className="p-5 sm:p-6 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] space-y-4">
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-xl bg-[#6366F1] text-[#FCFBFE] font-mono font-extrabold text-sm flex items-center justify-center shrink-0">
+                      <div className="w-10 h-10 rounded-xl bg-[#6D2E46] text-[#FAF7F0] font-mono font-extrabold text-sm flex items-center justify-center shrink-0">
                         {currentDim.poleA.code}
                       </div>
                       <div>
                         <h4 className="font-bold text-base text-[var(--text-primary)]">{currentDim.poleA.name}</h4>
-                        <p className="text-xs text-[#5B4FE0] dark:text-[#C4B5FD] italic">{currentDim.poleA.tagline}</p>
+                        <p className="text-xs text-[#6D2E46] dark:text-[#D8A1B4] italic">{currentDim.poleA.tagline}</p>
                       </div>
                     </div>
 
@@ -512,7 +512,7 @@ export default function AboutMBTIPage({ onStartQuiz, totalQuestions = 93 }) {
                       <ul className="space-y-2">
                         {currentDim.poleA.traits.map((trait, idx) => (
                           <li key={idx} className="flex items-start gap-2">
-                            <CheckCircle2 className="w-4 h-4 text-[#6366F1] dark:text-[#C4B5FD] shrink-0 mt-0.5" />
+                            <CheckCircle2 className="w-4 h-4 text-[#6D2E46] dark:text-[#D8A1B4] shrink-0 mt-0.5" />
                             <span>{trait}</span>
                           </li>
                         ))}
@@ -534,12 +534,12 @@ export default function AboutMBTIPage({ onStartQuiz, totalQuestions = 93 }) {
                   {/* Pole B */}
                   <div className="p-5 sm:p-6 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] space-y-4">
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-xl bg-[#8B5CF6] text-[#FCFBFE] font-mono font-extrabold text-sm flex items-center justify-center shrink-0">
+                      <div className="w-10 h-10 rounded-xl bg-[#2E6F73] text-[#FAF7F0] font-mono font-extrabold text-sm flex items-center justify-center shrink-0">
                         {currentDim.poleB.code}
                       </div>
                       <div>
                         <h4 className="font-bold text-base text-[var(--text-primary)]">{currentDim.poleB.name}</h4>
-                        <p className="text-xs text-[#7C3AED] dark:text-[#C4B5FD] italic">{currentDim.poleB.tagline}</p>
+                        <p className="text-xs text-[#255B5E] dark:text-[#D8A1B4] italic">{currentDim.poleB.tagline}</p>
                       </div>
                     </div>
 
@@ -550,7 +550,7 @@ export default function AboutMBTIPage({ onStartQuiz, totalQuestions = 93 }) {
                       <ul className="space-y-2">
                         {currentDim.poleB.traits.map((trait, idx) => (
                           <li key={idx} className="flex items-start gap-2">
-                            <CheckCircle2 className="w-4 h-4 text-[#8B5CF6] dark:text-[#C4B5FD] shrink-0 mt-0.5" />
+                            <CheckCircle2 className="w-4 h-4 text-[#2E6F73] dark:text-[#D8A1B4] shrink-0 mt-0.5" />
                             <span>{trait}</span>
                           </li>
                         ))}
@@ -592,13 +592,13 @@ export default function AboutMBTIPage({ onStartQuiz, totalQuestions = 93 }) {
         id="about-types-section"
         zIndex={30}
         coveredByRef={layer4Ref}
-        className="bg-[#EFECF6] dark:bg-[#12172E] bg-editorial-dots scroll-mt-20"
+        className="bg-[var(--bg-surface-muted)] bg-editorial-dots scroll-mt-20"
       >
         <div className="relative flex-1 flex flex-col">
           <div aria-hidden="true" className="absolute inset-0 overflow-hidden rounded-t-[28px] sm:rounded-t-[36px] pointer-events-none">
             <div
               style={{ animationDuration: '8.8s' }}
-              className="hidden xl:flex items-center justify-center absolute top-16 right-[4%] w-9 h-9 rounded-xl bg-[var(--bg-surface)]/80 border border-[var(--border-subtle)] text-[#6366F1] dark:text-[#C4B5FD] opacity-65 editorial-float-slow"
+              className="hidden xl:flex items-center justify-center absolute top-16 right-[4%] w-9 h-9 rounded-xl bg-[var(--bg-surface)]/80 border border-[var(--border-subtle)] text-[#6D2E46] dark:text-[#D8A1B4] opacity-65 editorial-float-slow"
             >
               <Sparkles className="w-4 h-4" />
             </div>
@@ -636,7 +636,7 @@ export default function AboutMBTIPage({ onStartQuiz, totalQuestions = 93 }) {
                       onClick={() => setActiveCategory(tab.key)}
                       className={`relative px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                         isActive
-                          ? 'text-[#FCFBFE]'
+                          ? 'text-[#FAF7F0]'
                           : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                       }`}
                     >
@@ -644,7 +644,7 @@ export default function AboutMBTIPage({ onStartQuiz, totalQuestions = 93 }) {
                         <motion.span
                           layoutId="aboutCategoryFilterPill"
                           transition={shouldReduceMotion ? { duration: 0 } : { type: 'spring', stiffness: 400, damping: 32 }}
-                          className="absolute inset-0 rounded-lg bg-[#6366F1] shadow-2xs"
+                          className="absolute inset-0 rounded-lg bg-[#6D2E46] shadow-2xs"
                         />
                       )}
                       <span className="relative z-10">{tab.label}</span>
@@ -667,7 +667,7 @@ export default function AboutMBTIPage({ onStartQuiz, totalQuestions = 93 }) {
                     onClick={() => setActiveCategory(isSelected ? 'ALL' : cat.key)}
                     className={`text-left p-4 sm:p-5 rounded-2xl bg-[var(--bg-surface)] border transition-all cursor-pointer ${
                       isSelected
-                        ? 'border-[#6366F1] dark:border-[#C4B5FD] shadow-sm'
+                        ? 'border-[#6D2E46] dark:border-[#D8A1B4] shadow-sm'
                         : `border-[var(--border-subtle)] ${cat.cardHover}`
                     }`}
                   >
@@ -738,14 +738,14 @@ export default function AboutMBTIPage({ onStartQuiz, totalQuestions = 93 }) {
                               <button
                                 type="button"
                                 onClick={() => setSelectedTypeModal(type)}
-                                className={`w-full h-full group text-left rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] ${cat.cardHover} p-3.5 sm:p-4 transition-all duration-150 hover:-translate-y-1 hover:scale-[1.01] hover:shadow-md active:scale-[0.99] cursor-pointer flex flex-col justify-between gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6366F1]`}
+                                className={`w-full h-full group text-left rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] ${cat.cardHover} p-3.5 sm:p-4 transition-all duration-150 hover:-translate-y-1 hover:scale-[1.01] hover:shadow-md active:scale-[0.99] cursor-pointer flex flex-col justify-between gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6D2E46]`}
                               >
                                 <div>
                                   <div className="flex items-baseline justify-between gap-1.5">
                                     <span className={`font-mono text-base sm:text-lg font-extrabold tracking-tight tabular-nums ${cat.codeClass}`}>
                                       {type.code}
                                     </span>
-                                    <ChevronRight className="w-3.5 h-3.5 text-[var(--text-secondary)] opacity-45 group-hover:opacity-100 group-hover:text-[#6366F1] dark:group-hover:text-[#C4B5FD] group-hover:translate-x-0.5 transition-all shrink-0" />
+                                    <ChevronRight className="w-3.5 h-3.5 text-[var(--text-secondary)] opacity-45 group-hover:opacity-100 group-hover:text-[#6D2E46] dark:group-hover:text-[#D8A1B4] group-hover:translate-x-0.5 transition-all shrink-0" />
                                   </div>
                                   <h4 className="mt-1 text-xs sm:text-sm font-bold text-[var(--text-primary)] line-clamp-1">
                                     {type.name}
@@ -782,7 +782,7 @@ export default function AboutMBTIPage({ onStartQuiz, totalQuestions = 93 }) {
           <div aria-hidden="true" className="absolute inset-0 overflow-hidden rounded-t-[28px] sm:rounded-t-[36px] pointer-events-none">
             <div
               style={{ animationDuration: '10.5s' }}
-              className="hidden md:block absolute -bottom-24 right-[10%] w-72 h-72 rounded-full bg-[#6EE7B7]/[0.12] dark:bg-[#6EE7B7]/[0.07] blur-3xl editorial-float-slow"
+              className="hidden md:block absolute -bottom-24 right-[10%] w-72 h-72 rounded-full bg-[#4FA89B]/[0.12] dark:bg-[#4FA89B]/[0.07] blur-3xl editorial-float-slow"
             />
           </div>
 
@@ -813,19 +813,19 @@ export default function AboutMBTIPage({ onStartQuiz, totalQuestions = 93 }) {
                     className="rounded-2xl bg-[var(--bg-canvas)] border border-[var(--border-subtle)] p-5 sm:p-6 space-y-3.5 transition-all duration-200 hover:-translate-y-1 hover:shadow-md"
                   >
                     <div className="flex items-start gap-3">
-                      <div className="w-9 h-9 rounded-xl bg-[#FB7185]/15 text-rose-700 dark:text-[#FB7185] flex items-center justify-center shrink-0 mt-0.5">
+                      <div className="w-9 h-9 rounded-xl bg-[#C85A32]/15 text-rose-700 dark:text-[#C85A32] flex items-center justify-center shrink-0 mt-0.5">
                         <Icon className="w-4 h-4" />
                       </div>
-                      <div className="flex items-start gap-2 text-xs sm:text-sm text-rose-700 dark:text-[#FB7185] font-semibold leading-relaxed">
+                      <div className="flex items-start gap-2 text-xs sm:text-sm text-rose-700 dark:text-[#C85A32] font-semibold leading-relaxed">
                         <XCircle className="w-4 h-4 shrink-0 mt-0.5" />
                         <span>{t('about.mythsSection.mythPrefix')} &ldquo;{item.myth}&rdquo;</span>
                       </div>
                     </div>
 
-                    <div className="pt-3 border-t border-[var(--border-subtle)] flex items-start gap-2.5 text-xs sm:text-sm text-emerald-800 dark:text-[#6EE7B7] font-medium leading-relaxed">
-                      <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-emerald-600 dark:text-[#6EE7B7]" />
+                    <div className="pt-3 border-t border-[var(--border-subtle)] flex items-start gap-2.5 text-xs sm:text-sm text-emerald-800 dark:text-[#4FA89B] font-medium leading-relaxed">
+                      <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-emerald-600 dark:text-[#4FA89B]" />
                       <span className="text-[var(--text-secondary)]">
-                        <strong className="text-emerald-700 dark:text-[#6EE7B7]">
+                        <strong className="text-emerald-700 dark:text-[#4FA89B]">
                           {t('about.mythsSection.factPrefix')}
                         </strong>{' '}
                         {item.fact}
@@ -854,27 +854,27 @@ export default function AboutMBTIPage({ onStartQuiz, totalQuestions = 93 }) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#28243A] via-[#312A5C] to-[#1D2442] dark:from-[#161B33] dark:via-indigo-950/90 dark:to-[#1D2442] text-[#F8FAFC] border border-[#C4B5FD]/20 px-5 py-10 sm:px-12 sm:py-16 text-center shadow-xl"
+            className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#241A21] via-[#31212B] to-[#1D2B2C] dark:from-[#1F1A22] dark:via-[#2C1F28] dark:to-[#1B2627] text-[#E6E1E8] border border-[#D8A1B4]/20 px-5 py-10 sm:px-12 sm:py-16 text-center shadow-xl"
           >
             <div aria-hidden="true" className="absolute inset-0 bg-editorial-grid opacity-30 pointer-events-none" />
             <div
               aria-hidden="true"
               style={{ animationDuration: '9.5s' }}
-              className="hidden sm:block absolute -top-20 -right-16 w-64 h-64 rounded-full bg-[#8B5CF6]/20 blur-3xl pointer-events-none editorial-float-slow"
+              className="hidden sm:block absolute -top-20 -right-16 w-64 h-64 rounded-full bg-[#2E6F73]/20 blur-3xl pointer-events-none editorial-float-slow"
             />
             <div
               aria-hidden="true"
               style={{ animationDuration: '11s', animationDelay: '1s' }}
-              className="hidden sm:block absolute -bottom-24 -left-16 w-64 h-64 rounded-full bg-[#6366F1]/20 blur-3xl pointer-events-none editorial-float-slow"
+              className="hidden sm:block absolute -bottom-24 -left-16 w-64 h-64 rounded-full bg-[#6D2E46]/20 blur-3xl pointer-events-none editorial-float-slow"
             />
 
             <div className="relative z-10 max-w-2xl mx-auto space-y-5">
-              <div className="inline-flex items-center gap-2 text-xs font-mono font-semibold text-[#C4B5FD]">
+              <div className="inline-flex items-center gap-2 text-xs font-mono font-semibold text-[#D8A1B4]">
                 <Layers className="w-3.5 h-3.5" />
                 <span>{t('about.ctaSection.badge', { total: totalQuestions })}</span>
               </div>
 
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[#F8FAFC] leading-tight">
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[#E6E1E8] leading-tight">
                 {t('about.ctaSection.title')}
               </h2>
 
@@ -886,7 +886,7 @@ export default function AboutMBTIPage({ onStartQuiz, totalQuestions = 93 }) {
                 <button
                   type="button"
                   onClick={onStartQuiz}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl text-sm sm:text-base font-bold text-[#FCFBFE] bg-gradient-to-r from-[#6366F1] to-[#8B5CF6] hover:from-[#5457E0] hover:to-[#7C4DFF] shadow-lg shadow-[#6366F1]/30 hover:scale-[1.02] hover:-translate-y-0.5 active:scale-[0.99] active:translate-y-0 transition-all duration-150 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C4B5FD]"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl text-sm sm:text-base font-bold text-[#FAF7F0] bg-gradient-to-r from-[#6D2E46] to-[#2E6F73] hover:from-[#592338] hover:to-[#255B5E] shadow-lg shadow-[#6D2E46]/30 hover:scale-[1.02] hover:-translate-y-0.5 active:scale-[0.99] active:translate-y-0 transition-all duration-150 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D8A1B4]"
                 >
                   <Play className="w-4 h-4 fill-current" />
                   <span>{t('about.ctaSection.button', { total: totalQuestions })}</span>

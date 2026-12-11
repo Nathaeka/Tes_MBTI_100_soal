@@ -74,26 +74,68 @@ export const PERSONALITY_TYPES = {
       'Dalam kehidupan nyata, Anda adalah orang yang sangat menghargai waktu dan benci pemborosan energi. Anda lebih memilih memiliki 1-2 sahabat karib yang bisa diajak diskusi bermutu daripada 50 kenalan basa-basi. Jika dihadapkan pada masalah besar, Anda tidak akan panik; Anda akan menyepi sejenak, membedah akar masalahnya, dan keluar dengan solusi sistematis yang matang.'
     ],
     howOthersSeeYou: 'Orang lain sering memandang Anda sebagai sosok yang tenang, cerdas, berwibawa, dan mandiri. Namun, bagi yang belum kenal dekat, Anda kadang terkesan pendiam atau susah ditebak karena jarang mengumbar emosi di tempat umum.',
+    // Assisted-by: Antigravity:gemini-4-carbon (2026-12-11)
     strengths: [
-      'Pemikiran Strategis Jangka Panjang: Mampu memprediksi arah tren dan risiko sebelum orang lain menyadarinya.',
-      'Mandiri & Percaya Diri: Memiliki keyakinan teguh pada hasil analisis sendiri tanpa mudah goyah oleh omongan orang.',
-      'Orientasi Efisiensi Tinggi: Sangat benci ketidakefektifan, selalu berusaha merampingkan proses yang rumit menjadi ringkas.',
-      'Kemauan Belajar Tak Terbatas: Rasa ingin tahu intelektual yang kuat untuk terus menguasai keahlian baru secara mendalam.',
-      'Standar Kualitas Unggul: Tidak mau bekerja setengah-setengah; apa yang Anda buat harus rapi, tepat, dan berfungsi optimal.'
+      'Pemikiran Strategis Jangka Panjang: Mampu memetakan arah tren dan mengantisipasi efek domino beberapa tahun ke depan, misalnya menyusun rencana cadangan sebelum risiko proyek muncul.',
+      'Mandiri & Teguh pada Analisis: Memiliki keyakinan kuat pada argumen berbasis data tanpa mudah goyah oleh tekanan mayoritas atau sekadar tren populer.',
+      'Orientasi Efisiensi Sistemik: Cepat melihat alur kerja yang berbelit lalu merampingkannya menjadi prosedur otomatis atau kerangka kerja yang hemat waktu.',
+      'Kemauan Belajar Mendalam: Terdorong menguasai subjek rumit dari akar teori hingga penerapan teknis tanpa perlu diawasi orang lain.',
+      'Standar Kualitas Presisi: Menolak hasil kerja asal selesai; setiap dokumen, kode, atau strategi dirancang agar tahan uji dalam jangka panjang.',
+      'Ketenangan Objektif Saat Krisis: Tetap berkepala dingin ketika situasi mendadak kacau dan langsung memisahkan fakta inti dari kepanikan emosional.'
     ],
     growthAreas: [
-      'Bisa Terkesan Terlalu Menghakimi: Terkadang kurang sabar saat rekan kerja lambat memahami konsep logis yang bagi Anda sudah jelas.',
-      'Perfeksionisme Ekstrem: Sering merasa tidak puas jika kenyataan di lapangan tidak 100% sejalan dengan konsep ideal di kepala.',
-      'Kerap Mengabaikan Sisi Emosional: Perlu melatih empati bahwa manusia sering digerakkan oleh perasaan, bukan sekadar logika murni.'
+      'Terkesan Terlalu Kritis atau Dingin: Kadang kurang sabar saat rekan diskusi membutuhkan waktu lebih lama untuk menangkap alur logika yang bagi Anda sudah jelas.',
+      'Perfeksionisme yang Menunda Rilis: Sering merasa belum puas jika eksekusi nyata di lapangan baru mencapai 90% dari cetak biru ideal di kepala.',
+      'Mengabaikan Nuansa Emosional: Cenderung melupakan bahwa penerimaan sebuah ide sering bergantung pada pendekatan hati, bukan semata-mata keakuratan data.',
+      'Enggan Meminta Bantuan Lebih Awal: Lebih memilih memikul masalah teknis sendirian terlalu lama daripada mendelegasikan sebagian beban ke rekan tim.',
+      'Alergi pada Basa-Basi Sosial: Kadang melewatkan ritual sapaan ringan yang sebenarnya penting untuk membangun kepercayaan interpersonal di tempat kerja.',
+      'Kaku saat Rencana Diubah Mendadak: Merasa terganggu bila jadwal atau arsitektur kerja yang sudah dirancang matang dirombak secara impulsif tanpa alasan kuat.'
     ],
-    communicationStyle: 'Lugas, langsung ke inti permasalahan (to-the-point), hemat kata, dan sangat menghargai data faktual daripada gosip atau obrolan basa-basi.',
-    decisionMaking: 'Objektif tanpa bias emosional, menimbang risiko untung-rugi secara terukur, dan memproyeksikan dampaknya hingga beberapa tahun ke depan.',
-    workStyle: 'Paling produktif saat diberi kebebasan dan otonomi penuh tanpa mikromanajemen; menyukai target yang jelas dengan jadwal yang terencana.',
-    careerPaths: ['Software Architect', 'Konsultan Strategi Bisnis', 'Data Scientist / AI Specialist', 'Akademisi / Peneliti', 'Perencana Keuangan'],
+    communicationStyle: 'Lugas, terstruktur, hemat kata, dan langsung menuju akar persoalan tanpa berputar-putar pada basa-basi. Anda lebih menyukai diskusi berbasis bukti, kerangka tertulis yang runtut, serta percakapan mendalam yang menghasilkan kesimpulan atau keputusan konkret.',
+    decisionMaking: 'Objektif dan minim bias emosional dengan menimbang rasio risiko, efisiensi sumber daya, serta proyeksi dampak hingga beberapa tahun ke depan. Anda jarang tergesa-gesa ikut arus, melainkan menguji setiap opsi menggunakan skenario terburuk sebelum mengunci pilihan.',
+    communicationExamples: [
+      'Saat Rapat & Diskusi: Membuka pembicaraan dengan tujuan akhir rapat, menyajikan 2-3 opsi solusi berbasis data, dan memangkas topik yang melebar dari agenda.',
+      'Menyampaikan & Menerima Masukan: Memberikan koreksi langsung pada letak kesalahan sistem tanpa bermaksud menyerang pribadi, serta menghargai kritik balik yang disertai bukti logis.',
+      'Merespons Konflik: Menarik diri sejenak untuk menenangkan suasana lalu kembali dengan argumen tertulis yang membedah akar masalah secara netral.',
+      'Tips bagi Lawan Bicara: Sampaikan inti pesan di kalimat pertama beserta alasan logisnya, hindari drama berlebihan, dan beri ruang waktu bagi INTJ untuk mencerna usulan.'
+    ],
+    workStyle: 'Paling produktif ketika diberi otonomi penuh untuk merancang metode kerja sendiri tanpa mikromanajemen harian. Anda menyukai sasaran akhir yang jelas, standar kualitas tinggi, serta waktu fokus tanpa interupsi untuk membangun sistem berskala kompleks.',
+    workEnvironmentExamples: [
+      'Budaya & Struktur Tim: Lingkungan berbasis meritokrasi yang menghargai kompetensi, argumen rasional, dan kejelasan tanggung jawab dibanding senioritas semu.',
+      'Ritme & Fokus Harian: Blok waktu hening minimal 2-3 jam tanpa gangguan rapat mendadak untuk kerja mendalam (deep work) dan perancangan arsitektur.',
+      'Pemicu Penurunan Energi: Rapat status harian tanpa agenda jelas, birokrasi berulang yang tidak masuk akal, serta pengawasan mikro pada detail sepele.'
+    ],
+    careerPaths: [
+      'Software / Cloud Solutions Architect',
+      'Konsultan Strategi Korporasi',
+      'Data Scientist & AI Engineer',
+      'Peneliti Sains / Akademisi R&D',
+      'Analis Investasi & Manajemen Risiko',
+      'Cybersecurity Strategist',
+      'Perencana Sistem Kebijakan Publik',
+      'Product Strategist Teknologi'
+    ],
+    careerExamples: [
+      {
+        role: 'Software & Cloud Architect',
+        fit: 'Memungkinkan Anda merancang cetak biru sistem berskala besar yang efisien, terukur, dan mengantisipasi beban masa depan.'
+      },
+      {
+        role: 'Konsultan Strategi Bisnis & Risiko',
+        fit: 'Memanfaatkan ketajaman Anda membedah inefisiensi organisasi klien dan menyusun peta jalan transformasi jangka panjang.'
+      },
+      {
+        role: 'Data Scientist / Peneliti R&D',
+        fit: 'Memberi ruang kerja mandiri untuk menggali pola tersembunyi dari data kompleks menjadi inovasi berbasis bukti.'
+      }
+    ],
     dailyTips: [
-      'Luangkan 5 menit untuk menyapa atau mengapresiasi orang lain secara sederhana sebelum langsung membahas urusan teknis.',
-      'Ingatlah bahwa "selesai dengan baik" sering kali lebih berharga daripada "sempurna tapi tidak kunjung dirilis".',
-      'Istirahatkan otak Anda dari menganalisis segala hal saat malam hari agar kualitas tidur tetap terjaga.'
+      'Awali pesan kerja dengan satu kalimat sapaan hangat atau apresiasi singkat sebelum langsung masuk ke poin koreksi teknis.',
+      'Terapkan prinsip iterasi bertahap: luncurkan versi pertama yang sudah berfungsi 85% baik, lalu sempurnakan berdasarkan uji lapangan.',
+      'Tetapkan jam batas "berhenti menganalisis" setiap malam (misalnya pukul 21.30) agar pikiran tidak terus berputar menjelang tidur.',
+      'Saat rekan curhat masalah personal, tanyakan dulu "Apakah kamu butuh didengarkan atau butuh saran solusi?" sebelum membedah masalahnya.',
+      'Latih pendelegasian dengan menyerahkan satu tugas utuh kepada rekan tim beserta kriteria hasil akhirnya, tanpa mengintervensi cara kerjanya.',
+      'Jadwalkan aktivitas fisik ringan seperti jalan kaki tanpa podcast agar otak mendapatkan jeda dari pemrosesan informasi terus-menerus.'
     ]
   },
 
@@ -110,24 +152,66 @@ export const PERSONALITY_TYPES = {
     ],
     howOthersSeeYou: 'Orang di sekitar Anda mengagumi kecerdasan orisinal Anda dan sering meminta pendapat ketika menghadapi teka-teki rumit. Anda dipandang ramah dan santai, meski kadang dianggap penyendiri yang asyik dengan dunianya sendiri.',
     strengths: [
-      'Pikiran Analitis & Orisinal: Mampu melihat celah logika yang luput dari pandangan orang kebanyakan.',
-      'Sangat Terbuka pada Sudut Pandang Baru: Tidak dogmatis, selalu siap mengubah kesimpulan jika disajikan data baru yang lebih sahih.',
-      'Kejujuran Intelektual: Menilai kebenaran apa adanya tanpa terpengaruh oleh gengsi, pangkat, atau popularitas.',
-      'Kemampuan Pemecahan Masalah Abstrak: Piawai merumuskan solusi kreatif untuk problem konseptual yang belum pernah dipecahkan orang.'
+      'Penalaran Analitis & Orisinal: Mampu mendeteksi celah logika atau kontradiksi tersembunyi dalam argumen yang tampak meyakinkan bagi kebanyakan orang.',
+      'Keterbukaan Intelektual Tinggi: Tidak dogmatis; Anda siap merevisi pendapat pribadi detik itu juga apabila disodori bukti baru yang lebih valid.',
+      'Kejujuran Objektif: Menilai kualitas gagasan murni dari koherensi logikanya tanpa silau oleh jabatan, popularitas, atau senioritas pembicara.',
+      'Pemecahan Masalah Konseptual: Piawai merumuskan model atau algoritma kreatif untuk persoalan abstrak yang belum memiliki SOP baku.',
+      'Sintesis Lintas Disiplin: Gemar menghubungkan wawasan dari bidang berbeda, seperti memadukan prinsip fisika, psikologi, dan pemrograman.',
+      'Ketenangan Non-Reaktif: Jarang terpancing drama emosional kelompok sehingga mampu menjadi penengah yang jernih saat diskusi memanas.'
     ],
     growthAreas: [
-      'Jebakan Analisis Berlebihan (Overthinking): Sering terlalu lama merenungkan semua kemungkinan hingga lambat mengambil aksi nyata.',
-      'Cepat Bosan pada Hal Rutin: Begitu konsep utamanya sudah Anda pahami, Anda cenderung malas mengerjakan detail administratifnya.',
-      'Menunda Eksekusi (Prokrastinasi): Mudah tergoda melompat ke topik baru yang lebih seru sebelum proyek lama benar-benar tuntas.'
+      'Jebakan Analisis Berlebihan (Analysis Paralysis): Terlalu asyik mengeksplorasi semua kemungkinan teoretis hingga menunda langkah eksekusi pertama.',
+      'Cepat Jenuh pada Eksekusi Rutin: Begitu teka-teki konseptualnya berhasil dipecahkan di kepala, minat untuk mengurus detail administratifnya langsung turun.',
+      'Kecenderungan Menunda (Prokrastinasi): Mudah terdistraksi oleh topik riset baru yang menarik tepat sebelum proyek lama benar-benar rampung.',
+      'Terkesan Mengawang atau Kurang Hadir: Pikiran yang terus mengembara kadang membuat Anda tampak tidak menyimak obrolan ringan orang terdekat.',
+      'Terlalu Teknis Saat Menjelaskan: Kadang menyertakan terlalu banyak pengecualian dan kualifikasi istilah sehingga pendengar awam kehilangan poin intinya.',
+      'Mengabaikan Kebutuhan Fisik Harian: Saat tenggelam dalam eksperimen atau bacaan seru, sering lupa jam makan, istirahat, atau kerapian meja kerja.'
     ],
-    communicationStyle: 'Hati-hati dalam memilih kosakata agar benar-benar akurat, suka menggunakan analogi konseptual, dan gemar melontarkan pertanyaan reflektif.',
-    decisionMaking: 'Membedah permasalahan dari prinsip paling mendasar (first principles), mencari konsistensi logika, dan meminimalkan bias emosional.',
-    workStyle: 'Membutuhkan lingkungan kerja yang santai, minim birokrasi, dan memberi keleluasaan waktu untuk bereksplorasi secara mendalam.',
-    careerPaths: ['Software Engineer / System Designer', 'Fisikawan / Matematikawan', 'Analis Kebijakan / Riset', 'Filosof / Esais', 'Game Designer'],
+    communicationStyle: 'Presisi dalam pemilihan kosakata, reflektif, kaya akan analogi konseptual, serta gemar menguji ide melalui pertanyaan "bagaimana jika...". Anda berbicara dengan nada tenang dan bernuansa eksploratif, lebih senang berdiskusi mendalam secara asinkron atau empat mata dibanding tampil di forum seremonial.',
+    decisionMaking: 'Membedah persoalan dari prinsip paling mendasar (first principles), memverifikasi konsistensi logika internal, dan menyingkirkan asumsi warisan yang tidak relevan. Anda cenderung menjaga opsi tetap terbuka selama mungkin agar tidak melewatkan informasi baru yang krusial.',
+    communicationExamples: [
+      'Saat Rapat & Diskusi: Jarang berebut bicara di awal, namun melontarkan satu pertanyaan tajam di tengah diskusi yang mengubah arah pemikiran seluruh tim.',
+      'Menyampaikan & Menerima Masukan: Mengkritisi akurasi asumsi secara objektif tanpa nada personal, dan sangat menikmati debat korektif selama argumennya masuk akal.',
+      'Merespons Konflik: Menghindari adu emosi suara keras; memilih mengurai letak kesalahpahaman definisi secara dingin atau menepi sampai suasana rasional kembali.',
+      'Tips bagi Lawan Bicara: Berikan ruang eksplorasi ide tanpa memaksa jawaban instan detik itu juga, dan jelaskan alasan "mengapa" di balik sebuah aturan.'
+    ],
+    workStyle: 'Berkembang maksimal di lingkungan yang fleksibel, minim hierarki kaku, dan menghargai eksplorasi intelektual. Anda bekerja sangat efektif dalam ledakan fokus intens ketika menghadapi persoalan kompleks yang menantang daya cipta analitis.',
+    workEnvironmentExamples: [
+      'Budaya & Struktur Tim: Organisasi datar (flat) yang menilai hasil pemikiran dan inovasi teknis, bukan sekadar kepatuhan jam duduk atau formalitas berpakaian.',
+      'Ritme & Fokus Harian: Jadwal fleksibel dengan otonomi memilih pendekatan teknis serta akses langsung untuk menguji prototipe.',
+      'Pemicu Penurunan Energi: Pekerjaan input data repetitif tanpa ruang otomasi, aturan prosedural kaku tanpa alasan logis, dan rapat basa-basi berkepanjangan.'
+    ],
+    careerPaths: [
+      'Software Engineer & Algorithm Designer',
+      'Peneliti AI / Machine Learning',
+      'Fisikawan / Matematikawan Riset',
+      'Analis Kebijakan & Ekonomi',
+      'Game Systems & Mechanics Designer',
+      'Arsitek Basis Data & Sistem Terdistribusi',
+      'Kriptografer / Peneliti Keamanan Siber',
+      'Penulis Sains / Esais Filosofis'
+    ],
+    careerExamples: [
+      {
+        role: 'Backend / Algorithm Engineer',
+        fit: 'Menyalurkan kesenangan Anda merancang logika sistem yang elegan untuk memecahkan bottleneck teknis yang rumit.'
+      },
+      {
+        role: 'Peneliti R&D / Analis Kebijakan',
+        fit: 'Memberi keleluasaan menguji hipotesis, membongkar asumsi lama, dan menyusun kerangka teori berbasis data.'
+      },
+      {
+        role: 'Game Systems Designer',
+        fit: 'Menggabungkan imajinasi konseptual dengan aturan matematika seimbang untuk membangun mekanika dunia virtual.'
+      }
+    ],
     dailyTips: [
-      'Terapkan aturan "Action First": Mulailah melangkah dengan solusi yang 80% bagus daripada menunggu solusi 100% sempurna yang tak kunjung selesai.',
-      'Gunakan catatan to-do list harian kecil agar ide-ide brilian Anda tidak hilang menguap begitu saja.',
-      'Sediakan waktu untuk berolahraga ringan atau jalan santai di alam untuk mengistirahatkan pikiran yang berputar non-stop.'
+      'Gunakan aturan "Rilis Versi 0.8": paksa diri mengeksekusi solusi yang sudah 80% matang dalam batas waktu tertentu sebelum menyempurnakannya.',
+      'Batasi maksimal 3 prioritas harian di catatan tempel meja agar ide cemerlang tidak menguap di tengah tumpukan tab browser.',
+      'Latih merangkum penjelasan rumit menjadi "1 kalimat kesimpulan utama" terlebih dahulu sebelum menjabarkan detail teknisnya kepada rekan kerja.',
+      'Pasang pengingat waktu makan dan peregangan tubuh saat sedang larut dalam pemrograman, riset, atau membaca.',
+      'Pasangkan diri dengan rekan kerja bertipe eksekutor terstruktur untuk membantu mengawal tahap penyelesaian akhir proyek.',
+      'Luangkan waktu berjalan santai di ruang terbuka hijau untuk menyegarkan otak dari kelelahan berpikir abstrak.'
     ]
   },
 
@@ -144,24 +228,66 @@ export const PERSONALITY_TYPES = {
     ],
     howOthersSeeYou: 'Orang lain melihat Anda sebagai pemimpin yang karismatik, percaya diri tinggi, dan sangat bisa diandalkan dalam situasi genting. Anda adalah sosok "problem solver" yang tidak ragu mengambil tanggung jawab ketika orang lain takut melangkah.',
     strengths: [
-      'Kepemimpinan Alami & Karismatik: Mampu membakar semangat tim dan menyatukan energi banyak orang demi satu visi besar.',
-      'Pengambilan Keputusan Cepat & Tegas: Tidak plin-plan; Anda berani menimbang risiko dan memutuskannya secara lugas.',
-      'Keahlian Manajemen Sistem: Sangat mahir mengatur alur kerja, mendelegasikan tugas, dan mengawasi target agar tercapai tepat waktu.',
-      'Pantang Menyerah Menghadapi Tekanan: Semakin sulit keadaannya, semakin tajam fokus Anda untuk menemukan jalan keluar.'
+      'Kepemimpinan Strategis & Penggerak Massa: Mampu menerjemahkan visi besar yang abstrak menjadi peta jalan konkret yang membakar semangat kerja seluruh tim.',
+      'Ketegasan Pengambilan Keputusan: Berani memutus kebuntuan dengan cepat berdasarkan analisis risiko tanpa terjebak keraguan berlarut-larut.',
+      'Orkestrasi Sistem & Delegasi: Piawai membaca kekuatan tiap anggota tim, menempatkan orang yang tepat di posisi kunci, dan mengawal pencapaian target.',
+      'Daya Tahan Tinggi di Bawah Tekanan: Semakin genting situasi bisnis atau proyek, semakin tajam fokus Anda dalam mengambil alih kemudi.',
+      'Orientasi Pertumbuhan & Skala: Selalu berpikir bagaimana melipatgandakan dampak dan membangun sistem yang dapat berkembang (scalable).',
+      'Komunikasi Persuasif & Berwibawa: Mampu meyakinkan pemangku kepentingan lewat argumen terstruktur yang memadukan visi jangka panjang dan angka nyata.'
     ],
     growthAreas: [
-      'Terkadang Terlalu Keras / Tidak Sabar: Bisa membuat orang lain merasa terintimidasi jika ritme kerja mereka tidak secepat Anda.',
-      'Kurang Peka pada Perasaan Subjektif: Sering menganggap keluhan emosional sebagai tanda kelemahan, padahal itu bagian dari dinamika manusiawi.',
-      'Beban Kerja Berlebihan (Workaholic): Sering lupa istirahat karena terlalu terpaku mengejar target pencapaian berikutnya.'
+      'Nada Bicara Terlalu Mengintimidasi: Ketegasan dan tempo kerja Anda yang cepat kadang membuat rekan yang lebih kalem merasa tertekan atau takut berpendapat.',
+      'Kurang Sabar terhadap Proses Emosional: Cenderung memandang keraguan atau kelelahan batin anggota tim sebagai ketidakefisienan yang harus segera dilewati.',
+      'Kecenderungan Workaholic: Sulit mematikan mode kompetitif sehingga kerap mengorbankan waktu istirahat dan relasi personal demi target berikutnya.',
+      'Mengambil Alih Kemudi Terlalu Cepat: Saat orang lain bekerja lambat, Anda mudah tergoda merebut tugas tersebut ketimbang membimbing mereka sampai bisa.',
+      'Meremehkan Detail Kecil di Lapangan: Fokus kuat pada strategi makro kadang membuat hambatan teknis mikro terlewat dari radar.',
+      'Sulit Menerima Ketidakpastian Pasif: Merasa gelisah bila berada dalam situasi yang tidak bisa segera dikendalikan atau diintervensi.'
     ],
-    communicationStyle: 'Tegas, percaya diri, langsung mengarahkan tindakan, terstruktur, dan tidak suka berputar-putar pada hal yang tidak produktif.',
-    decisionMaking: 'Sangat rasional, berorientasi hasil jangka panjang, mengutamakan efisiensi biaya dan waktu, serta berani mengambil risiko kalkulatif.',
-    workStyle: 'Sangat dominan di kursi kepemimpinan, menyukai proyek berskala besar, menetapkan standar performa tinggi untuk diri sendiri dan tim.',
-    careerPaths: ['CEO / Direktur Perusahaan', 'Manajer Operasional', 'Venture Capitalist / Investor', 'Pengacara Korporasi', 'Konsultan Manajemen'],
+    communicationStyle: 'Tegas, berenergi tinggi, terstruktur, dan selalu berorientasi pada langkah aksi berikutnya. Anda menyukai perdebatan ide yang lugas dan produktif, berbicara dengan intonasi meyakinkan, serta mengharapkan lawan bicara hadir dengan persiapan yang matang.',
+    decisionMaking: 'Sangat rasional, cepat, dan berfokus pada hasil terukur jangka panjang (ROI, efisiensi waktu, dan keunggulan strategis). Anda berani mengambil risiko kalkulatif yang besar selama data pendukungnya jelas dan rencana mitigasinya sudah disiapkan.',
+    communicationExamples: [
+      'Saat Rapat & Diskusi: Memimpin alur diskusi secara aktif, merangkum poin perdebatan menjadi keputusan final, lalu menutup rapat dengan pembagian PIC dan tenggat waktu.',
+      'Menyampaikan & Menerima Masukan: Memberikan evaluasi performa secara terus terang tanpa memperhalus fakta, serta menghormati rekan yang berani menyanggah dengan data kuat.',
+      'Merespons Konflik: Menghadapi masalah secara frontal dan solutif di meja diskusi agar hambatan segera tuntas dan tim bisa kembali bergerak maju.',
+      'Tips bagi Lawan Bicara: Langsung sampaikan rekomendasi solusi beserta metrik pendukungnya, jangan bertele-tele pada alasan, dan tunjukkan komitmen eksekusi.'
+    ],
+    workStyle: 'Berkembang pesat di posisi pengambil keputusan, transformasi organisasi, dan proyek berskala menantang dengan target agresif. Anda menetapkan standar keunggulan tinggi bagi diri sendiri maupun tim, serta menyukai metrik keberhasilan yang transparan.',
+    workEnvironmentExamples: [
+      'Budaya & Struktur Tim: Lingkungan berkinerja tinggi yang bergerak cepat, menghargai inisiatif kepemimpinan, dan memberi kewenangan eksekusi nyata.',
+      'Ritme & Fokus Harian: Kombinasi rapat strategis singkat, pemantauan indikator utama, serta negosiasi lintas divisi untuk membuka sumbatan proyek.',
+      'Pemicu Penurunan Energi: Kepemimpinan atasan yang plin-plan tanpa visi, budaya kantor yang alergi perubahan, dan rapat panjang tanpa keputusan akhir.'
+    ],
+    careerPaths: [
+      'CEO / Direktur Eksekutif Perusahaan',
+      'VP of Operations / General Manager',
+      'Venture Capitalist & Private Equity',
+      'Konsultan Manajemen & Transformasi',
+      'Pengacara Korporasi & M&A',
+      'Group Product Manager Teknologi',
+      'Direktur Pengembangan Bisnis',
+      'Founder Startup Skala Pertumbuhan'
+    ],
+    careerExamples: [
+      {
+        role: 'CEO / Direktur Operasional',
+        fit: 'Memberi panggung penuh bagi kemampuan Anda menyatukan visi jangka panjang, alokasi sumber daya, dan eksekusi lintas tim.'
+      },
+      {
+        role: 'Konsultan Manajemen Eksekutif',
+        fit: 'Menantang ketajaman strategis Anda mendiagnosis krisis perusahaan dan memimpin restrukturisasi berdampak nyata.'
+      },
+      {
+        role: 'Group Product Manager / Venture Investor',
+        fit: 'Memadukan insting peluang pasar berskala besar dengan pengambilan keputusan investasi dan peta jalan produk yang tegas.'
+      }
+    ],
     dailyTips: [
-      'Berikan waktu mendengar keluh kesah anggota tim sebelum langsung melontarkan koreksi atau perintah.',
-      'Ingat bahwa tidak semua hal dalam hidup adalah kompetisi; nikmati momen kebersamaan santai tanpa agenda target.',
-      'Latih diri mendelegasikan kepercayaan penuh tanpa perlu memeriksa ulang detail-detail kecil secara berlebihan.'
+      'Terapkan jeda 10 detik untuk menyimak penuh pendapat anggota tim sebelum melontarkan sanggahan atau instruksi perbaikan.',
+      'Sisipkan apresiasi spesifik atas usaha rekan kerja, bukan hanya menyoroti target berikutnya yang masih kurang.',
+      'Jadwalkan minimal satu blok waktu akhir pekan tanpa agenda produktivitas untuk menjaga kualitas hubungan keluarga dan kesehatan.',
+      'Saat mendelegasikan tugas, tahan keinginan mengintervensi cara teknis selama rekan tim masih berada di jalur hasil yang disepakati.',
+      'Latih mengajukan pertanyaan terbuka seperti "Apa hambatan terbesar yang kamu rasakan?" agar anggota tim yang pendiam berani bersuara.',
+      'Gunakan olahraga terukur sebagai saluran sehat untuk melepaskan ketegangan kompetitif setelah jam kerja usai.'
     ]
   },
 
@@ -178,24 +304,66 @@ export const PERSONALITY_TYPES = {
     ],
     howOthersSeeYou: 'Teman-teman memandang Anda sebagai sosok yang asyik, berpikiran terbuka, berwawasan luas, dan tidak pernah membosankan. Anda sering dijuluki "pabrik ide" yang selalu punya jawaban tak terduga untuk setiap masalah.',
     strengths: [
-      'Kreativitas & Daya Cipta Luar Biasa: Mampu merancang ide-ide segar yang tidak terpikirkan oleh orang kebanyakan.',
-      'Kemampuan Komunikasi & Persuasi: Pandai berbicara di depan umum, memikat audiens, dan meyakinkan orang lain.',
-      'Kemampuan Beradaptasi Cepat: Sangat fleksibel, tidak panik saat rencana berubah, dan cepat menemukan alternatif baru.',
-      'Keberanian Berinovasi: Tidak takut gagal mencoba hal baru yang belum terbukti selama memiliki potensi terobosan besar.'
+      'Katalisator Ide & Terobosan: Mampu menghasilkan lusinan pendekatan alternatif dalam waktu singkat ketika tim mengalami jalan buntu.',
+      'Komunikasi Karismatik & Persuasif: Piawai merangkai argumen cerdas dengan humor segar yang memikat audiens maupun mitra negosiasi.',
+      'Kelincahan Adaptasi Tinggi: Tidak panik saat rencana berubah mendadak; Anda justru menikmati improvisasi strategis di tengah dinamika baru.',
+      'Keberanian Menantang Status Quo: Berani mempertanyakan prosedur usang yang tidak lagi relevan sehingga membuka ruang inovasi organisasi.',
+      'Pemahaman Pola Lintas Industri: Cepat menangkap tren dari satu bidang lalu mengadaptasinya secara kreatif ke konteks bisnis atau produk lain.',
+      'Ketahanan Mental terhadap Kegagalan: Memandang eksperimen yang gagal bukan sebagai aib, melainkan data berharga untuk iterasi berikutnya.'
     ],
     growthAreas: [
-      'Sulit Menyelesaikan Apa yang Dimulai: Sering sangat bersemangat di awal proyek, namun mudah kehilangan minat saat masuk tahap detail rutin.',
-      'Bisa Terkesan Suka Membantah: Terkadang gemar berdebat hanya demi menguji argumen, yang bisa disalahpahami sebagai sikap tidak kooperatif.',
-      'Membuat Terlalu Banyak Komitmen: Sering menyanggupi banyak ajakan atau proyek sekaligus hingga kewalahan sendiri.'
+      'Sulit Menuntaskan Tahap Akhir Proyek: Sangat berapi-api saat merancang konsep awal, namun mudah kehilangan minat ketika masuk ke perawatan rutin.',
+      'Gemar Berdebat Tanpa Sadar Situasi: Kebiasaan menguji argumen (devil’s advocate) kadang disalahartikan sebagai sikap menentang atau kurang empatik.',
+      'Overkomitmen pada Banyak Ide: Mudah berkata "ya" pada terlalu banyak proyek menarik sekaligus sehingga fokus dan tenaga terpecah.',
+      'Kurang Disiplin pada Administrasi: Cenderung menunda pelaporan dokumen, pencatatan anggaran detail, atau kepatuhan SOP yang repetitif.',
+      'Gelisah dalam Rutinitas Stabil: Cepat merasa bosan dan memicu perubahan baru bahkan ketika sistem yang berjalan sebenarnya belum perlu dirombak.',
+      'Melewatkan Sensitivitas Perasaan Rekan: Lelucon spontan yang tajam terkadang menyinggung rekan kerja yang lebih mengutamakan harmoni perasaan.'
     ],
-    communicationStyle: 'Cepat, ceria, kaya analogi dan metafora jenaka, suka memicu tukar pikiran aktif, dan tidak sungkan mengajukan sudut pandang kontras.',
-    decisionMaking: 'Menjelajahi beragam skenario kemungkinan, menguji kelayakan logisnya, dan memilih opsi yang membuka ruang gerak paling luas.',
-    workStyle: 'Bekerja terbaik di lingkungan yang penuh kebebasan berkreasi, minim rutinitas harian yang monoton, dan mengapresiasi inovasi.',
-    careerPaths: ['Startup Founder', 'Creative Director', 'Spesialis Inovasi Produk', 'Strategic Negotiator', 'Jurnalis Investigasi'],
+    communicationStyle: 'Cepat, ekspresif, kaya akan analogi jenaka, dan sangat interaktif dalam memancing tukar pikiran dua arah. Anda gemar membedah gagasan dari sisi yang berlawanan untuk menguji kekuatannya, sehingga percakapan bersama Anda selalu terasa hidup dan menantang wawasan.',
+    decisionMaking: 'Mengeksplorasi berbagai skenario peluang secara paralel, menguji kelayakan logis tiap opsi, lalu memilih jalur yang memberikan daya ungkit inovasi paling tinggi. Anda menyukai keputusan yang adaptif dan masih menyisakan ruang manuver kreatif di tengah jalan.',
+    communicationExamples: [
+      'Saat Rapat & Diskusi: Menghidupkan sesi brainstorming dengan melontarkan ide tak terduga dan menantang asumsi lama agar solusi tim naik kelas.',
+      'Menyampaikan & Menerima Masukan: Menyampaikan kritik secara lugas diselingi humor ringan, serta sangat terbuka didebat balik tanpa menyimpan dendam pribadi.',
+      'Merespons Konflik: Mengajak lawan bicara membedah masalah secara rasional dari berbagai perspektif, meski perlu berhati-hati agar tidak terkesan memenangkan debat.',
+      'Tips bagi Lawan Bicara: Tanggapi ide liarnya dengan rasa ingin tahu logis, jangan langsung mematikan gagasan dengan kalimat "dari dulu aturannya begini".'
+    ],
+    workStyle: 'Berkinerja puncak di lingkungan dinamis yang memberi ruang eksperimen luas, tantangan masalah baru, dan kolaborasi lintas fungsi. Anda paling bersinar pada fase perintisan (0-ke-1), pemecahan krisis kreatif, serta negosiasi strategis dibandingkan pekerjaan klerikal berulang.',
+    workEnvironmentExamples: [
+      'Budaya & Struktur Tim: Tim inovatif yang terbuka pada eksperimen cepat, toleran terhadap uji coba gagasan baru, dan minim birokrasi berlapis.',
+      'Ritme & Fokus Harian: Variasi proyek yang dinamis, sesi diskusi ide singkat dengan rekan cerdas, serta kebebasan mengatur metode kerja.',
+      'Pemicu Penurunan Energi: Pekerjaan pemeliharaan rutin yang sama setiap hari, aturan mikro yang kaku, dan lingkungan yang anti terhadap pertanyaan kritis.'
+    ],
+    careerPaths: [
+      'Startup Founder & Co-Founder',
+      'Creative Director / Brand Strategist',
+      'Product Innovation & Growth Lead',
+      'Strategic Business Negotiator',
+      'Jurnalis Investigasi / Podcaster',
+      'Venture Builder / Konsultan Inovasi',
+      'Pengacara Litigasi & Debat Hukum',
+      'UX Strategist & Service Designer'
+    ],
+    careerExamples: [
+      {
+        role: 'Startup Founder / Venture Builder',
+        fit: 'Memanfaatkan keberanian Anda merintis produk baru dari nol, melakukan pivot cepat, dan meyakinkan mitra maupun investor.'
+      },
+      {
+        role: 'Creative Director / Product Innovation Lead',
+        fit: 'Menyalurkan arus ide orisinal Anda untuk merancang kampanye atau fitur produk yang segar dan berbeda dari kompetitor.'
+      },
+      {
+        role: 'Strategic Negotiator / Konsultan Bisnis',
+        fit: 'Mengoptimalkan kelincahan berpikir cepat dan kemampuan persuasi Anda saat mencari solusi kreatif di meja perundingan.'
+      }
+    ],
     dailyTips: [
-      'Pilihlah 1 atau 2 proyek utama yang WAJIB dituntaskan hingga garis finis sebelum Anda memulai ide baru yang menggoda.',
-      'Sadari kapan saatnya berdebat santai dan kapan saatnya menahan diri demi menjaga keharmonisan perasaan orang lain.',
-      'Gunakan sistem pengingat atau pasangan kerja yang disiplin untuk membantu mengurus detail teknis administrasi.'
+      'Terapkan aturan "Satu Masuk, Satu Tuntas": jangan membuka proyek baru sebelum satu tanggungan lama resmi diselesaikan hingga tuntas.',
+      'Sebelum menyanggah pendapat rekan, tanyakan pada diri sendiri apakah debat ini penting bagi hasil kerja atau sekadar seru secara intelektual.',
+      'Gunakan papan kanban visual dengan maksimal 2 kartu berstatus "Sedang Dikerjakan" agar energi Anda tidak terpecah.',
+      'Gandeng rekan kerja yang teliti secara operasional untuk mengawal jadwal detail, dokumentasi, dan tindak lanjut administratif.',
+      'Luangkan 5 menit di akhir diskusi untuk mengonfirmasi kesepakatan tertulis supaya ide cemerlang di rapat benar-benar dieksekusi.',
+      'Beri ruang mendengarkan penuh saat teman sedang mencurahkan perasaan tanpa langsung mengalihkannya menjadi lelucon atau perdebatan logika.'
     ]
   },
 
@@ -215,24 +383,66 @@ export const PERSONALITY_TYPES = {
     ],
     howOthersSeeYou: 'Orang lain melihat Anda sebagai pendengar setia yang menenangkan, bijaksana melampaui usia, dan memiliki integritas yang teguh. Anda sering menjadi tempat curhat utama bagi orang-orang terdekat saat mereka menghadapi badai hidup.',
     strengths: [
-      'Intuisi Emosional yang Tajam: Sangat peka terhadap motivasi tersembunyi dan perasaan orang lain tanpa perlu banyak bertanya.',
-      'Integritas & Prinsip Moral Kokoh: Berdiri teguh membela kebenaran dan keadilan sosial bahkan ketika itu tidak populer.',
-      'Kemampuan Menginspirasi Sesama: Mampu menyampaikan pesan-pesan bermakna yang menyentuh hati dan mengubah cara pandang orang.',
-      'Fokus & Dedikasi Tinggi: Bekerja dengan sepenuh hati pada misi atau proyek yang memiliki dampak kemanusiaan nyata.'
+      'Intuisi Emosional Mendalam: Mampu menangkap perubahan nada suara, bahasa tubuh, dan kegelisahan tak terucap dari lawan bicara secara akurat.',
+      'Integritas & Kompas Moral Kokoh: Teguh memegang prinsip etika dan keadilan kemanusiaan meskipun harus berdiri berbeda dari arus populer.',
+      'Komunikasi yang Menggerakkan Makna: Piawai merangkai gagasan visioner menjadi narasi menyentuh yang memotivasi perubahan perilaku positif.',
+      'Dedikasi Penuh pada Misi Bermakna: Bekerja dengan ketekunan luar biasa ketika yakin bahwa proyeknya membawa manfaat nyata bagi kehidupan orang lain.',
+      'Pendengar Empatik & Penenang: Menghadirkan ruang aman tanpa penghakiman yang membuat orang lain nyaman membuka cerita terdalamnya.',
+      'Visi Jangka Panjang yang Humanis: Mampu menghubungkan perencanaan terstruktur dengan dampaknya terhadap kesejahteraan psikologis manusia.'
     ],
     growthAreas: [
-      'Rentan Mengalami Burnout Emosional: Sering menyerap kesedihan orang lain seolah itu beban pribadi Anda sendiri.',
-      'Terlalu Tertutup: Sangat sulit membuka kerentanan pribadi kepada orang lain, sehingga menanggung kesedihan sendirian.',
-      'Perfeksionis pada Diri Sendiri: Cenderung merasa bersalah jika belum mampu menolong semua orang di sekitar Anda.'
+      'Rentan Kelelahan Empati (Compassion Fatigue): Mudah menyerap beban emosi dan kesedihan orang sekitar hingga menguras energi batin sendiri.',
+      'Terlalu Menutup Kerentanan Pribadi: Sering menjadi tempat curhat banyak orang, tetapi sungkan meminta pertolongan saat diri sendiri sedang rapuh.',
+      'Perfeksionisme Idealistis: Mudah kecewa mendalam ketika realitas organisasi atau perilaku manusia jauh dari standar moral yang diharapkan.',
+      'Menghindari Konfrontasi Terbuka Terlalu Lama: Cenderung menahan ketidaksukaan demi harmoni sampai akhirnya menarik diri secara tiba-tiba (door-slam).',
+      'Terlalu Keras Menyalahkan Diri: Merasa memikul tanggung jawab personal apabila gagal membantu menyelesaikan masalah orang terdekat.',
+      'Kewalahan oleh Stimulasi Berlebih: Cepat terkuras secara fisik bila berada terlalu lama di lingkungan yang bising, kompetitif kasar, atau penuh intrik.'
     ],
-    communicationStyle: 'Lembut, penuh empati, berbobot, memilih kata dengan sangat hati-hati, dan lebih menyukai obrolan mendalam empat mata dibanding keramaian.',
-    decisionMaking: 'Memadukan nilai-nilai moral fundamental, kata hati nurani, serta dampaknya bagi kebahagiaan dan martabat sesama manusia.',
-    workStyle: 'Fokus pada pekerjaan yang memiliki tujuan mulia, menyukai ruang kerja yang tenang, serta mengapresiasi hubungan kerja yang saling menghormati.',
-    careerPaths: ['Psikolog / Konselor Kehidupan', 'Penulis / Editor Buku', 'Pengembang Organisasi Sosial', 'Pengajar / Dosen Humaniora', 'HR People Specialist'],
+    communicationStyle: 'Lembut, reflektif, penuh empati, dan memilih setiap kata dengan kesadaran mendalam akan dampaknya bagi perasaan lawan bicara. Anda menyukai percakapan empat mata yang bermakna maupun tulisan panjang yang tertata rapi dibandingkan obrolan permukaan di tengah keramaian.',
+    decisionMaking: 'Memadukan kompas moral internal, proyeksi jangka panjang, serta dampaknya terhadap martabat dan keharmonisan sesama manusia. Anda merenungkan keputusan secara tenang sampai menemukan titik temu antara ketepatan rencana dan ketenangan hati nurani.',
+    communicationExamples: [
+      'Saat Rapat & Diskusi: Menyimak seluruh sudut pandang terlebih dahulu, lalu merangkum benang merah yang menjembatani kepentingan teknis dan kebutuhan manusiawi tim.',
+      'Menyampaikan & Menerima Masukan: Menyampaikan koreksi secara privat dengan bahasa membangun yang menjaga harga diri rekan, serta membutuhkan kritik yang disampaikan secara santun.',
+      'Merespons Konflik: Berusaha mencari akar luka emosional di balik perselisihan untuk mendamaikan pihak terkait, namun akan menjaga jarak tegas jika nilai prinsipilnya dilanggar berulang.',
+      'Tips bagi Lawan Bicara: Berbicaralah secara tulus tanpa kepura-puraan, hargai ketenangan saat diskusi, dan jelaskan makna positif di balik sebuah rencana.'
+    ],
+    workStyle: 'Berkembang optimal dalam pekerjaan yang selaras dengan nilai kemanusiaan, memiliki ruang kerja tenang, dan dilandasi rasa saling percaya. Anda menyukai perencanaan yang terarah sekaligus kebebasan kreatif untuk merancang solusi yang menyentuh kehidupan orang secara mendalam.',
+    workEnvironmentExamples: [
+      'Budaya & Struktur Tim: Organisasi berbudaya suportif, beretika jelas, dan berorientasi dampak nyata, bukan sekadar mengejar angka dengan saling sikut.',
+      'Ritme & Fokus Harian: Jadwal terencana dengan ruang hening untuk riset, penulisan, atau sesi pendampingan mendalam satu-lawan-satu.',
+      'Pemicu Penurunan Energi: Politik kantor yang manipulatif, kebisingan open-office tanpa jeda, serta tugas yang bertentangan dengan hati nurani.'
+    ],
+    careerPaths: [
+      'Psikolog Klinis & Konselor',
+      'Penulis Buku / Editor Sastra & Nonfiksi',
+      'Strategis Dampak Sosial & NGO',
+      'Dosen / Pendidik Humaniora & Psikologi',
+      'Spesialis Pengembangan Talenta (People Development)',
+      'UX Researcher (Riset Empati Pengguna)',
+      'Mediator Konflik & Advokat Kemanusiaan',
+      'Art / Mindfulness Therapist'
+    ],
+    careerExamples: [
+      {
+        role: 'Psikolog / Konselor Pendamping',
+        fit: 'Memadukan kepekaan membaca pola batin manusia dengan kesabaran membimbing individu menemukan pemulihan dan arah hidup.'
+      },
+      {
+        role: 'UX Researcher / People Development Lead',
+        fit: 'Menerjemahkan empati mendalam terhadap pengalaman manusia menjadi desain produk atau sistem pengembangan karier yang inklusif.'
+      },
+      {
+        role: 'Penulis / Strategis Program Sosial',
+        fit: 'Memberi saluran tenang bagi visi idealis Anda untuk mengedukasi publik dan merancang perubahan sosial berkelanjutan.'
+      }
+    ],
     dailyTips: [
-      'Belajarlah menetapkan batasan emosional yang sehat: Anda berhak berkata "tidak" tanpa perlu merasa bersalah.',
-      'Sisihkan waktu khusus setiap minggu untuk me-time total tanpa interaksi pesan digital guna mengisi ulang energi batin.',
-      'Bagikan kegundahan Anda pada satu sahabat terpercaya; Anda tidak harus selalu menjadi sosok yang kuat bagi semua orang.'
+      'Latih kalimat penolakan yang hangat namun tegas, seperti "Saya peduli, namun kapasitas saya minggu ini belum memungkinkan untuk membantu penuh."',
+      'Jadwalkan minimal 30-60 menit waktu hening bebas layar dan pesan instan setiap hari untuk menjernihkan beban emosi yang terserap.',
+      'Pilih satu sahabat tepercaya untuk berbagi cerita pribadi secara berkala agar Anda tidak selalu memikul peran penolong sendirian.',
+      'Sampaikan ketidaknyamanan kecil sejak dini secara lembut sebelum kekecewaan menumpuk menjadi keputusan memutus hubungan mendadak.',
+      'Rayakan perubahan kecil yang berhasil Anda lakukan hari ini tanpa menuntut diri harus menyelesaikan seluruh persoalan besar sekaligus.',
+      'Gunakan jurnal tertulis untuk memilah mana tanggung jawab murni milik Anda dan mana tanggung jawab emosional milik orang lain.'
     ]
   },
 
@@ -249,24 +459,66 @@ export const PERSONALITY_TYPES = {
     ],
     howOthersSeeYou: 'Teman-teman melihat Anda sebagai sosok yang hangat, tidak suka menghakimi, kreatif, dan sangat menerima kekurangan orang lain apa adanya. Anda adalah sahabat yang aman untuk menjadi diri sendiri tanpa rasa takut dihakimi.',
     strengths: [
-      'Empati yang Amat Dalam: Mampu merasakan kepedihan orang lain dan memberikan pelukan emosional yang tulus dan menghibur.',
-      'Keaslian Diri yang Sejati: Tidak mau hidup berpura-pura demi menyenangkan orang lain; setia pada nilai-nilai batin sendiri.',
-      'Kreativitas & Imajinasi Puitis: Piawai merangkai kata, cerita, atau karya seni yang sarat makna dan sentuhan jiwa.',
-      'Pikiran Terbuka & Penuh Toleransi: Menerima keberagaman manusia dan selalu memberi kesempatan kedua bagi orang yang berbuat salah.'
+      'Empati Mendalam & Tanpa Syarat: Mampu hadir menemani kesedihan orang lain dengan ketulusan hangat tanpa terburu-buru menghakimi atau menggurui.',
+      'Keaslian Diri (Otentisitas) Tinggi: Setia pada kompas nilai batin sendiri dan menolak memakai topeng kepalsuan demi sekadar mencari pujian sosial.',
+      'Daya Imajinasi & Ekspresi Artistik: Piawai mengolah perasaan halus menjadi tulisan, cerita, desain visual, atau karya seni yang menyentuh jiwa.',
+      'Toleransi & Keterbukaan Pandangan: Menghargai keunikan jalan hidup setiap individu serta mudah memberi ruang pemulihan bagi mereka yang tersisih.',
+      'Kepekaan Membaca Potensi Kebaikan: Mampu melihat sisi tulus dalam diri seseorang bahkan ketika orang lain hanya melihat kekurangannya.',
+      'Loyalitas Hati pada Misi Personal: Memiliki daya juang sunyi yang sangat gigih ketika membela nilai kemanusiaan atau orang yang disayangi.'
     ],
     growthAreas: [
-      'Terlalu Memasukkan Hal ke Hati (Baper): Rentan merasa terluka oleh kritik kecil yang sebenarnya bermaksud membangun.',
-      'Kerap Menghindar dari Kenyataan Praktis: Sering melarikan diri ke dunia lamunan saat menghadapi urusan keuangan atau konflik nyata.',
-      'Sulit Mengambil Tindakan Disiplin: Kadang menunda pekerjaan penting hanya karena "lagi tidak ada mood".'
+      'Menyerap Kritik Secara Personal: Mudah merasa terluka atau meragukan nilai diri ketika hasil karyanya dikoreksi secara lugas tanpa pengantar hangat.',
+      'Menghindari Gesekan Praktis & Konflik: Cenderung menarik diri ke dunia imajinasi saat dihadapkan pada negosiasi alot, birokrasi, atau urusan finansial kaku.',
+      'Bergantung pada Suasana Hati (Mood): Sering menunda tugas rutin yang kering makna karena menunggu datangnya percikan inspirasi emosional.',
+      'Idealisme yang Rentan Patah Hati: Kadang memasang ekspektasi terlalu murni pada relasi atau pekerjaan sehingga terpukul saat menghadapi sisi pragmatis dunia.',
+      'Sulit Menetapkan Batas Tegas: Sungkan menegur orang yang melanggar kenyamanan pribadi karena takut menyakiti perasaan mereka.',
+      'Menyimpan Beban Perasaan Sendirian: Enggan merepotkan orang lain dengan kesedihan pribadi hingga emosi menumpuk dalam keheningan.'
     ],
-    communicationStyle: 'Rendah hati, hangat, reflektif, menyimak dengan penuh perhatian, dan memilih kata-kata yang tidak menyinggung perasaan siapa pun.',
-    decisionMaking: 'Sangat dipandu oleh nilai batin dan keselarasan moral: "Apakah pilihan ini sesuai dengan hati nurani saya yang paling jujur?"',
-    workStyle: 'Berkembang pesat di tempat kerja yang menghargai fleksibilitas, mendukung kreativitas personal, dan memiliki misi kemanusiaan.',
-    careerPaths: ['Penulis Kreatif / Copywriter', 'Terapis Seni / Konselor', 'Penerjemah / Linguis', 'Desainer Grafis', 'Pekerja Kemanusiaan'],
+    communicationStyle: 'Hangat, rendah hati, reflektif, dan sangat menyimak nuansa emosi lawan bicara sebelum merespons dengan kata-kata yang menenangkan. Anda sering mengekspresikan gagasan terbaik melalui metafora, cerita, atau pesan tertulis yang jujur dari hati ketimbang perdebatan verbal yang keras.',
+    decisionMaking: 'Dipandu terutama oleh keselarasan nilai batin dan kejujuran nurani: apakah pilihan ini terasa autentik, adil, dan tidak mengkhianati prinsip kemanusiaan. Anda lebih memilih menimbang berbagai kemungkinan secara perlahan sampai hati benar-benar merasa mantap.',
+    communicationExamples: [
+      'Saat Rapat & Diskusi: Mengingatkan tim tentang dampak emosional suatu keputusan bagi pengguna atau anggota yang suaranya belum terdengar.',
+      'Menyampaikan & Menerima Masukan: Memberi apresiasi tulus terlebih dahulu sebelum menyampaikan saran halus, dan paling berkembang bila diberi masukan yang suportif.',
+      'Merespons Konflik: Menghindari adu argumen panas di depan umum; lebih nyaman menyelesaikan salah paham lewat percakapan hati ke hati atau pesan tertulis.',
+      'Tips bagi Lawan Bicara: Gunakan nada bicara yang menghargai, hindari sarkasme tajam, dan beri kesempatan INFP menuangkan pikirannya tanpa dipotong.'
+    ],
+    workStyle: 'Mekar di lingkungan kerja yang fleksibel, menghargai ekspresi orisinal, dan memiliki tujuan bermakna bagi manusia atau kebudayaan. Anda bekerja paling optimal ketika diberi kepercayaan mengatur ritme kreatif sendiri tanpa tekanan pengawasan yang kaku dan dingin.',
+    workEnvironmentExamples: [
+      'Budaya & Struktur Tim: Lingkungan kolaboratif yang ramah, menghargai keunikan individu, dan bebas dari budaya kompetisi agresif.',
+      'Ritme & Fokus Harian: Ruang kerja tenang yang estetis dengan fleksibilitas jam fokus kreatif untuk menulis, mendesain, atau mendampingi klien.',
+      'Pemicu Penurunan Energi: Tekanan target angka semata tanpa nilai kemanusiaan, kritik kasar di depan umum, dan aturan birokrasi yang mematikan kreativitas.'
+    ],
+    careerPaths: [
+      'Penulis Kreatif / Novelis / Copywriter',
+      'Konselor Kesehatan Mental / Terapis Seni',
+      'Ilustrator / Desainer Grafis & Brand Storyteller',
+      'Penerjemah Sastra & Spesialis Bahasa',
+      'Pekerja Kemanusiaan & Advokasi Nirlaba',
+      'UX Writer & Content Designer',
+      'Pustakawan / Kurator Budaya & Museum',
+      'Animator & Narator Media Kreatif'
+    ],
+    careerExamples: [
+      {
+        role: 'Penulis Kreatif / UX Writer',
+        fit: 'Menyalurkan kepekaan bahasa dan empati Anda untuk merangkai kata yang manusiawi, jernih, dan menyentuh perasaan pembaca.'
+      },
+      {
+        role: 'Terapis Seni / Konselor Pendamping',
+        fit: 'Menciptakan ruang pemulihan yang aman dan penuh penerimaan bagi klien yang sedang memproses luka emosional.'
+      },
+      {
+        role: 'Ilustrator / Brand Storyteller',
+        fit: 'Memberi kebebasan menerjemahkan nilai, simbol, dan imajinasi batin menjadi identitas visual yang autentik.'
+      }
+    ],
     dailyTips: [
-      'Jangan menunggu "mood sempurna" untuk mulai berkarya; mulailah 5 menit pertama, biasanya inspirasi akan menyusul di tengah jalan.',
-      'Ingatlah bahwa kritik terhadap hasil kerja Anda bukan berarti orang tersebut membenci pribadi Anda.',
-      'Tetapkan rutinitas kecil yang konsisten untuk membereskan urusan keuangan dan jadwal harian Anda.'
+      'Gunakan aturan "Mulai 5 Menit Saja": kerjakan tugas penting selama lima menit pertama tanpa menunggu mood sempurna datang.',
+      'Pisahkan identitas diri dari revisi karya; ingatkan diri bahwa masukan terhadap draf tulisan atau desain bukanlah penolakan atas pribadi Anda.',
+      'Bangun satu ritual pagi sederhana selama 15 menit untuk merapikan jadwal dan tagihan praktis agar tidak menumpuk menjadi sumber cemas.',
+      'Saat merasa kewalahan dalam diskusi panas, mintalah izin jeda singkat untuk menuliskan pokok pikiran Anda sebelum menjawab.',
+      'Tetapkan tenggat waktu kecil bertahap agar proyek kreatif pribadi benar-benar selesai dan dapat dinikmati orang lain.',
+      'Ungkapkan batasan kenyamanan Anda dengan kalimat lembut berbasis perasaan pribadi, misalnya "Saya butuh waktu tenang malam ini agar besok bisa fokus."'
     ]
   },
 
@@ -283,24 +535,66 @@ export const PERSONALITY_TYPES = {
     ],
     howOthersSeeYou: 'Orang lain melihat Anda sebagai sosok yang sangat ramah, penuh perhatian, berjiwa pemimpin, dan dapat dipercaya. Anda sering dijadikan tempat bersandar dan dipercaya memimpin acara karena kepedulian Anda yang nyata pada setiap peserta.',
     strengths: [
-      'Karisma & Kepemimpinan Emosional: Mampu menginspirasi dan mempersatukan kelompok dengan komunikasi yang menggugah hati.',
-      'Kepedulian Tulus pada Sesama: Bahagia melihat keberhasilan orang lain dan selalu siap memberikan dukungan moral maupun nyata.',
-      'Keterampilan Komunikasi Luar Biasa: Piawai berbicara di depan umum sekaligus lihai membaca suasana hati lawan bicara secara peka.',
-      'Organisator yang Handal: Mampu merancang acara atau program kemasyarakatan dengan rapi, tepat waktu, dan berkesan.'
+      'Kepemimpinan Empatik & Mempersatukan: Mampu merangkul beragam karakter anggota tim dan menyelaraskan mereka menuju satu tujuan bersama dengan sukarela.',
+      'Pengenal & Pembina Potensi Orang Lain: Cepat melihat bakat tersembunyi rekan atau murid lalu dengan sabar membukakan jalan bagi pertumbuhan mereka.',
+      'Komunikasi Publik yang Menggugah: Berbicara dengan kehangatan, kontak mata tulus, dan artikulasi jelas yang mampu mengangkat moral kelompok.',
+      'Pengorganisasi Komunitas yang Andal: Terampil menyusun agenda kegiatan, membagi peran secara adil, dan memastikan setiap peserta merasa dilibatkan.',
+      'Kepekaan Membaca Dinamika Kelompok: Langsung menyadari ketika ada anggota yang tersisih atau terjadi ketegangan halus di ruang rapat.',
+      'Komitmen Tinggi pada Janji & Relasi: Dapat dipegang ucapannya serta konsisten hadir memberikan dukungan nyata saat rekan menghadapi masa sulit.'
     ],
     growthAreas: [
-      'Terlalu Memikirkan Masalah Orang Lain: Kerap menguras energi diri sendiri demi membereskan urusan hidup orang lain yang belum tentu meminta bantuan.',
-      'Sangat Terpukul oleh Penolakan / Konflik: Cenderung cemas berlebihan jika ada orang dalam kelompok yang tidak menyukai Anda.',
-      'Mengabaikan Kebutuhan Pribadi: Sering menaruh kebahagiaan orang lain di atas kesehatan dan kenyamanan diri sendiri.'
+      'Terlalu Mengambil Alih Beban Orang Lain: Sering menguras tenaga sendiri untuk menyelesaikan masalah orang lain yang sebenarnya perlu mereka pelajari sendiri.',
+      'Cemas Berlebihan terhadap Ketidaksukaan: Mudah kepikiran berhari-hari apabila merasa ada satu orang di kelompok yang bersikap dingin atau kecewa.',
+      'Menomorduakan Kebutuhan Pribadi: Kerap mengabaikan sinyal kelelahan fisik sendiri demi terus memenuhi ekspektasi keluarga, rekan, atau komunitas.',
+      'Terlalu Mengarahkan Demi "Kebaikan": Niat tulus membimbing terkadang bisa terasa terlalu mengatur bagi rekan yang membutuhkan ruang mandiri.',
+      'Menghindari Keputusan yang Tidak Populer: Merasa berat hati saat harus menjatuhkan sanksi tegas meskipun secara objektif diperlukan.',
+      'Kelelahan Sosial Terselubung: Terus tampil ceria melayani banyak orang sepanjang hari hingga tiba-tiba kehabisan energi saat sendirian di rumah.'
     ],
-    communicationStyle: 'Antusias, hangat, memotivasi, melibatkan semua orang dalam diskusi, dan selalu menyisipkan kata-kata apresiasi tulus.',
-    decisionMaking: 'Mempertimbangkan dampak moral bagi semua pihak, mengutamakan keharmonisan relasi, dan berusaha menciptakan solusi menang-menang (win-win).',
-    workStyle: 'Sangat menyukai kolaborasi tim, lingkungan yang saling menyemangati, serta peran-peran yang melibatkan pembimbingan atau pelayanan publik.',
-    careerPaths: ['Trainer / Motivator Pembelajaran', 'Kepala HRD / Culture Specialist', 'Pengajar / Kepala Sekolah', 'Hubungan Masyarakat (PR)', 'Konselor Keluarga'],
+    communicationStyle: 'Antusias, ekspresif, inklusif, dan penuh dorongan apresiatif yang membuat lawan bicara merasa didengar serta dihargai. Anda mahir memfasilitasi dialog kelompok, menjembatani perbedaan sudut pandang dengan bahasa diplomatis, serta menyampaikan visi dengan energi yang menular.',
+    decisionMaking: 'Menimbang dampak keputusan terhadap kesejahteraan manusia, keutuhan relasi jangka panjang, serta keselarasan nilai etika bersama. Anda aktif mengumpulkan masukan anggota tim terlebih dahulu demi membangun konsensus dan komitmen kolektif yang solid.',
+    communicationExamples: [
+      'Saat Rapat & Diskusi: Memastikan setiap peserta—termasuk yang paling pendiam—mendapat giliran berbicara, lalu menyatukan ide menjadi rencana aksi bersama.',
+      'Menyampaikan & Menerima Masukan: Membungkus koreksi dengan pengakuan tulus atas kelebihan rekan serta keyakinan bahwa mereka mampu berkembang lebih jauh.',
+      'Merespons Konflik: Turun tangan sebagai mediator yang mendengarkan kedua belah pihak secara adil untuk memulihkan rasa saling percaya.',
+      'Tips bagi Lawan Bicara: Sampaikan apresiasi atas kepeduliannya, komunikasikan perbedaan pendapat secara santun, dan terbuka pada semangat kolaborasi.'
+    ],
+    workStyle: 'Bersinar terang dalam lingkungan kolaboratif yang berpusat pada pengembangan manusia, pendidikan, pelayanan publik, atau kepemimpinan budaya organisasi. Anda menyukai jadwal yang terorganisir rapi sekaligus interaksi hangat yang memperlihatkan pertumbuhan nyata pada orang-orang yang Anda bimbing.',
+    workEnvironmentExamples: [
+      'Budaya & Struktur Tim: Tim yang komunikatif, saling mendukung pertumbuhan, dan memiliki misi pelayanan atau pemberdayaan yang jelas.',
+      'Ritme & Fokus Harian: Perpaduan sesi mentoring, fasilitasi lintas tim, perancangan program terstruktur, serta evaluasi dampak komunitas.',
+      'Pemicu Penurunan Energi: Isolasi kerja sendirian berhari-hari tanpa kontak manusia, budaya sikut-menyikut dingin, serta konflik internal yang dibiarkan membusuk.'
+    ],
+    careerPaths: [
+      'Learning & Leadership Facilitator / Coach',
+      'HR Director / People & Culture Lead',
+      'Kepala Sekolah / Dosen & Pendidik',
+      'Corporate Communications & Public Relations',
+      'Konselor Keluarga & Karier',
+      'Direktur Yayasan Sosial / Komunitas',
+      'Customer Success & Partnership Manager',
+      'Diplomat / Spesialis Hubungan Kelembagaan'
+    ],
+    careerExamples: [
+      {
+        role: 'People & Culture Director / HR Lead',
+        fit: 'Mengoptimalkan kemampuan alami Anda membangun budaya kerja sehat, menengahi dinamika tim, dan mengembangkan karier talenta.'
+      },
+      {
+        role: 'Learning Facilitator / Kepala Sekolah',
+        fit: 'Menyalurkan karisma komunikatif dan ketulusan Anda dalam membimbing peserta didik mencapai potensi terbaiknya.'
+      },
+      {
+        role: 'Public Relations & Partnership Lead',
+        fit: 'Memanfaatkan kecerdasan relasional Anda untuk membangun kepercayaan jangka panjang dengan mitra dan publik luas.'
+      }
+    ],
     dailyTips: [
-      'Ingat bahwa Anda tidak bertanggung jawab atas kebahagiaan semua orang; biarkan orang lain belajar memecahkan masalah mereka sendiri.',
-      'Jadwalkan "waktu untuk diri sendiri" tanpa melayani permintaan bantuan orang lain agar baterai emosional Anda tidak jebol.',
-      'Terimalah bahwa ketidaksepakatan atau konflik kecil adalah bagian wajar dari hubungan yang sehat.'
+      'Sebelum langsung turun tangan menolong, tanyakan dulu pada diri sendiri: "Apakah bantuan ini memberdayakan mereka atau justru mengambil alih tanggung jawab mereka?"',
+      'Blokir minimal dua malam dalam seminggu di kalender khusus untuk pemulihan pribadi tanpa agenda sosial atau urusan orang lain.',
+      'Ingatkan diri bahwa ketidaksepakatan profesional dalam rapat adalah hal sehat dan bukan tanda bahwa rekan membenci Anda.',
+      'Latih menerima bantuan dan ucapan terima kasih dari orang lain dengan lapang tanpa merasa harus segera membalasnya berlipat ganda.',
+      'Saat harus mengambil keputusan sulit sebagai pemimpin, pegang prinsip bahwa kejelasan aturan justru melindungi kebaikan seluruh tim dalam jangka panjang.',
+      'Luangkan 10 menit refleksi jujur setiap pagi untuk memeriksa kebutuhan fisik dan emosi Anda sendiri sebelum menyapa dunia luar.'
     ]
   },
 
@@ -317,24 +611,66 @@ export const PERSONALITY_TYPES = {
     ],
     howOthersSeeYou: 'Teman-teman menganggap Anda sebagai pembawa keceriaan, hangat, sangat kreatif, dan tidak pernah kehabisan cerita seru. Kehadiran Anda selalu ditunggu-tunggu karena Anda selalu berhasil membuat suasana menjadi meriah dan menyenangkan.',
     strengths: [
-      'Kreativitas & Antusiasme Menular: Mampu membangkitkan semangat orang-orang yang lesu dengan energi positif yang Anda pancarkan.',
-      'Kecerdasan Sosial yang Hebat: Sangat luwes berbaur di berbagai kalangan dan mahir membangun hubungan akrab dalam sekejap.',
-      'Pikiran Terbuka & Solutif: Mampu melihat jalan keluar yang segar di saat orang lain merasa jalan buntu.',
-      'Tulus & Menghargai Orang Lain: Selalu berusaha melihat sisi baik dari setiap orang tanpa memandang remeh siapa pun.'
+      'Kreativitas & Antusiasme Menular: Mampu menyalakan optimisme dan energi segar di tengah tim yang sedang jenuh atau kehilangan inspirasi.',
+      'Kecerdasan Relasional Lintas Kalangan: Sangat luwes membangun keakraban tulus dalam hitungan menit dengan orang dari latar belakang apa pun.',
+      'Pemecah Masalah Berpikir Divergen: Melihat hubungan unik antar-ide untuk menghadirkan solusi kreatif yang humanis dan di luar kebiasaan.',
+      'Empati Hangat & Penerimaan Tulus: Merayakan keunikan setiap orang sehingga rekan di sekitar Anda berani tampil menjadi diri sendiri.',
+      'Keberanian Bereksplorasi: Selalu siap mencoba pendekatan baru, proyek kolaborasi segar, atau peran yang menantang pertumbuhan diri.',
+      'Storyteller yang Memikat: Piawai menghidupkan visi atau pesan produk melalui cerita penuh warna yang menyentuh imajinasi pendengar.'
     ],
     growthAreas: [
-      'Cepat Kehilangan Fokus: Terlalu banyak hal baru yang menarik perhatian Anda, sehingga proyek yang sudah dimulai sering tidak diselesaikan.',
-      'Sangat Tidak Suka Hal Administratif: Cenderung malas mengurus berkas, data angka, atau pekerjaan rumah tangga yang berulang.',
-      'Bisa Mengalami Kelelahan Sosial Mendadak: Mengira energi sosialnya tak terbatas, lalu tiba-tiba drop dan butuh menyendiri total.'
+      'Fokus Mudah Terpecah Ide Baru: Antusiasme tinggi pada gagasan segar sering membuat proyek lama terbengkalai di tahap penyempurnaan akhir.',
+      'Alergi pada Administrasi Berulang: Cepat merasa tertekan bila harus berkutat lama dengan pembukuan angka, arsip dokumen, atau prosedur baku.',
+      'Baterai Sosial Habis Mendadak: Sering memacu interaksi sosial tanpa jeda hingga tiba-tiba mengalami kelelahan emosional dan butuh menyepi total.',
+      'Menafsirkan Situasi Terlalu Jauh (Overreading): Kadang terlalu memikirkan perubahan ekspresi singkat orang lain sebagai tanda ada masalah relasi.',
+      'Kesulitan Memilih Satu Prioritas: Enggan menutup pintu opsi lain karena takut kehilangan peluang seru (FOMO) di masa depan.',
+      'Kurang Tegas Menjaga Batas Waktu: Kerap meremehkan durasi detail teknis sehingga terburu-buru mengejar tenggat di detik terakhir.'
     ],
-    communicationStyle: 'Ekspresif, jenaka, penuh warna, cepat melompat dari satu topik seru ke topik lainnya, dan sangat hangat menatap lawan bicara.',
-    decisionMaking: 'Mengandalkan intuisi perasaan dan antusiasme: "Apakah ini hal yang membahagiakan dan selaras dengan nilai kebebasan saya?"',
-    workStyle: 'Optimal di tempat kerja yang fleksibel, dinamis, mengapresiasi inovasi out-of-the-box, dan minim aturan birokrasi kaku.',
-    careerPaths: ['Content Creator / Creative Conceptor', 'Event Conceptor / Promoter', 'Konsultan Branding & Media', 'Psikolog Komunitas', 'Wirausahawan Sosial'],
+    communicationStyle: 'Ekspresif, hangat, penuh humor spontan, dan kaya akan cerita imajinatif yang menghidupkan suasana percakapan. Anda senang melompat antartopik secara asosiatif namun tetap menaruh perhatian tulus pada perasaan dan kisah hidup lawan bicara.',
+    decisionMaking: 'Mengandalkan perpaduan intuisi peluang dan keselarasan nilai hati: apakah langkah ini bermakna, membuka ruang tumbuh, serta menjaga kebebasan berekspresi. Anda lebih suka mendiskusikan pilihan secara terbuka bersama orang tepercaya untuk menjernihkan suara hati.',
+    communicationExamples: [
+      'Saat Rapat & Diskusi: Memantik gelombang ide kreatif dengan penuh semangat dan membangun jembatan kolaborasi antardivisi yang sebelumnya kaku.',
+      'Menyampaikan & Menerima Masukan: Menyampaikan saran dengan nada menyemangati, serta membutuhkan kritik yang tetap menghargai niat kreatifnya sebelum membahas teknis.',
+      'Merespons Konflik: Mengajak bicara dari hati ke hati secara jujur untuk mencairkan ketegangan, karena suasana dingin yang berlarut sangat menguras energi Anda.',
+      'Tips bagi Lawan Bicara: Sambut antusiasmenya terlebih dahulu sebelum mengerucutkan detail teknis, dan hindari nada mendikte yang mematikan ruang kreasi.'
+    ],
+    workStyle: 'Berkembang pesat di lingkungan yang dinamis, fleksibel, kolaboratif, dan menghargai eksplorasi gagasan kreatif yang berdampak bagi orang banyak. Anda bekerja jauh lebih produktif lewat variasi proyek dan interaksi manusia dibandingkan rutinitas meja yang seragam setiap hari.',
+    workEnvironmentExamples: [
+      'Budaya & Struktur Tim: Budaya kerja terbuka yang merayakan inisiatif kreatif, keberagaman ekspresi, dan kolaborasi lintas disiplin.',
+      'Ritme & Fokus Harian: Kombinasi sesi ideasi bersama tim, interaksi dengan klien/komunitas, serta ruang fleksibel untuk mengeksekusi karya kreatif.',
+      'Pemicu Penurunan Energi: Mikromanajemen jam per jam, tugas klerikal sunyi yang berulang tanpa variasi, serta lingkungan yang sinis terhadap ide baru.'
+    ],
+    careerPaths: [
+      'Creative Strategist & Campaign Director',
+      'Content Creator / Produser Media & Film',
+      'Brand Storyteller & Marketing Communications',
+      'Event Conceptor & Community Builder',
+      'Psikolog Komunitas / Konselor Remaja',
+      'Wirausahawan Sosial (Social Entrepreneur)',
+      'UX / Product Designer Berbasis Eksplorasi',
+      'Fasilitator Pelatihan Kreatif & Pendidikan'
+    ],
+    careerExamples: [
+      {
+        role: 'Creative Campaign & Brand Strategist',
+        fit: 'Memadukan imajinasi bercerita dengan kepekaan membaca emosi audiens untuk melahirkan kampanye yang berkesan.'
+      },
+      {
+        role: 'Community Builder / Social Entrepreneur',
+        fit: 'Menyalurkan energi sosial dan idealisme Anda untuk menghimpun banyak orang dalam gerakan yang berdampak positif.'
+      },
+      {
+        role: 'Fasilitator Inovasi / Produser Konten',
+        fit: 'Memberi variasi proyek kreatif yang terus berganti sehingga rasa ingin tahu Anda selalu tersalurkan secara produktif.'
+      }
+    ],
     dailyTips: [
-      'Tuliskan ide-ide baru Anda di buku catatan khusus, tapi berjanjilah untuk menuntaskan pekerjaan saat ini dulu sebelum memulai yang baru.',
-      'Gunakan bantuan alarm atau aplikasi kalender sederhana untuk mengingat janji temu dan batas waktu penting.',
-      'Sediakan waktu tenang tanpa handphone di malam hari untuk menenangkan pikiran yang melompat-lompat.'
+      'Siapkan satu "Buku Parkir Ide" untuk mencatat kilatan gagasan baru tanpa harus langsung meninggalkan tugas utama yang sedang dikerjakan.',
+      'Pecah proyek besar menjadi tonggak-tonggak kecil berdurasi 25-30 menit (teknik Pomodoro) agar tahap penyelesaian akhir terasa ringan.',
+      'Pasang pengingat kalender otomatis H-1 dan 30 menit sebelum janji temu atau tenggat laporan administratif.',
+      'Kenali sinyal awal kelelahan sosial Anda dan jadwalkan malam tenang tanpa gawai sebelum energi benar-benar terkuras habis.',
+      'Batasi komitmen aktif maksimal pada 2-3 prioritas utama per bulan agar kualitas karya dan kesehatan Anda tetap terjaga.',
+      'Sebelum mengambil kesimpulan saat rekan tampak pendiam, tanyakan langsung secara hangat daripada menebak-nebak sendiri di kepala.'
     ]
   },
 
@@ -354,24 +690,66 @@ export const PERSONALITY_TYPES = {
     ],
     howOthersSeeYou: 'Orang lain melihat Anda sebagai sosok yang sangat bertanggung jawab, tenang, jujur, dan tidak goyah oleh drama. Anda adalah orang pertama yang dicari ketika seseorang membutuhkan bantuan nyata yang praktis dan terpercaya.',
     strengths: [
-      'Sangat Dapat Diandalkan & Disiplin: Pantang ingkar janji dan selalu menuntaskan kewajiban tepat waktu sesuai standar.',
-      'Ketelitian Luar Biasa: Memiliki mata elang untuk menemukan kesalahan dalam data, jadwal, keuangan, atau dokumen penting.',
-      'Tenang di Bawah Tekanan: Tidak mudah panik saat terjadi kekacauan, mengutamakan langkah demi langkah berdasarkan fakta logis.',
-      'Integritas & Loyalitas Tinggi: Setia kawan, jujur apa adanya, dan memegang teguh komitmen moral dalam jangka panjang.'
+      'Keandalan & Disiplin Tinggi: Menepati komitmen sesuai jadwal tanpa perlu diingatkan berulang, sehingga menjadi tulang punggung kepercayaan tim.',
+      'Ketelitian Verifikasi Data: Memiliki kejelian tajam dalam mendeteksi selisih angka, celah kontrak, atau inkonsistensi prosedur sebelum menimbulkan masalah.',
+      'Ketenangan Metodis Saat Krisis: Tetap bekerja langkah demi langkah sesuai protokol faktual ketika orang lain mulai panik atau kehilangan arah.',
+      'Integritas & Kepatuhan Etika: Jujur dalam pelaporan apa adanya, menolak jalan pintas curang, dan menghormati aturan yang telah disepakati.',
+      'Daya Ingat Fakta & Preseden Kuat: Mampu mengingat rincian teknis proyek masa lalu untuk mencegah tim mengulangi kesalahan serupa.',
+      'Pengelolaan Arsip & Sistem Rapi: Menjaga dokumentasi, inventaris, dan jadwal kerja tetap tertata sehingga mudah ditelusuri siapa pun.'
     ],
     growthAreas: [
-      'Bisa Bersikap Terlalu Kaku: Cenderung menolak perubahan baru atau metode yang belum teruji, meski metode itu berpotensi lebih cepat.',
-      'Kurang Peka Menilai Perasaan Emosional: Sering menganggap curhat orang lain sebagai masalah teknis yang harus langsung diberi solusi.',
-      'Cenderung Memendam Beban Sendiri: Merasa wajib mengerjakan segala hal sendiri karena khawatir orang lain tidak se-teliti dirinya.'
+      'Kaku terhadap Metode Baru: Cenderung skeptis atau lambat mengadopsi pendekatan eksperimental yang belum memiliki bukti historis lengkap.',
+      'Terkesan Kurang Hangat Saat Merespons Curhat: Sering langsung menawarkan koreksi praktis ketika lawan bicara sebenarnya hanya butuh didengarkan secara empatik.',
+      'Memikul Beban Kerja Sendirian: Enggan mendelegasikan tugas penting karena khawatir standar kerapian orang lain tidak setinggi dirinya.',
+      'Terlalu Keras Menilai Ketidakteraturan: Mudah merasa jengkel melihat rekan kerja yang bekerja secara spontan atau sering mengubah rencana mendadak.',
+      'Sulit Mengekspresikan Apresiasi Verbal: Menganggap kerja bagus sudah merupakan kewajiban wajar sehingga jarang melontarkan pujian terbuka.',
+      'Cemas di Tengah Ambiguitas Tinggi: Merasa kurang nyaman apabila diminta bergerak tanpa panduan ruang lingkup, aturan, atau kriteria sukses yang pasti.'
     ],
-    communicationStyle: 'Runtut, faktual, tenang, minim basa-basi, menggunakan data nyata, dan menekankan kejelasan prosedur serta batas waktu (deadline).',
-    decisionMaking: 'Berdasarkan pengalaman masa lalu yang sahih, bukti tertulis konkret, dan kepatuhan pada standar operasional yang berlaku.',
-    workStyle: 'Metodis, terencana rapi dari awal hingga akhir, sangat menghargai ketertiban, kejelasan job description, dan ketepatan waktu.',
-    careerPaths: ['Auditor / Akuntan Publik', 'Manajer Operasional & Kepatuhan', 'Sistem Administrasi / Database', 'Perwira Militer / Polisi', 'Ahli Farmasi / Laboratorium'],
+    communicationStyle: 'Runtut, faktual, tenang, dan berfokus pada kejelasan informasi nyata, prosedur, serta tenggat waktu yang terukur. Anda lebih menghargai laporan tertulis yang rapi, angka yang terverifikasi, dan kesepakatan yang ditepati daripada janji manis atau retorika berlebihan.',
+    decisionMaking: 'Bertumpu pada bukti konkret yang terdokumentasi, rekam jejak pengalaman masa lalu yang terbukti berhasil, serta kepatuhan pada standar operasional. Anda mengambil keputusan secara hati-hati dengan meminimalkan spekulasi yang belum teruji.',
+    communicationExamples: [
+      'Saat Rapat & Diskusi: Membawa catatan data lengkap, mengingatkan tim pada batasan anggaran atau regulasi, dan memastikan hasil rapat tercatat rapi.',
+      'Menyampaikan & Menerima Masukan: Menyampaikan koreksi berdasarkan standar aturan objektif, serta menghargai masukan yang spesifik dan jelas langkah perbaikannya.',
+      'Merespons Konflik: Merujuk kembali pada kesepakatan awal, kontrak tertulis, atau fakta kronologis agar perdebatan tidak melebar ke serangan emosional.',
+      'Tips bagi Lawan Bicara: Hadir tepat waktu dengan fakta yang akurat, sampaikan perubahan rencana sedini mungkin, dan hindari melebih-lebihkan klaim.'
+    ],
+    workStyle: 'Metodis, konsisten, dan sangat produktif ketika bekerja dengan sasaran yang jelas, prosedur baku, serta ruang fokus yang tertib. Anda menuntaskan satu pekerjaan sampai benar-benar rapi sebelum berpindah ke tugas berikutnya tanpa meninggalkan celah kualitas.',
+    workEnvironmentExamples: [
+      'Budaya & Struktur Tim: Organisasi yang menghargai ketepatan waktu, kejelasan SOP, akuntabilitas peran, dan stabilitas jangka panjang.',
+      'Ritme & Fokus Harian: Alur kerja terencana dari pagi hingga sore dengan daftar periksa (checklist) jelas dan minim perubahan mendadak tanpa alasan.',
+      'Pemicu Penurunan Energi: Lingkungan kerja semrawut yang terus mengganti aturan setiap hari, janji lisan tanpa tindak lanjut, dan budaya kerja serba dadakan.'
+    ],
+    careerPaths: [
+      'Auditor Keuangan & Akuntan Publik',
+      'Manajer Kepatuhan (Compliance) & Risiko',
+      'Database & Systems Infrastructure Administrator',
+      'Quality Assurance (QA) & ISO Lead',
+      'Analis Rantai Pasok & Inventaris',
+      'Pejabat Hukum / Notaris / Aktuaris',
+      'Apoteker Klinis & Analis Laboratorium',
+      'Manajer Administrasi & Operasional Institusi'
+    ],
+    careerExamples: [
+      {
+        role: 'Auditor Keuangan / Manajer Kepatuhan',
+        fit: 'Memaksimalkan ketelitian mata Anda dalam memeriksa keabsahan data, mencegah kebocoran anggaran, dan menjaga integritas regulasi.'
+      },
+      {
+        role: 'Systems / Quality Assurance Lead',
+        fit: 'Menyalurkan konsistensi metodis Anda untuk menguji keandalan sistem secara menyeluruh sebelum digunakan publik luas.'
+      },
+      {
+        role: 'Aktuaris / Analis Operasional',
+        fit: 'Mengandalkan kekuatan data historis dan kedisiplinan perhitungan presisi dalam merancang perencanaan jangka panjang.'
+      }
+    ],
     dailyTips: [
-      'Cobalah terbuka mencoba satu cara kerja baru yang disarankan rekan, tidak ada salahnya bereksperimen kecil.',
-      'Ketika pasangan atau teman curhat, dengarkan saja dulu dengan hangat tanpa langsung menyodorkan daftar solusi logis.',
-      'Belajarlah mendelegasikan tugas-tugas kecil kepada orang lain dan terimalah jika hasilnya berbeda sedikit dari standar Anda.'
+      'Beri kesempatan uji coba skala kecil selama satu minggu ketika rekan mengusulkan alat atau metode kerja baru yang lebih ringkas.',
+      'Saat keluarga atau teman bercerita tentang hari yang berat, tahan dorongan memberi solusi selama 3 menit pertama dan berikan validasi hangat.',
+      'Latih pendelegasian bertahap untuk tugas berisiko rendah dan terimalah bahwa cara orang lain boleh berbeda selama hasil intinya tercapai.',
+      'Biasakan mengucapkan satu kalimat terima kasih spesifik setiap hari kepada rekan yang telah menyelesaikan bagiannya dengan baik.',
+      'Sisakan slot penyangga (buffer time) 15% di jadwal harian agar Anda tidak tegang saat muncul penyesuaian mendadak.',
+      'Luangkan waktu menikmati hobi santai tanpa daftar target agar tubuh dan pikiran benar-benar beristirahat dari mode tanggung jawab.'
     ]
   },
 
@@ -388,24 +766,66 @@ export const PERSONALITY_TYPES = {
     ],
     howOthersSeeYou: 'Teman dan keluarga memandang Anda sebagai sosok yang sangat baik hati, penyabar, tulus, dan tidak pernah lupa hari ulang tahun atau makanan kesukaan orang terdekat. Anda adalah benteng kedamaian di rumah dan tempat kerja.',
     strengths: [
-      'Pengabdian & Loyalitas Tanpa Batas: Selalu ada untuk orang-orang terdekat, setia dalam suka maupun duka.',
-      'Ketelitian Praktis yang Mengagumkan: Ingatan tajam mengenai detail kebutuhan, tradisi keluarga, dan prosedur harian.',
-      'Sikap Rendah Hati & Penuh Kasih: Tidak sombong, selalu mendahulukan kenyamanan orang lain di atas kepentingan pribadi.',
-      'Keteraturan & Kerapian Kerja: Sangat teliti dalam menyelesaikan tugas-tugas rutin hingga semuanya rapi dan tertata harmonis.'
+      'Kepedulian Praktis yang Konsisten: Tidak hanya berempati lewat kata-kata, tetapi langsung turun tangan menyiapkan bantuan nyata yang dibutuhkan orang sekitar.',
+      'Daya Ingat Detail Personal: Mengingat preferensi kecil, riwayat kesehatan, atau momen penting rekan dan keluarga sehingga mereka merasa sangat dihargai.',
+      'Ketekunan & Kerapian Eksekusi: Menyelesaikan tugas pelayanan maupun administrasi detail dengan kesabaran tinggi hingga tuntas tanpa mengeluh.',
+      'Loyalitas & Keandalan Jangka Panjang: Setia menjaga komitmen tim dan keluarga baik di masa tenang maupun ketika situasi sedang sulit.',
+      'Pencipta Suasana Teduh & Aman: Kehadiran Anda yang santun dan menenangkan mampu meredakan kecemasan di lingkungan kerja yang sibuk.',
+      'Kerendahan Hati dalam Mengabdi: Fokus pada keberhasilan bersama di balik layar tanpa haus sorotan atau memicu persaingan ego.'
     ],
     growthAreas: [
-      'Sulit Berkata "Tidak" (People Pleaser): Kerap menyanggupi semua permintaan orang lain hingga kelelahan fisik dan batin sendiri.',
-      'Sering Memendam Keluhan Sendiri: Menyimpan rasa kecewa demi menghindari pertengkaran sampai akhirnya menumpuk menjadi beban berat.',
-      'Cemas Menghadapi Perubahan Mendadak: Butuh waktu adaptasi lebih lama ketika rutinitas yang sudah nyaman tiba-tiba diubah orang lain.'
+      'Sulit Menolak Permintaan (People Pleasing): Sering memaksakan diri menyanggupi tambahan pekerjaan demi tidak mengecewakan orang lain hingga kelelahan.',
+      'Memendam Kekecewaan dalam Diam: Menahan keluhan demi menjaga kerukunan permukaan sampai beban emosi menumpuk menjadi kelelahan batin.',
+      'Gelisah Menghadapi Perubahan Mendadak: Membutuhkan waktu adaptasi ekstra ketika sistem kerja atau lingkungan yang sudah akrab tiba-tiba dirombak.',
+      'Meremehkan Kontribusi Diri Sendiri: Sering enggan menonjolkan pencapaian kerja kerasnya sehingga jasanya kadang luput dari apresiasi formal.',
+      'Terlalu Takut Melakukan Kesalahan: Cenderung mencemaskan detail kecil berulang kali karena khawatir mengecewakan ekspektasi atasan atau klien.',
+      'Menghindari Konfrontasi Penting: Lebih memilih mengalah atau membereskan sendiri kesalahan rekan daripada harus menegur mereka secara langsung.'
     ],
-    communicationStyle: 'Sopan, santun, lembut, penuh perhatian, selalu memastikan lawan bicara merasa nyaman dan didengarkan dengan baik.',
-    decisionMaking: 'Mempertimbangkan dampak nyata terhadap keharmonisan keluarga atau kelompok serta rasa hormat pada nilai tradisi yang berlaku.',
-    workStyle: 'Konsisten, telaten dalam pekerjaan detail, sangat menyukai lingkungan kerja yang harmonis, stabil, dan minim persaingan saling sikut.',
-    careerPaths: ['Perawat / Tenaga Kesehatan', 'Guru Pendidikan Dasar', 'Customer Care Specialist', 'Manajer Administrasi Kantor', 'Pekerja Sosial'],
+    communicationStyle: 'Santun, hangat, penuh perhatian, dan selalu berusaha menjaga kenyamanan perasaan lawan bicara dalam setiap interaksi. Anda merupakan pendengar yang sangat sabar, memilih nada bicara lembut, serta lebih nyaman berbicara dalam kelompok kecil yang akrab ketimbang berdebat keras di forum besar.',
+    decisionMaking: 'Menimbang dampak praktis setiap pilihan terhadap keamanan, kesejahteraan, dan keharmonisan orang-orang yang terlibat langsung. Anda memadukan pengalaman nyata yang sudah teruji dengan kepekaan menjaga kepercayaan serta nilai-nilai kebersamaan.',
+    communicationExamples: [
+      'Saat Rapat & Diskusi: Mencatat poin kesepakatan dengan cermat, memperhatikan kebutuhan praktis tim yang terlupakan, dan menyampaikan masukan secara sopan.',
+      'Menyampaikan & Menerima Masukan: Menyampaikan saran perbaikan secara empat mata dengan kalimat halus, serta membutuhkan kritik yang disampaikan secara tenang tanpa nada membentak.',
+      'Merespons Konflik: Berusaha meredakan ketegangan lewat bantuan praktis dan kompromi damai, meski perlu belajar menyuarakan hak pribadinya secara lugas.',
+      'Tips bagi Lawan Bicara: Sampaikan terima kasih yang tulus atas bantuan detailnya, jangan memaksa konfrontasi mendadak di depan umum, dan beri kepastian rencana.'
+    ],
+    workStyle: 'Telaten, terorganisir, dan sangat berkembang di lingkungan kerja yang kooperatif, stabil, serta memberikan manfaat langsung bagi kesejahteraan klien atau rekan tim. Anda bekerja terbaik ketika ekspektasi peran jelas dan hubungan antarrekan dilandasi sikap saling menghargai.',
+    workEnvironmentExamples: [
+      'Budaya & Struktur Tim: Lingkungan kekeluargaan yang profesional, saling menopang, menghargai kesetiaan kerja, dan bebas dari politik saling menjatuhkan.',
+      'Ritme & Fokus Harian: Prosedur pelayanan yang jelas dengan ruang fokus tenang untuk menuntaskan detail perawatan, pengajaran, atau administrasi.',
+      'Pemicu Penurunan Energi: Atasan yang kasar dan suka mempermalukan di depan umum, persaingan internal yang agresif, serta perombakan jadwal mendadak terus-menerus.'
+    ],
+    careerPaths: [
+      'Perawat Medis / Bidan / Tenaga Kesehatan',
+      'Guru Pendidikan Anak Usia Dini & Dasar',
+      'Patient / Customer Experience Specialist',
+      'Manajer Administrasi Kantor & Sekretaris Eksekutif',
+      'HR Operations & Employee Relations',
+      'Pekerja Sosial & Pendamping Komunitas',
+      'Arsiparis / Pustakawan & Pengelola Dokumen',
+      'Ahli Gizi Klinis / Terapis Okupasi'
+    ],
+    careerExamples: [
+      {
+        role: 'Tenaga Kesehatan / Ahli Gizi Klinis',
+        fit: 'Memadukan ketelitian mengikuti protokol medis dengan sentuhan kasih sayang nyata yang menenangkan pasien.'
+      },
+      {
+        role: 'HR Employee Relations / Office Manager',
+        fit: 'Menjaga kelancaran operasional harian kantor sekaligus memastikan setiap karyawan merasa diperhatikan kebutuhannya.'
+      },
+      {
+        role: 'Pendidik Dasar / Konselor Anak',
+        fit: 'Menyalurkan kesabaran dan ketelatenan Anda dalam membimbing tumbuh kembang murid tahap demi tahap.'
+      }
+    ],
     dailyTips: [
-      'Latih diri untuk berani berkata "Maaf, saat ini jadwalku sedang padat" ketika orang lain meminta tolong hal di luar kesanggupan Anda.',
-      'Ingatlah bahwa merawat diri sendiri bukanlah sikap egois; Anda tidak bisa menuangkan air dari teko yang sudah kosong.',
-      'Sampaikan perasaan kecewa Anda secara jujur dan tenang sebelum rasa itu menumpuk menjadi kepahitan batin.'
+      'Siapkan kalimat batas sopan seperti "Saya perlu mengecek jadwal tugas saya dulu sebelum menyanggupi ini" agar tidak refleks langsung berkata ya.',
+      'Catat minimal tiga kontribusi nyata yang berhasil Anda selesaikan setiap minggu agar Anda berani mengakui nilai kerja keras Anda sendiri.',
+      'Ungkapkan rasa keberatan atau lelah secara jujur sejak masih ringan menggunakan kalimat tenang sebelum menumpuk menjadi rasa kesal.',
+      'Ingatkan diri bahwa merawat kesehatan dan waktu istirahat pribadi adalah syarat utama agar Anda tetap bisa menyayangi orang terdekat secara sehat.',
+      'Saat terjadi perubahan prosedur baru di kantor, fokuslah mempelajari satu langkah transisi terdekat agar tidak kewalahan membayangkan semuanya sekaligus.',
+      'Beranikan diri meminta bantuan konkret kepada rekan atau anggota keluarga ketika beban tugas harian mulai melebihi kapasitas wajar.'
     ]
   },
 
@@ -422,24 +842,66 @@ export const PERSONALITY_TYPES = {
     ],
     howOthersSeeYou: 'Orang di sekitar Anda memandang Anda sebagai figur pemimpin yang tegas, adil, pekerja keras, dan tidak berbelit-belit. Mereka tahu bahwa di bawah arahan Anda, tidak akan ada pekerjaan yang terbengkalai atau janji yang diabaikan.',
     strengths: [
-      'Kepemimpinan Operasional yang Sangat Efektif: Lihai membagi tugas, menetapkan target terukur, dan mengawasi eksekusi sampai tuntas.',
-      'Tegas, Jujur, & Berterus Terang: Tidak bermain intrik di belakang layar; apa yang Anda katakan adalah apa yang sebenarnya Anda maksudkan.',
-      'Disiplin & Etos Kerja Kuat: Menghargai waktu, menepati janji, dan selalu menunjukkan dedikasi total pada tanggung jawabnya.',
-      'Piawai Mengelola Sumber Daya Nyata: Mahir mengatur anggaran dana, waktu pengerjaan, dan logistik agar tidak ada pemborosan.'
+      'Kepemimpinan Operasional Terukur: Sangat sigap mengubah rencana di atas kertas menjadi pembagian tugas harian, jadwal eksekusi, dan target yang jelas.',
+      'Ketegasan & Keterbukaan Tanpa Intrik: Berbicara apa adanya sesuai aturan dan fakta sehingga anggota tim selalu tahu ekspektasi yang harus dipenuhi.',
+      'Etos Kerja & Akuntabilitas Tinggi: Memimpin lewat teladan kedisiplinan, pantang melempar tanggung jawab, dan menuntaskan pekerjaan tepat waktu.',
+      'Manajemen Sumber Daya & Logistik Efisien: Piawai mengendalikan anggaran, alur pengadaan, dan tenaga kerja agar hasil maksimal tanpa pemborosan.',
+      'Penjaga Standar & Keadilan Prosedur: Menegakkan aturan secara konsisten kepada siapa pun tanpa pilih kasih demi ketertiban organisasi.',
+      'Ketangkasan Menata Kekacauan Lapangan: Mampu segera mengambil komando dan menertibkan situasi proyek yang macet menjadi kembali berjalan rapi.'
     ],
     growthAreas: [
-      'Bisa Terkesan Terlalu Otoriter: Terkadang tanpa sengaja memaksakan standar pribadi kepada orang lain yang memiliki ritme kerja lebih lambat.',
-      'Kurang Sabar pada Ketidakefisienan: Cepat merasa jengkel saat orang lain ragu-ragu atau berdebat tanpa ada aksi nyata.',
-      'Perlu Melatih Kelembutan Emosional: Terkadang terlalu lugas mengkritik hingga melukai perasaan orang yang memiliki kepribadian sensitif.'
+      'Terkesan Terlalu Mengatur atau Kaku: Dorongan kuat menjaga ketertiban terkadang dirasakan mengekang oleh rekan yang membutuhkan ruang kreativitas fleksibel.',
+      'Kurang Sabar pada Keraguan & Proses Abstrak: Mudah gemas ketika diskusi berlama-lama di ranah konsep tanpa segera menghasilkan langkah praktis.',
+      'Penyampaian Kritik Terlalu Lugas: Evaluasi yang langsung menunjuk kesalahan kadang melukai perasaan rekan yang sensitif meskipun niat Anda demi perbaikan.',
+      'Cenderung Menilai dari Satu Standar Baku: Kadang menganggap cara kerja yang berbeda dari SOP terbukti sebagai tanda kurang disiplin.',
+      'Sulit Bersantai Saat Tugas Belum Tuntas: Membawa ketegangan target pekerjaan ke rumah sehingga sulit benar-benar rileks tanpa daftar kegiatan.',
+      'Kurang Memberi Ruang Eksperimen Gagal: Enggan menyetujui uji coba ide baru apabila belum ada jaminan hasil konkret di awal.'
     ],
-    communicationStyle: 'Tegas, percaya diri, sistematis, jelas tanpa multitafsir, dan mengutamakan fakta konkret serta langkah aksi selanjutnya.',
-    decisionMaking: 'Cepat dan tegas berdasarkan logika hukum/aturan yang berlaku, rekam jejak fakta masa lalu, serta efisiensi waktu dan anggaran.',
-    workStyle: 'Menyukai rantai komando yang jelas, indikator kinerja terukur (KPI), dan lingkungan kerja profesional yang tertib dan bersih.',
-    careerPaths: ['Manajer Operasional Proyek', 'Kepala Sekolah / Pejabat Publik', 'Financial Controller', 'Manajer Logistik & Rantai Pasok', 'Supervisor Manufaktur'],
+    communicationStyle: 'Tegas, percaya diri, sistematis, dan sangat jelas tanpa ruang multitafsir. Anda mengutamakan fakta konkret yang dapat diverifikasi, menyusun pembicaraan secara berurutan dari masalah menuju langkah aksi, serta menghargai lawan bicara yang menepati ucapannya.',
+    decisionMaking: 'Cepat, objektif, dan berlandaskan standar aturan yang berlaku, bukti kinerja historis, serta perhitungan efisiensi biaya dan waktu. Begitu keputusan disepakati, Anda langsung menguncinya menjadi komitmen operasional yang dikawal hingga selesai.',
+    communicationExamples: [
+      'Saat Rapat & Diskusi: Menjaga rapat tepat waktu sesuai agenda, meminta pembaruan status berbasis angka nyata, dan menutup dengan daftar penanggung jawab jelas.',
+      'Menyampaikan & Menerima Masukan: Memberikan koreksi langsung pada indikator kinerja yang meleset, serta menghargai masukan balik yang faktual dan solutif.',
+      'Merespons Konflik: Mengklarifikasi masalah secara terbuka dengan merujuk pada aturan main, pembagian peran, dan fakta objektif agar segera beres.',
+      'Tips bagi Lawan Bicara: Siapkan data konkret dan linimasa yang realistis, tepati tenggat yang dijanjikan, dan sampaikan kendala sejak dini tanpa berdalih.'
+    ],
+    workStyle: 'Sangat optimal dalam struktur organisasi yang memiliki rantai komando jelas, indikator kinerja terukur (KPI), dan standar profesionalisme tinggi. Anda gemar memimpin koordinasi lintas lapangan, mengawasi mutu operasional, serta memastikan target besar tercapai tepat jadwal.',
+    workEnvironmentExamples: [
+      'Budaya & Struktur Tim: Organisasi profesional yang tertib, menghargai prestasi kerja nyata, disiplin waktu, dan memiliki kejelasan wewenang.',
+      'Ritme & Fokus Harian: Koordinasi tim pagi yang ringkas, pemantauan eksekusi lapangan, penyelesaian hambatan logistik, dan evaluasi target terukur.',
+      'Pemicu Penurunan Energi: Rekan kerja yang sering ingkar tenggat waktu, arahan pimpinan yang berubah-ubah tanpa dasar fakta, dan budaya kerja lamban.'
+    ],
+    careerPaths: [
+      'Manajer Operasional & Proyek (PMO)',
+      'Financial Controller & Direktur Keuangan',
+      'Manajer Logistik & Supply Chain',
+      'Kepala Sekolah / Administrator Pemerintahan',
+      'Plant Manager & Supervisor Manufaktur',
+      'Hakim / Jaksa / Penegak Regulasi Hukum',
+      'Direktur Perbankan & Operasional Cabang',
+      'Manajer Konstruksi & Infrastruktur'
+    ],
+    careerExamples: [
+      {
+        role: 'Manajer Operasional Proyek / Supply Chain',
+        fit: 'Mengoptimalkan keahlian Anda menyinkronkan jadwal, vendor, anggaran, dan tim lapangan agar proyek rampung tepat sasaran.'
+      },
+      {
+        role: 'Financial Controller / Manajer Kepatuhan',
+        fit: 'Memadukan ketegasan menegakkan tata kelola anggaran dengan ketelitian mengawasi efisiensi biaya organisasi.'
+      },
+      {
+        role: 'Administrator Publik / Kepala Institusi',
+        fit: 'Memberi ruang kepemimpinan terstruktur untuk membangun pelayanan institusi yang tertib, transparan, dan akuntabel.'
+      }
+    ],
     dailyTips: [
-      'Sisihkan waktu 5 menit untuk mendengarkan sudut pandang orang lain sebelum langsung memutuskan jalan keluar.',
-      'Sadari bahwa ada orang yang bekerja lebih lambat bukan karena malas, melainkan karena memiliki cara berpikir yang berbeda.',
-      'Sisihkan waktu luang akhir pekan untuk bersantai bersama orang tercinta tanpa membuat jadwal target yang kaku.'
+      'Luangkan 5 menit awal rapat untuk mendengarkan ide alternatif anggota tim secara penuh sebelum mengunci keputusan operasional.',
+      'Ingatlah bahwa rekan yang bekerja dengan pendekatan eksploratif tidak selalu malas; beri mereka ruang menjelaskan logika di balik caranya.',
+      'Awali koreksi kerja dengan menyebutkan satu hal yang sudah berjalan baik agar lawan bicara lebih terbuka menerima arahan perbaikan Anda.',
+      'Sediakan waktu akhir pekan bersama keluarga tanpa jadwal kaku agar relasi hangat tetap tumbuh alami tanpa nuansa target.',
+      'Izinkan tim melakukan satu eksperimen perbaikan kecil berisiko terukur setiap bulan agar budaya inovasi tetap hidup di tengah ketertiban.',
+      'Saat merasa kesal melihat ketidakteraturan kecil di luar kendali Anda, tarik napas dalam dan pilih hanya pertempuran yang benar-benar krusial.'
     ]
   },
 
@@ -456,24 +918,66 @@ export const PERSONALITY_TYPES = {
     ],
     howOthersSeeYou: 'Orang lain melihat Anda sebagai pribadi yang sangat ramah, murah senyum, penuh perhatian, dan loyal. Anda adalah sahabat yang paling cepat menjenguk saat ada teman yang sakit dan paling rajin menjaga silaturahmi.',
     strengths: [
-      'Kecerdasan Sosial & Keramahan Alami: Sangat piawai mencairkan suasana dan membina jaringan relasi yang erat dan hangat.',
-      'Sangat Setia & Berdedikasi: Menjaga komitmen keluarga dan tim dengan sepenuh hati tanpa pernah hitung-hitungan tenaga.',
-      'Keterampilan Logistik Praktis: Sangat terampil mengatur acara, konsumsi, dan kebutuhan harian secara rapi dan tepat waktu.',
-      'Peka pada Perasaan Orang Lain: Cepat menyadari jika ada seseorang yang sedang sedih atau tidak nyaman di dalam ruangan.'
+      'Pembangun Keakraban & Harmoni Kelompok: Sangat cepat mencairkan kekakuan sosial dan membuat anggota baru langsung merasa diterima sebagai bagian dari tim.',
+      'Loyalitas & Dedikasi Pelayanan Tinggi: Selalu siap hadir membantu rekan atau keluarga secara nyata tanpa menghitung untung-rugi pribadi.',
+      'Pengorganisasi Acara & Logistik Sosial: Terampil menata jadwal kegiatan bersama, konsumsi, hingga detail kenyamanan tamu secara rapi dan tepat waktu.',
+      'Radar Kepekaan Interpersonal Tajam: Cepat menangkap perubahan raut wajah seseorang yang sedang murung, lelah, atau merasa tersisih di ruangan.',
+      'Penjaga Tradisi & Silaturahmi: Konsisten merawat hubungan jangka panjang melalui perhatian tulus pada momen penting orang-orang di sekitarnya.',
+      'Komunikator Suportif & Kooperatif: Aktif menyemangati rekan kerja dan menjaga alur koordinasi antardivisi berjalan rukun tanpa gesekan.'
     ],
     growthAreas: [
-      'Sangat Sensitif terhadap Kritik: Mudah merasa sakit hati atau ditolak jika usul atau perbuatannya dikritik orang lain.',
-      'Terlalu Mencemaskan Pendapat Orang Lain: Sering merasa cemas apakah penampilan atau perilakunya sudah sesuai ekspektasi sosial.',
-      'Bisa Terlalu Mencampuri Urusan Orang: Niat baik ingin membantu terkadang dianggap berlebihan oleh orang yang menyukai privasi.'
+      'Sangat Terluka oleh Kritik Tajam: Mudah merasa ditolak secara personal apabila niat baik atau hasil kerjanya dikomentari dengan nada dingin.',
+      'Terlalu Mencemaskan Penilaian Sosial: Kerap merasa gelisah memikirkan apakah tindakannya sudah sesuai harapan lingkungan atau omongan orang.',
+      'Membantu Melebihi Batas Privasi: Antusiasme mengurus kebutuhan orang lain kadang dirasakan terlalu mencampuri oleh pribadi yang sangat tertutup.',
+      'Menghindari Ketegangan Demi Kerukunan Semu: Cenderung menyapu perbedaan pendapat ke bawah karpet daripada menghadapi debat yang tidak nyaman.',
+      'Kelelahan karena Mengurus Semua Orang: Sering lupa meminta giliran istirahat karena sibuk memastikan kebutuhan semua anggota kelompok terpenuhi.',
+      'Kurang Nyaman dengan Perubahan Drastis: Merasa cemas bila kebiasaan sosial atau struktur tim yang sudah akrab dirombak secara tiba-tiba.'
     ],
-    communicationStyle: 'Hangat, antusias, vokal, gemar menceritakan kisah keseharian yang menyenangkan, dan aktif menanyakan kabar kesehatan orang lain.',
-    decisionMaking: 'Mempertimbangkan nilai moral kebersamaan, kepatutan sosial, dan apa yang paling membawa kerukunan bagi semua pihak.',
-    workStyle: 'Sangat menyukai kerja kelompok, lingkungan kerja yang harmonis dan bersahabat, serta peran-peran yang melayani kebutuhan nyata pelanggan.',
-    careerPaths: ['Public Relations / Humas', 'Event Planner / Penyelenggara Acara', 'Konselor Sekolah / Guru', 'Hospitality & Guest Relations', 'HR Generalist'],
+    communicationStyle: 'Hangat, ekspresif, ramah, dan penuh perhatian personal yang tulus seperti menanyakan kabar keluarga atau kesehatan lawan bicara. Anda berbicara secara jelas dengan contoh pengalaman sehari-hari yang dekat di hati, serta aktif menjaga agar semua orang dalam lingkaran obrolan merasa dilibatkan.',
+    decisionMaking: 'Menimbang keselarasan sosial, dampak nyata bagi kenyamanan orang sekitar, serta kepatutan nilai bersama yang telah disepakati kelompok. Anda senang bermusyawarah dan memastikan keputusan akhir dapat diterima secara rukun oleh seluruh pihak terkait.',
+    communicationExamples: [
+      'Saat Rapat & Diskusi: Membuka suasana dengan sapaan hangat, mengapresiasi kontribusi tiap anggota, dan memastikan pembagian tugas disepakati bersama.',
+      'Menyampaikan & Menerima Masukan: Menyampaikan saran dengan bahasa lembut yang menjaga perasaan rekan, serta paling mudah menerima koreksi yang diawali apresiasi tulus.',
+      'Merespons Konflik: Segera berinisiatif mengajak bicara baik-baik atau menjembatani pihak yang berselisih agar suasana tim kembali rukun.',
+      'Tips bagi Lawan Bicara: Tunjukkan sopan santun dan rasa terima kasih atas usahanya, hindari sikap acuh tak acuh yang dingin, dan sampaikan kritik secara konstruktif.'
+    ],
+    workStyle: 'Sangat produktif dalam lingkungan kerja kolaboratif yang rukun, terorganisir rapi, dan berinteraksi langsung melayani kebutuhan manusia nyata. Anda bersinar ketika dipercaya mengelola koordinasi tim, pelayanan klien, atau operasional komunitas yang hasilnya langsung dirasakan orang lain.',
+    workEnvironmentExamples: [
+      'Budaya & Struktur Tim: Budaya kerja yang ramah, saling mengapresiasi secara terbuka, memiliki struktur peran jelas, dan menjunjung kerja sama tim.',
+      'Ritme & Fokus Harian: Interaksi aktif dengan rekan atau pelanggan, pengelolaan jadwal layanan yang tertata, serta tindak lanjut hubungan klien.',
+      'Pemicu Penurunan Energi: Lingkungan kerja individualistis yang dingin tanpa tegur sapa, konflik terbuka yang kasar, serta ketiadaan apresiasi atas dedikasi.'
+    ],
+    careerPaths: [
+      'Public Relations & Corporate Hospitality',
+      'Event Planner & Wedding / Conference Organizer',
+      'Guru Sekolah / Konselor Pendidikan',
+      'Customer Relationship & Account Manager',
+      'HR Generalist & People Engagement Lead',
+      'Manajer Pelayanan Rumah Sakit / Klinik',
+      'Community & Donor Relations Manager',
+      'Flight Attendant Lead / Hospitality Director'
+    ],
+    careerExamples: [
+      {
+        role: 'Event Organizer / Hospitality Manager',
+        fit: 'Memadukan ketelitian logistik acara dengan keramahan tulus dalam memastikan setiap peserta mendapatkan pengalaman terbaik.'
+      },
+      {
+        role: 'HR People Engagement / Account Manager',
+        fit: 'Mengandalkan kepekaan sosial Anda untuk merawat kepuasan karyawan maupun loyalitas klien jangka panjang.'
+      },
+      {
+        role: 'Pendidik / Manajer Layanan Kesehatan',
+        fit: 'Menyalurkan kepedulian nyata dan keteraturan organisasi untuk mendampingi kebutuhan masyarakat setiap hari.'
+      }
+    ],
     dailyTips: [
-      'Ingatlah bahwa Anda tidak bisa menyenangkan semua orang setiap saat, dan itu adalah hal yang sangat wajar.',
-      'Jangan terlalu cepat mengambil kesimpulan buruk saat seseorang merespons pesan Anda dengan singkat; mungkin mereka hanya sedang sibuk.',
-      'Berikan waktu bagi orang-orang terdekat untuk menyelesaikan urusan mereka sendiri tanpa Anda harus selalu turun tangan.'
+      'Ingatkan diri bahwa tidak disukai atau berbeda pendapat dengan sebagian orang adalah hal wajar dan tidak mengurangi nilai kebaikan Anda.',
+      'Saat rekan membalas pesan dengan singkat tanpa emoji, jangan langsung mengira mereka marah; sebagian tipe memang berkomunikasi hemat kata.',
+      'Tanyakan "Apakah kamu butuh bantuanku untuk hal ini?" terlebih dahulu sebelum langsung turun tangan membereskan urusan orang terdekat.',
+      'Sisihkan minimal 30 menit setiap hari khusus untuk merawat kebutuhan diri sendiri tanpa memikirkan daftar permintaan orang lain.',
+      'Latih memandang kritik kerja secara objektif sebagai petunjuk perbaikan teknis, bukan sebagai penilaian atas ketulusan pribadi Anda.',
+      'Beranikan diri menyuarakan kebutuhan atau pilihan pribadi Anda ketika kelompok bertanya, alih-alih selalu menjawab "Terserah kalian saja."'
     ]
   },
 
@@ -493,24 +997,66 @@ export const PERSONALITY_TYPES = {
     ],
     howOthersSeeYou: 'Orang lain melihat Anda sebagai sosok yang santai, mandiri, tidak banyak bicara tapi sangat terampil saat beraksi. Anda dipandang sebagai "penyelamat" praktis yang selalu punya akal cerdik saat peralatan atau sistem mengalami macet.',
     strengths: [
-      'Ketenangan Luar Biasa di Saat Krisis: Tidak mudah panik; pikiran logis Anda justru semakin tajam ketika terjadi keadaan darurat.',
-      'Ketangkasan Teknis & Mekanis: Memiliki pemahaman alami tentang cara kerja alat, mesin, perkakas, software, atau sistem fisik.',
-      'Sangat Efisien & Fleksibel: Menggunakan energi secara hemat dan efektif, tidak suka membuang-buang waktu pada rapat yang tak penting.',
-      'Mandiri & Tidak Membebani Orang Lain: Mandiri dalam hidup dan mampu mengurus segala keperluannya sendiri dengan baik.'
+      'Ketenangan Tajam di Tengah Krisis: Pikiran logis Anda justru bekerja paling jernih saat terjadi gangguan darurat yang membuat orang lain panik.',
+      'Penguasaan Mekanis & Sistem Teknis: Cepat memahami cara kerja mesin, perangkat keras, kode program, atau instrumen fisik melalui pengamatan langsung.',
+      'Efisiensi Energi & Minim Drama: Langsung mencari titik kerusakan utama dan memperbaikinya dengan langkah paling ringkas tanpa rapat bertele-tele.',
+      'Kemandirian & Daya Suai Tinggi: Mampu bekerja secara swadaya dengan sumber daya terbatas di lapangan yang serba berubah.',
+      'Observasi Fakta Real-Time: Sangat jeli membaca anomali kecil pada performa alat maupun perubahan situasi fisik di sekitar.',
+      'Objektivitas Praktis: Menilai solusi murni dari apakah cara tersebut benar-benar berfungsi di lapangan, bukan seberapa indah terdengar di presentasi.'
     ],
     growthAreas: [
-      'Sangat Tertutup Secara Emosional: Pasangan atau keluarga sering merasa sulit mengetahui apa yang sebenarnya Anda rasakan di hati.',
-      'Cepat Bosan pada Aturan Monoton: Tidak tahan terikat pada birokrasi berbelit-belit atau perencanaan jangka panjang yang kaku.',
-      'Kadang Mengambil Risiko Berlebihan: Gemar mencari sensasi adrenalin (olahraga ekstrem, kebut-kebutan) tanpa memikirkan bahaya jangka panjang.'
+      'Sangat Tertutup Mengekspresikan Perasaan: Orang terdekat sering kesulitan menebak isi hati Anda karena Anda jarang membicarakan emosi secara verbal.',
+      'Gelisah pada Aturan Birokrasi Kaku: Cepat kehilangan motivasi bila dipaksa mengikuti prosedur panjang yang menurut Anda tidak masuk akal.',
+      'Menarik Diri Tanpa Penjelasan: Ketika merasa tertekan secara sosial, cenderung menghilang menyendiri tanpa memberi kabar kepada rekan atau pasangan.',
+      'Kurang Sabar pada Perencanaan Jangka Panjang: Lebih suka merespons situasi saat terjadi ketimbang menyusun peta jalan bertahun-tahun ke depan.',
+      'Kecenderungan Menguji Batas Risiko: Kadang mengambil manuver berisiko tinggi demi efisiensi cepat atau pacuan adrenalin.',
+      'Terkesan Cuek dalam Komunikasi Rutin: Jawaban yang terlalu singkat sering disalahpahami sebagai sikap dingin atau tidak peduli.'
     ],
-    communicationStyle: 'Hemat kata, lugas, santai, langsung pada fakta lapangan yang terjadi, dan hanya berbicara jika memang ada hal penting.',
-    decisionMaking: 'Objektif, praktis, menguji fakta nyata secara langsung: "Apakah solusi ini berhasil saat dicoba sekarang juga?"',
-    workStyle: 'Mandiri, tidak suka diawasi terus-menerus, lebih menyukai pekerjaan berbasis hasil nyata daripada duduk manis seharian di meja kantor.',
-    careerPaths: ['Insinyur Mesin / Otomasi', 'Teknisi IT / Cybersecurity Forensik', 'Pilot / Pengemudi Profesional', 'Ahli Bedah / Paramedis', 'Arsitek Konstruksi Lapangan'],
+    communicationStyle: 'Ringkas, tenang, lugas, dan berpijak sepenuhnya pada fakta nyata yang terlihat di lapangan. Anda berbicara hanya ketika memiliki poin relevan yang berguna, lebih menyukai demonstrasi praktik langsung ketimbang penjelasan teoretis panjang lebar.',
+    decisionMaking: 'Taktis, objektif, dan berorientasi uji langsung: mendiagnosis penyebab masalah detik itu juga lalu memilih langkah intervensi paling efektif. Anda fleksibel menyesuaikan keputusan segera setelah melihat respons nyata di lapangan.',
+    communicationExamples: [
+      'Saat Rapat & Diskusi: Menyimak dengan tenang tanpa banyak interupsi, lalu langsung menunjuk akar kendala teknis beserta cara memperbaikinya.',
+      'Menyampaikan & Menerima Masukan: Menyampaikan koreksi singkat tepat pada bagian yang rusak, serta menyukai masukan yang konkret tanpa ceramah panjang.',
+      'Merespons Konflik: Menghindari perdebatan emosional yang berlarut; memilih menyelesaikan masalah teknisnya atau mengambil jarak sampai situasi mereda.',
+      'Tips bagi Lawan Bicara: Langsung ke pokok persoalan secara praktis, hargai ruang privasinya, dan jangan memaksakan luapan ekspresi emosional seketika.'
+    ],
+    workStyle: 'Paling optimal ketika diberi otonomi teknis penuh, ruang gerak fleksibel, dan tantangan pemecahan masalah nyata (troubleshooting) yang bervariasi. Anda jauh lebih menikmati kerja praktik berbasis hasil konkret dibandingkan duduk menghadiri rapat koordinasi seharian.',
+    workEnvironmentExamples: [
+      'Budaya & Struktur Tim: Lingkungan kerja praktis yang menilai keahlian nyata, minim formalitas kaku, dan tidak melakukan pengawasan mikro.',
+      'Ritme & Fokus Harian: Tantangan teknis konkret, keleluasaan mengutak-atik peralatan atau sistem secara mandiri, serta jam kerja yang luwes.',
+      'Pemicu Penurunan Energi: Birokrasi pelaporan berlapis, rapat basa-basi tanpa hasil teknis, dan tuntutan ekspresi sosial terus-menerus.'
+    ],
+    careerPaths: [
+      'Insinyur Mekanik / Otomasi & Robotika',
+      'Cybersecurity Responder & Digital Forensics',
+      'Site Reliability / DevOps Engineer',
+      'Pilot / Teknisi Dirgantara & Navigasi',
+      'Ahli Bedah / Teknisi Medis Gawat Darurat',
+      'Insinyur Lapangan & Konstruksi Teknik',
+      'Analis Perangkat Keras & Embedded Systems',
+      'Spesialis Penyelamatan Teknis (SAR)'
+    ],
+    careerExamples: [
+      {
+        role: 'Site Reliability / Cybersecurity Engineer',
+        fit: 'Memanfaatkan ketenangan kepala dingin Anda saat mendiagnosis insiden sistem kritis dan memulihkannya dalam hitungan menit.'
+      },
+      {
+        role: 'Insinyur Otomasi / Dirgantara',
+        fit: 'Menyalurkan kepiawaian mekanis Anda dalam merakit, menguji, dan mengoptimalkan presisi instrumen fisik.'
+      },
+      {
+        role: 'Ahli Bedah / Paramedis Taktis',
+        fit: 'Menggabungkan ketangkasan tangan berpresisi tinggi dengan ketenangan mengambil tindakan tepat di bawah tekanan.'
+      }
+    ],
     dailyTips: [
-      'Luangkan waktu untuk memberi kabar atau mengekspresikan sedikit perhatian hangat kepada orang terdekat Anda.',
-      'Pikirkan konsekuensi jangka panjang setidaknya 10 menit sebelum mengambil keputusan yang berisiko tinggi.',
-      'Selesaikan kewajiban administratif yang membosankan di awal hari agar sisa hari Anda bebas berkreasi dengan tenang.'
+      'Biasakan mengirim satu pesan singkat kepada pasangan atau rekan dekat saat Anda sedang butuh waktu menyendiri agar mereka tidak salah paham.',
+      'Luangkan jeda 10 menit untuk menimbang dampak jangka panjang sebelum mengambil keputusan finansial atau fisik yang berisiko tinggi.',
+      'Bereskan tugas pelaporan administratif paling membosankan di 30 menit pertama pagi hari agar sisa waktu Anda bebas bekerja teknis.',
+      'Ungkapkan rasa peduli Anda lewat kalimat sederhana sesekali, bukan hanya mengandalkan bantuan tindakan diam-diam.',
+      'Tetapkan minimal satu sasaran pengembangan keahlian per kuartal agar kecakapan taktis Anda terarah pada pertumbuhan karier jangka panjang.',
+      'Salurkan kebutuhan gerak fisik dan fokus sensorik melalui olahraga terukur, bengkel hobi, atau aktivitas alam terbuka secara rutin.'
     ]
   },
 
@@ -527,24 +1073,66 @@ export const PERSONALITY_TYPES = {
     ],
     howOthersSeeYou: 'Teman-teman melihat Anda sebagai sosok yang berhati lembut, santai, memiliki selera estetika yang keren, dan sangat tulus. Bersama Anda, orang lain merasa tenang dan bebas dari tekanan sosial.',
     strengths: [
-      'Kepekaan Estetika & Rasa yang Mendalam: Sangat peka terhadap keindahan visual, harmoni musik, desain, dan kenyamanan suasana.',
-      'Hati yang Hangat & Tidak Menghakimi: Menerima kekurangan orang lain tanpa prasangka dan memperlakukan setiap makhluk dengan kasih sayang.',
-      'Hidup di Momen Saat Ini: Menikmati keindahan kecil hari ini tanpa cemas berlebihan mengenai masa depan yang belum terjadi.',
-      'Kesetiaan pada Orang Terdekat: Sangat setia dan tulus membela sahabat atau keluarga yang sudah masuk ke dalam lingkaran hatinya.'
+      'Kepekaan Estetika & Sensorik Halus: Memiliki cita rasa alami terhadap komposisi warna, tekstur, bunyi, ruang, dan detail keindahan visual.',
+      'Empati Tenang yang Tidak Menghakimi: Menerima orang lain apa adanya dengan kehangatan lembut sehingga siapa pun merasa nyaman di dekat Anda.',
+      'Ketulusan Lewat Tindakan Nyata: Menunjukkan kasih sayang melalui perhatian konkret, karya tangan, atau bantuan langsung tanpa banyak pamer kata.',
+      'Kehadiran Penuh di Momen Kini: Mampu menikmati dan mengolah pengalaman nyata hari ini menjadi karya kreatif yang segar serta hidup.',
+      'Adaptabilitas yang Luwes: Mengalir tenang menghadapi perubahan situasi sehari-hari selama nilai-nilai inti batinnya tetap dihormati.',
+      'Kesetiaan Mendalam pada Lingkaran Inti: Sangat protektif dan berdedikasi penuh membela sahabat, keluarga, atau makhluk hidup yang disayanginya.'
     ],
     growthAreas: [
-      'Terlalu Menghindari Konflik: Sering memilih diam dan mengalah bahkan saat hak pribadinya diinjak orang lain demi menghindari ribut.',
-      'Sulit Membuat Rencana Jangka Panjang: Cenderung kurang disiplin dalam mengatur anggaran keuangan dan target karier masa depan.',
-      'Mudah Merasa Rendah Diri: Sering meremehkan bakat besar yang dimilikinya dan merasa cemas jika karyanya dibandingkan dengan orang lain.'
+      'Terlalu Menghindari Konfrontasi: Sering memendam ketidaksukaan dan memilih mengalah meskipun batas kenyamanan pribadinya dilanggar.',
+      'Kurang Menyukai Perencanaan Jangka Panjang: Mudah merasa tertekan bila diminta menyusun proyeksi keuangan atau target karier kaku bertahun-tahun.',
+      'Meragukan Nilai Karya Sendiri: Kerap membandingkan hasil karyanya secara diam-diam dengan orang lain hingga ragu tampil ke publik.',
+      'Terluka Mendalam oleh Kritik Kasar: Nada evaluasi yang tajam dapat membuat Anda langsung menutup diri dan kehilangan semangat berkarya.',
+      'Menunda Urusan Birokrasi Kaku: Cenderung menghindari dokumen pajak, kontrak rumit, atau prosedur administratif sampai mendekati batas akhir.',
+      'Menarik Diri Saat Tertekan: Ketika kecewa berat, sering memilih diam seribu bahasa ketimbang menjelaskan apa yang membuat hati terluka.'
     ],
-    communicationStyle: 'Lembut, santai, rendah hati, lebih suka mengungkapkan perasaan lewat gestur manis, traktiran, atau hadiah daripada kata-kata gombal.',
-    decisionMaking: 'Berdasarkan keselarasan rasa batin: "Apakah tindakan ini terasa jujur, damai, dan tidak menyakiti hati siapa pun?"',
-    workStyle: 'Membutuhkan kebebasan berekspresi, ruang kerja yang nyaman secara visual, dan lingkungan yang bebas dari politik kantor toksik.',
-    careerPaths: ['Desainer Interior / Fashion', 'Fotografer / Videografer Kreatif', 'Dokter Hewan / Pecinta Satwa', 'Chef Kuliner / Barista', 'Terapis Musik / Fisioterapis'],
+    communicationStyle: 'Lembut, tulus, rendah hati, dan lebih nyaman mengekspresikan kedalaman perasaan melalui karya visual, musik, atau gestur perhatian nyata. Dalam percakapan verbal, Anda berbicara dengan nada tenang, menyimak secara penuh, dan menghindari perdebatan agresif yang memaksakan kehendak.',
+    decisionMaking: 'Dipandu oleh keselarasan rasa di hati dan pengalaman konkret saat ini: apakah langkah ini terasa jujur, selaras dengan nilai personal, dan membawa ketenangan nyata. Anda menyukai kebebasan mencoba langsung dalam skala kecil sebelum berkomitmen penuh.',
+    communicationExamples: [
+      'Saat Rapat & Diskusi: Lebih suka menunjukkan prototipe visual atau contoh karya nyata daripada berdebat teori abstrak panjang lebar.',
+      'Menyampaikan & Menerima Masukan: Memberikan komentar dengan sangat halus agar tidak melukai rekan, serta berkembang pesat bila diberi masukan yang menghargai sentuhan personalnya.',
+      'Merespons Konflik: Menjauh dari adu suara keras untuk menenangkan batin terlebih dahulu, lalu berbicara empat mata ketika suasana sudah aman.',
+      'Tips bagi Lawan Bicara: Berikan ruang tenang tanpa paksaan mendadak, apresiasi detail karyanya secara tulus, dan sampaikan saran dengan nada bersahabat.'
+    ],
+    workStyle: 'Berkembang subur dalam pekerjaan praktik-kreatif atau pelayanan personal yang memberi kebebasan estetika, ruang kerja nyaman, dan otonomi ritme. Anda menghasilkan kualitas terbaik ketika bekerja tanpa tekanan politik kantor maupun aturan seragam yang mematikan sentuhan orisinal.',
+    workEnvironmentExamples: [
+      'Budaya & Struktur Tim: Studio atau tim kolaboratif yang hangat, menghargai kepekaan kriya/desain, dan menghormati batas ruang pribadi.',
+      'Ritme & Fokus Harian: Waktu praktik langsung merancang karya, merawat klien/pasien/satwa, dengan suasana ruang kerja yang selaras secara visual.',
+      'Pemicu Penurunan Energi: Kompetisi sikut-menyikut yang keras, pengawasan otoriter bernada kasar, dan pekerjaan meja kering tanpa sentuhan estetika atau manusia.'
+    ],
+    careerPaths: [
+      'UI / Visual & Brand Identity Designer',
+      'Desainer Interior, Produk Kriya & Fashion',
+      'Fotografer / Videografer & Colorist',
+      'Chef Kuliner / Pastry Artisan & Barista',
+      'Dokter Hewan & Konservasionis Satwa',
+      'Fisioterapis / Terapis Musik & Okupasi',
+      'Ilustrator / Animator & Art Director',
+      'Florist / Landscape & Spatial Designer'
+    ],
+    careerExamples: [
+      {
+        role: 'Visual / Interior & Product Designer',
+        fit: 'Menyalurkan kepekaan warna, tekstur, dan harmoni ruang Anda menjadi pengalaman visual yang langsung dirasakan pengguna.'
+      },
+      {
+        role: 'Chef Artisan / Fotografer Kreatif',
+        fit: 'Memadukan keterampilan tangan praktis dengan ekspresi artistik personal di setiap sajian atau bidikan karya.'
+      },
+      {
+        role: 'Fisioterapis / Dokter Hewan',
+        fit: 'Menggabungkan ketelatenan tindakan fisik nyata dengan empati lembut yang menenangkan pasien maupun satwa.'
+      }
+    ],
     dailyTips: [
-      'Belajarlah menyatakan ketidaksetujuan Anda secara tegas ketika ada orang yang melanggar batas kenyamanan Anda.',
-      'Buatlah target tabungan bulanan yang otomatis agar masa depan finansial Anda tetap aman dan terjamin.',
-      'Jangan ragu memamerkan hasil karya atau ide kreatif Anda; dunia butuh sentuhan keindahan yang Anda miliki.'
+      'Latih menyampaikan batasan singkat secara tenang seperti "Saya kurang nyaman dengan hal itu, mari kita cari opsi lain" daripada memendamnya sendiri.',
+      'Aktifkan fitur tabungan atau pembayaran otomatis setiap awal bulan agar urusan finansial jangka panjang berjalan rapi tanpa membebani pikiran.',
+      'Publikasikan atau bagikan hasil karya kreatif Anda secara berkala tanpa menunggu sempurna seratus persen.',
+      'Saat menerima kritik tajam, ambil napas sejenak untuk mengambil poin teknis yang berguna dan lepaskan nada penyampaiannya.',
+      'Gunakan papan visual sederhana (moodboard & 3 target mingguan) untuk menjaga proyek jangka panjang tetap bergerak maju.',
+      'Jadwalkan waktu rutin bersentuhan dengan alam, musik, atau kerajinan tangan untuk memulihkan kepekaan batin Anda.'
     ]
   },
 
@@ -561,24 +1149,66 @@ export const PERSONALITY_TYPES = {
     ],
     howOthersSeeYou: 'Orang lain melihat Anda sebagai sosok yang sangat percaya diri, pemberani, humoris, dan tidak kenal takut. Anda adalah kawan petualangan yang paling seru dan tidak pernah kehabisan ide untuk membuat suasana menjadi hidup.',
     strengths: [
-      'Keberanian Tinggi & Tanggap Lapangan: Tidak gentar menghadapi risiko fisik maupun sosial; sangat cepat membaca perubahan situasi.',
-      'Negosiasi & Karisma Persuasif: Sangat mahir meyakinkan orang lain dan menutup kesepakatan bisnis secara menguntungkan.',
-      'Pendekatan Sangat Praktis: Langsung mencari jalan keluar paling cepat dan efektif yang bisa langsung dieksekusi detik itu juga.',
-      'Pengamatan Sensorik yang Tajam: Cepat menyadari perubahan bahasa tubuh, ekspresi wajah, atau detail lingkungan di sekitarnya.'
+      'Ketanggapan Taktis & Aksi Cepat: Sangat sigap membaca perubahan situasi lapangan detik demi detik dan langsung mengeksekusi peluang di depan mata.',
+      'Kepiawaian Negosiasi & Persuasi: Mampu membaca bahasa tubuh lawan bicara dengan jeli untuk mengarahkan kesepakatan yang saling menguntungkan.',
+      'Keberanian Mengambil Keputusan di Bawah Tekanan: Tidak lumpuh oleh keraguan saat krisis mendadak muncul; justru tertantang menaklukkan rintangan langsung.',
+      'Pemecah Masalah Ultra-Praktis: Memangkas kerumitan teori menjadi langkah konkret paling realistis yang bisa dikerjakan hari ini juga.',
+      'Karisma Sosial yang Menghidupkan Suasana: Mudah bergaul, humoris, dan piawai mencairkan ketegangan tim lewat energi percaya diri yang lugas.',
+      'Daya Adaptasi Lapangan Tinggi: Cepat menguasai medan baru, budaya klien beragam, atau perubahan mendadak tanpa kehilangan momentum.'
     ],
     growthAreas: [
-      'Sering Bersikap Impulsif: Bertindak terlebih dahulu baru berpikir kemudian, yang terkadang menimbulkan penyesalan di kemudian hari.',
-      'Kurang Sabar pada Diskusi Teori Abstrak: Cepat merasa bosan jika harus duduk mendengarkan penjelasan konseptual tanpa aksi nyata.',
-      'Bisa Terkesan Ceplas-Ceplos: Kata-katanya yang terlalu blak-blakan terkadang tanpa sengaja melukai perasaan orang yang sensitif.'
+      'Impulsif Mengambil Langkah Cepat: Kadang melompat ke aksi atau pengeluaran sebelum menghitung dampak jangka panjangnya secara menyeluruh.',
+      'Cepat Bosan pada Diskusi Konseptual: Mudah kehilangan kesabaran saat rapat terlalu lama membahas teori abstrak tanpa kesimpulan tindakan nyata.',
+      'Gaya Bicara Terlalu Blak-blakan: Komentar jujur atau candaan spontan terkadang terasa terlalu tajam bagi rekan yang berperasaan halus.',
+      'Kurang Telaten pada Administrasi Pasca-Aksi: Setelah kesepakatan besar berhasil ditutup, sering malas mengurus kelengkapan dokumen detailnya.',
+      'Mencari Stimulasi Risiko Berlebih: Saat situasi terlalu datar dan rutin, mudah tergoda memicu tantangan berisiko tinggi demi memacu adrenalin.',
+      'Mengabaikan Perencanaan Cadangan Jangka Panjang: Terlalu mengandalkan kemampuan improvisasi sesaat sehingga kadang kurang siap menghadapi tren lambat.'
     ],
-    communicationStyle: 'Cepat, santai, jenaka, penuh cerita pengalaman nyata yang seru, persuasif, dan langsung pada pokok pembicaraan.',
-    decisionMaking: 'Seketika berdasarkan apa yang ada di depan mata dan opsi apa yang paling membawa keuntungan praktis tercepat.',
-    workStyle: 'Bekerja dengan energi meluap di lingkungan dinamis, menyukai suasana kompetitif, dan tidak tahan duduk diam di meja kantor seharian.',
-    careerPaths: ['Wirausahawan / Trader Bisnis', 'Sales Executive / Broker', 'Paramedis Gawat Darurat / Damkar', 'Atlet / Pelatih Olahraga', 'Manajer Operasi Lapangan'],
+    communicationStyle: 'Cepat, lugas, persuasif, penuh humor segar, dan kaya akan contoh kejadian nyata di lapangan. Anda berbicara langsung pada inti penawaran atau solusi, sangat peka menangkap isyarat non-verbal lawan bicara, dan menyukai interaksi tatap muka yang dinamis.',
+    decisionMaking: 'Taktis, pragmatis, dan responsif terhadap data faktual yang tersaji detik ini juga. Anda menimbang untung-rugi nyata secara cepat, berani mengambil peluang sebelum kompetitor bergerak, lalu menyesuaikan strategi sambil berjalan.',
+    communicationExamples: [
+      'Saat Rapat & Diskusi: Mendorong tim berhenti berandai-andai dan segera menguji ide langsung ke pelanggan atau lapangan hari itu juga.',
+      'Menyampaikan & Menerima Masukan: Berbicara terus terang tanpa basa-basi berbelit, serta menghargai kritik balik yang lugas, adil, dan langsung bisa dipraktikkan.',
+      'Merespons Konflik: Menghadapi persoalan secara terbuka di tempat, menyelesaikannya dengan solusi praktis cepat, lalu segera melangkah maju tanpa menyimpan dendam.',
+      'Tips bagi Lawan Bicara: Sampaikan poin secara ringkas dan konkret, tunjukkan hasil nyata di lapangan, dan hindari ceramah teoretis yang bertele-tele.'
+    ],
+    workStyle: 'Berkinerja luar biasa di medan kerja yang bergerak cepat, kompetitif, banyak berinteraksi langsung dengan klien atau situasi lapangan, dan memberikan imbal hasil nyata atas pencapaian. Anda jauh lebih produktif memimpin eksekusi taktis dan negosiasi daripada duduk pasif di balik meja sepanjang minggu.',
+    workEnvironmentExamples: [
+      'Budaya & Struktur Tim: Lingkungan berorientasi hasil nyata (results-driven) yang memberi keleluasaan bermanuver cepat dan mengapresiasi keberanian inisiatif.',
+      'Ritme & Fokus Harian: Pertemuan klien, negosiasi kesepakatan, pemecahan kendala mendesak di lapangan, dan target pencapaian jangka pendek yang seru.',
+      'Pemicu Penurunan Energi: Pekerjaan meja sunyi tanpa variasi aksi, birokrasi izin berlapis yang lambat, serta rapat teori berjam-jam.'
+    ],
+    careerPaths: [
+      'Entrepreneur & Business Deal Maker',
+      'Enterprise Sales Director & Commercial Broker',
+      'Manajer Tanggap Krisis & Operasi Lapangan',
+      'Paramedis Gawat Darurat / Pemadam Kebakaran',
+      'Atlet Profesional / Pelatih Performa Olahraga',
+      'Event Production & Live Operations Lead',
+      'Trader Pasar Keuangan & Komoditas',
+      'Marketing Activation & Brand Partnership Lead'
+    ],
+    careerExamples: [
+      {
+        role: 'Entrepreneur / Enterprise Sales Director',
+        fit: 'Mengoptimalkan insting peluang pasar, keberanian negosiasi, dan karisma Anda dalam memenangkan kesepakatan bernilai besar.'
+      },
+      {
+        role: 'Manajer Operasi Lapangan & Tanggap Krisis',
+        fit: 'Menyalurkan kecepatan membaca situasi nyata dan ketegasan bertindak saat setiap detik sangat menentukan.'
+      },
+      {
+        role: 'Live Event Production / Commercial Broker',
+        fit: 'Memberi panggung dinamis penuh koordinasi langsung, improvisasi cepat, dan hasil kesepakatan yang konkret.'
+      }
+    ],
     dailyTips: [
-      'Tarik napas dan hitung sampai 10 sebelum mengambil keputusan besar saat sedang terbakar emosi atau euforia sesaat.',
-      'Pikirkan bagaimana perasaan lawan bicara sebelum melontarkan lelucon atau kritik yang bernada tajam.',
-      'Sisihkan sebagian keuntungan atau pemasukan ke dalam instrumen investasi aman yang tidak mudah Anda tarik secara impulsif.'
+      'Terapkan aturan jeda 24 jam sebelum menandatangani komitmen finansial besar atau keputusan berisiko tinggi di tengah euforia.',
+      'Tahan dua detik sebelum melontarkan lelucon tajam untuk membaca apakah lawan bicara cukup santai menerimanya.',
+      'Kunci sebagian pendapatan secara otomatis ke instrumen investasi jangka panjang yang tidak mudah dicairkan secara impulsif.',
+      'Gunakan daftar periksa 3 poin wajib selesai setiap sore agar detail dokumen pasca-negosiasi tidak tertinggal.',
+      'Saat menghadiri diskusi strategi jangka panjang, catat satu kaitan praktisnya dengan aksi minggu ini agar fokus Anda tetap terjaga.',
+      'Salurkan energi fisik yang meluap lewat olahraga kompetitif atau latihan kebugaran rutin supaya ketajaman fokus tetap prima.'
     ]
   },
 
@@ -595,24 +1225,66 @@ export const PERSONALITY_TYPES = {
     ],
     howOthersSeeYou: 'Teman-teman memandang Anda sebagai sosok yang sangat menyenangkan, murah senyum, modis, penuh kasih sayang, dan berhati emas. Bersama Anda, suasana yang membosankan bisa seketika berubah menjadi perayaan yang meriah.',
     strengths: [
-      'Magnet Kegembiraan & Antusiasme: Mampu mencairkan suasana tertegun menjadi tawa riang hanya dengan senyuman dan candaan hangat.',
-      'Sangat Ramah & Mudah Bergaul: Mampu berteman akrab dengan siapa saja tanpa membeda-bedakan status sosial.',
-      'Peka & Sigap Menghibur: Cepat menyadari jika ada teman yang sedang murung dan langsung sigap memberikan perhatian nyata.',
-      'Menikmati Hidup Penuh Syukur: Menjalani hari ini dengan penuh rasa syukur tanpa dibebani penyesalan masa lalu.'
+      'Energi Positif & Daya Pikat Alami: Mampu mengubah suasana kaku atau lesu menjadi hangat, akrab, dan penuh semangat hanya dalam beberapa menit.',
+      'Kecerdasan Sosial & Inklusivitas Tinggi: Mudah menyapa dan merangkul orang dari berbagai latar belakang tanpa sikap canggung atau membeda-bedakan.',
+      'Empati Spontan yang Tanggap: Cepat menyadari ketika seseorang tampak sedih atau canggung, lalu langsung hadir menghibur lewat tindakan hangat.',
+      'Kepekaan Estetika & Presentasi Hidup: Memiliki selera visual, gaya penampilan, dan tata suasana acara yang menarik serta memanjakan indra.',
+      'Kelincahan Improvisasi di Depan Publik: Tetap luwes, ekspresif, dan percaya diri meskipun terjadi perubahan skenario mendadak di atas panggung atau acara.',
+      'Apresiasi Tulus pada Kehidupan: Mengajak orang sekitar mensyukuri kebahagiaan nyata hari ini dan mempererat ikatan kebersamaan tim.'
     ],
     growthAreas: [
-      'Mudah Tergoda Kesenangan Sesaat: Kerap menunda tanggung jawab penting atau mengabaikan batas anggaran demi bersenang-senang hari ini.',
-      'Sangat Menghindari Percakapan Serius / Konflik: Cenderung kabur atau pura-pura tidak tahu saat ada masalah penting yang harus dibicarakan.',
-      'Bisa Cepat Bosan pada Hal Rutin: Mengalami kesulitan besar jika harus menyelesaikan pekerjaan administratif yang monoton dan sunyi.'
+      'Tergoda Kesenangan Sesaat: Mudah menunda kewajiban berat atau melampaui anggaran belanja demi menikmati keseruan momen hari ini.',
+      'Menghindari Pembicaraan Berat & Konflik: Cenderung mengalihkan topik dengan candaan ketika muncul masalah serius yang sebenarnya perlu segera diselesaikan.',
+      'Cepat Jenuh pada Kerja Sunyi & Monoton: Mengalami penurunan energi drastis bila harus duduk sendirian mengerjakan laporan angka berjam-jam.',
+      'Sensitif terhadap Penolakan Sosial: Mudah merasa sedih apabila antusiasme atau kehadirannya ditanggapi dengan sikap dingin dan kaku.',
+      'Kurang Konsisten pada Rencana Jangka Panjang: Semangat menggebu di awal resolusi sering mengendur jika hasilnya tidak segera terlihat nyata.',
+      'Mudah Terdistraksi Hiruk-Pikuk Sosial: Notifikasi pesan, ajakan teman, atau keramaian sekitar sering memutus fokus dari prioritas utama.'
     ],
-    communicationStyle: 'Hangat, ekspresif, vokal, kaya bahasa tubuh, penuh senyum, dan selalu mengajak semua orang ikut tertawa bersama.',
-    decisionMaking: 'Spontan berdasarkan kata hati dan apa yang paling membawa kebahagiaan nyata bagi orang-orang saat itu juga.',
-    workStyle: 'Berkembang pesat di lingkungan yang ramai, interaktif, penuh warna, dan mengizinkan ekspresi diri yang bebas.',
-    careerPaths: ['Aktor / Entertainer / MC', 'Pemandu Wisata / Hospitality', 'Instruktur Kebugaran / Tari', 'Spesialis Hubungan Pelanggan (PR)', 'Desainer Event Kreatif'],
+    communicationStyle: 'Hangat, hidup, ekspresif, kaya akan intonasi ceria serta bahasa tubuh yang ramah dan mengundang senyum. Anda bercerita dengan sangat visual dan akrab, membuat lawan bicara merasa menjadi pusat perhatian yang menyenangkan tanpa kesan menggurui.',
+    decisionMaking: 'Berlandaskan empati personal dan dampak nyata yang bisa langsung dirasakan orang-orang hari ini. Anda memercayai suara hati serta pengamatan langsung di lapangan untuk memilih opsi yang paling membawa kegembiraan, manfaat praktis, dan kebersamaan.',
+    communicationExamples: [
+      'Saat Rapat & Diskusi: Mencairkan ketegangan rapat, memberi perspektif nyata dari sisi pengalaman pelanggan, dan mengangkat moral tim yang sedang turun.',
+      'Menyampaikan & Menerima Masukan: Menyampaikan saran dengan gaya santai yang bersahabat, serta membutuhkan masukan yang hangat tanpa mempermalukannya di depan orang banyak.',
+      'Merespons Konflik: Berusaha memulihkan kehangatan hubungan secepat mungkin, meski perlu berlatih tidak lari dari inti persoalan yang mengganjal.',
+      'Tips bagi Lawan Bicara: Tunjukkan antusiasme dan keramahan tulus, gunakan contoh nyata yang konkret, dan hindari suasana interogasi yang kaku.'
+    ],
+    workStyle: 'Bersinar paling terang di lingkungan kerja yang interaktif, penuh variasi kegiatan manusia, mengizinkan ekspresi kreatif, dan memperlihatkan dampak kebahagiaan pelanggan secara langsung. Anda bekerja sangat efektif melalui kolaborasi tim aktif dan praktik lapangan dibandingkan analisis dokumen di ruang tertutup.',
+    workEnvironmentExamples: [
+      'Budaya & Struktur Tim: Lingkungan kerja yang suportif, meriah, menghargai keramahan layanan, dan merayakan pencapaian bersama secara hangat.',
+      'Ritme & Fokus Harian: Interaksi langsung dengan audiens atau klien, produksi acara/kreatif bergerak, serta variasi aktivitas harian yang dinamis.',
+      'Pemicu Penurunan Energi: Isolasi kerja sendirian di ruang sunyi sepanjang minggu, aturan formalitas yang kaku dan dingin, serta rutinitas klerikal tanpa kontak manusia.'
+    ],
+    careerPaths: [
+      'Presenter / Aktor / MC & Public Performer',
+      'Creative Event Designer & Show Director',
+      'Tourism, Travel & Luxury Hospitality Lead',
+      'Brand Ambassador & Social Media Creator',
+      'Customer Experience & Community Host',
+      'Instruktur Kebugaran, Tari & Wellness Coach',
+      'Fashion Stylist & Retail Experience Merchandiser',
+      'Pendidik Anak & Fasilitator Kegiatan Kreatif'
+    ],
+    careerExamples: [
+      {
+        role: 'Creative Event & Experience Director',
+        fit: 'Menggabungkan selera estetika suasana, kelincahan improvisasi lapangan, dan kehangatan menyatukan banyak orang.'
+      },
+      {
+        role: 'Presenter / Brand & Community Host',
+        fit: 'Memanfaatkan pesona komunikasi ekspresif Anda untuk membangun koneksi instan yang akrab dengan audiens luas.'
+      },
+      {
+        role: 'Hospitality Lead / Wellness Instructor',
+        fit: 'Menyalurkan energi positif dan kepedulian langsung dalam menyemangati serta melayani kenyamanan klien setiap hari.'
+      }
+    ],
     dailyTips: [
-      'Alokasikan uang tabungan wajib di awal bulan sebelum menggunakannya untuk acara nongkrong atau belanja.',
-      'Hadapi percakapan sulit dengan berani; menyelesaikan masalah kecil lebih baik daripada membiarkannya membesar di kemudian hari.',
-      'Sediakan waktu hening sejenak di pagi hari untuk merencanakan hal penting apa yang harus diselesaikan hari ini.'
+      'Pisahkan tabungan otomatis tepat di hari gajian sebelum mengalokasikan anggaran untuk kuliner, belanja, atau acara berkumpul.',
+      'Luangkan 10 menit tenang setiap pagi untuk memilih 2 tugas terpenting hari ini dan selesaikan sebelum membuka media sosial.',
+      'Saat muncul gesekan dengan teman atau rekan kerja, beranikan diri membicarakannya secara jujur selama 10 menit agar masalah tuntas dari akarnya.',
+      'Kerjakan tugas administratif yang membosankan sambil ditemani musik favorit atau bekerja berdampingan dengan rekan (body doubling).',
+      'Pasang batas waktu istirahat malam yang konsisten agar energi sosial Anda yang tinggi tidak berujung pada kelelahan fisik.',
+      'Hubungkan target jangka panjang Anda dengan papan visual nyata agar motivasi tetap terjaga meski hasilnya butuh proses bertahap.'
     ]
   }
 };
@@ -647,10 +1319,23 @@ export function getPersonalityType(code) {
       'Menyadari titik buta dalam komunikasi dengan tipe preferensi yang berlawanan',
       'Menjaga keseimbangan antara refleksi batin dan tindakan nyata di dunia luar'
     ],
-    communicationStyle: 'Menyesuaikan dengan lawan bicara dan konteks pembicaraan.',
-    decisionMaking: 'Memadukan pertimbangan logis dan nilai personal.',
-    workStyle: 'Fleksibel sesuai tuntutan target dan dinamika tim.',
+    communicationStyle: 'Menyesuaikan gaya penyampaian dengan lawan bicara serta konteks pembicaraan secara seimbang.',
+    decisionMaking: 'Memadukan pertimbangan analisis logis dengan kepekaan terhadap nilai personal dan dampak bersama.',
+    communicationExamples: [
+      'Saat Diskusi: Mendengarkan konteks terlebih dahulu lalu menyesuaikan pendekatan fakta maupun empati.',
+      'Menerima Masukan: Terbuka mengevaluasi saran yang jelas dan konstruktif untuk pengembangan diri.'
+    ],
+    workStyle: 'Fleksibel menyelaraskan kemandirian fokus dengan kolaborasi sesuai tuntutan target serta dinamika tim.',
+    workEnvironmentExamples: [
+      'Budaya Tim: Lingkungan yang saling menghargai perbedaan gaya kerja dan memiliki komunikasi terbuka.'
+    ],
     careerPaths: ['Bidang profesional yang selaras dengan minat utama Anda'],
+    careerExamples: [
+      {
+        role: 'Peran Lintas Fungsi sesuai Minat Utama',
+        fit: 'Memanfaatkan fleksibilitas preferensi Anda untuk menjembatani berbagai kebutuhan kerja.'
+      }
+    ],
     dailyTips: [
       'Jadikan hasil ini sebagai sarana mengenal diri lebih dekat, bukan untuk memberi label kaku pada diri sendiri.',
       'Hargai perbedaan gaya komunikasi orang lain yang mungkin berseberangan dengan preferensi Anda.'

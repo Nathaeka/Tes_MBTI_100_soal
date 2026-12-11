@@ -214,28 +214,28 @@ export default function QuizPage({
     return (
       <div className="relative min-h-[calc(100vh-4rem)] flex items-center justify-center px-4 py-16 overflow-x-clip">
         <CelestialQuizBackground />
-        <div className="relative z-10 max-w-lg w-full bg-white dark:bg-slate-900 rounded-2xl border border-amber-200 dark:border-amber-800/80 p-7 sm:p-8 shadow-sm text-center space-y-4">
-          <div className="w-12 h-12 rounded-2xl bg-amber-100 dark:bg-amber-950/70 text-amber-700 dark:text-amber-300 flex items-center justify-center mx-auto">
+        <div className="relative z-10 max-w-lg w-full bg-[var(--bg-surface)] rounded-2xl border border-amber-500/35 p-7 sm:p-8 shadow-sm text-center space-y-4">
+          <div className="w-12 h-12 rounded-2xl bg-amber-500/15 text-amber-700 dark:text-amber-300 flex items-center justify-center mx-auto">
             <AlertCircle className="w-6 h-6" />
           </div>
-          <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+          <h2 className="text-xl font-bold text-[var(--text-primary)]">
             {t(`quiz.legacySession.reasons.${incompatibleReason}.title`, { total: totalQuestions })}
           </h2>
-          <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+          <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
             {t(`quiz.legacySession.reasons.${incompatibleReason}.desc`, { total: totalQuestions })}
           </p>
           <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
             <button
               type="button"
               onClick={onExitQuiz}
-              className="w-full sm:w-auto px-5 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 cursor-pointer"
+              className="w-full sm:w-auto px-5 py-2.5 rounded-xl text-sm font-semibold text-[var(--text-primary)] bg-[var(--bg-surface-muted)] hover:bg-[var(--bg-canvas)] border border-[var(--border-subtle)] cursor-pointer"
             >
               {t('quiz.legacySession.backBtn')}
             </button>
             <button
               type="button"
               onClick={onResetQuiz}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700 shadow-sm cursor-pointer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold text-[#FAF7F0] bg-[#6D2E46] hover:bg-[#592338] shadow-sm cursor-pointer"
             >
               <RotateCcw className="w-4 h-4" />
               <span>{t('quiz.legacySession.startFreshBtn', { total: totalQuestions })}</span>
@@ -249,16 +249,16 @@ export default function QuizPage({
   if (totalQuestions === 0) {
     return (
       <div className="max-w-2xl mx-auto px-4 py-20 text-center">
-        <AlertCircle className="w-12 h-12 text-rose-500 mx-auto mb-4" />
-        <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-2">
+        <AlertCircle className="w-12 h-12 text-[#C85A32] mx-auto mb-4" />
+        <h2 className="text-xl font-bold text-[var(--text-primary)] mb-2">
           {t('quiz.emptyState.title')}
         </h2>
-        <p className="text-sm text-slate-600 dark:text-slate-400 mb-6">
+        <p className="text-sm text-[var(--text-secondary)] mb-6">
           {t('quiz.emptyState.desc')}
         </p>
         <button
           onClick={onExitQuiz}
-          className="px-6 py-2.5 rounded-xl bg-indigo-600 text-white font-semibold text-sm hover:bg-indigo-700 cursor-pointer"
+          className="px-6 py-2.5 rounded-xl bg-[#6D2E46] text-[#FAF7F0] font-semibold text-sm hover:bg-[#592338] cursor-pointer"
         >
           {t('quiz.emptyState.backBtn')}
         </button>
@@ -301,8 +301,8 @@ export default function QuizPage({
             disabled={currentIndex === 0}
             className={`flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-6 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 whitespace-nowrap ${
               currentIndex === 0
-                ? 'opacity-30 cursor-not-allowed text-slate-400 dark:text-slate-500 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700'
-                : 'text-slate-800 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 border-2 border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 shadow-xs active:scale-95 cursor-pointer'
+                ? 'opacity-30 cursor-not-allowed text-[var(--text-secondary)] bg-[var(--bg-surface-muted)] border border-[var(--border-subtle)]'
+                : 'text-[var(--text-primary)] bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-muted)] border border-[var(--border-subtle)] shadow-xs active:scale-95 cursor-pointer'
             }`}
             title={
               currentIndex === 0
@@ -318,7 +318,7 @@ export default function QuizPage({
           <button
             type="button"
             onClick={() => setConfirmExitOpen(true)}
-            className="text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-lg hover:bg-slate-200/60 dark:hover:bg-slate-800/80 transition-colors cursor-pointer whitespace-nowrap"
+            className="text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-lg hover:bg-[var(--bg-surface-muted)] transition-colors cursor-pointer whitespace-nowrap"
           >
             <Save className="w-3.5 h-3.5" />
             <span>{t('quiz.navBar.saveSession')}</span>
@@ -329,7 +329,7 @@ export default function QuizPage({
             <button
               type="button"
               onClick={handleFinishAttempt}
-              className="flex items-center gap-2 px-4 sm:px-6 py-2.5 rounded-xl text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-700 shadow-md shadow-emerald-200 dark:shadow-emerald-950/50 active:scale-95 transition-all cursor-pointer whitespace-nowrap"
+              className="flex items-center gap-2 px-4 sm:px-6 py-2.5 rounded-xl text-sm font-bold text-[#FAF7F0] bg-[#2E6F73] hover:bg-[#255B5E] shadow-md shadow-[#2E6F73]/20 active:scale-95 transition-all cursor-pointer whitespace-nowrap"
             >
               <CheckCircle className="w-4 h-4" />
               <span>{t('quiz.navBar.finishTest')}</span>
@@ -341,8 +341,8 @@ export default function QuizPage({
               disabled={!currentAnswer}
               className={`flex items-center gap-1.5 px-4 sm:px-6 py-2.5 rounded-xl text-sm font-semibold transition-all whitespace-nowrap ${
                 !currentAnswer
-                  ? 'opacity-50 cursor-not-allowed text-slate-400 dark:text-slate-500 bg-slate-100 dark:bg-slate-800'
-                  : 'text-white bg-indigo-600 hover:bg-indigo-700 shadow-md shadow-indigo-200 dark:shadow-indigo-950/50 active:scale-95 cursor-pointer'
+                  ? 'opacity-50 cursor-not-allowed text-[var(--text-secondary)] bg-[var(--bg-surface-muted)] border border-[var(--border-subtle)]'
+                  : 'text-[#FAF7F0] bg-[#6D2E46] hover:bg-[#592338] shadow-md shadow-[#6D2E46]/20 active:scale-95 cursor-pointer'
               }`}
             >
               <span>{t('quiz.navBar.next')}</span>
@@ -354,20 +354,20 @@ export default function QuizPage({
 
       {/* Question Grid Modal / Drawer */}
       {isGridOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 dark:bg-slate-950/75 backdrop-blur-xs animate-fadeIn">
-          <div className="w-full max-w-2xl bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-800 overflow-hidden max-h-[85vh] flex flex-col">
-            <div className="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50 dark:bg-slate-800/70">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#161318]/55 backdrop-blur-xs animate-fadeIn">
+          <div className="w-full max-w-2xl bg-[var(--bg-surface)] rounded-2xl shadow-xl border border-[var(--border-subtle)] overflow-hidden max-h-[85vh] flex flex-col">
+            <div className="px-6 py-4 border-b border-[var(--border-subtle)] flex items-center justify-between bg-[var(--bg-surface-muted)]/60">
               <div>
-                <h3 className="font-bold text-slate-800 dark:text-white text-base">
+                <h3 className="font-bold text-[var(--text-primary)] text-base">
                   {t('quiz.gridModal.title')}
                 </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs text-[var(--text-secondary)]">
                   {t('quiz.gridModal.subtitle', { answered: answeredCount, total: totalQuestions })}
                 </p>
               </div>
               <button
                 onClick={() => setIsGridOpen(false)}
-                className="p-1 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                className="p-1 rounded-lg text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
                 aria-label={t('quiz.gridModal.closeAria')}
               >
                 <X className="w-5 h-5" />
@@ -375,17 +375,17 @@ export default function QuizPage({
             </div>
 
             <div className="p-6 overflow-y-auto flex-1">
-              <div className="flex items-center gap-4 text-xs text-slate-500 dark:text-slate-400 mb-4 pb-3 border-b border-slate-100 dark:border-slate-800">
+              <div className="flex items-center gap-4 text-xs text-[var(--text-secondary)] mb-4 pb-3 border-b border-[var(--border-subtle)]">
                 <span className="flex items-center gap-1.5">
-                  <span className="w-3.5 h-3.5 rounded-md bg-indigo-600 text-white flex items-center justify-center text-[9px] font-bold">✓</span>
+                  <span className="w-3.5 h-3.5 rounded-md bg-[#6D2E46] text-[#FAF7F0] flex items-center justify-center text-[9px] font-bold">✓</span>
                   {t('quiz.gridModal.legendAnswered')}
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <span className="w-3.5 h-3.5 rounded-md bg-indigo-100 dark:bg-indigo-950 border border-indigo-400 dark:border-indigo-500" />
+                  <span className="w-3.5 h-3.5 rounded-md bg-[#6D2E46]/15 dark:bg-[#6D2E46]/30 border border-[#6D2E46] dark:border-[#D8A1B4]" />
                   {t('quiz.gridModal.legendActive')}
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <span className="w-3.5 h-3.5 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+                  <span className="w-3.5 h-3.5 rounded-md bg-[var(--bg-surface-muted)] border border-[var(--border-subtle)]" />
                   {t('quiz.gridModal.legendUnanswered')}
                 </span>
               </div>
@@ -401,10 +401,10 @@ export default function QuizPage({
                       onClick={() => handleJumpToQuestion(idx)}
                       className={`h-10 rounded-xl text-xs font-bold transition-all flex items-center justify-center relative cursor-pointer ${
                         isCurrent
-                          ? 'ring-2 ring-indigo-600 dark:ring-indigo-400 bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 font-extrabold shadow-sm'
+                          ? 'ring-2 ring-[#6D2E46] dark:ring-[#D8A1B4] bg-[#6D2E46]/12 dark:bg-[#6D2E46]/30 text-[#6D2E46] dark:text-[#D8A1B4] font-extrabold shadow-sm'
                           : isAnswered
-                          ? 'bg-indigo-600 text-white hover:bg-indigo-700'
-                          : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200/60 dark:border-slate-700'
+                          ? 'bg-[#6D2E46] text-[#FAF7F0] hover:bg-[#592338]'
+                          : 'bg-[var(--bg-surface-muted)] text-[var(--text-secondary)] hover:bg-[var(--bg-canvas)] border border-[var(--border-subtle)]'
                       }`}
                     >
                       {idx + 1}
@@ -414,14 +414,14 @@ export default function QuizPage({
               </div>
             </div>
 
-            <div className="px-6 py-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/70 flex items-center justify-between text-xs">
-              <span className="text-slate-500 dark:text-slate-400">
+            <div className="px-6 py-4 border-t border-[var(--border-subtle)] bg-[var(--bg-surface-muted)]/60 flex items-center justify-between text-xs">
+              <span className="text-[var(--text-secondary)]">
                 {t('quiz.gridModal.footerHint')}
               </span>
               <button
                 type="button"
                 onClick={() => setIsGridOpen(false)}
-                className="px-4 py-2 rounded-xl bg-slate-800 dark:bg-slate-700 text-white font-semibold hover:bg-slate-900 dark:hover:bg-slate-600 cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-[#6D2E46] text-[#FAF7F0] font-semibold hover:bg-[#592338] cursor-pointer"
               >
                 {t('quiz.gridModal.closeBtn')}
               </button>

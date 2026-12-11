@@ -1,0 +1,229 @@
+{
+  "skills": {
+    "banner-design": {
+      "commit": "95b29e8302d486bb41278b3e0d3602637d7e059a",
+      "computedHash": "4b22f6f48afc6fcd72e6f3ae106a4dca11b33b88221efded1f5c62d8f9afb50d",
+      "skillPath": ".claude/skills/banner-design/SKILL.md",
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github"
+    },
+    "brand": {
+      "commit": "95b29e8302d486bb41278b3e0d3602637d7e059a",
+      "computedHash": "b721d41906980d52b9563fe81ecc0fb39785ac12151b936a8080e11c4d4c7b8f",
+      "skillPath": ".claude/skills/brand/SKILL.md",
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github"
+    },
+    "deploy-to-vercel": {
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "computedHash": "66b99dfa063b1c405155e9bffd99c04ca3e312e81b168d540b757bb194b7400a",
+      "skillPath": "skills/deploy-to-vercel/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    },
+    "design": {
+      "commit": "95b29e8302d486bb41278b3e0d3602637d7e059a",
+      "computedHash": "9ae95b3297d9fb2ab5149e46d4819183072f9c977fa9db3df1d87686c57850c3",
+      "skillPath": ".claude/skills/design/SKILL.md",
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github"
+    },
+    "design-system": {
+      "commit": "95b29e8302d486bb41278b3e0d3602637d7e059a",
+      "computedHash": "e18c068a2f22c82aac10cd2ea946720acc54c26a6c1cb93031106fe163766730",
+      "skillPath": ".claude/skills/design-system/SKILL.md",
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github"
+    },
+    "feature-arch": {
+      "commit": "d21b8fc0588601020c15e618446be9ac0ac5fc45",
+      "computedHash": "6ed5c4b692b628d9d11298b5dabc69b6d957a2e702d1dac7b3cec7f608241f66",
+      "skillPath": "skills/feature-arch/SKILL.md",
+      "source": "PyModel/react-frontend-skills",
+      "sourceType": "github"
+    },
+    "frontend-design": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "computedHash": "83485963700bcf11d5bf78118facb301676b69d918fee2e45a95e7f1a2840f6c",
+      "skillPath": "skills/frontend-design/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "msw": {
+      "commit": "d21b8fc0588601020c15e618446be9ac0ac5fc45",
+      "computedHash": "0518a86266225fdb42f02783b457db64c10fcad335eb54ca14c80c1bbfe63336",
+      "skillPath": "skills/msw/SKILL.md",
+      "source": "PyModel/react-frontend-skills",
+      "sourceType": "github"
+    },
+    "nextjs": {
+      "commit": "d21b8fc0588601020c15e618446be9ac0ac5fc45",
+      "computedHash": "ff4562c2efda9d15327e6410ba040acd434717d4f7aaafb504eb1a7ae0bfdcc0",
+      "skillPath": "skills/nextjs/SKILL.md",
+      "source": "PyModel/react-frontend-skills",
+      "sourceType": "github"
+    },
+    "nuqs": {
+      "commit": "d21b8fc0588601020c15e618446be9ac0ac5fc45",
+      "computedHash": "68be9de19ca64826321b08d1e6c254d4a8d5cc5c09273787614bdec0bebde74b",
+      "skillPath": "skills/nuqs/SKILL.md",
+      "source": "PyModel/react-frontend-skills",
+      "sourceType": "github"
+    },
+    "playwright": {
+      "commit": "d21b8fc0588601020c15e618446be9ac0ac5fc45",
+      "computedHash": "64ff0ab878e387eeeb87ab10a22fb4a77644a1c20f07b700a38183dadb61b056",
+      "skillPath": "skills/playwright/SKILL.md",
+      "source": "PyModel/react-frontend-skills",
+      "sourceType": "github"
+    },
+    "react": {
+      "commit": "d21b8fc0588601020c15e618446be9ac0ac5fc45",
+      "computedHash": "d18cff46b8581c0f261ec0255a39ef21457b88c7a4fdcf8222018b2d9917ad1b",
+      "skillPath": "skills/react/SKILL.md",
+      "source": "PyModel/react-frontend-skills",
+      "sourceType": "github"
+    },
+    "react-hook-form": {
+      "commit": "d21b8fc0588601020c15e618446be9ac0ac5fc45",
+      "computedHash": "356e383b4b10a21e0011bc567648b907440d3be11590122ecf0db64b5a49fea1",
+      "skillPath": "skills/react-hook-form/SKILL.md",
+      "source": "PyModel/react-frontend-skills",
+      "sourceType": "github"
+    },
+    "shadcn": {
+      "commit": "d21b8fc0588601020c15e618446be9ac0ac5fc45",
+      "computedHash": "9c37b8142ce6b755f010f2893d6561f7e60f2be7bd28491684287e1aa6fb28ff",
+      "skillPath": "skills/shadcn/SKILL.md",
+      "source": "PyModel/react-frontend-skills",
+      "sourceType": "github"
+    },
+    "slides": {
+      "commit": "95b29e8302d486bb41278b3e0d3602637d7e059a",
+      "computedHash": "059825b15a508a5f1533ab646f968ffcbcdbb8eadd76c2d122151bfbcf19d287",
+      "skillPath": ".claude/skills/slides/SKILL.md",
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github"
+    },
+    "tailwind": {
+      "commit": "d21b8fc0588601020c15e618446be9ac0ac5fc45",
+      "computedHash": "48970e0d3348c1785a161f63d7ea3ad3d11d4b0bf0c050e3b2b842ae77ec70e3",
+      "skillPath": "skills/tailwind/SKILL.md",
+      "source": "PyModel/react-frontend-skills",
+      "sourceType": "github"
+    },
+    "tanstack-query": {
+      "commit": "d21b8fc0588601020c15e618446be9ac0ac5fc45",
+      "computedHash": "f8c8a1732516e3439d9811d6e4a63307dc8a97e65ff3a2b12cf361722fe2274c",
+      "skillPath": "skills/tanstack-query/SKILL.md",
+      "source": "PyModel/react-frontend-skills",
+      "sourceType": "github"
+    },
+    "tdd": {
+      "commit": "d21b8fc0588601020c15e618446be9ac0ac5fc45",
+      "computedHash": "d172581e7d703d5d22cae82ca5a057b6329fb5de11228b378163cebb509f093b",
+      "skillPath": "skills/tdd/SKILL.md",
+      "source": "PyModel/react-frontend-skills",
+      "sourceType": "github"
+    },
+    "typescript": {
+      "commit": "d21b8fc0588601020c15e618446be9ac0ac5fc45",
+      "computedHash": "62842665b2aad317ff1387080aaebddba22b4e0b49bfe4f55adf60325c1688db",
+      "skillPath": "skills/typescript/SKILL.md",
+      "source": "PyModel/react-frontend-skills",
+      "sourceType": "github"
+    },
+    "ui-design": {
+      "commit": "d21b8fc0588601020c15e618446be9ac0ac5fc45",
+      "computedHash": "143fbe4d8ff7e11b81dc0e32bdc20c67118c3ace111a94a162a5efcdb733f13a",
+      "skillPath": "skills/ui-design/SKILL.md",
+      "source": "PyModel/react-frontend-skills",
+      "sourceType": "github"
+    },
+    "ui-styling": {
+      "commit": "95b29e8302d486bb41278b3e0d3602637d7e059a",
+      "computedHash": "350af38fe20aa46c8730831aade285b7e8061c949747bc1b9ee64d6e2162e611",
+      "skillPath": ".claude/skills/ui-styling/SKILL.md",
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github"
+    },
+    "ui-ux-pro-max": {
+      "commit": "95b29e8302d486bb41278b3e0d3602637d7e059a",
+      "computedHash": "5f678a8c5dc6cd73668cb1b69631dd0fd5b3d34570019d835bc60315f128ecaf",
+      "skillPath": ".claude/skills/ui-ux-pro-max/SKILL.md",
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github"
+    },
+    "vercel-cli-with-tokens": {
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "computedHash": "a294080c5464284c5ed06bde9e5bf0fb16981958600f4ae829eaab5d7f17d29a",
+      "skillPath": "skills/vercel-cli-with-tokens/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    },
+    "vercel-composition-patterns": {
+      "commit": "d21b8fc0588601020c15e618446be9ac0ac5fc45",
+      "computedHash": "434804ab4dfac09a5974aaaf7478abd92bcd2a025d4fcb87821e14788898e7ea",
+      "skillPath": "skills/vercel-composition-patterns/SKILL.md",
+      "source": "PyModel/react-frontend-skills",
+      "sourceType": "github"
+    },
+    "vercel-optimize": {
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "computedHash": "f69b2d70e9928eb4ae0b0acdaabb2ba2f42ba694aa33df52b4ee41e8fb9ced60",
+      "skillPath": "skills/vercel-optimize/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    },
+    "vercel-react-best-practices": {
+      "commit": "d21b8fc0588601020c15e618446be9ac0ac5fc45",
+      "computedHash": "3622859fcd213bddf26ca528c0da5bfac5244105342d2c138981e19455426580",
+      "skillPath": "skills/vercel-react-best-practices/SKILL.md",
+      "source": "PyModel/react-frontend-skills",
+      "sourceType": "github"
+    },
+    "vercel-react-native-skills": {
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "computedHash": "4c160f1f4e623b989cadb71f42a0813be574d172acf5e32a6411c87f3e28c05a",
+      "skillPath": "skills/react-native-skills/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    },
+    "vercel-react-view-transitions": {
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "computedHash": "d5bdffc1f132ae0d6d9260c260ae206d48cd83cb148e3e3b75fc1a3b94b249fa",
+      "skillPath": "skills/react-view-transitions/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    },
+    "vitest": {
+      "commit": "d21b8fc0588601020c15e618446be9ac0ac5fc45",
+      "computedHash": "181770f7435113fd2b05fb70ec27f4204fd99a801e328dad99c665f880abedc5",
+      "skillPath": "skills/vitest/SKILL.md",
+      "source": "PyModel/react-frontend-skills",
+      "sourceType": "github"
+    },
+    "web-design-guidelines": {
+      "commit": "d21b8fc0588601020c15e618446be9ac0ac5fc45",
+      "computedHash": "005d661670837cc1b71ce2c613cdbd317c424f9b177b159cfe6df40f7691c272",
+      "skillPath": "skills/web-design-guidelines/SKILL.md",
+      "source": "PyModel/react-frontend-skills",
+      "sourceType": "github"
+    },
+    "writing-guidelines": {
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "computedHash": "fe1390adbe2f7ba68d5fb85d3b14a1d55e71ce04cff5c175245c550d1c3a6f7e",
+      "skillPath": "skills/writing-guidelines/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    },
+    "zod": {
+      "commit": "d21b8fc0588601020c15e618446be9ac0ac5fc45",
+      "computedHash": "3b12f342ef58c1461014c231df61bd9534a60bcffb2ce6e9c32fd21e48785417",
+      "skillPath": "skills/zod/SKILL.md",
+      "source": "PyModel/react-frontend-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

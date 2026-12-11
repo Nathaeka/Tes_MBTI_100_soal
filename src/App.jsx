@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useCallback, lazy, Suspense } from 'react';
+﻿import React, { useState, useEffect, useRef, useCallback, lazy, Suspense } from 'react';
 import Navbar from './components/Navbar.jsx';
 import Footer from './components/Footer.jsx';
 import LandingPage from './pages/LandingPage.jsx';
@@ -126,6 +126,18 @@ export default function App() {
     // strictly below SmoothFollower (z-[9999]) so the cursor stays active at 60fps
     const clone = appShell.cloneNode(true);
     clone.removeAttribute('id');
+    // Scope SVG gradient IDs inside the temporary clone to prevent ID collisions during reveal
+    clone.querySelectorAll('linearGradient[id], radialGradient[id]').forEach((grad) => {
+      const oldId = grad.getAttribute('id');
+      const newId = `clone-${oldId}`;
+      grad.setAttribute('id', newId);
+      clone.querySelectorAll(`[fill="url(#${oldId})"]`).forEach((el) => {
+        el.setAttribute('fill', `url(#${newId})`);
+      });
+      clone.querySelectorAll(`[stroke="url(#${oldId})"]`).forEach((el) => {
+        el.setAttribute('stroke', `url(#${newId})`);
+      });
+    });
 
     const overlay = document.createElement('div');
     overlay.setAttribute('aria-hidden', 'true');
@@ -464,7 +476,7 @@ export default function App() {
     return (
       <div className="min-h-screen flex items-center justify-center bg-[var(--bg-canvas)] text-[var(--text-secondary)]">
         <div className="flex flex-col items-center gap-3">
-          <div className="w-8 h-8 border-3 border-[#6366F1] dark:border-[#C4B5FD] border-t-transparent rounded-full animate-spin" />
+          <div className="w-8 h-8 border-3 border-[#6D2E46] dark:border-[#D8A1B4] border-t-transparent rounded-full animate-spin" />
           <p className="text-sm font-medium">{t('common.appLoading')}</p>
         </div>
       </div>
@@ -486,7 +498,7 @@ export default function App() {
         id="app-shell"
         ref={appShellRef}
         inert={loaderPhase !== 'idle'}
-        className="min-h-screen flex flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)] antialiased selection:bg-[#6366F1] selection:text-[#FCFBFE]"
+        className="min-h-screen flex flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)] antialiased selection:bg-[#6D2E46] selection:text-[#FAF7F0]"
       >
       {/* Navigation Bar */}
       <Navbar
@@ -556,7 +568,7 @@ export default function App() {
           <Suspense
             fallback={
               <div className="min-h-[60vh] flex items-center justify-center">
-                <div className="w-8 h-8 border-3 border-[#6366F1] dark:border-[#C4B5FD] border-t-transparent rounded-full animate-spin" />
+                <div className="w-8 h-8 border-3 border-[#6D2E46] dark:border-[#D8A1B4] border-t-transparent rounded-full animate-spin" />
               </div>
             }
           >

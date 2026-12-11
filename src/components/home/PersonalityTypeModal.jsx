@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+﻿import React, { useEffect } from 'react';
 import { X, Play, CheckCircle2, Eye } from 'lucide-react';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { useLanguage } from '../../i18n/LanguageContext.jsx';
@@ -36,7 +36,7 @@ export default function PersonalityTypeModal({
           exit={shouldReduceMotion ? undefined : { opacity: 0 }}
           transition={{ duration: 0.18 }}
           onClick={onClose}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#28243A]/45 dark:bg-[#101426]/70 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#28243A]/45 dark:bg-[#161318]/70 backdrop-blur-xs"
           role="dialog"
           aria-modal="true"
           aria-labelledby="modal-type-title"
@@ -56,7 +56,7 @@ export default function PersonalityTypeModal({
                   <span className={`font-semibold ${group.textColor}`}>{group.name}</span>
                 </div>
                 <div className="mt-1 flex items-baseline gap-3">
-                  <span className="font-mono text-3xl font-extrabold text-[#6366F1] dark:text-[#C4B5FD] tabular-nums">
+                  <span className="font-mono text-3xl font-extrabold text-[#6D2E46] dark:text-[#D8A1B4] tabular-nums">
                     {localizedType.code}
                   </span>
                   <h3 id="modal-type-title" className="text-lg font-bold text-[var(--text-primary)]">
@@ -91,7 +91,7 @@ export default function PersonalityTypeModal({
 
               {detailed && localizedType.howOthersSeeYou && (
                 <div className="p-4 rounded-xl bg-[var(--bg-canvas)] border border-[var(--border-subtle)] flex items-start gap-3">
-                  <Eye className="w-4 h-4 text-[#6366F1] dark:text-[#C4B5FD] shrink-0 mt-0.5" />
+                  <Eye className="w-4 h-4 text-[#6D2E46] dark:text-[#D8A1B4] shrink-0 mt-0.5" />
                   <div className="space-y-1 text-xs">
                     <span className="font-bold text-[var(--text-primary)] block">
                       {t('personalityModal.howOthersSeeYou')}
@@ -111,7 +111,7 @@ export default function PersonalityTypeModal({
                   <ul className="space-y-1.5">
                     {strengthsList.map((item, idx) => (
                       <li key={idx} className="flex items-start gap-2 text-xs leading-relaxed">
-                        <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-[#6EE7B7] shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-[#4FA89B] shrink-0 mt-0.5" />
                         <span>{item}</span>
                       </li>
                     ))}
@@ -146,7 +146,7 @@ export default function PersonalityTypeModal({
                   onClose();
                   onStartQuiz();
                 }}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-[#FCFBFE] bg-[#6366F1] hover:bg-[#5457E0] shadow-sm transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-[#FAF7F0] bg-[#6D2E46] hover:bg-[#592338] shadow-sm transition-colors cursor-pointer whitespace-nowrap shrink-0"
               >
                 <Play className="w-3.5 h-3.5 fill-current" />
                 {t('personalityModal.startBtn')}

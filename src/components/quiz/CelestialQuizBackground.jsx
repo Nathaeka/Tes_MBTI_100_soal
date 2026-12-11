@@ -25,11 +25,11 @@ function StardustDot({ cx, cy, r = 1.6, className = '' }) {
   );
 }
 
-export default function CelestialQuizBackground() {
+function CelestialQuizBackground() {
   return (
     <div
       aria-hidden="true"
-      className="fixed inset-0 z-0 pointer-events-none select-none overflow-hidden celestial-backdrop"
+      className="absolute inset-0 z-0 pointer-events-none select-none overflow-hidden celestial-backdrop"
     >
       {/* Subtle Ambient Radial Washes */}
       <div className="absolute inset-0 celestial-ambient-glow-1" />
@@ -419,3 +419,5 @@ export default function CelestialQuizBackground() {
     </div>
   );
 }
+
+export default React.memo(CelestialQuizBackground);

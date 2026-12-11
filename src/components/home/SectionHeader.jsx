@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 
 export default function SectionHeader({
@@ -43,7 +43,7 @@ export default function SectionHeader({
           variants={shouldReduceMotion ? undefined : itemVariants}
           className={`flex items-center gap-3 ${isCentered ? 'justify-center' : ''}`}
         >
-          <span className="font-mono text-xs font-semibold tracking-wider text-[#6366F1] dark:text-[#C4B5FD] tabular-nums">
+          <span className="font-mono text-xs font-semibold tracking-wider text-[#6D2E46] dark:text-[#D8A1B4] tabular-nums">
             {indexLabel}
           </span>
           <motion.span
@@ -52,7 +52,7 @@ export default function SectionHeader({
             whileInView={{ scaleX: 1 }}
             viewport={{ once: true, amount: 0.4 }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="h-px w-12 origin-left bg-[#C4B5FD] dark:bg-indigo-400/35"
+            className="h-px w-12 origin-left bg-[#D8A1B4] dark:bg-[#D8A1B4]/35"
           />
         </motion.div>
 

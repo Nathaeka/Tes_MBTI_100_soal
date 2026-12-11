@@ -1,4 +1,4 @@
-import React, { useState, useRef, useMemo } from 'react';
+﻿import React, { useState, useRef, useMemo } from 'react';
 import {
   Play,
   ArrowRight,
@@ -30,48 +30,48 @@ const DIMENSION_CARDS = [
     key: 'EI',
     icon: Zap,
     accent: {
-      badge: 'text-[#4F46E5] dark:text-[#C4B5FD]',
-      iconBox: 'bg-[#6366F1]/12 dark:bg-indigo-500/15 text-[#4F46E5] dark:text-[#C4B5FD]',
-      borderHover: 'hover:border-[#6366F1]/45 dark:hover:border-indigo-400/40',
-      barLeft: 'bg-[#6366F1] dark:bg-indigo-400',
-      barRight: 'bg-[#C4B5FD]/60 dark:bg-indigo-900/70',
-      poleTag: 'text-[#4F46E5] dark:text-[#C4B5FD]'
+      badge: 'text-[#6D2E46] dark:text-[#D8A1B4]',
+      iconBox: 'bg-[#6D2E46]/12 dark:bg-[#6D2E46]/20 text-[#6D2E46] dark:text-[#D8A1B4]',
+      borderHover: 'hover:border-[#6D2E46]/45 dark:hover:border-[#D8A1B4]/40',
+      barLeft: 'bg-[#6D2E46] dark:bg-[#D8A1B4]',
+      barRight: 'bg-[#D8A1B4]/60 dark:bg-[#29222D]',
+      poleTag: 'text-[#6D2E46] dark:text-[#D8A1B4]'
     }
   },
   {
     key: 'SN',
     icon: Eye,
     accent: {
-      badge: 'text-[#7C3AED] dark:text-[#C4B5FD]',
-      iconBox: 'bg-[#8B5CF6]/12 dark:bg-violet-500/15 text-[#7C3AED] dark:text-[#C4B5FD]',
-      borderHover: 'hover:border-[#8B5CF6]/45 dark:hover:border-violet-400/40',
-      barLeft: 'bg-[#8B5CF6] dark:bg-violet-400',
-      barRight: 'bg-[#C4B5FD]/70 dark:bg-violet-900/70',
-      poleTag: 'text-[#7C3AED] dark:text-[#C4B5FD]'
+      badge: 'text-[#255B5E] dark:text-[#D8A1B4]',
+      iconBox: 'bg-[#2E6F73]/12 dark:bg-[#2E6F73]/20 text-[#255B5E] dark:text-[#D8A1B4]',
+      borderHover: 'hover:border-[#2E6F73]/45 dark:hover:border-[#6FB3B8]/40',
+      barLeft: 'bg-[#2E6F73] dark:bg-[#6FB3B8]',
+      barRight: 'bg-[#D8A1B4]/70 dark:bg-[#1D2B2C]',
+      poleTag: 'text-[#255B5E] dark:text-[#D8A1B4]'
     }
   },
   {
     key: 'TF',
     icon: Heart,
     accent: {
-      badge: 'text-emerald-700 dark:text-[#6EE7B7]',
-      iconBox: 'bg-[#6EE7B7]/25 dark:bg-[#6EE7B7]/15 text-emerald-700 dark:text-[#6EE7B7]',
-      borderHover: 'hover:border-emerald-400/50 dark:hover:border-[#6EE7B7]/40',
-      barLeft: 'bg-emerald-500 dark:bg-[#6EE7B7]',
-      barRight: 'bg-[#6EE7B7]/35 dark:bg-emerald-900/60',
-      poleTag: 'text-emerald-700 dark:text-[#6EE7B7]'
+      badge: 'text-emerald-700 dark:text-[#4FA89B]',
+      iconBox: 'bg-[#4FA89B]/25 dark:bg-[#4FA89B]/15 text-emerald-700 dark:text-[#4FA89B]',
+      borderHover: 'hover:border-emerald-400/50 dark:hover:border-[#4FA89B]/40',
+      barLeft: 'bg-emerald-500 dark:bg-[#4FA89B]',
+      barRight: 'bg-[#4FA89B]/35 dark:bg-emerald-900/60',
+      poleTag: 'text-emerald-700 dark:text-[#4FA89B]'
     }
   },
   {
     key: 'JP',
     icon: Calendar,
     accent: {
-      badge: 'text-rose-700 dark:text-[#FB7185]',
-      iconBox: 'bg-[#FB7185]/16 dark:bg-[#FB7185]/15 text-rose-700 dark:text-[#FB7185]',
-      borderHover: 'hover:border-[#FB7185]/55 dark:hover:border-[#FB7185]/40',
-      barLeft: 'bg-[#FB7185]',
-      barRight: 'bg-[#FB7185]/30 dark:bg-rose-900/60',
-      poleTag: 'text-rose-700 dark:text-[#FB7185]'
+      badge: 'text-rose-700 dark:text-[#C85A32]',
+      iconBox: 'bg-[#C85A32]/16 dark:bg-[#C85A32]/15 text-rose-700 dark:text-[#C85A32]',
+      borderHover: 'hover:border-[#C85A32]/55 dark:hover:border-[#C85A32]/40',
+      barLeft: 'bg-[#C85A32]',
+      barRight: 'bg-[#C85A32]/30 dark:bg-rose-900/60',
+      poleTag: 'text-rose-700 dark:text-[#C85A32]'
     }
   }
 ];
@@ -80,34 +80,34 @@ const CATEGORY_ORDER = [
   {
     key: 'ANALYSTS',
     codeTag: 'NT',
-    accentText: 'text-[#7C3AED] dark:text-[#C4B5FD]',
-    accentDot: 'bg-[#8B5CF6] dark:bg-[#C4B5FD]',
-    cardHover: 'hover:border-[#8B5CF6]/50 dark:hover:border-violet-400/40',
-    codeClass: 'text-[#7C3AED] dark:text-[#C4B5FD]'
+    accentText: 'text-[#255B5E] dark:text-[#D8A1B4]',
+    accentDot: 'bg-[#2E6F73] dark:bg-[#D8A1B4]',
+    cardHover: 'hover:border-[#2E6F73]/50 dark:hover:border-[#6FB3B8]/40',
+    codeClass: 'text-[#255B5E] dark:text-[#D8A1B4]'
   },
   {
     key: 'DIPLOMATS',
     codeTag: 'NF',
-    accentText: 'text-emerald-700 dark:text-[#6EE7B7]',
-    accentDot: 'bg-emerald-500 dark:bg-[#6EE7B7]',
-    cardHover: 'hover:border-emerald-400/60 dark:hover:border-[#6EE7B7]/40',
-    codeClass: 'text-emerald-700 dark:text-[#6EE7B7]'
+    accentText: 'text-emerald-700 dark:text-[#4FA89B]',
+    accentDot: 'bg-emerald-500 dark:bg-[#4FA89B]',
+    cardHover: 'hover:border-emerald-400/60 dark:hover:border-[#4FA89B]/40',
+    codeClass: 'text-emerald-700 dark:text-[#4FA89B]'
   },
   {
     key: 'SENTINELS',
     codeTag: 'SJ',
-    accentText: 'text-[#4F46E5] dark:text-indigo-300',
-    accentDot: 'bg-[#6366F1] dark:bg-indigo-400',
-    cardHover: 'hover:border-[#6366F1]/50 dark:hover:border-indigo-400/40',
-    codeClass: 'text-[#4F46E5] dark:text-indigo-300'
+    accentText: 'text-[#6D2E46] dark:text-[#D8A1B4]',
+    accentDot: 'bg-[#6D2E46] dark:bg-[#D8A1B4]',
+    cardHover: 'hover:border-[#6D2E46]/50 dark:hover:border-[#D8A1B4]/40',
+    codeClass: 'text-[#6D2E46] dark:text-[#D8A1B4]'
   },
   {
     key: 'EXPLORERS',
     codeTag: 'SP',
-    accentText: 'text-rose-700 dark:text-[#FB7185]',
-    accentDot: 'bg-[#FB7185]',
-    cardHover: 'hover:border-[#FB7185]/60 dark:hover:border-[#FB7185]/40',
-    codeClass: 'text-rose-700 dark:text-[#FB7185]'
+    accentText: 'text-rose-700 dark:text-[#C85A32]',
+    accentDot: 'bg-[#C85A32]',
+    cardHover: 'hover:border-[#C85A32]/60 dark:hover:border-[#C85A32]/40',
+    codeClass: 'text-rose-700 dark:text-[#C85A32]'
   }
 ];
 
@@ -116,9 +116,9 @@ const HOW_IT_WORKS_STEPS = [
     num: '01',
     delay: 0.05,
     icon: SlidersHorizontal,
-    hoverBorder: 'hover:border-[#6366F1]/40',
-    iconBox: 'bg-[#6366F1] text-[#FCFBFE]',
-    numColor: 'text-[#6366F1]/30 dark:text-[#C4B5FD]/25',
+    hoverBorder: 'hover:border-[#6D2E46]/40',
+    iconBox: 'bg-[#6D2E46] text-[#FAF7F0]',
+    numColor: 'text-[#6D2E46]/30 dark:text-[#D8A1B4]/25',
     titleKey: 'landing.howItWorksSection.steps.step1Title',
     descKey: 'landing.howItWorksSection.steps.step1Desc',
     preview: (
@@ -128,7 +128,7 @@ const HOW_IT_WORKS_STEPS = [
             <span
               className={`rounded-full transition-transform duration-200 ${
                 level === 4
-                  ? 'w-4 h-4 bg-[#6366F1] ring-4 ring-[#C4B5FD]/40 dark:ring-indigo-500/25 group-hover:scale-110'
+                  ? 'w-4 h-4 bg-[#6D2E46] ring-4 ring-[#D8A1B4]/40 dark:ring-[#D8A1B4]/25 group-hover:scale-110'
                   : 'w-2.5 h-2.5 bg-[var(--bg-surface-muted)] dark:bg-slate-700'
               }`}
             />
@@ -142,17 +142,17 @@ const HOW_IT_WORKS_STEPS = [
     num: '02',
     delay: 0.14,
     icon: BarChart3,
-    hoverBorder: 'hover:border-[#8B5CF6]/40',
-    iconBox: 'bg-[#8B5CF6] text-[#FCFBFE]',
-    numColor: 'text-[#8B5CF6]/30 dark:text-[#C4B5FD]/25',
+    hoverBorder: 'hover:border-[#2E6F73]/40',
+    iconBox: 'bg-[#2E6F73] text-[#FAF7F0]',
+    numColor: 'text-[#2E6F73]/30 dark:text-[#D8A1B4]/25',
     titleKey: 'landing.howItWorksSection.steps.step2Title',
     descKey: 'landing.howItWorksSection.steps.step2Desc',
     preview: (
       <div aria-hidden="true" className="py-3 px-3.5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] space-y-1.5">
         {[
-          { label: 'E/I', width: 'w-3/5', color: 'bg-[#6366F1]' },
-          { label: 'S/N', width: 'w-4/5', color: 'bg-[#8B5CF6]' },
-          { label: 'T/F', width: 'w-2/5', color: 'bg-emerald-500 dark:bg-[#6EE7B7]' }
+          { label: 'E/I', width: 'w-3/5', color: 'bg-[#6D2E46]' },
+          { label: 'S/N', width: 'w-4/5', color: 'bg-[#2E6F73]' },
+          { label: 'T/F', width: 'w-2/5', color: 'bg-emerald-500 dark:bg-[#4FA89B]' }
         ].map((row) => (
           <div key={row.label} className="flex items-center gap-2 text-[10px] font-mono text-[var(--text-secondary)]">
             <span className="w-7">{row.label}</span>
@@ -168,18 +168,18 @@ const HOW_IT_WORKS_STEPS = [
     num: '03',
     delay: 0.23,
     icon: Award,
-    hoverBorder: 'hover:border-emerald-400/50 dark:hover:border-[#6EE7B7]/40',
-    iconBox: 'bg-emerald-600 dark:bg-[#6EE7B7] text-[#FCFBFE] dark:text-[#101426]',
-    numColor: 'text-emerald-600/25 dark:text-[#6EE7B7]/25',
+    hoverBorder: 'hover:border-emerald-400/50 dark:hover:border-[#4FA89B]/40',
+    iconBox: 'bg-emerald-600 dark:bg-[#4FA89B] text-[#FAF7F0] dark:text-[#161318]',
+    numColor: 'text-emerald-600/25 dark:text-[#4FA89B]/25',
     titleKey: 'landing.howItWorksSection.steps.step3Title',
     descKey: 'landing.howItWorksSection.steps.step3Desc',
     preview: (
       <div aria-hidden="true" className="py-2.5 px-3.5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] flex items-center justify-between">
         <div className="flex items-center gap-1.5 font-mono font-extrabold text-sm">
-          <span className="px-1.5 py-0.5 rounded bg-[#6366F1]/12 text-[#4F46E5] dark:text-[#C4B5FD]">I</span>
-          <span className="px-1.5 py-0.5 rounded bg-[#8B5CF6]/12 text-[#7C3AED] dark:text-[#C4B5FD]">N</span>
-          <span className="px-1.5 py-0.5 rounded bg-[#6EE7B7]/25 text-emerald-700 dark:text-[#6EE7B7]">F</span>
-          <span className="px-1.5 py-0.5 rounded bg-[#FB7185]/18 text-rose-700 dark:text-[#FB7185]">J</span>
+          <span className="px-1.5 py-0.5 rounded bg-[#6D2E46]/12 text-[#6D2E46] dark:text-[#D8A1B4]">I</span>
+          <span className="px-1.5 py-0.5 rounded bg-[#2E6F73]/12 text-[#255B5E] dark:text-[#D8A1B4]">N</span>
+          <span className="px-1.5 py-0.5 rounded bg-[#4FA89B]/25 text-emerald-700 dark:text-[#4FA89B]">F</span>
+          <span className="px-1.5 py-0.5 rounded bg-[#C85A32]/18 text-rose-700 dark:text-[#C85A32]">J</span>
         </div>
         <Compass className="w-4 h-4 text-[var(--text-secondary)] group-hover:rotate-12 transition-transform duration-200" />
       </div>
@@ -194,7 +194,7 @@ function EditorialCrosshair({ className = '' }) {
   return (
     <span
       aria-hidden="true"
-      className={`hidden xl:flex items-center justify-center w-3 h-3 text-[#6366F1]/35 dark:text-[#C4B5FD]/30 select-none pointer-events-none font-mono text-xs leading-none ${className}`}
+      className={`hidden xl:flex items-center justify-center w-3 h-3 text-[#6D2E46]/35 dark:text-[#D8A1B4]/30 select-none pointer-events-none font-mono text-xs leading-none ${className}`}
     >
       +
     </span>
@@ -297,7 +297,7 @@ function LandingPage({
         <motion.div
           aria-hidden="true"
           style={{ scaleX }}
-          className="fixed top-0 left-0 right-0 h-[2px] origin-left bg-gradient-to-r from-[#6366F1] via-[#8B5CF6] to-[#6EE7B7] z-50 pointer-events-none"
+          className="fixed top-0 left-0 right-0 h-[2px] origin-left bg-gradient-to-r from-[#6D2E46] via-[#2E6F73] to-[#4FA89B] z-50 pointer-events-none"
         />
       )}
 
@@ -315,13 +315,13 @@ function LandingPage({
           <div aria-hidden="true" className="absolute inset-0 overflow-hidden pointer-events-none">
             <motion.div
               style={enableDesktopMotion ? { y: orbParallaxY } : undefined}
-              className="hidden md:block absolute -top-24 right-[12%] w-[440px] h-[440px] rounded-full bg-gradient-to-br from-[#6366F1]/14 via-[#8B5CF6]/12 to-[#6EE7B7]/10 dark:from-indigo-500/16 dark:via-violet-500/12 dark:to-transparent blur-3xl"
+              className="hidden md:block absolute -top-24 right-[12%] w-[440px] h-[440px] rounded-full bg-gradient-to-br from-[#6D2E46]/14 via-[#2E6F73]/12 to-[#4FA89B]/10 dark:from-[#6D2E46]/20 dark:via-[#2E6F73]/15 dark:to-transparent blur-3xl"
             />
             <motion.div
               style={enableDesktopMotion ? { y: iconParallaxY } : undefined}
               className="hidden xl:block absolute top-20 left-[4%]"
             >
-              <div className="w-9 h-9 rounded-xl bg-[var(--bg-surface)]/80 border border-[var(--border-subtle)] text-[#8B5CF6] dark:text-[#C4B5FD] flex items-center justify-center opacity-70 editorial-float-slow">
+              <div className="w-9 h-9 rounded-xl bg-[var(--bg-surface)]/80 border border-[var(--border-subtle)] text-[#2E6F73] dark:text-[#D8A1B4] flex items-center justify-center opacity-70 editorial-float-slow">
                 <Brain className="w-4 h-4" />
               </div>
             </motion.div>
@@ -364,7 +364,7 @@ function LandingPage({
                     <button
                       type="button"
                       onClick={onResetQuiz}
-                      className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-[#FCFBFE] bg-[#6366F1] hover:bg-[#5457E0] active:scale-[0.98] transition-all cursor-pointer whitespace-nowrap shrink-0"
+                      className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-[#FAF7F0] bg-[#6D2E46] hover:bg-[#592338] active:scale-[0.98] transition-all cursor-pointer whitespace-nowrap shrink-0"
                     >
                       {t('landing.legacySessionBar.startFresh', { total: totalQuestions })}
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -376,7 +376,7 @@ function LandingPage({
               {hasIncompleteSession ? (
                 <div className="rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-2xs">
                   <div className="flex items-center gap-3.5">
-                    <div className="w-10 h-10 rounded-xl bg-[#6366F1] text-[#FCFBFE] flex items-center justify-center shrink-0">
+                    <div className="w-10 h-10 rounded-xl bg-[#6D2E46] text-[#FAF7F0] flex items-center justify-center shrink-0">
                       <RotateCcw className="w-4 h-4" />
                     </div>
                     <div>
@@ -385,7 +385,7 @@ function LandingPage({
                       </h2>
                       <p className="text-xs text-[var(--text-secondary)] tabular-nums">
                         {t('landing.sessionBar.incompleteDescBefore')}{' '}
-                        <span className="font-bold text-[#6366F1] dark:text-[#C4B5FD]">{answeredCount}</span>{' '}
+                        <span className="font-bold text-[#6D2E46] dark:text-[#D8A1B4]">{answeredCount}</span>{' '}
                         {t('landing.sessionBar.incompleteDescAfter', { total: totalQuestions })}
                       </p>
                     </div>
@@ -401,7 +401,7 @@ function LandingPage({
                     <button
                       type="button"
                       onClick={onResumeQuiz}
-                      className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-[#FCFBFE] bg-[#6366F1] hover:bg-[#5457E0] active:scale-[0.98] transition-all cursor-pointer whitespace-nowrap shrink-0"
+                      className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-[#FAF7F0] bg-[#6D2E46] hover:bg-[#592338] active:scale-[0.98] transition-all cursor-pointer whitespace-nowrap shrink-0"
                     >
                       {t('landing.sessionBar.resume')}
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -413,7 +413,7 @@ function LandingPage({
                 lastResult.type && (
                   <div className="rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] px-4 py-3.5 flex items-center justify-between gap-4 shadow-2xs">
                     <div className="flex items-center gap-3">
-                      <span className="font-mono font-extrabold text-sm px-2.5 py-1 rounded-lg bg-[var(--bg-surface-muted)] text-[#5B4FE0] dark:text-[#C4B5FD] tabular-nums">
+                      <span className="font-mono font-extrabold text-sm px-2.5 py-1 rounded-lg bg-[var(--bg-surface-muted)] text-[#6D2E46] dark:text-[#D8A1B4] tabular-nums">
                         {lastResult.type}
                       </span>
                       <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
@@ -426,7 +426,7 @@ function LandingPage({
                     <button
                       type="button"
                       onClick={onViewResult}
-                      className="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-[#6366F1] dark:text-[#C4B5FD] hover:text-[#4F46E5] dark:hover:text-white transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                      className="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-[#6D2E46] dark:text-[#D8A1B4] hover:text-[#6D2E46] dark:hover:text-white transition-colors cursor-pointer whitespace-nowrap shrink-0"
                     >
                       {t('landing.sessionBar.viewResult')}
                       <ChevronRight className="w-4 h-4" />
@@ -453,10 +453,10 @@ function LandingPage({
                   initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                  className="flex items-center gap-3 text-xs font-semibold text-[#5B4FE0] dark:text-[#C4B5FD]"
+                  className="flex items-center gap-3 text-xs font-semibold text-[#6D2E46] dark:text-[#D8A1B4]"
                 >
                   <span className="font-mono tabular-nums">{t('landing.hero.eyebrow')}</span>
-                  <span aria-hidden="true" className="h-px w-8 bg-[#C4B5FD] dark:bg-indigo-400/40" />
+                  <span aria-hidden="true" className="h-px w-8 bg-[#D8A1B4] dark:bg-[#D8A1B4]/40" />
                   <span className="text-[var(--text-secondary)] font-medium">{t('landing.hero.brandTag')}</span>
                 </motion.div>
 
@@ -467,7 +467,7 @@ function LandingPage({
                   className="font-extrabold tracking-tight text-[var(--text-primary)] leading-[1.12] text-[clamp(1.875rem,4.5vw,3.65rem)] max-w-2xl"
                 >
                   {t('landing.hero.titleBefore')}{' '}
-                  <span className="bg-gradient-to-r from-[#6366F1] via-[#8B5CF6] to-[#6366F1] dark:from-[#C4B5FD] dark:via-indigo-400 dark:to-[#8B5CF6] bg-clip-text text-transparent">
+                  <span className="bg-gradient-to-r from-[#6D2E46] via-[#2E6F73] to-[#6D2E46] dark:from-[#D8A1B4] dark:via-[#6FB3B8] dark:to-[#2E6F73] bg-clip-text text-transparent">
                     {t('landing.hero.titleHighlight')}
                   </span>
                 </motion.h1>
@@ -491,7 +491,7 @@ function LandingPage({
                   <button
                     type="button"
                     onClick={onStartQuiz}
-                    className="inline-flex items-center justify-center gap-2 px-4 sm:px-7 py-3 sm:py-3.5 rounded-xl sm:rounded-2xl text-sm sm:text-base font-bold text-[#FCFBFE] bg-[#6366F1] hover:bg-[#5457E0] shadow-lg shadow-[#6366F1]/22 dark:shadow-indigo-950/70 hover:shadow-xl hover:shadow-[#6366F1]/30 hover:-translate-y-0.5 hover:scale-[1.01] active:translate-y-0 active:scale-[0.99] transition-all duration-150 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6366F1]"
+                    className="inline-flex items-center justify-center gap-2 px-4 sm:px-7 py-3 sm:py-3.5 rounded-xl sm:rounded-2xl text-sm sm:text-base font-bold text-[#FAF7F0] bg-[#6D2E46] hover:bg-[#592338] shadow-lg shadow-[#6D2E46]/22 dark:shadow-[#161318]/80 hover:shadow-xl hover:shadow-[#6D2E46]/30 hover:-translate-y-0.5 hover:scale-[1.01] active:translate-y-0 active:scale-[0.99] transition-all duration-150 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6D2E46]"
                   >
                     <Play className="w-4 h-4 fill-current" />
                     {hasIncompleteSession ? t('landing.hero.ctaResume') : t('landing.hero.ctaStart')}
@@ -500,7 +500,7 @@ function LandingPage({
                   <button
                     type="button"
                     onClick={() => navigateAndScrollTop('about-mbti')}
-                    className="inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-3 sm:py-3.5 rounded-xl sm:rounded-2xl text-sm sm:text-base font-semibold text-[var(--text-primary)] hover:text-[#5B4FE0] dark:hover:text-[#C4B5FD] bg-[var(--bg-surface-muted)] hover:bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[#6366F1]/35 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-150 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6366F1]"
+                    className="inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-3 sm:py-3.5 rounded-xl sm:rounded-2xl text-sm sm:text-base font-semibold text-[var(--text-primary)] hover:text-[#6D2E46] dark:hover:text-[#D8A1B4] bg-[var(--bg-surface-muted)] hover:bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[#6D2E46]/35 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-150 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6D2E46]"
                   >
                     <BookOpen className="w-4 h-4" />
                     {t('landing.hero.ctaLearn')}
@@ -541,7 +541,7 @@ function LandingPage({
       </EditorialCurtainSection>
 
       {/* ============================================================
-          LAYER 2 (z-20): EMPAT DIMENSI (Curtain Sheet #FCFBFE / #161B33)
+          LAYER 2 (z-20): EMPAT DIMENSI (Curtain Sheet #FAF7F0 / #1F1A22)
       ============================================================ */}
       <EditorialCurtainSection
         ref={layer2Ref}
@@ -555,7 +555,7 @@ function LandingPage({
           <div aria-hidden="true" className="absolute inset-0 overflow-hidden rounded-t-[28px] sm:rounded-t-[36px] pointer-events-none">
             <div
               style={{ animationDuration: '10s' }}
-              className="hidden md:block absolute -top-24 left-[8%] w-72 h-72 rounded-full bg-[#6366F1]/[0.05] dark:bg-indigo-500/[0.08] blur-3xl editorial-float-slow"
+              className="hidden md:block absolute -top-24 left-[8%] w-72 h-72 rounded-full bg-[#6D2E46]/[0.05] dark:bg-[#6D2E46]/[0.10] blur-3xl editorial-float-slow"
             />
           </div>
 
@@ -575,7 +575,7 @@ function LandingPage({
                 <button
                   type="button"
                   onClick={() => navigateAndScrollTop('about-mbti')}
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#6366F1] dark:text-[#C4B5FD] hover:text-[#4F46E5] dark:hover:text-white transition-colors cursor-pointer whitespace-nowrap shrink-0 group"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#6D2E46] dark:text-[#D8A1B4] hover:text-[#6D2E46] dark:hover:text-white transition-colors cursor-pointer whitespace-nowrap shrink-0 group"
                 >
                   <span>{t('landing.dimensionsSection.learnMore')}</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-150" />
@@ -655,21 +655,21 @@ function LandingPage({
       </EditorialCurtainSection>
 
       {/* ============================================================
-          LAYER 3 (z-30): SHOWCASE 16 TIPE KEPRIBADIAN (Curtain Sheet #EFECF6 / #12172E)
+          LAYER 3 (z-30): SHOWCASE 16 TIPE KEPRIBADIAN (Curtain Sheet #EAE4D7 / #12172E)
       ============================================================ */}
       <EditorialCurtainSection
         ref={layer3Ref}
         id="personality-types-section"
         zIndex={30}
         coveredByRef={layer4Ref}
-        className="bg-[#EFECF6] dark:bg-[#12172E] bg-editorial-dots scroll-mt-20"
+        className="bg-[var(--bg-surface-muted)] bg-editorial-dots scroll-mt-20"
       >
         <div className="relative flex-1 flex flex-col">
           {/* Decorative floating icon inside clipped layer */}
           <div aria-hidden="true" className="absolute inset-0 overflow-hidden rounded-t-[28px] sm:rounded-t-[36px] pointer-events-none">
             <div
               style={{ animationDuration: '8.8s' }}
-              className="hidden xl:flex items-center justify-center absolute top-16 right-[4%] w-9 h-9 rounded-xl bg-[var(--bg-surface)]/80 border border-[var(--border-subtle)] text-[#6366F1] dark:text-[#C4B5FD] opacity-65 editorial-float-slow"
+              className="hidden xl:flex items-center justify-center absolute top-16 right-[4%] w-9 h-9 rounded-xl bg-[var(--bg-surface)]/80 border border-[var(--border-subtle)] text-[#6D2E46] dark:text-[#D8A1B4] opacity-65 editorial-float-slow"
             >
               <Sparkles className="w-4 h-4" />
             </div>
@@ -707,7 +707,7 @@ function LandingPage({
                       onClick={() => setActiveCategory(tab.key)}
                       className={`relative px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                         isActive
-                          ? 'text-[#FCFBFE]'
+                          ? 'text-[#FAF7F0]'
                           : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                       }`}
                     >
@@ -715,7 +715,7 @@ function LandingPage({
                         <motion.span
                           layoutId="categoryFilterPill"
                           transition={shouldReduceMotion ? { duration: 0 } : { type: 'spring', stiffness: 400, damping: 32 }}
-                          className="absolute inset-0 rounded-lg bg-[#6366F1] shadow-2xs"
+                          className="absolute inset-0 rounded-lg bg-[#6D2E46] shadow-2xs"
                         />
                       )}
                       <span className="relative z-10">{tab.label}</span>
@@ -774,14 +774,14 @@ function LandingPage({
                               <button
                                 type="button"
                                 onClick={() => setSelectedType(type)}
-                                className={`w-full h-full group text-left rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] ${cat.cardHover} p-3.5 sm:p-4 transition-all duration-150 hover:-translate-y-1 hover:scale-[1.01] hover:shadow-md active:scale-[0.99] cursor-pointer flex flex-col justify-between gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6366F1]`}
+                                className={`w-full h-full group text-left rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] ${cat.cardHover} p-3.5 sm:p-4 transition-all duration-150 hover:-translate-y-1 hover:scale-[1.01] hover:shadow-md active:scale-[0.99] cursor-pointer flex flex-col justify-between gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6D2E46]`}
                               >
                                 <div>
                                   <div className="flex items-baseline justify-between gap-1.5">
                                     <span className={`font-mono text-base sm:text-lg font-extrabold tracking-tight tabular-nums ${cat.codeClass}`}>
                                       {type.code}
                                     </span>
-                                    <ChevronRight className="w-3.5 h-3.5 text-[var(--text-secondary)] opacity-45 group-hover:opacity-100 group-hover:text-[#6366F1] dark:group-hover:text-[#C4B5FD] group-hover:translate-x-0.5 transition-all shrink-0" />
+                                    <ChevronRight className="w-3.5 h-3.5 text-[var(--text-secondary)] opacity-45 group-hover:opacity-100 group-hover:text-[#6D2E46] dark:group-hover:text-[#D8A1B4] group-hover:translate-x-0.5 transition-all shrink-0" />
                                   </div>
                                   <h4 className="mt-1 text-xs sm:text-sm font-bold text-[var(--text-primary)] line-clamp-1">
                                     {type.name}
@@ -805,7 +805,7 @@ function LandingPage({
       </EditorialCurtainSection>
 
       {/* ============================================================
-          LAYER 4 (z-40): CARA KERJA (Curtain Sheet #FCFBFE / #161B33)
+          LAYER 4 (z-40): CARA KERJA (Curtain Sheet #FAF7F0 / #1F1A22)
       ============================================================ */}
       <EditorialCurtainSection
         ref={layer4Ref}
@@ -818,7 +818,7 @@ function LandingPage({
           <div aria-hidden="true" className="absolute inset-0 overflow-hidden rounded-t-[28px] sm:rounded-t-[36px] pointer-events-none">
             <div
               style={{ animationDuration: '10.5s' }}
-              className="hidden md:block absolute -bottom-24 right-[10%] w-72 h-72 rounded-full bg-[#6EE7B7]/[0.12] dark:bg-[#6EE7B7]/[0.07] blur-3xl editorial-float-slow"
+              className="hidden md:block absolute -bottom-24 right-[10%] w-72 h-72 rounded-full bg-[#4FA89B]/[0.12] dark:bg-[#4FA89B]/[0.07] blur-3xl editorial-float-slow"
             />
           </div>
 
@@ -838,7 +838,7 @@ function LandingPage({
                 <button
                   type="button"
                   onClick={() => navigateAndScrollTop('how-it-works')}
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#6366F1] dark:text-[#C4B5FD] hover:text-[#4F46E5] dark:hover:text-white transition-colors cursor-pointer whitespace-nowrap shrink-0 group"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#6D2E46] dark:text-[#D8A1B4] hover:text-[#6D2E46] dark:hover:text-white transition-colors cursor-pointer whitespace-nowrap shrink-0 group"
                 >
                   <span>{t('landing.howItWorksSection.detailLink')}</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-150" />
@@ -854,7 +854,7 @@ function LandingPage({
               >
                 <motion.div
                   style={shouldReduceMotion ? { scaleX: 1 } : { scaleX: timelineProgress }}
-                  className="h-full w-full origin-left bg-gradient-to-r from-[#6366F1] via-[#8B5CF6] to-[#6EE7B7]"
+                  className="h-full w-full origin-left bg-gradient-to-r from-[#6D2E46] via-[#2E6F73] to-[#4FA89B]"
                 />
               </div>
 
@@ -899,7 +899,7 @@ function LandingPage({
       </EditorialCurtainSection>
 
       {/* ============================================================
-          LAYER 5 (z-50): FINAL CTA CURTAIN SHEET (#F4F2FA / #101426)
+          LAYER 5 (z-50): FINAL CTA CURTAIN SHEET (#F3EFE6 / #161318)
       ============================================================ */}
       <EditorialCurtainSection
         ref={layer5Ref}
@@ -913,27 +913,27 @@ function LandingPage({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#28243A] via-[#312A5C] to-[#1D2442] dark:from-[#161B33] dark:via-indigo-950/90 dark:to-[#1D2442] text-[#F8FAFC] border border-[#C4B5FD]/20 px-5 py-10 sm:px-12 sm:py-16 text-center shadow-xl"
+            className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#241A21] via-[#31212B] to-[#1D2B2C] dark:from-[#1F1A22] dark:via-[#2C1F28] dark:to-[#1B2627] text-[#E6E1E8] border border-[#D8A1B4]/20 px-5 py-10 sm:px-12 sm:py-16 text-center shadow-xl"
           >
             <div aria-hidden="true" className="absolute inset-0 bg-editorial-grid opacity-30 pointer-events-none" />
             <div
               aria-hidden="true"
               style={{ animationDuration: '9.5s' }}
-              className="hidden sm:block absolute -top-20 -right-16 w-64 h-64 rounded-full bg-[#8B5CF6]/20 blur-3xl pointer-events-none editorial-float-slow"
+              className="hidden sm:block absolute -top-20 -right-16 w-64 h-64 rounded-full bg-[#2E6F73]/20 blur-3xl pointer-events-none editorial-float-slow"
             />
             <div
               aria-hidden="true"
               style={{ animationDuration: '11s', animationDelay: '1s' }}
-              className="hidden sm:block absolute -bottom-24 -left-16 w-64 h-64 rounded-full bg-[#6366F1]/20 blur-3xl pointer-events-none editorial-float-slow"
+              className="hidden sm:block absolute -bottom-24 -left-16 w-64 h-64 rounded-full bg-[#6D2E46]/20 blur-3xl pointer-events-none editorial-float-slow"
             />
 
             <div className="relative z-10 max-w-2xl mx-auto space-y-5">
-              <div className="inline-flex items-center gap-2 text-xs font-mono font-semibold text-[#C4B5FD]">
+              <div className="inline-flex items-center gap-2 text-xs font-mono font-semibold text-[#D8A1B4]">
                 <Layers className="w-3.5 h-3.5" />
                 <span>{t('landing.ctaSection.badge', { total: totalQuestions })}</span>
               </div>
 
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[#F8FAFC] leading-tight">
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[#E6E1E8] leading-tight">
                 {t('landing.ctaSection.title')}
               </h2>
 
@@ -945,7 +945,7 @@ function LandingPage({
                 <button
                   type="button"
                   onClick={onStartQuiz}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl text-sm sm:text-base font-bold text-[#FCFBFE] bg-gradient-to-r from-[#6366F1] to-[#8B5CF6] hover:from-[#5457E0] hover:to-[#7C4DFF] shadow-lg shadow-[#6366F1]/30 hover:scale-[1.02] hover:-translate-y-0.5 active:scale-[0.99] active:translate-y-0 transition-all duration-150 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C4B5FD]"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl text-sm sm:text-base font-bold text-[#FAF7F0] bg-gradient-to-r from-[#6D2E46] to-[#2E6F73] hover:from-[#592338] hover:to-[#255B5E] shadow-lg shadow-[#6D2E46]/30 hover:scale-[1.02] hover:-translate-y-0.5 active:scale-[0.99] active:translate-y-0 transition-all duration-150 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D8A1B4]"
                 >
                   <Play className="w-4 h-4 fill-current" />
                   {hasIncompleteSession ? t('landing.ctaSection.ctaResume') : t('landing.ctaSection.ctaStart')}

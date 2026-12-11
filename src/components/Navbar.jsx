@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { Compass, BookOpen, HelpCircle, Play, RefreshCw, Menu, X } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext.jsx';
 import useMediaQuery from '../hooks/useMediaQuery.js';
@@ -120,7 +120,7 @@ function LanguageSwitcher({ language, onSelectLanguage, compact = false, t }) {
         color: activeText,
         transition: 'color 240ms ease 90ms, border-color 320ms ease 180ms, transform 150ms ease'
       }}
-      className={`relative overflow-hidden inline-flex items-center justify-center rounded-full border font-bold tracking-wide cursor-pointer select-none shrink-0 shadow-2xs active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6366F1] ${
+      className={`relative overflow-hidden inline-flex items-center justify-center rounded-full border font-bold tracking-wide cursor-pointer select-none shrink-0 shadow-2xs active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6D2E46] ${
         compact ? 'h-7 px-2.5 text-[11px]' : 'h-8 px-3 text-xs'
       }`}
     >
@@ -362,10 +362,10 @@ export default function Navbar({
               onClick={() => onNavigate('landing')}
               className="flex items-center gap-2 sm:gap-2.5 xl:gap-3 cursor-pointer select-none group shrink-0"
             >
-              <div className="w-8 h-8 sm:w-9 sm:h-9 xl:w-10 xl:h-10 rounded-xl bg-gradient-to-tr from-[#6366F1] via-indigo-500 to-[#8B5CF6] flex items-center justify-center text-[#FCFBFE] shadow-md shadow-indigo-500/20 dark:shadow-indigo-950/50 group-hover:scale-105 transition-transform">
+              <div className="w-8 h-8 sm:w-9 sm:h-9 xl:w-10 xl:h-10 rounded-xl bg-gradient-to-tr from-[#6D2E46] via-[#823854] to-[#2E6F73] flex items-center justify-center text-[#FAF7F0] shadow-md shadow-[#6D2E46]/20 dark:shadow-[#161318]/70 group-hover:scale-105 transition-transform">
                 <span className="font-bold text-base sm:text-lg tracking-wider">S</span>
               </div>
-              <span className="font-extrabold text-lg sm:text-xl xl:text-2xl tracking-tight text-[var(--text-primary)] group-hover:text-[#6366F1] dark:group-hover:text-[#C4B5FD] transition-colors whitespace-nowrap">
+              <span className="font-extrabold text-lg sm:text-xl xl:text-2xl tracking-tight text-[var(--text-primary)] group-hover:text-[#6D2E46] dark:group-hover:text-[#D8A1B4] transition-colors whitespace-nowrap">
                 siapasih
               </span>
             </div>
@@ -381,11 +381,11 @@ export default function Navbar({
                     onClick={() => handleNavClick(item)}
                     className={`flex items-center gap-1.5 xl:gap-2 px-2 xl:px-3 py-2 rounded-lg text-[13px] xl:text-sm font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                       isActive
-                        ? 'bg-[var(--bg-surface-muted)] text-[#5B4FE0] dark:text-[#C4B5FD]'
+                        ? 'bg-[var(--bg-surface-muted)] text-[#6D2E46] dark:text-[#D8A1B4]'
                         : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-muted)]/70'
                     }`}
                   >
-                    <Icon className={`w-4 h-4 ${isActive ? 'text-[#6366F1] dark:text-[#C4B5FD]' : 'text-[var(--text-secondary)] opacity-80'}`} />
+                    <Icon className={`w-4 h-4 ${isActive ? 'text-[#6D2E46] dark:text-[#D8A1B4]' : 'text-[var(--text-secondary)] opacity-80'}`} />
                     {t(`navbar.nav.${item.id}`)}
                   </button>
                 );
@@ -405,7 +405,7 @@ export default function Navbar({
               {activeSession && currentScreen !== 'quiz' && (
                 <button
                   onClick={() => (onStartQuiz ? onStartQuiz() : onNavigate('quiz'))}
-                  className="flex items-center gap-1.5 text-xs font-semibold px-2 xl:px-3 py-2 rounded-lg text-[#5B4FE0] dark:text-[#C4B5FD] bg-[var(--bg-surface-muted)] hover:bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[#6366F1]/40 transition-colors cursor-pointer whitespace-nowrap shrink-0 tabular-nums"
+                  className="flex items-center gap-1.5 text-xs font-semibold px-2 xl:px-3 py-2 rounded-lg text-[#6D2E46] dark:text-[#D8A1B4] bg-[var(--bg-surface-muted)] hover:bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[#6D2E46]/40 transition-colors cursor-pointer whitespace-nowrap shrink-0 tabular-nums"
                   title={t('navbar.continueTitle')}
                 >
                   <RefreshCw className="w-3.5 h-3.5" />
@@ -416,7 +416,7 @@ export default function Navbar({
               {currentScreen !== 'quiz' && (
                 <button
                   onClick={() => (onStartQuiz ? onStartQuiz() : onNavigate('quiz'))}
-                  className="flex items-center gap-1.5 xl:gap-2 px-3 xl:px-4 py-2 rounded-xl text-[13px] xl:text-sm font-semibold text-[#FCFBFE] bg-[#6366F1] hover:bg-[#5457E0] shadow-md shadow-indigo-500/20 dark:shadow-indigo-950/50 active:scale-95 transition-all cursor-pointer whitespace-nowrap shrink-0"
+                  className="flex items-center gap-1.5 xl:gap-2 px-3 xl:px-4 py-2 rounded-xl text-[13px] xl:text-sm font-semibold text-[#FAF7F0] bg-[#6D2E46] hover:bg-[#592338] shadow-md shadow-[#6D2E46]/20 dark:shadow-[#161318]/70 active:scale-95 transition-all cursor-pointer whitespace-nowrap shrink-0"
                 >
                   <Play className="w-4 h-4 fill-current" />
                   {t('navbar.startTest')}
@@ -456,7 +456,7 @@ export default function Navbar({
               {currentScreen !== 'quiz' && (
                 <button
                   onClick={() => (onStartQuiz ? onStartQuiz() : onNavigate('quiz'))}
-                  className="hidden min-[420px]:inline-flex text-xs font-semibold px-2.5 py-1.5 rounded-lg text-[#FCFBFE] bg-[#6366F1] hover:bg-[#5457E0] shadow-sm whitespace-nowrap shrink-0 cursor-pointer"
+                  className="hidden min-[420px]:inline-flex text-xs font-semibold px-2.5 py-1.5 rounded-lg text-[#FAF7F0] bg-[#6D2E46] hover:bg-[#592338] shadow-sm whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   {t('navbar.mobileStart')}
                 </button>
@@ -485,7 +485,7 @@ export default function Navbar({
                   onClick={() => handleNavClick(item)}
                   className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium cursor-pointer ${
                     isActive
-                      ? 'bg-[var(--bg-surface-muted)] text-[#5B4FE0] dark:text-[#C4B5FD]'
+                      ? 'bg-[var(--bg-surface-muted)] text-[#6D2E46] dark:text-[#D8A1B4]'
                       : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-muted)]/60'
                   }`}
                 >
@@ -504,7 +504,7 @@ export default function Navbar({
                     onNavigate('quiz');
                   }
                 }}
-                className="w-full flex items-center justify-center gap-2 mt-2 px-3 py-2.5 rounded-lg text-sm font-semibold text-[#5B4FE0] dark:text-[#C4B5FD] bg-[var(--bg-surface-muted)] border border-[var(--border-subtle)] tabular-nums cursor-pointer"
+                className="w-full flex items-center justify-center gap-2 mt-2 px-3 py-2.5 rounded-lg text-sm font-semibold text-[#6D2E46] dark:text-[#D8A1B4] bg-[var(--bg-surface-muted)] border border-[var(--border-subtle)] tabular-nums cursor-pointer"
               >
                 <RefreshCw className="w-4 h-4" />
                 {t('navbar.mobileContinue', {
@@ -523,7 +523,7 @@ export default function Navbar({
                     onNavigate('quiz');
                   }
                 }}
-                className="sm:hidden w-full flex items-center justify-center gap-2 mt-2 px-3 py-2.5 rounded-lg text-sm font-semibold text-[#FCFBFE] bg-[#6366F1] hover:bg-[#5457E0] shadow-sm cursor-pointer"
+                className="sm:hidden w-full flex items-center justify-center gap-2 mt-2 px-3 py-2.5 rounded-lg text-sm font-semibold text-[#FAF7F0] bg-[#6D2E46] hover:bg-[#592338] shadow-sm cursor-pointer"
               >
                 <Play className="w-4 h-4 fill-current" />
                 {t('navbar.startTest')}

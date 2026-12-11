@@ -1,4 +1,4 @@
-/* From Uiverse.io by Fcodingx - https://uiverse.io/Fcodingx/afraid-lionfish-0 */
+﻿/* From Uiverse.io by Fcodingx - https://uiverse.io/Fcodingx/afraid-lionfish-0 */
 /* MIT License, Copyright (c) Fcodingx */
 
 import React, { useState, useRef, useEffect, useCallback } from 'react';
@@ -16,10 +16,10 @@ import useMediaQuery from '../../hooks/useMediaQuery.js';
 import { useLanguage } from '../../i18n/LanguageContext.jsx';
 
 const DIMENSION_AXES = [
-  { axis: 'E / I', left: 'E', right: 'I', colorClass: 'bg-[#6366F1]', dotRingClass: 'border-[#6366F1]', accentText: 'text-[#4F46E5] dark:text-[#C4B5FD]' },
-  { axis: 'S / N', left: 'S', right: 'N', colorClass: 'bg-[#8B5CF6]', dotRingClass: 'border-[#8B5CF6]', accentText: 'text-[#7C3AED] dark:text-[#C4B5FD]' },
-  { axis: 'T / F', left: 'T', right: 'F', colorClass: 'bg-emerald-500 dark:bg-[#6EE7B7]', dotRingClass: 'border-emerald-500 dark:border-[#6EE7B7]', accentText: 'text-emerald-700 dark:text-[#6EE7B7]' },
-  { axis: 'J / P', left: 'J', right: 'P', colorClass: 'bg-[#FB7185]', dotRingClass: 'border-[#FB7185]', accentText: 'text-rose-600 dark:text-[#FB7185]' }
+  { axis: 'E / I', left: 'E', right: 'I', colorClass: 'bg-[#6D2E46]', dotRingClass: 'border-[#6D2E46]', accentText: 'text-[#6D2E46] dark:text-[#D8A1B4]' },
+  { axis: 'S / N', left: 'S', right: 'N', colorClass: 'bg-[#2E6F73]', dotRingClass: 'border-[#2E6F73]', accentText: 'text-[#255B5E] dark:text-[#D8A1B4]' },
+  { axis: 'T / F', left: 'T', right: 'F', colorClass: 'bg-emerald-500 dark:bg-[#4FA89B]', dotRingClass: 'border-emerald-500 dark:border-[#4FA89B]', accentText: 'text-emerald-700 dark:text-[#4FA89B]' },
+  { axis: 'J / P', left: 'J', right: 'P', colorClass: 'bg-[#C85A32]', dotRingClass: 'border-[#C85A32]', accentText: 'text-rose-600 dark:text-[#C85A32]' }
 ];
 
 const SAMPLE_PROFILES = [
@@ -205,19 +205,19 @@ export default function HeroPreviewCard() {
             {/* Subtle decorative floating shapes (desktop-only, non-overlapping) */}
             <div
               aria-hidden="true"
-              className="hidden md:block absolute -top-8 -right-6 w-32 h-32 rounded-full bg-gradient-to-br from-[#6366F1]/20 to-[#8B5CF6]/20 dark:from-indigo-500/20 dark:to-violet-500/15 blur-2xl pointer-events-none editorial-float-slow"
+              className="hidden md:block absolute -top-8 -right-6 w-32 h-32 rounded-full bg-gradient-to-br from-[#6D2E46]/20 to-[#2E6F73]/20 dark:from-[#6D2E46]/25 dark:to-[#2E6F73]/18 blur-2xl pointer-events-none editorial-float-slow"
             />
             <div
               aria-hidden="true"
               style={{ animationDelay: '0.9s', animationDuration: '9.2s' }}
-              className="hidden md:block absolute -bottom-6 -left-6 w-28 h-28 rounded-full bg-gradient-to-tr from-[#6EE7B7]/20 to-[#6366F1]/12 dark:from-[#6EE7B7]/15 dark:to-indigo-500/15 blur-2xl pointer-events-none editorial-float-slow"
+              className="hidden md:block absolute -bottom-6 -left-6 w-28 h-28 rounded-full bg-gradient-to-tr from-[#4FA89B]/20 to-[#6D2E46]/12 dark:from-[#4FA89B]/15 dark:to-[#6D2E46]/18 blur-2xl pointer-events-none editorial-float-slow"
             />
 
             {/* Non-overlapping decorative accents positioned cleanly outside corners */}
             <div
               aria-hidden="true"
               style={{ animationDuration: '6.2s' }}
-              className="hidden xl:flex items-center justify-center absolute -top-4 -right-4 z-20 w-9 h-9 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[#6366F1] dark:text-[#C4B5FD] shadow-sm pointer-events-none editorial-float-slow"
+              className="hidden xl:flex items-center justify-center absolute -top-4 -right-4 z-20 w-9 h-9 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[#6D2E46] dark:text-[#D8A1B4] shadow-sm pointer-events-none editorial-float-slow"
             >
               <Sparkles className="w-4 h-4" />
             </div>
@@ -225,7 +225,7 @@ export default function HeroPreviewCard() {
             <div
               aria-hidden="true"
               style={{ animationDelay: '0.6s', animationDuration: '8.6s' }}
-              className="hidden xl:flex items-center justify-center absolute -bottom-3 -left-3 z-20 w-9 h-9 rounded-xl bg-[var(--bg-surface-muted)] border border-[var(--border-subtle)] text-emerald-700 dark:text-[#6EE7B7] shadow-sm pointer-events-none editorial-float-slow"
+              className="hidden xl:flex items-center justify-center absolute -bottom-3 -left-3 z-20 w-9 h-9 rounded-xl bg-[var(--bg-surface-muted)] border border-[var(--border-subtle)] text-emerald-700 dark:text-[#4FA89B] shadow-sm pointer-events-none editorial-float-slow"
             >
               <Compass className="w-4 h-4" />
             </div>
@@ -254,7 +254,7 @@ export default function HeroPreviewCard() {
                     isExpanded ? 'psychora-uiverse-card--expanded' : ''
                   } ${
                     shouldReduceMotion ? 'psychora-uiverse-card--reduced' : ''
-                  } relative z-10 rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6366F1]`}
+                  } relative z-10 rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6D2E46]`}
                 >
                   {/* Isolated glassmorphism backdrop layer (blur & borders kept off text container) */}
                   <div aria-hidden="true" className="psychora-uiverse-backdrop" />
@@ -273,14 +273,14 @@ export default function HeroPreviewCard() {
                 {/* Compact Normal Surface: Header Bar + Code + Name + Tagline */}
                 <div
                   ref={compactHeaderRef}
-                  className="relative z-10 bg-gradient-to-br from-[#6366F1]/10 via-[#8B5CF6]/8 to-[#C4B5FD]/18 dark:from-indigo-500/20 dark:via-violet-500/15 dark:to-[#1D2442] px-4 sm:px-6 pt-4 sm:pt-5 pb-4 sm:pb-5"
+                  className="relative z-10 bg-gradient-to-br from-[#6D2E46]/10 via-[#2E6F73]/8 to-[#EAE4D7]/60 dark:from-[#6D2E46]/25 dark:via-[#2E6F73]/18 dark:to-[#1F1A22] px-4 sm:px-6 pt-4 sm:pt-5 pb-4 sm:pb-5"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div aria-hidden="true" className="flex items-center gap-0.5">
-                      <span className="w-1 h-3 rounded-full bg-[#6366F1]" />
-                      <span className="w-1 h-4 rounded-full bg-[#8B5CF6]" />
-                      <span className="w-1 h-2.5 rounded-full bg-emerald-500 dark:bg-[#6EE7B7]" />
-                      <span className="w-1 h-3.5 rounded-full bg-[#FB7185]" />
+                      <span className="w-1 h-3 rounded-full bg-[#6D2E46]" />
+                      <span className="w-1 h-4 rounded-full bg-[#2E6F73]" />
+                      <span className="w-1 h-2.5 rounded-full bg-emerald-500 dark:bg-[#4FA89B]" />
+                      <span className="w-1 h-3.5 rounded-full bg-[#C85A32]" />
                     </div>
 
                     {/* Interactive Sample Switcher with Sliding Pill */}
@@ -298,17 +298,17 @@ export default function HeroPreviewCard() {
                             role="tab"
                             aria-selected={active}
                             onClick={() => setSelectedIdx(idx)}
-                            className={`relative px-2.5 py-1 rounded-md text-[11px] font-mono font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#6366F1] ${
+                            className={`relative px-2.5 py-1 rounded-md text-[11px] font-mono font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#6D2E46] ${
                               active
-                                ? 'text-[#FCFBFE]'
-                                : 'text-[var(--text-secondary)] hover:text-[#6366F1] dark:hover:text-[#C4B5FD]'
+                                ? 'text-[#FAF7F0]'
+                                : 'text-[var(--text-secondary)] hover:text-[#6D2E46] dark:hover:text-[#D8A1B4]'
                             }`}
                           >
                             {active && (
                               <motion.span
                                 layoutId="previewProfilePill"
                                 transition={shouldReduceMotion ? INSTANT_TRANSITION : PILL_SPRING_TRANSITION}
-                                className="absolute inset-0 rounded-md bg-[#6366F1] shadow-2xs"
+                                className="absolute inset-0 rounded-md bg-[#6D2E46] shadow-2xs"
                               />
                             )}
                             <span className="relative z-10">{sample.code}</span>
@@ -330,7 +330,7 @@ export default function HeroPreviewCard() {
                         <p className="font-mono text-2xl sm:text-4xl font-extrabold tracking-tight text-[var(--text-primary)] tabular-nums">
                           {typeData.code}
                         </p>
-                        <p className="mt-0.5 text-xs sm:text-sm font-semibold text-[#5B4FE0] dark:text-[#C4B5FD]">
+                        <p className="mt-0.5 text-xs sm:text-sm font-semibold text-[#6D2E46] dark:text-[#D8A1B4]">
                           {typeData.name}
                         </p>
                         <p className="mt-2.5 min-h-[2.5rem] text-xs text-[var(--text-secondary)] leading-relaxed">
@@ -417,7 +417,7 @@ export default function HeroPreviewCard() {
                       {/* Key Strength Highlight from typeData */}
                       {topStrength && (
                         <div className="rounded-xl bg-[var(--bg-surface-muted)]/75 border border-[var(--border-subtle)] px-3 py-2">
-                          <p className="text-[10px] font-bold uppercase tracking-wider text-[#5B4FE0] dark:text-[#C4B5FD]">
+                          <p className="text-[10px] font-bold uppercase tracking-wider text-[#6D2E46] dark:text-[#D8A1B4]">
                             {t('personalityModal.strengthsTitle')}
                           </p>
                           <p className="mt-0.5 text-xs text-[var(--text-primary)] leading-relaxed">

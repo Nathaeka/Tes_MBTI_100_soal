@@ -401,6 +401,28 @@ export const TRANSLATIONS = {
         subtitle:
           '{total} pertanyaan inventori kepribadian siap menanti Anda. Tidak perlu persiapan khusus, cukup luangkan 5-8 menit waktu santai Anda.',
         button: 'Mulai Tes MBTI ({total} Soal)'
+      },
+      simulator: {
+        eyebrow: 'SIMULATOR MESIN SKORING',
+        stagePrefix: 'Tahap',
+        stageNames: ['Distribusi', 'Skala Likert', 'Rata-Rata Kutub', 'Sintesis 4 Huruf'],
+        distTitle: 'Proporsi {total} Butir Lintas 4 Dimensi',
+        distNote: 'Urutan soal diacak tiap sesi (Fisher-Yates), namun setiap jawaban tetap terikat pada ID soal.',
+        likertTitle: 'Simulasi Bobot Skala 1–5',
+        likertHint: 'Klik skala di bawah untuk melihat bagaimana skor dipetakan:',
+        likertLabels: ['Sangat Tidak Sesuai', 'Tidak Sesuai', 'Netral', 'Sesuai', 'Sangat Sesuai'],
+        likertDirect: 'Skor Kutub Langsung',
+        likertReverse: 'Butir Terbalik (6 − n)',
+        meanTitle: 'Perbandingan Rata-Rata Kutub (Mean)',
+        meanHint: 'Geser contoh skor atau uji kondisi seri (?):',
+        meanTieBtn: 'Simulasi Skor Seri (?)',
+        meanTieActive: 'Mode Seri Aktif',
+        meanTieNote: 'Rata-rata identik -> ditandai "?" tanpa memaksa pemenang.',
+        synthTitle: 'Hasil Akhir: Kode Kepribadian 4 Huruf',
+        synthNote: 'Setiap huruf diambil dari kutub dengan rata-rata lebih tinggi di tiap sumbu.',
+        pairedDoLabel: 'Lakukan',
+        pairedDontLabel: 'Hindari',
+        faqCountLabel: '{count} Pertanyaan'
       }
     },
     quiz: {
@@ -585,18 +607,44 @@ export const TRANSLATIONS = {
         growthTitle: 'Area Pengembangan Diri',
         growthSubtitle: 'Tantangan yang dapat ditingkatkan secara bertahap',
         commTitle: 'Gaya Komunikasi & Interaksi',
-        commSubtitle: 'Bagaimana Anda menyampaikan pesan kepada orang lain',
+        commSubtitle: 'Bagaimana Anda menyampaikan pesan, berdiskusi, dan merespons lawan bicara',
+        decisionTitle: 'Pola Pengambilan Keputusan',
+        commExamplesLabel: 'Contoh Situasi & Dinamika Interaksi:',
         workTitle: 'Gaya Kerja & Rekomendasi Karier',
-        workSubtitle: 'Lingkungan yang mendukung produktivitas optimal',
+        workSubtitle: 'Lingkungan, ritme kolaborasi, dan peran yang mendukung produktivitas optimal',
+        workEnvExamplesLabel: 'Dinamika Lingkungan Kerja Ideal:',
+        careerExamplesLabel: 'Contoh Peran & Alasan Kecocokan:',
         careerPathsLabel: 'Contoh Bidang yang Selaras:',
         tipsTitle: 'Tips Praktis Keseharian untuk Tipe {code}',
-        tipsSubtitle: '3 Langkah sederhana yang bisa langsung Anda praktekkan mulai hari ini',
+        tipsSubtitle: '6 Langkah sederhana yang bisa langsung Anda praktekkan mulai hari ini',
         actionLabel: 'Aksi #{num}',
         instrumentDisclaimer:
           'Catatan Metodologi: Psychora menggunakan instrumen eksplorasi preferensi independen yang terinspirasi oleh kerangka preferensi MBTI—bukan instrumen MBTI resmi dan tidak ditujukan sebagai diagnosis klinis atau validasi psikometrik formal.',
         bottomTitle: 'Simpan atau Ulangi Tes',
         bottomDesc:
           'Anda dapat mengunduh dokumen laporan PDF atau mengulang tes dari soal pertama.'
+      },
+      interactive: {
+        tabEssence: 'Intisari Diri',
+        tabOthers: 'Di Mata Orang Lain',
+        spectrumEyebrow: '01 — SPEKTRUM EMPAT DIMENSI',
+        spectrumPickHint: 'Klik salah satu sumbu untuk membedah rincian rata-rata tiap kutub:',
+        showAllAxes: 'Tampilkan Semua 4 Sumbu',
+        showSingleAxis: 'Fokus 1 Sumbu',
+        dossierEyebrow: '02 — DOSIER KARAKTER',
+        dossierTitle: 'Kenali Diri Lebih Dalam',
+        dossierSubtitle: 'Telusuri kekuatan, gaya interaksi, hingga tokoh nyata dengan arketipe serupa tanpa tumpukan teks.',
+        dossierTabs: {
+          strengths: 'Kekuatan & Tantangan',
+          work: 'Komunikasi & Karier',
+          figures: 'Tokoh & Aksi Harian'
+        },
+        relateHint: 'Klik poin yang paling menggambarkan dirimu ({count} ditandai)',
+        figuresTitle: 'Tokoh Terkenal dengan Tipe {code}',
+        figuresSubtitle: 'Figur publik dan tokoh sejarah yang kerap dikaitkan dengan pola pikir {code}.',
+        figuresNote: 'Klasifikasi tokoh bersifat ilustratif berdasarkan biografi publik mereka.',
+        figuresExampleLabel: 'Jejak & Contoh Nyata',
+        ctaEyebrow: '03 — LANGKAH SELANJUTNYA'
       },
       retakeConfirm: {
         title: 'Ulangi Tes dari Awal?',
@@ -1199,6 +1247,28 @@ export const TRANSLATIONS = {
         subtitle:
           '{total} personality inventory statements await. No special preparation needed—just set aside 5–8 relaxed minutes.',
         button: 'Start MBTI Test ({total} Items)'
+      },
+      simulator: {
+        eyebrow: 'SCORING ENGINE SIMULATOR',
+        stagePrefix: 'Stage',
+        stageNames: ['Distribution', 'Likert Scale', 'Pole Mean', '4-Letter Synthesis'],
+        distTitle: '{total}-Item Split Across 4 Dimensions',
+        distNote: 'Items are shuffled per session (Fisher-Yates), while answers stay bound to each item ID.',
+        likertTitle: 'Interactive 1–5 Scale Weighting',
+        likertHint: 'Select a scale point below to see how the engine records it:',
+        likertLabels: ['Strongly Disagree', 'Disagree', 'Neutral', 'Agree', 'Strongly Agree'],
+        likertDirect: 'Direct Pole Score',
+        likertReverse: 'Reverse-Scored (6 − n)',
+        meanTitle: 'Per-Pole Mean Comparison',
+        meanHint: 'Adjust sample pole averages or test an exact tie (?):',
+        meanTieBtn: 'Simulate Exact Tie (?)',
+        meanTieActive: 'Tie Mode Active',
+        meanTieNote: 'Identical averages -> marked "?" without forcing a winner.',
+        synthTitle: 'Final Output: 4-Letter Type Code',
+        synthNote: 'Each letter comes from the higher-mean pole along its respective axis.',
+        pairedDoLabel: 'Do',
+        pairedDontLabel: 'Avoid',
+        faqCountLabel: '{count} Questions'
       }
     },
     quiz: {
@@ -1383,18 +1453,44 @@ export const TRANSLATIONS = {
         growthTitle: 'Growth Areas',
         growthSubtitle: 'Challenges you can strengthen gradually over time',
         commTitle: 'Communication & Interaction Style',
-        commSubtitle: 'How you naturally share ideas and connect with others',
+        commSubtitle: 'How you naturally share ideas, collaborate, and respond to others',
+        decisionTitle: 'Decision-Making Pattern',
+        commExamplesLabel: 'Real-World Interaction Examples:',
         workTitle: 'Work Style & Career Alignment',
-        workSubtitle: 'Environments where your productivity thrives',
+        workSubtitle: 'Environments, team rhythms, and roles where your productivity thrives',
+        workEnvExamplesLabel: 'Ideal Work Environment Dynamics:',
+        careerExamplesLabel: 'Sample Roles & Why They Fit:',
         careerPathsLabel: 'Aligned Career Paths:',
         tipsTitle: 'Practical Daily Tips for {code}',
-        tipsSubtitle: '3 simple habits you can put into practice starting today',
+        tipsSubtitle: '6 simple habits you can put into practice starting today',
         actionLabel: 'Action #{num}',
         instrumentDisclaimer:
           'Methodology Note: Psychora uses an independent preference exploration instrument inspired by the MBTI framework—it is not an official MBTI assessment and does not provide formal psychometric validation or clinical diagnosis.',
         bottomTitle: 'Save or Retake the Test',
         bottomDesc:
           'You can download a full PDF report or start the assessment again from question 1.'
+      },
+      interactive: {
+        tabEssence: 'Core Essence',
+        tabOthers: 'How Others See You',
+        spectrumEyebrow: '01 — FOUR-DIMENSION SPECTRUM',
+        spectrumPickHint: 'Select any axis below to inspect per-pole averages in detail:',
+        showAllAxes: 'Show All 4 Axes',
+        showSingleAxis: 'Focus 1 Axis',
+        dossierEyebrow: '02 — CHARACTER DOSSIER',
+        dossierTitle: 'Explore Your Profile in Layers',
+        dossierSubtitle: 'Browse strengths, communication style, and notable figures at your own pace.',
+        dossierTabs: {
+          strengths: 'Strengths & Growth',
+          work: 'Communication & Career',
+          figures: 'Figures & Daily Actions'
+        },
+        relateHint: 'Tap points that resonate most with you ({count} selected)',
+        figuresTitle: 'Notable Figures Sharing {code}',
+        figuresSubtitle: 'Public and historical figures often associated with the {code} mindset.',
+        figuresNote: 'Figure archetypes are illustrative based on public biographical records.',
+        figuresExampleLabel: 'Notable Real-World Example',
+        ctaEyebrow: '03 — NEXT STEPS'
       },
       retakeConfirm: {
         title: 'Retake the Test From the Start?',
