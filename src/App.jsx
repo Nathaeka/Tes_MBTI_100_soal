@@ -421,6 +421,7 @@ export default function App() {
         onNavigate={handleNavigate}
         onStartQuiz={handleStartQuiz}
         activeSession={isActiveSessionCompatible ? activeSession : null}
+        hasLastResult={Boolean(lastResult)}
         onResetSession={handleResetQuiz}
         theme={effectiveTheme}
         onToggleTheme={handleToggleTheme}

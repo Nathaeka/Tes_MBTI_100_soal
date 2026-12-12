@@ -21,10 +21,12 @@ export const TRANSLATIONS_EN = {
       closeAria: 'Dismiss notification'
     },
     navbar: {
+      navAria: 'Main navigation',
       nav: {
         landing: 'Home',
         'about-mbti': 'About MBTI',
         'how-it-works': 'How It Works',
+        result: 'My Result',
         admin: 'Manage Items'
       },
       themeToLight: 'Switch to Light Mode',
@@ -38,6 +40,7 @@ export const TRANSLATIONS_EN = {
       saveAndExit: 'Save & Exit',
       mobileStart: 'Start',
       openMenuAria: 'Open navigation menu',
+      closeMenuAria: 'Close navigation menu',
       mobileContinue: 'Resume Progress ({answered}/{total} Items)'
     },
     footer: {

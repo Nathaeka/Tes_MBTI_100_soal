@@ -1,5 +1,5 @@
 ﻿import React from 'react';
-import { Compass, BookOpen, HelpCircle, Play, RefreshCw, Menu, X } from 'lucide-react';
+import { Compass, BookOpen, HelpCircle, Sparkles, Play, RefreshCw, Menu, X } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext.jsx';
 import useMediaQuery from '../hooks/useMediaQuery.js';
 
@@ -198,17 +198,19 @@ function MonolineThemeToggle({ isDark, onToggle, t }) {
   );
 }
 
-const NAV_ITEMS = [
+const BASE_NAV_ITEMS = [
   { id: 'landing', icon: Compass },
   { id: 'about-mbti', icon: BookOpen },
   { id: 'how-it-works', icon: HelpCircle }
 ];
 
+// Assisted-by: Antigravity:gemini-4-hydrogen (2026-12-12)
 export default function Navbar({
   currentScreen,
   onNavigate,
   onStartQuiz,
   activeSession,
+  hasLastResult = false,
   onResetSession,
   theme,
   onToggleTheme,
@@ -217,8 +219,16 @@ export default function Navbar({
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
   const { language, setLanguage, t } = useLanguage();
   const isDark = theme === 'dark';
+  const headerRef = React.useRef(null);
 
-  // Desktop-only Auto-Hide & Reveal on Hover (disabled on touchscreens / mobile)
+  const navItems = React.useMemo(() => {
+    if (hasLastResult && currentScreen !== 'quiz') {
+      return [...BASE_NAV_ITEMS, { id: 'result', icon: Sparkles }];
+    }
+    return BASE_NAV_ITEMS;
+  }, [hasLastResult, currentScreen]);
+
+  // Desktop-only Smart Scroll Header + Top-Edge Hover Reveal (disabled on touchscreens / mobile)
   const isSmUp = useMediaQuery('(min-width: 640px)');
   const enableDesktopAutoHide = useMediaQuery('(hover: hover) and (pointer: fine) and (min-width: 768px)');
   const [isNavVisible, setIsNavVisible] = React.useState(true);
@@ -226,6 +236,7 @@ export default function Navbar({
   const isHoveringRef = React.useRef(false);
   const isFocusWithinRef = React.useRef(false);
   const hideTimerRef = React.useRef(null);
+  const lastScrollYRef = React.useRef(0);
 
   const setNavVisibility = React.useCallback((visible) => {
     isNavVisibleRef.current = visible;
@@ -240,14 +251,26 @@ export default function Navbar({
   }, []);
 
   const scheduleHide = React.useCallback(
-    (delay = 420) => {
+    (delay = 320) => {
       clearHideTimer();
-      if (!enableDesktopAutoHide || isHoveringRef.current || isFocusWithinRef.current || mobileMenuOpen) {
+      if (
+        !enableDesktopAutoHide ||
+        isHoveringRef.current ||
+        isFocusWithinRef.current ||
+        mobileMenuOpen ||
+        (typeof window !== 'undefined' && window.scrollY < 48)
+      ) {
         return;
       }
       hideTimerRef.current = setTimeout(() => {
         hideTimerRef.current = null;
-        if (!isHoveringRef.current && !isFocusWithinRef.current && !mobileMenuOpen) {
+        if (
+          !isHoveringRef.current &&
+          !isFocusWithinRef.current &&
+          !mobileMenuOpen &&
+          typeof window !== 'undefined' &&
+          window.scrollY >= 48
+        ) {
           setNavVisibility(false);
         }
       }, delay);
@@ -268,16 +291,31 @@ export default function Navbar({
       return undefined;
     }
 
-    // Gentle initial grace window after load before hiding when pointer isn't at top
-    scheduleHide(1800);
+    lastScrollYRef.current = typeof window !== 'undefined' ? window.scrollY : 0;
+
+    const handleScroll = () => {
+      const currentY = window.scrollY;
+      const delta = currentY - lastScrollYRef.current;
+      lastScrollYRef.current = currentY;
+
+      if (currentY < 48) {
+        revealNav();
+        return;
+      }
+
+      if (delta < -6) {
+        revealNav();
+      } else if (delta > 6 && !isHoveringRef.current && !isFocusWithinRef.current) {
+        scheduleHide(140);
+      }
+    };
 
     const handleWindowMouseMove = (e) => {
       if (e.clientY <= 24) {
         revealNav();
-        return;
-      }
-      if (
+      } else if (
         e.clientY > 84 &&
+        window.scrollY >= 48 &&
         isNavVisibleRef.current &&
         !isHoveringRef.current &&
         !isFocusWithinRef.current &&
@@ -287,21 +325,42 @@ export default function Navbar({
       }
     };
 
-    const handleDocMouseLeave = () => {
-      if (!isFocusWithinRef.current) {
-        scheduleHide(360);
-      }
-    };
-
+    window.addEventListener('scroll', handleScroll, { passive: true });
     window.addEventListener('mousemove', handleWindowMouseMove, { passive: true });
-    document.addEventListener('mouseleave', handleDocMouseLeave);
 
     return () => {
       clearHideTimer();
+      window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('mousemove', handleWindowMouseMove);
-      document.removeEventListener('mouseleave', handleDocMouseLeave);
     };
   }, [enableDesktopAutoHide, mobileMenuOpen, revealNav, scheduleHide, clearHideTimer]);
+
+  // Close mobile/tablet drawer on Escape or outside click
+  React.useEffect(() => {
+    if (!mobileMenuOpen) return undefined;
+
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setMobileMenuOpen(false);
+      }
+    };
+
+    const handlePointerDown = (e) => {
+      if (headerRef.current && !headerRef.current.contains(e.target)) {
+        setMobileMenuOpen(false);
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    document.addEventListener('mousedown', handlePointerDown);
+
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('mousedown', handlePointerDown);
+    };
+  }, [mobileMenuOpen]);
+
+  const answeredCount = activeSession ? Object.keys(activeSession.answers || {}).length : 0;
 
   const handleNavClick = (item) => {
     setMobileMenuOpen(false);
@@ -310,10 +369,11 @@ export default function Navbar({
 
   return (
     <>
-      {/* Preserves 64px top flow offset on desktop so fixed auto-hide causes zero layout shift */}
+      {/* Preserves 64px top flow offset on desktop so fixed smart-scroll header causes zero layout shift */}
       {enableDesktopAutoHide && <div className="h-16 shrink-0" aria-hidden="true" />}
 
       <header
+        ref={headerRef}
         onMouseEnter={
           enableDesktopAutoHide
             ? () => {
@@ -375,15 +435,17 @@ export default function Navbar({
             </button>
 
             {/* Desktop Nav (lg+ so 640-1023px uses drawer cleanly without missing nav or overflow) */}
-            <nav className="hidden lg:flex items-center gap-0.5 xl:gap-2">
-              {NAV_ITEMS.map((item) => {
+            <nav aria-label={t('navbar.navAria')} className="hidden lg:flex items-center gap-0.5 xl:gap-2">
+              {navItems.map((item) => {
                 const Icon = item.icon;
                 const isActive = currentScreen === item.id;
                 return (
                   <button
                     key={item.id}
+                    type="button"
+                    aria-current={isActive ? 'page' : undefined}
                     onClick={() => handleNavClick(item)}
-                    className={`flex items-center gap-1.5 xl:gap-2 px-2 xl:px-3 py-2 rounded-lg text-[13px] xl:text-sm font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                    className={`flex items-center gap-1.5 xl:gap-2 px-2.5 xl:px-3 py-2 rounded-lg text-[13px] xl:text-sm font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                       isActive
                         ? 'bg-[var(--bg-surface-muted)] text-[#6D2E46] dark:text-[#D8A1B4]'
                         : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-muted)]/70'
@@ -396,8 +458,8 @@ export default function Navbar({
               })}
             </nav>
 
-            {/* Right Action Group: Language + Theme Settings Group & Primary CTAs (sm+) */}
-            <div className="hidden sm:flex items-center gap-2 xl:gap-3 shrink-0">
+            {/* Right Action Group: Language + Theme Settings Group & Adaptive Primary CTA (sm+) */}
+            <div className="hidden sm:flex items-center gap-2.5 xl:gap-3.5 shrink-0">
               {isSmUp && (
                 <div className="flex items-center gap-3.5 lg:gap-4 shrink-0">
                   <LanguageSwitcher language={language} onSelectLanguage={setLanguage} t={t} />
@@ -408,29 +470,34 @@ export default function Navbar({
                 </div>
               )}
 
-              {activeSession && currentScreen !== 'quiz' && (
-                <button
-                  onClick={() => (onStartQuiz ? onStartQuiz() : onNavigate('quiz'))}
-                  className="flex items-center gap-1.5 text-xs font-semibold px-2 xl:px-3 py-2 rounded-lg text-[#6D2E46] dark:text-[#D8A1B4] bg-[var(--bg-surface-muted)] hover:bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[#6D2E46]/40 transition-colors cursor-pointer whitespace-nowrap shrink-0 tabular-nums"
-                  title={t('navbar.continueTitle')}
-                >
-                  <RefreshCw className="w-3.5 h-3.5" />
-                  {t('navbar.continueLabel')} ({Object.keys(activeSession.answers || {}).length}/{totalQuestions})
-                </button>
-              )}
+              <span aria-hidden="true" className="hidden sm:block h-5 w-px bg-[var(--border-subtle)]" />
 
               {currentScreen !== 'quiz' && (
-                <button
-                  onClick={() => (onStartQuiz ? onStartQuiz() : onNavigate('quiz'))}
-                  className="flex items-center gap-1.5 xl:gap-2 px-3 xl:px-4 py-2 rounded-xl text-[13px] xl:text-sm font-semibold text-[#FAF7F0] bg-[#6D2E46] hover:bg-[#592338] shadow-md shadow-[#6D2E46]/20 dark:shadow-[#161318]/70 active:scale-95 transition-all cursor-pointer whitespace-nowrap shrink-0"
-                >
-                  <Play className="w-4 h-4 fill-current" />
-                  {t('navbar.startTest')}
-                </button>
+                activeSession ? (
+                  <button
+                    type="button"
+                    onClick={() => (onStartQuiz ? onStartQuiz() : onNavigate('quiz'))}
+                    className="flex items-center gap-1.5 xl:gap-2 px-3 xl:px-4 py-2 rounded-xl text-[13px] xl:text-sm font-semibold text-[#FAF7F0] bg-[#6D2E46] hover:bg-[#592338] shadow-md shadow-[#6D2E46]/20 dark:shadow-[#161318]/70 active:scale-95 transition-all cursor-pointer whitespace-nowrap shrink-0 tabular-nums"
+                    title={t('navbar.continueTitle')}
+                  >
+                    <RefreshCw className="w-3.5 h-3.5" />
+                    {t('navbar.continueLabel')} ({answeredCount}/{totalQuestions})
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => (onStartQuiz ? onStartQuiz() : onNavigate('quiz'))}
+                    className="flex items-center gap-1.5 xl:gap-2 px-3 xl:px-4 py-2 rounded-xl text-[13px] xl:text-sm font-semibold text-[#FAF7F0] bg-[#6D2E46] hover:bg-[#592338] shadow-md shadow-[#6D2E46]/20 dark:shadow-[#161318]/70 active:scale-95 transition-all cursor-pointer whitespace-nowrap shrink-0"
+                  >
+                    <Play className="w-4 h-4 fill-current" />
+                    {t('navbar.startTest')}
+                  </button>
+                )
               )}
 
               {currentScreen === 'quiz' && (
                 <button
+                  type="button"
                   onClick={() => onNavigate('landing')}
                   className="text-xs font-semibold px-3 py-1.5 rounded-lg text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-muted)] border border-[var(--border-subtle)] transition-colors cursor-pointer whitespace-nowrap shrink-0"
                 >
@@ -440,9 +507,10 @@ export default function Navbar({
 
               {/* Tablet Menu Button (640px - 1023px) */}
               <button
+                type="button"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="lg:hidden p-1.5 rounded-lg text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-muted)] cursor-pointer"
-                aria-label={t('navbar.openMenuAria')}
+                className="lg:hidden min-w-11 min-h-11 flex items-center justify-center rounded-lg text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-muted)] cursor-pointer"
+                aria-label={mobileMenuOpen ? t('navbar.closeMenuAria') : t('navbar.openMenuAria')}
                 aria-expanded={mobileMenuOpen}
               >
                 {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -463,16 +531,18 @@ export default function Navbar({
 
               {currentScreen !== 'quiz' && (
                 <button
+                  type="button"
                   onClick={() => (onStartQuiz ? onStartQuiz() : onNavigate('quiz'))}
-                  className="hidden min-[420px]:inline-flex text-xs font-semibold px-2.5 py-1.5 rounded-lg text-[#FAF7F0] bg-[#6D2E46] hover:bg-[#592338] shadow-sm whitespace-nowrap shrink-0 cursor-pointer"
+                  className="hidden min-[420px]:inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1.5 rounded-lg text-[#FAF7F0] bg-[#6D2E46] hover:bg-[#592338] shadow-sm whitespace-nowrap shrink-0 cursor-pointer tabular-nums"
                 >
-                  {t('navbar.mobileStart')}
+                  {activeSession ? `${t('navbar.continueLabel')} (${answeredCount}/${totalQuestions})` : t('navbar.mobileStart')}
                 </button>
               )}
               <button
+                type="button"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="p-1.5 rounded-lg text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-muted)] cursor-pointer"
-                aria-label={t('navbar.openMenuAria')}
+                className="min-w-11 min-h-11 flex items-center justify-center rounded-lg text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-muted)] cursor-pointer"
+                aria-label={mobileMenuOpen ? t('navbar.closeMenuAria') : t('navbar.openMenuAria')}
                 aria-expanded={mobileMenuOpen}
               >
                 {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -484,12 +554,14 @@ export default function Navbar({
         {/* Mobile & Tablet Menu Drawer (< 1024px) */}
         {mobileMenuOpen && (
           <div className="lg:hidden border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 pt-3 pb-5 space-y-2 shadow-lg animate-fadeIn">
-            {NAV_ITEMS.map((item) => {
+            {navItems.map((item) => {
               const Icon = item.icon;
               const isActive = currentScreen === item.id;
               return (
                 <button
                   key={item.id}
+                  type="button"
+                  aria-current={isActive ? 'page' : undefined}
                   onClick={() => handleNavClick(item)}
                   className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium cursor-pointer ${
                     isActive
@@ -502,43 +574,47 @@ export default function Navbar({
                 </button>
               );
             })}
-            {activeSession && currentScreen !== 'quiz' && (
-              <button
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  if (onStartQuiz) {
-                    onStartQuiz();
-                  } else {
-                    onNavigate('quiz');
-                  }
-                }}
-                className="w-full flex items-center justify-center gap-2 mt-2 px-3 py-2.5 rounded-lg text-sm font-semibold text-[#6D2E46] dark:text-[#D8A1B4] bg-[var(--bg-surface-muted)] border border-[var(--border-subtle)] tabular-nums cursor-pointer"
-              >
-                <RefreshCw className="w-4 h-4" />
-                {t('navbar.mobileContinue', {
-                  answered: Object.keys(activeSession.answers || {}).length,
-                  total: totalQuestions
-                })}
-              </button>
-            )}
             {currentScreen !== 'quiz' && (
-              <button
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  if (onStartQuiz) {
-                    onStartQuiz();
-                  } else {
-                    onNavigate('quiz');
-                  }
-                }}
-                className="sm:hidden w-full flex items-center justify-center gap-2 mt-2 px-3 py-2.5 rounded-lg text-sm font-semibold text-[#FAF7F0] bg-[#6D2E46] hover:bg-[#592338] shadow-sm cursor-pointer"
-              >
-                <Play className="w-4 h-4 fill-current" />
-                {t('navbar.startTest')}
-              </button>
+              activeSession ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    if (onStartQuiz) {
+                      onStartQuiz();
+                    } else {
+                      onNavigate('quiz');
+                    }
+                  }}
+                  className="sm:hidden w-full flex items-center justify-center gap-2 mt-2 px-3 py-2.5 rounded-lg text-sm font-semibold text-[#FAF7F0] bg-[#6D2E46] hover:bg-[#592338] shadow-sm tabular-nums cursor-pointer"
+                >
+                  <RefreshCw className="w-4 h-4" />
+                  {t('navbar.mobileContinue', {
+                    answered: answeredCount,
+                    total: totalQuestions
+                  })}
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    if (onStartQuiz) {
+                      onStartQuiz();
+                    } else {
+                      onNavigate('quiz');
+                    }
+                  }}
+                  className="sm:hidden w-full flex items-center justify-center gap-2 mt-2 px-3 py-2.5 rounded-lg text-sm font-semibold text-[#FAF7F0] bg-[#6D2E46] hover:bg-[#592338] shadow-sm cursor-pointer"
+                >
+                  <Play className="w-4 h-4 fill-current" />
+                  {t('navbar.startTest')}
+                </button>
+              )
             )}
             {currentScreen === 'quiz' && (
               <button
+                type="button"
                 onClick={() => {
                   setMobileMenuOpen(false);
                   onNavigate('landing');
