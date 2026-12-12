@@ -119,7 +119,7 @@ export default function PersonalityTypeModal({
 
               {strengthsList && strengthsList.length > 0 && (
                 <div className="space-y-2.5">
-                  <h4 className="text-xs font-mono font-bold uppercase tracking-[0.1em] text-[var(--text-primary)]">
+                  <h4 className="font-display text-sm sm:text-[15px] font-extrabold uppercase tracking-[0.06em] text-[var(--text-primary)]">
                     {t('personalityModal.strengthsTitle')}
                   </h4>
                   <ul className={`grid grid-cols-1 ${strengthsList.length > 3 ? 'md:grid-cols-2' : ''} gap-2.5`}>
@@ -135,7 +135,7 @@ export default function PersonalityTypeModal({
 
               {localizedType.communicationStyle && (
                 <div className="pt-4 border-t border-[var(--border-subtle)] space-y-1.5">
-                  <h4 className="text-xs font-mono font-bold uppercase tracking-[0.1em] text-[var(--text-primary)]">
+                  <h4 className="font-display text-sm sm:text-[15px] font-extrabold uppercase tracking-[0.06em] text-[var(--text-primary)]">
                     {t('personalityModal.communicationTitle')}
                   </h4>
                   <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
