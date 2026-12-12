@@ -16,12 +16,8 @@ function Footer({ onNavigate, totalQuestions = 93 }) {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-10 pb-10 border-b border-[rgba(230,225,232,0.10)]">
           {/* App Info */}
           <div className="md:col-span-5 space-y-3.5">
-            <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-[#6D2E46] to-[#2E6F73] flex items-center justify-center text-[#FAF7F0] font-bold text-sm">
-                S
-              </div>
-              <span className="font-extrabold text-lg text-[#FAF7F0] tracking-tight">siapasih</span>
-            </div>
+            {/* Reserved empty brand slot for future official logo & name */}
+            <div className="h-8" aria-hidden="true" />
             <p className="text-sm text-[#AEA6B5] max-w-md leading-relaxed">
               {t('footer.description', { total: totalQuestions })}
             </p>

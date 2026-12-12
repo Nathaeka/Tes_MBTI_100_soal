@@ -43,7 +43,7 @@ export default function SectionHeader({
           variants={shouldReduceMotion ? undefined : itemVariants}
           className={`flex items-center gap-3 ${isCentered ? 'justify-center' : ''}`}
         >
-          <span className="font-mono text-xs font-semibold tracking-wider text-[#6D2E46] dark:text-[#D8A1B4] tabular-nums">
+          <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6D2E46] dark:text-[#D8A1B4] tabular-nums">
             {indexLabel}
           </span>
           <motion.span
@@ -58,7 +58,7 @@ export default function SectionHeader({
 
         <motion.h2
           variants={shouldReduceMotion ? undefined : itemVariants}
-          className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[var(--text-primary)] leading-tight"
+          className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[var(--text-primary)] leading-[1.14]"
         >
           {title}
         </motion.h2>

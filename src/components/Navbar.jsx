@@ -420,19 +420,13 @@ export default function Navbar({
       >
         <div className="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-6 xl:px-14">
           <div className="flex items-center justify-between h-16 gap-2">
-            {/* Logo */}
+            {/* Reserved empty brand slot for future official logo & name */}
             <button
               type="button"
               onClick={() => onNavigate('landing')}
-              className="flex items-center gap-2 sm:gap-2.5 xl:gap-3 cursor-pointer select-none group shrink-0 bg-transparent border-0 p-0 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6D2E46] rounded-xl"
-            >
-              <div className="w-8 h-8 sm:w-9 sm:h-9 xl:w-10 xl:h-10 rounded-xl bg-gradient-to-tr from-[#6D2E46] via-[#823854] to-[#2E6F73] flex items-center justify-center text-[#FAF7F0] shadow-md shadow-[#6D2E46]/20 dark:shadow-[#161318]/70 group-hover:scale-105 transition-transform">
-                <span className="font-bold text-base sm:text-lg tracking-wider">S</span>
-              </div>
-              <span className="font-extrabold text-lg sm:text-xl xl:text-2xl tracking-tight text-[var(--text-primary)] group-hover:text-[#6D2E46] dark:group-hover:text-[#D8A1B4] transition-colors whitespace-nowrap">
-                siapasih
-              </span>
-            </button>
+              aria-label={t('navbar.nav.landing')}
+              className="w-28 sm:w-36 xl:w-40 h-9 sm:h-10 shrink-0 bg-transparent border-0 p-0 cursor-pointer rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6D2E46]"
+            />
 
             {/* Desktop Nav (lg+ so 640-1023px uses drawer cleanly without missing nav or overflow) */}
             <nav aria-label={t('navbar.navAria')} className="hidden lg:flex items-center gap-0.5 xl:gap-2">
