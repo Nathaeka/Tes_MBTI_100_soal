@@ -347,7 +347,7 @@ export default function ResultPage({
                   <Sparkles className="w-3.5 h-3.5" />
                   <span>{t('result.header.badge', { total: totalCount })}</span>
                 </div>
-                <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[var(--text-primary)]">
+                <h1 className="font-display text-2xl sm:text-4xl font-extrabold text-[var(--text-primary)] leading-[1.12]">
                   {t('result.header.title')}
                 </h1>
                 <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
@@ -449,7 +449,7 @@ export default function ResultPage({
                                     {axis}
                                   </span>
                                   <span
-                                    className={`block text-3xl sm:text-4xl font-black font-mono tracking-tight mt-0.5 ${
+                                    className={`block text-3xl sm:text-4xl font-bold font-mono tracking-tight mt-0.5 mbti-passport-letter ${
                                       isTie ? 'text-[#C85A32]' : 'text-[var(--text-primary)] group-hover:text-[#6D2E46] dark:group-hover:text-[#D8A1B4]'
                                     }`}
                                   >
@@ -471,7 +471,7 @@ export default function ResultPage({
                         </div>
 
                         <div className="pt-4 border-t border-[var(--border-subtle)] space-y-1.5">
-                          <h2 className="text-xl sm:text-2xl font-extrabold text-[var(--text-primary)] tracking-tight">
+                          <h2 className="font-display text-xl sm:text-2xl font-extrabold text-[var(--text-primary)] leading-tight">
                             {isBalancedResult ? t('result.tieResult.title') : profile.name}
                           </h2>
                           <p className="text-xs sm:text-sm italic text-[var(--text-secondary)] leading-relaxed">

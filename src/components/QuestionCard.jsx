@@ -93,7 +93,7 @@ export default function QuestionCard({
 
       {/* Statement Text */}
       <div className="mb-7">
-        <h2 className="text-lg sm:text-xl md:text-2xl font-bold text-[var(--text-primary)] leading-snug tracking-tight">
+        <h2 className="font-display text-lg sm:text-xl md:text-[1.45rem] font-bold text-[var(--text-primary)] leading-relaxed max-w-[46ch] [text-wrap:balance]">
           {statementText}
         </h2>
       </div>

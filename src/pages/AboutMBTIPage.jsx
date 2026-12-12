@@ -312,7 +312,7 @@ export default function AboutMBTIPage({ onStartQuiz, totalQuestions = 93 }) {
                   initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.55, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
-                  className="font-extrabold tracking-tight text-[var(--text-primary)] leading-[1.12] text-[clamp(1.875rem,4.3vw,3.5rem)] max-w-2xl"
+                  className="font-display font-extrabold text-[var(--text-primary)] leading-[1.12] text-[clamp(1.875rem,4.3vw,3.5rem)] max-w-2xl"
                 >
                   {t('about.hero.titleBefore')}{' '}
                   <span className="bg-gradient-to-r from-[#6D2E46] via-[#2E6F73] to-[#6D2E46] dark:from-[#D8A1B4] dark:via-[#6FB3B8] dark:to-[#2E6F73] bg-clip-text text-transparent">
