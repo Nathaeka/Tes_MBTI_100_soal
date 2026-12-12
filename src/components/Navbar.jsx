@@ -219,6 +219,7 @@ export default function Navbar({
   const isDark = theme === 'dark';
 
   // Desktop-only Auto-Hide & Reveal on Hover (disabled on touchscreens / mobile)
+  const isSmUp = useMediaQuery('(min-width: 640px)');
   const enableDesktopAutoHide = useMediaQuery('(hover: hover) and (pointer: fine) and (min-width: 768px)');
   const [isNavVisible, setIsNavVisible] = React.useState(true);
   const isNavVisibleRef = React.useRef(true);
@@ -397,13 +398,15 @@ export default function Navbar({
 
             {/* Right Action Group: Language + Theme Settings Group & Primary CTAs (sm+) */}
             <div className="hidden sm:flex items-center gap-2 xl:gap-3 shrink-0">
-              <div className="flex items-center gap-3.5 lg:gap-4 shrink-0">
-                <LanguageSwitcher language={language} onSelectLanguage={setLanguage} t={t} />
+              {isSmUp && (
+                <div className="flex items-center gap-3.5 lg:gap-4 shrink-0">
+                  <LanguageSwitcher language={language} onSelectLanguage={setLanguage} t={t} />
 
-                {onToggleTheme && (
-                  <MonolineThemeToggle isDark={isDark} onToggle={onToggleTheme} t={t} />
-                )}
-              </div>
+                  {onToggleTheme && (
+                    <MonolineThemeToggle isDark={isDark} onToggle={onToggleTheme} t={t} />
+                  )}
+                </div>
+              )}
 
               {activeSession && currentScreen !== 'quiz' && (
                 <button
@@ -448,13 +451,15 @@ export default function Navbar({
 
             {/* Mobile Menu Button & Compact Controls (< 640px) */}
             <div className="flex sm:hidden items-center gap-1.5 shrink-0">
-              <div className="flex items-center gap-3 shrink-0">
-                <LanguageSwitcher language={language} onSelectLanguage={setLanguage} compact t={t} />
+              {!isSmUp && (
+                <div className="flex items-center gap-3 shrink-0">
+                  <LanguageSwitcher language={language} onSelectLanguage={setLanguage} compact t={t} />
 
-                {onToggleTheme && (
-                  <MonolineThemeToggle isDark={isDark} onToggle={onToggleTheme} t={t} />
-                )}
-              </div>
+                  {onToggleTheme && (
+                    <MonolineThemeToggle isDark={isDark} onToggle={onToggleTheme} t={t} />
+                  )}
+                </div>
+              )}
 
               {currentScreen !== 'quiz' && (
                 <button

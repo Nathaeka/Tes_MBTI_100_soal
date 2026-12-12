@@ -296,6 +296,7 @@ export default function QuizPage({
           onSelectOption={handleSelectOption}
           onPrev={handlePrev}
           hasPrev={currentIndex > 0}
+          disableShortcuts={isGridOpen || confirmExitOpen || incompleteWarningOpen}
         />
 
         {/* Bottom Navigation Control Bar */}

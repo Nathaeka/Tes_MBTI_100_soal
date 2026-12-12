@@ -397,10 +397,15 @@ export default function AdminPage({
 
   // Reset to Pristine Default Questions
   const handleResetToDefault = () => {
-    onResetQuestionsToDefault();
+    const resetOk = onResetQuestionsToDefault();
+    setResetConfirmOpen(false);
+    if (resetOk === false) {
+      setToastMessage(t('common.storageSaveError'));
+      setToastType('error');
+      return;
+    }
     setToastMessage(t('admin.messages.resetSuccess', { total: DEFAULT_QUESTION_COUNT }));
     setToastType('success');
-    setResetConfirmOpen(false);
   };
 
   const poleOptionLabels = dict.admin.modal.poleOptions || {};

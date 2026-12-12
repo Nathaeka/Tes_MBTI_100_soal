@@ -26,18 +26,6 @@ export function inferPairFromPole(pole) {
 }
 
 /**
- * Get the opposite pole within a dimension pair.
- */
-export function getOppositePole(pair, pole) {
-  const p = (pole || '').toUpperCase().trim();
-  const poles = PAIR_POLES[pair];
-  if (!poles) return '';
-  if (poles[0] === p) return poles[1];
-  if (poles[1] === p) return poles[0];
-  return '';
-}
-
-/**
  * Infer the dimension axis ('EI', 'SN', 'TF', 'JP') from two poles.
  */
 export function inferDimensionPair(poleA, poleB) {

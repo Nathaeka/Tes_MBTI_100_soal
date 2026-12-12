@@ -16,7 +16,6 @@ import {
   clearSession,
   getLastResult,
   saveLastResult,
-  clearLastResult,
   getStoredTheme,
   saveTheme,
   QUESTION_BANK_VERSION,
@@ -341,8 +340,13 @@ export default function App() {
 
   const handleResetQuestionsToDefault = useCallback(() => {
     const pristine = resetQuestionsToDefault();
+    if (!pristine) {
+      setStorageError(t('common.storageSaveError'));
+      return false;
+    }
     setQuestions(pristine);
-  }, []);
+    return true;
+  }, [t]);
 
   const handleNavigate = useCallback(
     (screen) => {

@@ -15,7 +15,8 @@ export default function QuestionCard({
   selectedAnswer,
   onSelectOption,
   onPrev,
-  hasPrev
+  hasPrev,
+  disableShortcuts = false
 }) {
   const { t, dict, getQuestionText } = useLanguage();
   const statementText = getQuestionText(question);
@@ -23,6 +24,8 @@ export default function QuestionCard({
 
   // Keyboard shortcut listener for Likert options (keys 1-5)
   useEffect(() => {
+    if (disableShortcuts) return undefined;
+
     function handleKeyDown(e) {
       if (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
 
@@ -35,7 +38,7 @@ export default function QuestionCard({
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [statementText, onSelectOption]);
+  }, [statementText, onSelectOption, disableShortcuts]);
 
   if (!question || !statementText) {
     return (

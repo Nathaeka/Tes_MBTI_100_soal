@@ -78,23 +78,6 @@ export function LanguageProvider({ children }) {
     saveLanguage(normalized);
   }, []);
 
-  const toggleLanguage = useCallback(() => {
-    setLanguageState((prev) => {
-      const next = prev === 'en' ? 'id' : 'en';
-      if (next === 'en' && !enBundleCache) {
-        preloadLanguagePack('en')
-          .then((mod) => {
-            if (mod) setEnBundle(mod);
-          })
-          .catch((err) => {
-            console.error('[LanguageContext] Failed to load English pack:', err);
-          });
-      }
-      saveLanguage(next);
-      return next;
-    });
-  }, []);
-
   const activeEnBundle = language === 'en' ? enBundle || enBundleCache : null;
   const dict = activeEnBundle ? activeEnBundle.TRANSLATIONS_EN : TRANSLATIONS_ID;
 
@@ -193,7 +176,6 @@ export function LanguageProvider({ children }) {
     () => ({
       language,
       setLanguage,
-      toggleLanguage,
       dict,
       t,
       locale,
@@ -207,7 +189,6 @@ export function LanguageProvider({ children }) {
     [
       language,
       setLanguage,
-      toggleLanguage,
       dict,
       t,
       locale,

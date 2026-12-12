@@ -83,8 +83,11 @@ export function saveQuestions(questionsList) {
  */
 export function resetQuestionsToDefault() {
   const normalizedDefault = normalizeQuestions(defaultQuestions);
-  safeSet(STORAGE_KEYS.QUESTIONS, normalizedDefault);
-  safeSet(STORAGE_KEYS.QUESTION_BANK_VERSION, QUESTION_BANK_VERSION);
+  const questionsSaved = safeSet(STORAGE_KEYS.QUESTIONS, normalizedDefault);
+  const versionSaved = safeSet(STORAGE_KEYS.QUESTION_BANK_VERSION, QUESTION_BANK_VERSION);
+  if (!questionsSaved || !versionSaved) {
+    return null;
+  }
   return normalizedDefault;
 }
 

@@ -4,57 +4,25 @@
  */
 
 export const PERSONALITY_GROUPS = {
-  ANALYSTS: { 
-    name: 'Para Analis (NT)', 
+  ANALYSTS: {
+    name: 'Para Analis (NT)',
     title: 'Analis',
-    textColor: 'text-purple-600 dark:text-purple-400', 
-    accentBg: 'bg-purple-100 dark:bg-purple-950/70', 
-    badge: 'bg-purple-100 dark:bg-purple-950/70 text-purple-700 dark:text-purple-300 border-purple-200 dark:border-purple-800',
-    cardBorder: 'border-purple-200/80 dark:border-purple-800/70',
-    primaryButton: 'bg-purple-600 hover:bg-purple-700 shadow-purple-200 dark:shadow-purple-950/50',
-    gradient: 'from-purple-600 to-indigo-600',
-    lightGradient: 'from-purple-50/90 to-indigo-50/50 dark:from-purple-950/40 dark:to-indigo-950/30',
-    iconBg: 'bg-purple-100 dark:bg-purple-950/70 text-purple-700 dark:text-purple-300',
-    typeBadge: 'bg-purple-50 dark:bg-purple-950/60 border-purple-200 dark:border-purple-800 text-purple-800 dark:text-purple-200'
+    textColor: 'text-purple-600 dark:text-purple-400'
   },
-  DIPLOMATS: { 
-    name: 'Para Diplomat (NF)', 
+  DIPLOMATS: {
+    name: 'Para Diplomat (NF)',
     title: 'Diplomat',
-    textColor: 'text-emerald-600 dark:text-emerald-400', 
-    accentBg: 'bg-emerald-100 dark:bg-emerald-950/70', 
-    badge: 'bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800',
-    cardBorder: 'border-emerald-200/80 dark:border-emerald-800/70',
-    primaryButton: 'bg-emerald-600 hover:bg-emerald-700 shadow-emerald-200 dark:shadow-emerald-950/50',
-    gradient: 'from-emerald-600 to-teal-600',
-    lightGradient: 'from-emerald-50/90 to-teal-50/50 dark:from-emerald-950/40 dark:to-teal-950/30',
-    iconBg: 'bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300',
-    typeBadge: 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-200'
+    textColor: 'text-emerald-600 dark:text-emerald-400'
   },
-  SENTINELS: { 
-    name: 'Para Pengawal (SJ)', 
+  SENTINELS: {
+    name: 'Para Pengawal (SJ)',
     title: 'Pengawal',
-    textColor: 'text-blue-600 dark:text-blue-400', 
-    accentBg: 'bg-blue-100 dark:bg-blue-950/70', 
-    badge: 'bg-blue-100 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-800',
-    cardBorder: 'border-blue-200/80 dark:border-blue-800/70',
-    primaryButton: 'bg-blue-600 hover:bg-blue-700 shadow-blue-200 dark:shadow-blue-950/50',
-    gradient: 'from-blue-600 to-cyan-600',
-    lightGradient: 'from-blue-50/90 to-sky-50/50 dark:from-blue-950/40 dark:to-sky-950/30',
-    iconBg: 'bg-blue-100 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300',
-    typeBadge: 'bg-blue-50 dark:bg-blue-950/60 border-blue-200 dark:border-blue-800 text-blue-800 dark:text-blue-200'
+    textColor: 'text-blue-600 dark:text-blue-400'
   },
-  EXPLORERS: { 
-    name: 'Para Penjelajah (SP)', 
+  EXPLORERS: {
+    name: 'Para Penjelajah (SP)',
     title: 'Penjelajah',
-    textColor: 'text-amber-600 dark:text-amber-400', 
-    accentBg: 'bg-amber-100 dark:bg-amber-950/70', 
-    badge: 'bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-800',
-    cardBorder: 'border-amber-200/80 dark:border-amber-800/70',
-    primaryButton: 'bg-amber-500 hover:bg-amber-600 shadow-amber-200 dark:shadow-amber-950/50',
-    gradient: 'from-amber-500 to-orange-500',
-    lightGradient: 'from-amber-50/90 to-orange-50/50 dark:from-amber-950/40 dark:to-orange-950/30',
-    iconBg: 'bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300',
-    typeBadge: 'bg-amber-50 dark:bg-amber-950/60 border-amber-200 dark:border-amber-800 text-amber-900 dark:text-amber-200'
+    textColor: 'text-amber-600 dark:text-amber-400'
   }
 };
 

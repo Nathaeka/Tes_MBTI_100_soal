@@ -15,6 +15,8 @@ export default function ConfirmDialog({
   const { t } = useLanguage();
   const cancelBtnRef = useRef(null);
   const previousFocusRef = useRef(null);
+  const onCancelRef = useRef(onCancel);
+  onCancelRef.current = onCancel;
 
   useEffect(() => {
     if (!isOpen) return undefined;
@@ -25,7 +27,7 @@ export default function ConfirmDialog({
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
         e.stopPropagation();
-        onCancel();
+        onCancelRef.current?.();
       }
     };
     window.addEventListener('keydown', handleKeyDown);
@@ -35,7 +37,7 @@ export default function ConfirmDialog({
         previousFocusRef.current.focus();
       }
     };
-  }, [isOpen, onCancel]);
+  }, [isOpen]);
 
   if (!isOpen) return null;
 

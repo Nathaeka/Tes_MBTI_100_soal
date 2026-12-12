@@ -13,15 +13,18 @@ export default function PersonalityTypeModal({
   const { t, getPersonalityType, getPersonalityGroup } = useLanguage();
   const closeBtnRef = useRef(null);
   const previousFocusRef = useRef(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+  const isOpen = Boolean(type);
 
   useEffect(() => {
-    if (!type) return undefined;
+    if (!isOpen) return undefined;
     previousFocusRef.current = document.activeElement;
     closeBtnRef.current?.focus();
 
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
-        onClose();
+        onCloseRef.current?.();
       }
     };
     window.addEventListener('keydown', handleKeyDown);
@@ -31,7 +34,7 @@ export default function PersonalityTypeModal({
         previousFocusRef.current.focus();
       }
     };
-  }, [type, onClose]);
+  }, [isOpen]);
 
   const localizedType = type ? getPersonalityType(type.code) : null;
   const group = localizedType ? getPersonalityGroup(localizedType.category) : null;
