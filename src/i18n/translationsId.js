@@ -21,10 +21,12 @@ export const TRANSLATIONS_ID = {
       closeAria: 'Tutup notifikasi'
     },
     navbar: {
+      navAria: 'Navigasi utama',
       nav: {
         landing: 'Beranda',
         'about-mbti': 'Tentang MBTI',
         'how-it-works': 'Cara Kerja',
+        result: 'Hasil Saya',
         admin: 'Kelola Soal'
       },
       themeToLight: 'Ganti ke Mode Terang',
@@ -38,6 +40,7 @@ export const TRANSLATIONS_ID = {
       saveAndExit: 'Simpan & Keluar',
       mobileStart: 'Mulai',
       openMenuAria: 'Buka menu navigasi',
+      closeMenuAria: 'Tutup menu navigasi',
       mobileContinue: 'Lanjutkan Progres ({answered}/{total} Soal)'
     },
     footer: {
