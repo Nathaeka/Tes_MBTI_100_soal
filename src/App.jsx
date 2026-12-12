@@ -45,6 +45,7 @@ export default function App() {
   const { t } = useLanguage();
   const [currentScreen, setCurrentScreen] = useState(getScreenFromLocation);
   const [loaderPhase, setLoaderPhase] = useState('idle');
+  const [loaderLabel, setLoaderLabel] = useState('');
   const [questions, setQuestions] = useState([]);
   const [activeSession, setActiveSession] = useState(null);
   const [lastResult, setLastResult] = useState(null);
@@ -117,7 +118,7 @@ export default function App() {
       });
   }, [theme, applyThemeToDom]);
 
-  // Initialize data on mount
+  // Initialize data on mount & run one-time per-tab welcome loader
   useEffect(() => {
     try {
       const loadedQuestions = getStoredQuestions();
@@ -127,12 +128,42 @@ export default function App() {
       setQuestions(loadedQuestions);
       setActiveSession(loadedSession);
       setLastResult(loadedResult);
+
+      const reduceMotion =
+        typeof window !== 'undefined' &&
+        window.matchMedia &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const isInitialAdmin = currentScreenRef.current === 'admin';
+      let alreadyShown = false;
+      try {
+        alreadyShown =
+          typeof window !== 'undefined' &&
+          window.sessionStorage?.getItem('siapasih_intro_shown_v1') === '1';
+        if (!alreadyShown && !isInitialAdmin && !reduceMotion && typeof window !== 'undefined') {
+          window.sessionStorage?.setItem('siapasih_intro_shown_v1', '1');
+        }
+      } catch {
+        alreadyShown = true;
+      }
+
+      if (!alreadyShown && !isInitialAdmin && !reduceMotion) {
+        setLoaderLabel(t('common.welcomeLoading'));
+        setLoaderPhase('entering');
+        const exitTimer = setTimeout(() => {
+          setLoaderPhase('exiting');
+        }, 770);
+        const doneTimer = setTimeout(() => {
+          setLoaderPhase('idle');
+          transitionTimersRef.current = [];
+        }, 950);
+        transitionTimersRef.current = [exitTimer, doneTimer];
+      }
     } catch (err) {
       console.error('[SiapaSih?] Kesalahan saat inisialisasi aplikasi:', err);
     } finally {
       setIsInitialized(true);
     }
-  }, []);
+  }, [t]);
 
   useEffect(() => {
     currentScreenRef.current = currentScreen;
@@ -154,7 +185,7 @@ export default function App() {
   }, [clearTransitionTimers]);
 
   const navigateToScreen = useCallback(
-    (targetScreen, { pushHistory = true, scrollTop = true } = {}) => {
+    (targetScreen, { pushHistory = true, scrollTop = true, durationMode = 'default', label } = {}) => {
       const fromScreen = currentScreenRef.current;
 
       if (fromScreen === targetScreen) {
@@ -195,6 +226,12 @@ export default function App() {
         document.activeElement.blur();
       }
 
+      const isResultTransition = durationMode === 'result';
+      const swapDelay = isResultTransition ? 320 : 120;
+      const exitDelay = isResultTransition ? 980 : 270;
+      const doneDelay = isResultTransition ? 1200 : 450;
+
+      setLoaderLabel(label || t('common.pageLoading'));
       setLoaderPhase('entering');
 
       const swapTimer = setTimeout(() => {
@@ -203,20 +240,20 @@ export default function App() {
         if (scrollTop) {
           window.scrollTo({ top: 0, behavior: 'auto' });
         }
-      }, 120);
+      }, swapDelay);
 
       const exitTimer = setTimeout(() => {
         setLoaderPhase('exiting');
-      }, 270);
+      }, exitDelay);
 
       const doneTimer = setTimeout(() => {
         setLoaderPhase('idle');
         transitionTimersRef.current = [];
-      }, 450);
+      }, doneDelay);
 
       transitionTimersRef.current = [swapTimer, exitTimer, doneTimer];
     },
-    [clearTransitionTimers]
+    [clearTransitionTimers, t]
   );
 
   // Sync browser Back / Forward and direct #/admin hash navigation
@@ -319,7 +356,11 @@ export default function App() {
       setLastResult(calculation);
       clearSession();
       setActiveSession(null);
-      navigateToScreen('result', { scrollTop: true });
+      navigateToScreen('result', {
+        scrollTop: true,
+        durationMode: 'result',
+        label: t('common.analyzingAnswers')
+      });
     },
     [questions, navigateToScreen, t]
   );
@@ -407,7 +448,7 @@ export default function App() {
       <PageTransitionLoader
         phase={loaderPhase}
         isDark={effectiveTheme === 'dark'}
-        label={t('common.appLoading')}
+        label={loaderLabel || t('common.pageLoading')}
       />
       <div
         id="app-shell"

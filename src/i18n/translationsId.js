@@ -6,6 +6,9 @@ export const TRANSLATIONS_ID = {
     },
     common: {
       appLoading: 'Memuat inventori 93 soal MBTI...',
+      welcomeLoading: 'Menyiapkan SiapaSih...',
+      pageLoading: 'Memuat halaman...',
+      analyzingAnswers: 'Menganalisis Jawaban Anda...',
       storageSaveError: 'Gagal menyimpan ke penyimpanan browser (kuota penuh atau diblokir).',
       close: 'Tutup',
       cancel: 'Batal',

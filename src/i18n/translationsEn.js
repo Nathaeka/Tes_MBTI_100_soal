@@ -6,6 +6,9 @@ export const TRANSLATIONS_EN = {
     },
     common: {
       appLoading: 'Loading 93-item Psychora inventory...',
+      welcomeLoading: 'Preparing SiapaSih...',
+      pageLoading: 'Loading page...',
+      analyzingAnswers: 'Analyzing Your Answers...',
       storageSaveError: 'Failed to save to browser storage (quota exceeded or blocked).',
       close: 'Close',
       cancel: 'Cancel',
