@@ -11,6 +11,29 @@ function fillTemplate(template, params) {
   );
 }
 
+const POLE_FULL_NAMES = {
+  E: 'Extraversion',
+  I: 'Introversion',
+  S: 'Sensing',
+  N: 'Intuition',
+  T: 'Thinking',
+  F: 'Feeling',
+  J: 'Judging',
+  P: 'Perceiving'
+};
+
+function formatMbtiExpansion(typeCode, language = 'id') {
+  const names = String(typeCode || '')
+    .toUpperCase()
+    .trim()
+    .split('')
+    .map((ch) => POLE_FULL_NAMES[ch])
+    .filter(Boolean);
+  if (names.length < 2) return names.join('');
+  const conj = language === 'en' ? 'and' : 'dan';
+  return `${names.slice(0, -1).join(', ')}, ${conj} ${names[names.length - 1]}`;
+}
+
 /**
  * Resolves visual highlight state for a dimension row based on dominant pole
  * (not rounded percentages), keeping exact ties neutral.
@@ -68,16 +91,18 @@ const PAGE_H = 841.89;
 
 const FONT_RETRO = 'Fraunces';
 const FONT_BODY = 'Inter';
+const FONT_BODY_SEMIBOLD = 'InterSemiBold';
 const FONT_HAND = 'PatrickHand';
-const FONT_CURSIVE = 'Sacramento';
+const FONT_CURSIVE = 'DancingScript';
 const FONT_EDITORIAL = 'CormorantGaramond';
 
 const PDF_FONT_SPECS = [
   { file: 'Fraunces-Bold.ttf', family: FONT_RETRO, style: 'bold' },
   { file: 'Inter-Regular.ttf', family: FONT_BODY, style: 'normal' },
+  { file: 'Inter-SemiBold.ttf', family: FONT_BODY_SEMIBOLD, style: 'normal' },
   { file: 'Inter-Bold.ttf', family: FONT_BODY, style: 'bold' },
   { file: 'PatrickHand-Regular.ttf', family: FONT_HAND, style: 'normal' },
-  { file: 'Sacramento-Regular.ttf', family: FONT_CURSIVE, style: 'normal' },
+  { file: 'DancingScript-SemiBold.ttf', family: FONT_CURSIVE, style: 'normal' },
   { file: 'CormorantGaramond-SemiBold.ttf', family: FONT_EDITORIAL, style: 'bold' },
   { file: 'CormorantGaramond-Italic.ttf', family: FONT_EDITORIAL, style: 'italic' }
 ];
@@ -468,21 +493,21 @@ function splitItemLabel(itemText) {
 function drawPinnedCardsPage(doc, pageNumber, totalPages, scriptLabel, title, subtitle, items, pdfDict) {
   drawPageBackground(doc, pageNumber);
 
-  // Thin elegant cursive header + retro display title + clean subtitle
+  // Centered stacked header: Dancing Script SemiBold + Fraunces Bold + Inter SemiBold
   doc.setFont(FONT_CURSIVE, 'normal');
-  doc.setFontSize(66);
+  doc.setFontSize(46);
   doc.setTextColor(...PALETTE.NAVY);
-  doc.text(scriptLabel, 45, 104);
+  doc.text(scriptLabel, PAGE_W / 2, 70, { align: 'center' });
 
   doc.setFont(FONT_RETRO, 'bold');
-  doc.setFontSize(24);
+  doc.setFontSize(28);
   doc.setTextColor(...PALETTE.COL[0]);
-  doc.text(title, 195, 80);
+  doc.text(title, PAGE_W / 2, 104, { align: 'center' });
 
-  doc.setFont(FONT_BODY, 'bold');
-  doc.setFontSize(13.5);
+  doc.setFont(FONT_BODY_SEMIBOLD, 'normal');
+  doc.setFontSize(12.5);
   doc.setTextColor(...PALETTE.NAVY);
-  doc.text(subtitle, 195, 104);
+  doc.text(subtitle, PAGE_W / 2, 128, { align: 'center' });
 
   const positions = [
     [35, 170],
@@ -658,17 +683,17 @@ export async function exportMbtiPdf(result, profile, options = {}) {
   doc.setTextColor(...PALETTE.WHITE);
   doc.text('»', badgePos[0], badgePos[1] + 6, { align: 'center', angle: 4 });
 
-  // Quote text rotated along the tilted card (casual handwriting, vertically centered)
+  // Quote text rotated along the tilted card (casual handwriting, larger & vertically centered)
   const quoteText = isBalancedResult
     ? pdfDict.balancedTagline
     : profile.tagline || '';
   doc.setFont(FONT_HAND, 'normal');
-  doc.setFontSize(18);
+  doc.setFontSize(22);
   doc.setTextColor(...PALETTE.WHITE);
-  const qLines = doc.splitTextToSize(quoteText, 350);
-  const qLineH = 24;
+  const qLines = doc.splitTextToSize(quoteText, 360);
+  const qLineH = 30;
   qLines.forEach((line, idx) => {
-    const localY = ((qLines.length - 1) / 2 - idx) * qLineH - 5;
+    const localY = ((qLines.length - 1) / 2 - idx) * qLineH - 18;
     const tp = transformPoint(PAGE_W / 2, quoteCenterY, 0, localY, 1, 4);
     doc.text(line, tp[0], tp[1], { align: 'center', angle: 4 });
   });
@@ -689,7 +714,7 @@ export async function exportMbtiPdf(result, profile, options = {}) {
   );
   drawFitParagraph(
     doc,
-    isBalancedResult ? pdfDict.balancedTitle : profile.name,
+    isBalancedResult ? pdfDict.balancedTitle : formatMbtiExpansion(result.type, language),
     60,
     670,
     475,
@@ -717,11 +742,12 @@ export async function exportMbtiPdf(result, profile, options = {}) {
 
   const metaRows = [
     [pdfDict.metaNameLabel || 'Nama:', ''],
+    [pdfDict.metaAgeLabel || (language === 'en' ? 'Age:' : 'Umur:'), ''],
     [pdfDict.metaTypeLabel || 'Tipe:', `${result.type} • ${groupLabel}`],
     [pdfDict.metaDateLabel || 'Tanggal:', formattedDate]
   ];
   metaRows.forEach(([label, val], i) => {
-    const y = 55 + i * 42;
+    const y = 48 + i * 33;
     doc.setFont(FONT_BODY, 'normal');
     doc.setFontSize(10);
     doc.setTextColor(...PALETTE.NAVY);
