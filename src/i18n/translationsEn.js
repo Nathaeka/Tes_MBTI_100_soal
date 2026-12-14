@@ -1,12 +1,12 @@
 export const TRANSLATIONS_EN = {
     meta: {
-      title: 'SiapaSih? - Interactive MBTI Personality Test',
+      title: 'Psychora - Interactive MBTI Personality Test',
       description:
         'Interactive MBTI personality exploration with 93 5-point Likert statements, 4-dimension mean analysis, 16 personality type profiles, and question management.'
     },
     common: {
       appLoading: 'Loading 93-item Psychora inventory...',
-      welcomeLoading: 'Preparing SiapaSih...',
+      welcomeLoading: 'Preparing Psychora...',
       pageLoading: 'Loading page...',
       analyzingAnswers: 'Analyzing Your Answers...',
       storageSaveError: 'Failed to save to browser storage (quota exceeded or blocked).',
@@ -67,7 +67,7 @@ export const TRANSLATIONS_EN = {
       },
       disclaimer:
         'Your test results offer a reflective exploration of personality preferences based on your responses to {total} statements and are not a clinical psychological diagnosis or absolute assessment.',
-      copyright: '© {year} SiapaSih. All rights reserved.',
+      copyright: '© {year} Psychora. All rights reserved.',
       tagline: 'MBTI Preference Exploration Instrument'
     },
     heroPreview: {
@@ -132,11 +132,11 @@ export const TRANSLATIONS_EN = {
       },
       hero: {
         eyebrow: '01 · Personality Exploration',
-        brandTag: 'SiapaSih MBTI',
+        brandTag: 'Psychora MBTI',
         titleBefore: 'Understand Your Natural Patterns Through',
         titleHighlight: 'The MBTI Personality Test',
         subtitle:
-          'SiapaSih helps you map how you gain energy, process information, make decisions, and organize daily life through a calm, structured self-reflection assessment.',
+          'Psychora helps you map how you gain energy, process information, make decisions, and organize daily life through a calm, structured self-reflection assessment.',
         ctaResume: 'Resume Test',
         ctaStart: 'Start Test',
         ctaLearn: 'Explore MBTI',
@@ -276,7 +276,7 @@ export const TRANSLATIONS_EN = {
         badge: '{total} Statements · 1–5 Likert Scale',
         title: 'Curious Which Personality Type Fits You Best?',
         subtitle:
-          'Take the {total}-statement MBTI assessment on SiapaSih. Free, fast, no sign-up required, with instant dynamic scoring.',
+          'Take the {total}-statement MBTI assessment on Psychora. Free, fast, no sign-up required, with instant dynamic scoring.',
         button: 'Start {total}-Question Test'
       }
     },
@@ -374,7 +374,7 @@ export const TRANSLATIONS_EN = {
       faqSection: {
         badge: 'FAQ',
         title: 'Frequently Asked Questions',
-        subtitle: 'Answers about how the test works and how to interpret your SiapaSih? results.',
+        subtitle: 'Answers about how the test works and how to interpret your Psychora results.',
         items: [
           {
             q: 'How long does it take to complete all {total} questions?',
@@ -398,7 +398,7 @@ export const TRANSLATIONS_EN = {
           },
           {
             q: 'Can these test results be used as a medical or clinical diagnosis?',
-            a: 'No. SiapaSih? is a reflective self-discovery tool designed to explore communication and lifestyle preferences—not a clinical psychological diagnosis or limit on ability.'
+            a: 'No. Psychora is a reflective self-discovery tool designed to explore communication and lifestyle preferences—not a clinical psychological diagnosis or limit on ability.'
           }
         ]
       },
@@ -536,7 +536,7 @@ export const TRANSLATIONS_EN = {
         title: 'My MBTI Type: {type} ({name})',
         balancedTitle: 'My Psychora Preference Profile: {type}',
         text:
-          'SiapaSih? Psychora Preference Assessment Result:\n' +
+          'Psychora Preference Assessment Result:\n' +
           'Profile: {type} - {name}\n' +
           '"{tagline}"\n\n' +
           '4-Dimension Comparison:\n' +
@@ -544,16 +544,16 @@ export const TRANSLATIONS_EN = {
           '• S/N: {sPct}% S vs {nPct}% N\n' +
           '• T/F: {tPct}% T vs {fPct}% F\n' +
           '• J/P: {jPct}% J vs {pPct}% P\n\n' +
-          'Take the full {total}-statement reflection assessment on SiapaSih?!',
+          'Take the full {total}-statement reflection assessment on Psychora!',
         balancedText:
-          'SiapaSih? Psychora Preference Assessment Result:\n' +
+          'Psychora Preference Assessment Result:\n' +
           'Preference Code: {type} (contains balanced dimension)\n\n' +
           'Mean Score per Pole (1–5 scale):\n' +
           '• E/I: {eiLine}\n' +
           '• S/N: {snLine}\n' +
           '• T/F: {tfLine}\n' +
           '• J/P: {jpLine}\n\n' +
-          'Take the full {total}-statement reflection assessment on SiapaSih?!',
+          'Take the full {total}-statement reflection assessment on Psychora!',
         openedToast: 'Share menu opened!',
         copiedToast: 'Result summary copied to clipboard!',
         copyFailedToast: 'Failed to copy to clipboard.'
@@ -803,7 +803,7 @@ export const TRANSLATIONS_EN = {
         statusUpdated: 'Question #{id} status updated.',
         deleted: 'Question #{id} deleted.',
         exported: 'Questions JSON file downloaded!',
-        exportFilename: 'siapasih-mbti-{count}-questions.json',
+        exportFilename: 'psychora-mbti-{count}-questions.json',
         importReadError: 'Failed to read JSON file: {error}',
         importReplaced: '{count} questions imported (replaced existing data).',
         importMerged: '{count} new questions merged successfully.',
@@ -811,9 +811,9 @@ export const TRANSLATIONS_EN = {
       }
     },
     pdf: {
-      headerTitle: 'SIAPASIH? • PREFERENCE EXPLORATION REPORT ({total} ITEMS)',
+      headerTitle: 'PREFERENCE REPORT',
       metaLine:
-        'Assessment Date: {date}  |  Completion: {answered} / {total} Statements Answered  |  Platform: SiapaSih? Web',
+        'Assessment Date: {date}  |  Completion: {answered} / {total} Statements Answered  |  Platform: Psychora Web',
       defaultBadge: 'PREFERENCE PROFILE',
       balancedBadge: 'BALANCED PREFERENCE (?)',
       balancedTitle: 'Mixed / Balanced Tendencies',
@@ -845,8 +845,34 @@ export const TRANSLATIONS_EN = {
       careerPathsPrefix: 'Aligned Career Fields: {paths}',
       section7: '7. PRACTICAL DAILY TIPS (ACTIONABLE ADVICE)',
       footerLeft:
-        'SiapaSih? Psychora • Independent Reflective Preference Report (Non-Clinical) • {total} Items',
-      pageOfTotal: 'Page {page} of {totalPages}',
-      filename: 'Preference-Result-{code}-SiapaSih.pdf'
+        'Psychora • Preference reflection, not a clinical diagnosis',
+      pageOfTotal: '{page} / {totalPages}',
+      filename: 'Preference-Result-{code}-Psychora.pdf',
+      brandName: 'Psychora',
+      statementsCount: '{total} statements',
+      coverSubtitle: 'PREFERENCE REPORT',
+      profileTitleLine1: 'Preference',
+      profileTitleLine2: 'Profile',
+      metaNameLabel: 'Name:',
+      metaTypeLabel: 'Type:',
+      metaDateLabel: 'Date:',
+      overviewHeading: 'Character Overview:',
+      dimTitles: {
+        EI: 'Energy Orientation',
+        SN: 'Information Processing',
+        TF: 'Decision Making',
+        JP: 'Lifestyle & Structure'
+      },
+      strengthsScript: 'Six',
+      strengthsTitle: 'Core Strengths',
+      strengthsSubtitle: 'Worth Recognizing',
+      growthScript: 'Six',
+      growthTitle: 'Growth Areas',
+      growthSubtitle: 'Worth Recognizing',
+      page5Title: 'Your Next Steps',
+      commCardTitle: 'Communication:',
+      workCardTitle: 'Work Style:',
+      careerCardTitle: 'Aligned Careers:',
+      tipsCardTitle: 'Daily Tips:'
     }
 };

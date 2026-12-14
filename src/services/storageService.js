@@ -1,5 +1,5 @@
 /**
- * LocalStorage Service for SiapaSih? MBTI Application.
+ * LocalStorage Service for Psychora MBTI Application.
  * Handles storage of questions (CRUD), bank version migration, quiz active sessions, and test results.
  */
 
