@@ -138,9 +138,9 @@ export default function App() {
       try {
         alreadyShown =
           typeof window !== 'undefined' &&
-          window.sessionStorage?.getItem('siapasih_intro_shown_v1') === '1';
+          window.sessionStorage?.getItem('psychora_intro_shown_v1') === '1';
         if (!alreadyShown && !isInitialAdmin && !reduceMotion && typeof window !== 'undefined') {
-          window.sessionStorage?.setItem('siapasih_intro_shown_v1', '1');
+          window.sessionStorage?.setItem('psychora_intro_shown_v1', '1');
         }
       } catch {
         alreadyShown = true;
@@ -159,7 +159,7 @@ export default function App() {
         transitionTimersRef.current = [exitTimer, doneTimer];
       }
     } catch (err) {
-      console.error('[SiapaSih?] Kesalahan saat inisialisasi aplikasi:', err);
+      console.error('[Psychora] Kesalahan saat inisialisasi aplikasi:', err);
     } finally {
       setIsInitialized(true);
     }

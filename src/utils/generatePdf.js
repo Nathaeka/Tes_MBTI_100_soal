@@ -1,6 +1,8 @@
-import { jsPDF } from 'jspdf';
+// Assisted-by: Antigravity:gemini-4-hydrogen (2026-12-14)
+import { jsPDF, GState } from 'jspdf';
 import { TRANSLATIONS } from '../i18n/translations.js';
 import { DIMENSION_INFO } from './scoring.js';
+import { PDF_FOOTER_IMAGE } from './pdfFooterImage.js';
 
 function fillTemplate(template, params) {
   if (typeof template !== 'string' || !params) return template || '';
@@ -10,8 +12,8 @@ function fillTemplate(template, params) {
 }
 
 /**
- * Resolves visual highlight state for a dimension row in the PDF report based on dominant pole
- * (not rounded percentages), matching ResultPage / DimensionBar behavior.
+ * Resolves visual highlight state for a dimension row based on dominant pole
+ * (not rounded percentages), keeping exact ties neutral.
  *
  * @param {Object} dimData - Single dimension entry from result.dimensions
  * @returns {Object} Visual colors and active side ('A' | 'B' | 'none')
@@ -60,9 +62,439 @@ export function getPdfDimensionVisualState(dimData) {
   };
 }
 
+// --- Blue-White Editorial PDF Theme (A4 in pt: 595.28 x 841.89) ---
+const PAGE_W = 595.28;
+const PAGE_H = 841.89;
+
+const PALETTE = {
+  PAPER: [247, 250, 253], // #F7FAFD
+  NAVY: [22, 63, 102], // #163F66
+  MID: [65, 134, 200], // #4186C8
+  SKY: [86, 176, 218], // #56B0DA
+  GREY: [91, 117, 144], // #5B7590
+  GRID: [232, 239, 246], // #E8EFF6
+  SHADOW: [207, 224, 239], // #CFE0EF
+  TRACK: [220, 232, 243], // #DCE8F3
+  DASH: [187, 187, 187], // #BBBBBB
+  QUOTE_BLUE: [47, 116, 181], // #2F74B5
+  WHITE: [255, 255, 255],
+  COL: [
+    [26, 90, 133], // #1A5A85
+    [47, 116, 181], // #2F74B5
+    [65, 134, 200], // #4186C8
+    [79, 155, 208], // #4F9BD0
+    [86, 176, 218], // #56B0DA
+    [35, 100, 156] // #23649C
+  ]
+};
+
+function lightenRgb(rgb, factor = 0.22) {
+  return rgb.map((v) => Math.round(255 - (255 - v) * factor));
+}
+
+function createSeededRandom(seedInput) {
+  let state = (Math.abs(Math.floor(seedInput)) || 1) % 2147483647;
+  return () => {
+    state = (state * 16807) % 2147483647;
+    return (state - 1) / 2147483646;
+  };
+}
+
+function withAlpha(doc, alpha, fn) {
+  doc.saveGraphicsState();
+  doc.setGState(new GState({ opacity: alpha, 'stroke-opacity': alpha }));
+  fn();
+  doc.restoreGraphicsState();
+}
+
+function drawBox(doc, x, top, w, h, fillRgb, r = 0, strokeRgb = null, lineWidth = 0.8) {
+  doc.setFillColor(...fillRgb);
+  if (strokeRgb) {
+    doc.setDrawColor(...strokeRgb);
+    doc.setLineWidth(lineWidth);
+  }
+  const style = strokeRgb ? 'FD' : 'F';
+  if (r > 0) {
+    doc.roundedRect(x, top, w, h, r, r, style);
+  } else {
+    doc.rect(x, top, w, h, style);
+  }
+}
+
+function drawShadowCard(doc, x, top, w, h, tabRgb, title) {
+  drawBox(doc, x + 5, top + 5, w, h, PALETTE.SHADOW, 0, PALETTE.NAVY, 0.8);
+  drawBox(doc, x, top, w, h, PALETTE.PAPER, 0, PALETTE.NAVY, 0.8);
+  drawBox(doc, x - 5, top + 14, 10, 20, tabRgb, 0, null);
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(12.5);
+  doc.setTextColor(...PALETTE.NAVY);
+  doc.text(title, x + 16, top + 29);
+}
+
+function drawFitParagraph(
+  doc,
+  content,
+  x,
+  top,
+  w,
+  maxH,
+  initialSize = 10,
+  color = PALETTE.NAVY,
+  fontStyle = 'normal',
+  align = 'left'
+) {
+  const safeText = String(content || '');
+  if (!safeText) return 0;
+
+  let size = initialSize;
+  let lines = [];
+  let lineHeight = size * 1.35;
+
+  doc.setFont('helvetica', fontStyle);
+  while (size > 6) {
+    doc.setFontSize(size);
+    lines = doc.splitTextToSize(safeText, w);
+    lineHeight = size * 1.35;
+    if (lines.length * lineHeight <= maxH) break;
+    size -= 0.5;
+  }
+
+  doc.setFontSize(size);
+  doc.setTextColor(...color);
+  const drawX = align === 'center' ? x + w / 2 : align === 'right' ? x + w : x;
+  lines.forEach((line, idx) => {
+    doc.text(line, drawX, top + size + idx * lineHeight, { align });
+  });
+
+  return lines.length * lineHeight;
+}
+
+function transformPoint(cx, cy, px, py, scale, angleDeg) {
+  const rad = (angleDeg * Math.PI) / 180;
+  const cos = Math.cos(rad);
+  const sin = Math.sin(rad);
+  // ReportLab y-up -> jsPDF y-down: invert py before rotating CCW, then add to (cx, cy)
+  const sx = px * scale;
+  const sy = py * scale;
+  const rx = sx * cos - sy * sin;
+  const ry = sx * sin + sy * cos;
+  return [cx + rx, cy - ry];
+}
+
+function drawBird(doc, x, top, scale, colorRgb, angleDeg = 0, alpha = 1) {
+  const pt = (px, py) => transformPoint(x, top, px, py, scale, angleDeg);
+  withAlpha(doc, alpha, () => {
+    doc.setFillColor(...colorRgb);
+    const p0 = pt(22, 0);
+    const c1a = pt(12, 4), c1b = pt(6, 6), c1c = pt(2, 5);
+    const c2a = pt(-2, 16), c2b = pt(-12, 24), c2c = pt(-28, 28);
+    const c3a = pt(-16, 18), c3b = pt(-10, 9), c3c = pt(-9, 2);
+    const l1 = pt(-30, -5);
+    const l2 = pt(-14, -2);
+    const l3 = pt(-24, -14);
+    const c4a = pt(-10, -6), c4b = pt(0, -6), c4c = pt(6, -5);
+    const c5a = pt(12, -6), c5b = pt(18, -4), c5c = pt(22, 0);
+
+    doc.moveTo(p0[0], p0[1]);
+    doc.curveTo(c1a[0], c1a[1], c1b[0], c1b[1], c1c[0], c1c[1]);
+    doc.curveTo(c2a[0], c2a[1], c2b[0], c2b[1], c2c[0], c2c[1]);
+    doc.curveTo(c3a[0], c3a[1], c3b[0], c3b[1], c3c[0], c3c[1]);
+    doc.lineTo(l1[0], l1[1]);
+    doc.lineTo(l2[0], l2[1]);
+    doc.lineTo(l3[0], l3[1]);
+    doc.curveTo(c4a[0], c4a[1], c4b[0], c4b[1], c4c[0], c4c[1]);
+    doc.curveTo(c5a[0], c5a[1], c5b[0], c5b[1], c5c[0], c5c[1]);
+    doc.fill();
+  });
+}
+
+function drawLeaf(doc, cx, cy, rx, ry, angleDeg) {
+  // Smooth Bezier ellipse (kappa approximation), rotated by angleDeg (CCW, y-up convention)
+  const rad = (angleDeg * Math.PI) / 180;
+  const cos = Math.cos(rad);
+  const sin = Math.sin(rad);
+  const k = 0.5522847498;
+  const p = (lx, ly) => [cx + lx * cos - ly * sin, cy - (lx * sin + ly * cos)];
+
+  const right = p(rx, 0);
+  const top = p(0, ry);
+  const left = p(-rx, 0);
+  const bottom = p(0, -ry);
+  const c1 = p(rx, ry * k);
+  const c2 = p(rx * k, ry);
+  const c3 = p(-rx * k, ry);
+  const c4 = p(-rx, ry * k);
+  const c5 = p(-rx, -ry * k);
+  const c6 = p(-rx * k, -ry);
+  const c7 = p(rx * k, -ry);
+  const c8 = p(rx, -ry * k);
+
+  doc.moveTo(right[0], right[1]);
+  doc.curveTo(c1[0], c1[1], c2[0], c2[1], top[0], top[1]);
+  doc.curveTo(c3[0], c3[1], c4[0], c4[1], left[0], left[1]);
+  doc.curveTo(c5[0], c5[1], c6[0], c6[1], bottom[0], bottom[1]);
+  doc.curveTo(c7[0], c7[1], c8[0], c8[1], right[0], right[1]);
+  doc.fill();
+}
+
+function drawBranch(doc, x, top, angleDeg, count, alpha) {
+  withAlpha(doc, alpha, () => {
+    const rad = (angleDeg * Math.PI) / 180;
+    const endX = x + count * 17 * Math.cos(rad);
+    const endY = top - count * 17 * Math.sin(rad);
+    doc.setDrawColor(...PALETTE.MID);
+    doc.setLineWidth(1.5);
+    doc.line(x, top, endX, endY);
+
+    doc.setFillColor(...PALETTE.MID);
+    for (let i = 0; i < count; i += 1) {
+      const bx = x + (i * 17 + 6) * Math.cos(rad);
+      const by = top - (i * 17 + 6) * Math.sin(rad);
+      for (const side of [1, -1]) {
+        const leafAngle = angleDeg + side * (38 + (i % 3) * 9);
+        const lRad = (leafAngle * Math.PI) / 180;
+        const lx = bx + 17 * Math.cos(lRad);
+        const ly = by - 17 * Math.sin(lRad);
+        drawLeaf(doc, lx, ly, 15, 6, leafAngle);
+      }
+    }
+  });
+}
+
+function drawStarbar(doc, x, top, w, h) {
+  const steps = 28;
+  const bandH = h / steps;
+  for (let i = 0; i < steps; i += 1) {
+    const t = i / (steps - 1);
+    const r = Math.round(PALETTE.NAVY[0] + (PALETTE.SKY[0] - PALETTE.NAVY[0]) * t);
+    const g = Math.round(PALETTE.NAVY[1] + (PALETTE.SKY[1] - PALETTE.NAVY[1]) * t);
+    const b = Math.round(PALETTE.NAVY[2] + (PALETTE.SKY[2] - PALETTE.NAVY[2]) * t);
+    doc.setFillColor(r, g, b);
+    doc.rect(x, top + i * bandH, w, bandH + 0.5, 'F');
+  }
+
+  const rand = createSeededRandom(x + top);
+  const dotCount = Math.floor((w * h) / 60);
+  doc.setFillColor(...PALETTE.WHITE);
+  for (let i = 0; i < dotCount; i += 1) {
+    const cx = x + rand() * w;
+    const cy = top + rand() * h;
+    const radius = rand() * 0.8;
+    doc.circle(cx, cy, radius, 'F');
+  }
+}
+
+function drawFooterWave(doc) {
+  // Watercolor texture footer (1024x170 source, full page width)
+  const footerH = (PAGE_W * 170) / 1024;
+  doc.addImage(PDF_FOOTER_IMAGE, 'PNG', 0, PAGE_H - footerH, PAGE_W, footerH, 'psychora-footer', 'FAST');
+}
+
+function drawPageBackground(doc, pageNumber) {
+  drawBox(doc, 0, 0, PAGE_W, PAGE_H, PALETTE.PAPER);
+
+  // Subtle grid
+  doc.setDrawColor(...PALETTE.GRID);
+  doc.setLineWidth(0.5);
+  for (let x = 20; x < 600; x += 45) {
+    doc.line(x, 0, x, PAGE_H);
+  }
+  for (let y = 20; y < 860; y += 45) {
+    doc.line(0, y, PAGE_W, y);
+  }
+
+  // Leaf branches
+  drawBranch(doc, -15, 20, -35, 9, 0.14);
+  drawBranch(doc, -20, 90, -12, 7, 0.09);
+
+  // Right starbars
+  drawStarbar(doc, 572, 230, 9, 380);
+  drawStarbar(doc, 585, 140, 3, 330);
+
+  // Top-right birds
+  const birdSpecs = [
+    [470, 62, 0.55, 15],
+    [515, 38, 0.4, 22],
+    [540, 92, 0.7, 8],
+    [440, 30, 0.28, 18]
+  ];
+  const birdColor = PALETTE.COL[pageNumber % 6];
+  birdSpecs.forEach(([bx, by, bs, ba]) => {
+    drawBird(doc, bx, by, bs, birdColor, ba, 0.85);
+  });
+
+  // Bottom wave ornament
+  drawFooterWave(doc);
+}
+
+function drawPageFooter(doc, pageNumber, totalPages, pdfDict) {
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(7.5);
+  doc.setTextColor(...PALETTE.NAVY);
+  doc.text(
+    pdfDict.footerLeft || 'Psychora • Refleksi preferensi, bukan diagnosis klinis',
+    40,
+    818
+  );
+  const pageText = fillTemplate(pdfDict.pageOfTotal || '{page} / {totalPages}', {
+    page: pageNumber,
+    totalPages
+  });
+  doc.text(pageText, 555, 818, { align: 'right' });
+}
+
+function drawTiltedRoundedCard(doc, cx, cy, w, h, r, angleDeg, fillRgb, strokeRgb) {
+  const hw = w / 2;
+  const hh = h / 2;
+  const k = 0.5522847498;
+  const kr = r * k;
+  const pt = (lx, ly) => transformPoint(cx, cy, lx, ly, 1, angleDeg);
+
+  // Build rounded rectangle clockwise in local ReportLab y-up coordinates
+  const topStart = pt(-hw + r, hh);
+  const topEnd = pt(hw - r, hh);
+  const cTR1 = pt(hw - r + kr, hh);
+  const cTR2 = pt(hw, hh - r + kr);
+  const rightStart = pt(hw, hh - r);
+  const rightEnd = pt(hw, -hh + r);
+  const cBR1 = pt(hw, -hh + r - kr);
+  const cBR2 = pt(hw - r + kr, -hh);
+  const botStart = pt(hw - r, -hh);
+  const botEnd = pt(-hw + r, -hh);
+  const cBL1 = pt(-hw + r - kr, -hh);
+  const cBL2 = pt(-hw, -hh + r - kr);
+  const leftStart = pt(-hw, -hh + r);
+  const leftEnd = pt(-hw, hh - r);
+  const cTL1 = pt(-hw, hh - r + kr);
+  const cTL2 = pt(-hw + r - kr, hh);
+
+  doc.setFillColor(...fillRgb);
+  doc.setDrawColor(...strokeRgb);
+  doc.setLineWidth(1);
+  doc.moveTo(topStart[0], topStart[1]);
+  doc.lineTo(topEnd[0], topEnd[1]);
+  doc.curveTo(cTR1[0], cTR1[1], cTR2[0], cTR2[1], rightStart[0], rightStart[1]);
+  doc.lineTo(rightEnd[0], rightEnd[1]);
+  doc.curveTo(cBR1[0], cBR1[1], cBR2[0], cBR2[1], botStart[0], botStart[1]);
+  doc.lineTo(botEnd[0], botEnd[1]);
+  doc.curveTo(cBL1[0], cBL1[1], cBL2[0], cBL2[1], leftStart[0], leftStart[1]);
+  doc.lineTo(leftEnd[0], leftEnd[1]);
+  doc.curveTo(cTL1[0], cTL1[1], cTL2[0], cTL2[1], topStart[0], topStart[1]);
+  doc.fillStroke();
+}
+
+function splitItemLabel(itemText) {
+  const str = String(itemText || '').trim();
+  const colonIdx = str.indexOf(':');
+  if (colonIdx > 0 && colonIdx < 65) {
+    return [str.slice(0, colonIdx).trim(), str.slice(colonIdx + 1).trim()];
+  }
+  const dashIdx = str.indexOf(' — ');
+  if (dashIdx > 0 && dashIdx < 65) {
+    return [str.slice(0, dashIdx).trim(), str.slice(dashIdx + 3).trim()];
+  }
+  return [str, ''];
+}
+
+function drawPinnedCardsPage(doc, pageNumber, totalPages, scriptLabel, title, subtitle, items, pdfDict) {
+  drawPageBackground(doc, pageNumber);
+
+  // Script-style italic header + bold title + subtitle
+  doc.setFont('times', 'italic');
+  doc.setFontSize(54);
+  doc.setTextColor(...PALETTE.NAVY);
+  doc.text(scriptLabel, 45, 100);
+
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(24);
+  doc.setTextColor(...PALETTE.COL[0]);
+  doc.text(title, 230, 80);
+
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(15);
+  doc.setTextColor(...PALETTE.NAVY);
+  doc.text(subtitle, 230, 108);
+
+  const positions = [
+    [35, 170],
+    [215, 235],
+    [395, 170],
+    [35, 475],
+    [215, 540],
+    [395, 475]
+  ];
+
+  // Dashed connectors across each row
+  doc.setDrawColor(...PALETTE.DASH);
+  doc.setLineWidth(0.9);
+  doc.setLineDashPattern([6, 5], 0);
+  [positions.slice(0, 3), positions.slice(3, 6)].forEach((row) => {
+    for (let i = 0; i < row.length - 1; i += 1) {
+      const [x1, y1] = row[i];
+      const [x2, y2] = row[i + 1];
+      doc.line(x1 + 82, y1 + 120, x2 + 82, y2 + 120);
+    }
+  });
+  doc.setLineDashPattern([], 0);
+
+  const cappedItems = (items || []).slice(0, 6);
+  cappedItems.forEach((rawItem, idx) => {
+    const [x, y] = positions[idx];
+    const col = PALETTE.COL[idx % PALETTE.COL.length];
+    const tint = lightenRgb(col, 0.22);
+
+    drawBox(doc, x, y, 165, 245, tint, 18);
+    drawBox(doc, x + 8, y + 52, 149, 185, PALETTE.WHITE, 14);
+
+    // Top pin circle + highlight
+    doc.setFillColor(...col);
+    doc.circle(x + 82, y, 13, 'F');
+    withAlpha(doc, 0.45, () => {
+      doc.setFillColor(...PALETTE.WHITE);
+      doc.circle(x + 78, y - 4, 4, 'F');
+    });
+
+    // Number 01..06
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(24);
+    doc.setTextColor(...col);
+    doc.text(String(idx + 1).padStart(2, '0'), x + 20, y + 85);
+
+    const [heading, desc] = splitItemLabel(rawItem);
+    const headingH = drawFitParagraph(
+      doc,
+      heading,
+      x + 20,
+      y + 100,
+      128,
+      46,
+      12,
+      PALETTE.NAVY,
+      'bold',
+      'left'
+    );
+    if (desc) {
+      drawFitParagraph(
+        doc,
+        desc,
+        x + 20,
+        y + 108 + headingH,
+        128,
+        Math.max(40, 120 - headingH),
+        9.2,
+        PALETTE.GREY,
+        'normal',
+        'left'
+      );
+    }
+  });
+
+  drawPageFooter(doc, pageNumber, totalPages, pdfDict);
+}
+
 /**
- * Generates and downloads a clean, professional PDF report of the user's MBTI result.
- * Supports both full 4-letter profiles and balanced/tied results containing '?' without forcing a 16-type label.
+ * Generates and downloads the 5-page blue-white Psychora MBTI PDF report.
+ * Supports both full 4-letter profiles (5 pages) and balanced/tied results containing '?' (3 pages).
  *
  * @param {Object} result - The scoring result object containing type, dimensions, calculatedAt
  * @param {Object|null} profile - Full personality type data (null when result has tied '?' dimension)
@@ -80,284 +512,255 @@ export function exportMbtiPdf(result, profile, options = {}) {
 
   const doc = new jsPDF({
     orientation: 'portrait',
-    unit: 'mm',
+    unit: 'pt',
     format: 'a4'
   });
 
-  const pageWidth = 210;
-  const pageHeight = 297;
-  const marginX = 18;
-  const contentWidth = pageWidth - marginX * 2;
-  let currentY = 18;
-
   const totalCount = result.totalCount || 93;
-  const answeredCount = result.answeredCount || totalCount;
-
-  const drawPageBorder = () => {
-    doc.setFillColor(79, 70, 229);
-    doc.rect(0, 0, pageWidth, 4, 'F');
-  };
-
-  const checkPageBreak = (neededHeight = 20) => {
-    if (currentY + neededHeight > pageHeight - 20) {
-      doc.addPage();
-      currentY = 20;
-      drawPageBorder();
-    }
-  };
-
-  // Draw initial page border
-  drawPageBorder();
-
-  // --- HEADER SECTION ---
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(10);
-  doc.setTextColor(99, 102, 241);
-  doc.text(fillTemplate(pdfDict.headerTitle, { total: totalCount }), marginX, currentY);
-  currentY += 5;
+  const totalPages = isBalancedResult ? 3 : 5;
 
   const formattedDate = new Date(result.calculatedAt || Date.now()).toLocaleDateString(locale, {
     day: 'numeric',
     month: 'long',
     year: 'numeric'
   });
-  doc.setFont('helvetica', 'normal');
-  doc.setFontSize(8.5);
-  doc.setTextColor(100, 116, 139);
-  doc.text(
-    fillTemplate(pdfDict.metaLine, {
-      date: formattedDate,
-      answered: answeredCount,
-      total: totalCount
-    }),
-    marginX,
-    currentY
-  );
-  currentY += 4;
 
-  // Divider line
-  doc.setDrawColor(226, 232, 240);
-  doc.setLineWidth(0.4);
-  doc.line(marginX, currentY, pageWidth - marginX, currentY);
-  currentY += 8;
-
-  // --- HERO PROFILE BOX ---
-  const heroBoxY = currentY;
-  const typeText = String(result.type);
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(24);
-  const typeWidth = doc.getTextWidth(typeText);
-  const titleOffsetX = Math.max(38, typeWidth + 10);
-
-  const titleText = isBalancedResult ? `—  ${pdfDict.balancedTitle}` : `—  ${profile.name}`;
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(13.5);
-  const titleLines = doc.splitTextToSize(titleText, Math.max(40, contentWidth - titleOffsetX - 5));
-
-  doc.setFont('helvetica', 'italic');
-  doc.setFontSize(9);
-  const taglineText = isBalancedResult ? pdfDict.balancedTagline : `"${profile.tagline}"`;
-  const taglineLines = doc.splitTextToSize(taglineText, contentWidth - 10);
-
-  const titleBottomY = heroBoxY + 18.5 + (titleLines.length - 1) * 5.2;
-  const taglineStartY = Math.max(heroBoxY + 27, titleBottomY + 6.5);
-  const heroBoxHeight = Math.max(34, taglineStartY - heroBoxY + taglineLines.length * 4 + 3);
-
-  doc.setFillColor(248, 250, 252);
-  doc.setDrawColor(203, 213, 225);
-  doc.roundedRect(marginX, heroBoxY, contentWidth, heroBoxHeight, 3, 3, 'FD');
-
-  // Badge category
-  const badgeText = isBalancedResult
-    ? pdfDict.balancedBadge
+  const groupLabel = isBalancedResult
+    ? pdfDict.balancedBadge || 'PREFERENSI SEIMBANG (?)'
     : profile.groupName || profile.category || pdfDict.defaultBadge;
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(8);
-  const badgeWidth = Math.max(52, doc.getTextWidth(badgeText) + 6);
-  doc.setFillColor(238, 242, 255);
-  doc.setDrawColor(199, 210, 254);
-  doc.roundedRect(marginX + 5, heroBoxY + 5, badgeWidth, 6, 1.5, 1.5, 'FD');
-  doc.setTextColor(67, 56, 202);
-  doc.text(badgeText, marginX + 7.5, heroBoxY + 9.2);
 
-  // Big Personality Type Code
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(24);
-  doc.setTextColor(15, 23, 42);
-  doc.text(typeText, marginX + 5, heroBoxY + 20);
+  // =========================================================================
+  // PAGE 1: COVER (QUOTE STYLE)
+  // =========================================================================
+  drawPageBackground(doc, 1);
+  drawBranch(doc, -10, 170, -28, 11, 0.55);
 
-  // Title Name
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(13.5);
-  doc.setTextColor(79, 70, 229);
-  doc.text(titleLines, marginX + titleOffsetX, heroBoxY + 18.5);
-
-  // Tagline
-  doc.setFont('helvetica', 'italic');
-  doc.setFontSize(9);
-  doc.setTextColor(71, 85, 105);
-  doc.text(taglineLines, marginX + 5, taglineStartY);
-
-  currentY = heroBoxY + heroBoxHeight + 5;
-
-  // --- SECTION 1: OVERVIEW ---
-  checkPageBreak(30);
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(11);
-  doc.setTextColor(30, 41, 59);
-  doc.text(pdfDict.section1, marginX, currentY);
-  currentY += 5;
-
-  doc.setFont('helvetica', 'normal');
-  doc.setFontSize(9);
-  doc.setTextColor(51, 65, 85);
-
-  const descParagraphs = isBalancedResult
-    ? pdfDict.balancedOverview || []
-    : (() => {
-        const fullDescription = profile.overview || profile.expandedDescription || profile.description;
-        return Array.isArray(fullDescription) ? fullDescription : [fullDescription || ''];
-      })();
-
-  descParagraphs.forEach((p) => {
-    if (!p) return;
-    checkPageBreak(15);
-    const splitDesc = doc.splitTextToSize(fillTemplate(p, { type: result.type }), contentWidth);
-    doc.text(splitDesc, marginX, currentY);
-    currentY += splitDesc.length * 4.2 + 2;
+  withAlpha(doc, 0.18, () => {
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(460);
+    doc.setTextColor(...PALETTE.SKY);
+    doc.text('”', 80, 560);
   });
 
-  currentY += 3;
+  [
+    [410, 170, 1.3],
+    [500, 235, 0.8],
+    [455, 520, 0.6],
+    [110, 545, 0.9]
+  ].forEach(([bx, by, bs]) => {
+    drawBird(doc, bx, by, bs, PALETTE.MID, 20, 0.85);
+  });
 
-  // --- SECTION 2: 4-DIMENSION PREFERENCES ---
-  checkPageBreak(55);
   doc.setFont('helvetica', 'bold');
-  doc.setFontSize(11);
-  doc.setTextColor(30, 41, 59);
-  doc.text(pdfDict.section2, marginX, currentY);
-  currentY += 4.5;
+  doc.setFontSize(22);
+  doc.setTextColor(...PALETTE.NAVY);
+  doc.text(pdfDict.brandName || 'Psychora', PAGE_W / 2, 95, { align: 'center' });
 
   doc.setFont('helvetica', 'normal');
-  doc.setFontSize(8);
-  doc.setTextColor(100, 116, 139);
-  doc.text(
-    fillTemplate(pdfDict.section2Sub, { answered: answeredCount }),
-    marginX,
-    currentY
+  doc.setFontSize(9);
+  doc.setTextColor(...PALETTE.GREY);
+  doc.text(pdfDict.coverSubtitle || pdfDict.headerTitle || 'LAPORAN PREFERENSI', PAGE_W / 2, 113, {
+    align: 'center'
+  });
+
+  // Tilted quote box at (W/2, 390), +4 deg CCW
+  const quoteCenterY = 390;
+  drawTiltedRoundedCard(
+    doc,
+    PAGE_W / 2,
+    quoteCenterY,
+    440,
+    180,
+    60,
+    4,
+    PALETTE.QUOTE_BLUE,
+    PALETTE.WHITE
   );
-  currentY += 6;
+
+  // Small » badge on top-left corner of tilted card
+  const badgePos = transformPoint(PAGE_W / 2, quoteCenterY, -205, 68, 1, 4);
+  doc.setFillColor(...PALETTE.QUOTE_BLUE);
+  doc.setDrawColor(...PALETTE.WHITE);
+  doc.setLineWidth(1.2);
+  doc.circle(badgePos[0], badgePos[1], 22, 'FD');
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(20);
+  doc.setTextColor(...PALETTE.WHITE);
+  doc.text('»', badgePos[0], badgePos[1] + 6, { align: 'center', angle: 4 });
+
+  // Quote text rotated along the tilted card
+  const quoteText = isBalancedResult
+    ? pdfDict.balancedTagline
+    : profile.tagline || '';
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(16);
+  doc.setTextColor(...PALETTE.WHITE);
+  const qLines = doc.splitTextToSize(quoteText, 355);
+  const qLineH = 23;
+  const totalQH = qLines.length * qLineH;
+  qLines.forEach((line, idx) => {
+    const localY = totalQH / 2 - idx * qLineH - 12;
+    const tp = transformPoint(PAGE_W / 2, quoteCenterY, 0, localY, 1, 4);
+    doc.text(line, tp[0], tp[1], { align: 'center', angle: 4 });
+  });
+
+  // Type code, archetype name, and metadata line
+  drawFitParagraph(doc, String(result.type), 40, 565, 515, 76, 56, PALETTE.NAVY, 'bold', 'center');
+  drawFitParagraph(
+    doc,
+    isBalancedResult ? pdfDict.balancedTitle : profile.name,
+    60,
+    662,
+    475,
+    44,
+    15,
+    PALETTE.MID,
+    'normal',
+    'center'
+  );
+  const statementsText = fillTemplate(pdfDict.statementsCount || '{total} pernyataan', {
+    total: totalCount
+  });
+  drawFitParagraph(
+    doc,
+    `${groupLabel}  •  ${formattedDate}  •  ${statementsText}`,
+    40,
+    720,
+    515,
+    20,
+    9,
+    PALETTE.GREY,
+    'normal',
+    'center'
+  );
+  drawPageFooter(doc, 1, totalPages, pdfDict);
+
+  // =========================================================================
+  // PAGE 2: PROFIL PREFERENSI & 4 DIMENSI
+  // =========================================================================
+  doc.addPage();
+  drawPageBackground(doc, 2);
+
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(50);
+  doc.setTextColor(...PALETTE.NAVY);
+  doc.text(pdfDict.profileTitleLine1 || 'Profil', 40, 85);
+  doc.setFontSize(42);
+  doc.text(pdfDict.profileTitleLine2 || 'Preferensi', 40, 132);
+
+  const metaRows = [
+    [pdfDict.metaNameLabel || 'Nama:', ''],
+    [pdfDict.metaTypeLabel || 'Tipe:', `${result.type} • ${groupLabel}`],
+    [pdfDict.metaDateLabel || 'Tanggal:', formattedDate]
+  ];
+  metaRows.forEach(([label, val], i) => {
+    const y = 55 + i * 42;
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(10);
+    doc.setTextColor(...PALETTE.NAVY);
+    doc.text(label, 320, y);
+
+    if (val) {
+      doc.setFont('helvetica', 'bold');
+      doc.text(val, 372, y);
+    }
+    doc.setDrawColor(...PALETTE.NAVY);
+    doc.setLineWidth(0.8);
+    doc.line(320, y + 8, 555, y + 8);
+  });
+
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(15);
+  doc.setTextColor(...PALETTE.NAVY);
+  doc.text(pdfDict.overviewHeading || 'Gambaran Karakter:', 40, 195);
+  doc.setDrawColor(...PALETTE.NAVY);
+  doc.setLineWidth(0.8);
+  doc.line(220, 190, 555, 190);
+
+  const overviewParagraph = isBalancedResult
+    ? (pdfDict.balancedOverview || [])
+        .map((p) => fillTemplate(p, { type: result.type }))
+        .join(' ')
+    : (() => {
+        const raw = profile.overview || profile.expandedDescription || profile.description;
+        return Array.isArray(raw) ? raw.join(' ') : raw || '';
+      })();
+
+  drawFitParagraph(doc, overviewParagraph, 40, 210, 515, 92, 10.2, PALETTE.NAVY, 'normal', 'left');
 
   const dims = [
-    { key: 'EI', title: pdfDict.dimTitles?.EI || 'EI', data: result.dimensions?.EI },
-    { key: 'SN', title: pdfDict.dimTitles?.SN || 'SN', data: result.dimensions?.SN },
-    { key: 'TF', title: pdfDict.dimTitles?.TF || 'TF', data: result.dimensions?.TF },
-    { key: 'JP', title: pdfDict.dimTitles?.JP || 'JP', data: result.dimensions?.JP }
+    { key: 'EI', title: pdfDict.dimTitles?.EI || 'Orientasi Energi', data: result.dimensions?.EI, colIdx: 1 },
+    { key: 'SN', title: pdfDict.dimTitles?.SN || 'Pemrosesan Informasi', data: result.dimensions?.SN, colIdx: 0 },
+    { key: 'TF', title: pdfDict.dimTitles?.TF || 'Pengambilan Keputusan', data: result.dimensions?.TF, colIdx: 4 },
+    { key: 'JP', title: pdfDict.dimTitles?.JP || 'Pola Hidup', data: result.dimensions?.JP, colIdx: 3 }
   ];
 
-  dims.forEach((d) => {
+  dims.forEach((d, idx) => {
     if (!d.data) return;
-    checkPageBreak(d.data.isTie ? 18 : 14);
+    const top = 315 + idx * 118;
+    const col = PALETTE.COL[d.colIdx];
+    drawShadowCard(doc, 40, top, 510, 100, col, d.title);
 
     const poleA = d.data.poleA;
     const poleB = d.data.poleB;
     const dimInfo = resolveDimensionInfo(d.key) || d.data.info;
-    const poleAInfo = dimInfo?.poleA;
-    const poleBInfo = dimInfo?.poleB;
+    const labelA = dimInfo?.poleA?.indo || poleA.code;
+    const labelB = dimInfo?.poleB?.indo || poleB.code;
 
-    const poleALabel = poleAInfo ? `${poleAInfo.indo} (${poleA.code})` : poleA.code;
-    const poleBLabel = poleBInfo ? `${poleBInfo.indo} (${poleB.code})` : poleB.code;
+    const hasAvg = typeof poleA.average === 'number' && typeof poleB.average === 'number';
+    const pctA = poleA.percent ?? 50;
+    const pctB = poleB.percent ?? 50;
+    const isTie = Boolean(d.data.isTie || !d.data.dominant);
+    const leftDominant = !isTie && d.data.dominant === poleA.code;
 
-    const hasAverages = typeof poleA.average === 'number' && typeof poleB.average === 'number';
-    const summaryText = hasAverages
-      ? `${poleALabel} ${poleA.average.toFixed(2)}/5 (${poleA.percent}%)  vs  (${poleB.percent}%) ${poleB.average.toFixed(2)}/5 ${poleBLabel}`
-      : `${poleALabel} ${poleA.percent}%  vs  ${poleB.percent}% ${poleBLabel}`;
+    const leftText = hasAvg
+      ? `${labelA}  ${poleA.average.toFixed(2)}/5  (${pctA}%)`
+      : `${labelA}  (${pctA}%)`;
+    const rightText = hasAvg
+      ? `(${pctB}%)  ${poleB.average.toFixed(2)}/5  ${labelB}`
+      : `(${pctB}%)  ${labelB}`;
 
-    const visual = getPdfDimensionVisualState(d.data);
+    doc.setFont('helvetica', leftDominant ? 'bold' : 'normal');
+    doc.setFontSize(10);
+    doc.setTextColor(...PALETTE.NAVY);
+    doc.text(leftText, 56, top + 56);
 
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(8.5);
-    const titleWidth = doc.getTextWidth(d.title);
+    doc.setFont('helvetica', !isTie && !leftDominant ? 'bold' : 'normal');
+    doc.setFontSize(10);
+    doc.text(rightText, 534, top + 56, { align: 'right' });
 
-    doc.setFontSize(7.8);
-    const summaryWidth = doc.getTextWidth(summaryText);
-    const stackSummaryLine = titleWidth + summaryWidth + 6 > contentWidth;
-
-    if (stackSummaryLine) {
-      checkPageBreak(d.data.isTie ? 22 : 18);
-    }
-
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(8.5);
-    doc.setTextColor(15, 23, 42);
-    doc.text(d.title, marginX, currentY);
-
-    doc.setFontSize(7.8);
-    doc.setTextColor(...visual.summaryTextColor);
-    if (stackSummaryLine) {
-      currentY += 4;
-      doc.text(summaryText, marginX, currentY);
+    // Capsule track
+    drawBox(doc, 56, top + 68, 478, 13, PALETTE.TRACK, 6);
+    if (isTie) {
+      drawBox(doc, 56, top + 68, 478, 13, PALETTE.SHADOW, 6);
     } else {
-      doc.text(summaryText, pageWidth - marginX, currentY, { align: 'right' });
-    }
-
-    const barY = currentY + 2;
-    const barHeight = 4.2;
-    const leftWidth = Math.max(0, Math.min(contentWidth, (poleA.percent / 100) * contentWidth));
-    const rightWidth = Math.max(0, contentWidth - leftWidth);
-
-    if (visual.isTie) {
-      doc.setFillColor(...visual.leftBarColor);
-      doc.roundedRect(marginX, barY, contentWidth, barHeight, 2, 2, 'F');
-    } else if (visual.activeSide === 'A') {
-      doc.setFillColor(...visual.rightBarColor);
-      doc.roundedRect(marginX, barY, contentWidth, barHeight, 2, 2, 'F');
-      if (leftWidth > 0) {
-        doc.setFillColor(...visual.leftBarColor);
-        doc.roundedRect(marginX, barY, leftWidth, barHeight, 2, 2, 'F');
-      }
-    } else {
-      doc.setFillColor(...visual.leftBarColor);
-      doc.roundedRect(marginX, barY, contentWidth, barHeight, 2, 2, 'F');
-      if (rightWidth > 0) {
-        doc.setFillColor(...visual.rightBarColor);
-        doc.roundedRect(marginX + leftWidth, barY, rightWidth, barHeight, 2, 2, 'F');
-      }
-    }
-
-    if (d.data.isTie) {
-      doc.setFont('helvetica', 'italic');
-      doc.setFontSize(7.5);
-      doc.setTextColor(180, 83, 9);
-      doc.text(
-        fillTemplate(pdfDict.tieAxisNote, {
-          avg: hasAverages ? poleA.average.toFixed(2) : '50%'
-        }),
-        marginX,
-        barY + 8
-      );
-      currentY += 15;
-    } else {
-      currentY += 12;
+      const fillWidth = Math.max(12, (478 * Math.max(pctA, pctB)) / 100);
+      const barX = leftDominant ? 56 : 534 - fillWidth;
+      drawBox(doc, barX, top + 68, fillWidth, 13, col, 6);
     }
   });
 
-  currentY += 3;
+  drawPageFooter(doc, 2, totalPages, pdfDict);
 
+  // =========================================================================
+  // BALANCED RESULT FALLBACK PAGE 3 OR FULL 5-PAGE PROFILE
+  // =========================================================================
   if (isBalancedResult) {
-    // --- BALANCED RESULT SUMMARY SECTION (NO FORCED 16-TYPE PROFILE) ---
-    checkPageBreak(30);
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(11);
-    doc.setTextColor(30, 41, 59);
-    doc.text(pdfDict.balancedSummaryTitle, marginX, currentY);
-    currentY += 5;
+    doc.addPage();
+    drawPageBackground(doc, 3);
 
-    dims.forEach((d) => {
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(32);
+    doc.setTextColor(...PALETTE.NAVY);
+    doc.text(pdfDict.balancedSummaryTitle || 'Ringkasan Kecenderungan', 40, 82);
+
+    drawShadowCard(doc, 40, 115, 510, 290, PALETTE.COL[1], pdfDict.headerTitle || 'Detail Dimensi');
+    dims.forEach((d, idx) => {
       if (!d.data) return;
-      checkPageBreak(10);
-      const dimInfo = resolveDimensionInfo(d.key) || d.data.info;
+      const rowY = 165 + idx * 54;
       const poleA = d.data.poleA;
       const poleB = d.data.poleB;
+      const dimInfo = resolveDimensionInfo(d.key) || d.data.info;
       const avgInfo =
         typeof poleA.average === 'number' && typeof poleB.average === 'number'
           ? `${poleA.code} ${poleA.average.toFixed(2)}/5 vs ${poleB.code} ${poleB.average.toFixed(2)}/5`
@@ -373,167 +776,106 @@ export function exportMbtiPdf(result, profile, options = {}) {
             avgInfo
           });
 
-      const axisLabel = `• ${d.title}:`;
       doc.setFont('helvetica', 'bold');
-      doc.setFontSize(9);
-      doc.setTextColor(30, 41, 59);
-      const axisLabelWidth = doc.getTextWidth(axisLabel);
-      const textOffset = Math.min(contentWidth * 0.45, Math.max(44, axisLabelWidth + 3));
-      doc.text(axisLabel, marginX, currentY);
+      doc.setFontSize(10.5);
+      doc.setTextColor(...PALETTE.NAVY);
+      doc.text(`• ${d.title}`, 58, rowY);
 
-      doc.setFont('helvetica', 'normal');
-      doc.setTextColor(51, 65, 85);
-      const splitLine = doc.splitTextToSize(statusText, contentWidth - textOffset);
-      if (axisLabelWidth + 3 > textOffset) {
-        currentY += 4.2;
-        const fullSplit = doc.splitTextToSize(statusText, contentWidth - 4);
-        doc.text(fullSplit, marginX + 4, currentY);
-        currentY += fullSplit.length * 4.2 + 2;
-      } else {
-        doc.text(splitLine, marginX + textOffset, currentY);
-        currentY += splitLine.length * 4.2 + 2;
-      }
+      drawFitParagraph(doc, statusText, 70, rowY + 6, 460, 32, 9.5, PALETTE.GREY, 'normal', 'left');
     });
+
+    drawPageFooter(doc, 3, totalPages, pdfDict);
   } else {
-    // --- SECTION: KEKUATAN & AREA PENGEMBANGAN DIRI ---
-    checkPageBreak(40);
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(11);
-    doc.setTextColor(30, 41, 59);
-    doc.text(pdfDict.section3, marginX, currentY);
-    currentY += 5;
+    // PAGE 3: ENAM KEKUATAN UTAMA
+    doc.addPage();
+    drawPinnedCardsPage(
+      doc,
+      3,
+      totalPages,
+      pdfDict.strengthsScript || 'Enam',
+      pdfDict.strengthsTitle || 'Kekuatan Utama',
+      pdfDict.strengthsSubtitle || 'yang Perlu Anda Kenali',
+      profile.strengths || [],
+      pdfDict
+    );
 
-    profile.strengths?.forEach((str) => {
-      checkPageBreak(12);
-      doc.setFont('helvetica', 'bold');
-      doc.setFontSize(9);
-      doc.setTextColor(16, 185, 129);
-      doc.text('+', marginX, currentY);
+    // PAGE 4: ENAM AREA TUMBUH
+    doc.addPage();
+    drawPinnedCardsPage(
+      doc,
+      4,
+      totalPages,
+      pdfDict.growthScript || 'Enam',
+      pdfDict.growthTitle || 'Area Tumbuh',
+      pdfDict.growthSubtitle || 'yang Perlu Anda Kenali',
+      profile.growthAreas || [],
+      pdfDict
+    );
 
-      doc.setFont('helvetica', 'normal');
-      doc.setTextColor(51, 65, 85);
-      const splitStr = doc.splitTextToSize(str, contentWidth - 6);
-      doc.text(splitStr, marginX + 5, currentY);
-      currentY += splitStr.length * 4.2 + 1.5;
+    // PAGE 5: LANGKAH ANDA
+    doc.addPage();
+    drawPageBackground(doc, 5);
+
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(34);
+    doc.setTextColor(...PALETTE.NAVY);
+    doc.text(pdfDict.page5Title || 'Langkah Anda', 40, 80);
+
+    // Communication & Work Style side-by-side
+    drawShadowCard(doc, 40, 110, 245, 135, PALETTE.COL[1], pdfDict.commCardTitle || 'Komunikasi:');
+    drawFitParagraph(
+      doc,
+      profile.communicationStyle || '',
+      56,
+      146,
+      213,
+      86,
+      9.5,
+      PALETTE.NAVY,
+      'normal',
+      'left'
+    );
+
+    drawShadowCard(doc, 305, 110, 245, 135, PALETTE.COL[0], pdfDict.workCardTitle || 'Gaya Kerja:');
+    drawFitParagraph(
+      doc,
+      profile.workStyle || '',
+      321,
+      146,
+      213,
+      86,
+      9.5,
+      PALETTE.NAVY,
+      'normal',
+      'left'
+    );
+
+    // Aligned Careers (2 columns, up to 8 items)
+    drawShadowCard(doc, 40, 265, 510, 135, PALETTE.COL[4], pdfDict.careerCardTitle || 'Karier yang Selaras:');
+    (profile.careerPaths || []).slice(0, 8).forEach((career, idx) => {
+      const colX = 56 + (idx % 2) * 250;
+      const rowY = 302 + Math.floor(idx / 2) * 22;
+      drawFitParagraph(doc, `• ${career}`, colX, rowY, 235, 20, 9.5, PALETTE.NAVY, 'normal', 'left');
     });
 
-    currentY += 4;
-
-    checkPageBreak(40);
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(11);
-    doc.setTextColor(30, 41, 59);
-    doc.text(pdfDict.section4, marginX, currentY);
-    currentY += 5;
-
-    profile.growthAreas?.forEach((ga) => {
-      checkPageBreak(12);
+    // Daily Tips (up to 6 numbered circles)
+    drawShadowCard(doc, 40, 420, 510, 370, PALETTE.SKY, pdfDict.tipsCardTitle || 'Tips Keseharian:');
+    (profile.dailyTips || []).slice(0, 6).forEach((tip, idx) => {
+      const y = 465 + idx * 52;
+      drawBox(doc, 56, y, 30, 30, PALETTE.MID, 15);
       doc.setFont('helvetica', 'bold');
-      doc.setFontSize(9);
-      doc.setTextColor(245, 158, 11);
-      doc.text('•', marginX, currentY);
-
-      doc.setFont('helvetica', 'normal');
-      doc.setTextColor(51, 65, 85);
-      const splitGa = doc.splitTextToSize(ga, contentWidth - 6);
-      doc.text(splitGa, marginX + 5, currentY);
-      currentY += splitGa.length * 4.2 + 1.5;
+      doc.setFontSize(12);
+      doc.setTextColor(...PALETTE.WHITE);
+      doc.text(String(idx + 1), 71, y + 19, { align: 'center' });
+      drawFitParagraph(doc, tip, 100, y + 2, 430, 42, 10.2, PALETTE.NAVY, 'normal', 'left');
     });
 
-    currentY += 4;
-
-    // --- SECTION: GAYA KOMUNIKASI & LINGKUNGAN KERJA ---
-    checkPageBreak(35);
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(11);
-    doc.setTextColor(30, 41, 59);
-    doc.text(pdfDict.section5, marginX, currentY);
-    currentY += 5;
-
-    doc.setFont('helvetica', 'normal');
-    doc.setFontSize(9);
-    doc.setTextColor(51, 65, 85);
-    const commSplit = doc.splitTextToSize(profile.communicationStyle || '', contentWidth);
-    doc.text(commSplit, marginX, currentY);
-    currentY += commSplit.length * 4.2 + 5;
-
-    checkPageBreak(35);
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(11);
-    doc.setTextColor(30, 41, 59);
-    doc.text(pdfDict.section6, marginX, currentY);
-    currentY += 5;
-
-    doc.setFont('helvetica', 'normal');
-    doc.setFontSize(9);
-    doc.setTextColor(51, 65, 85);
-    const workSplit = doc.splitTextToSize(profile.workStyle || '', contentWidth);
-    doc.text(workSplit, marginX, currentY);
-    currentY += workSplit.length * 4.2 + 3;
-
-    if (profile.careerPaths && profile.careerPaths.length > 0) {
-      checkPageBreak(14);
-      doc.setFont('helvetica', 'bold');
-      doc.setFontSize(8.5);
-      doc.setTextColor(71, 85, 105);
-      const careerSplit = doc.splitTextToSize(
-        fillTemplate(pdfDict.careerPathsPrefix, { paths: profile.careerPaths.join(' • ') }),
-        contentWidth
-      );
-      doc.text(careerSplit, marginX, currentY);
-      currentY += careerSplit.length * 4 + 3;
-    }
-
-    // --- SECTION: TIPS PRAKTIS KESEHARIAN ---
-    if (profile.dailyTips && profile.dailyTips.length > 0) {
-      checkPageBreak(30);
-      doc.setFont('helvetica', 'bold');
-      doc.setFontSize(11);
-      doc.setTextColor(30, 41, 59);
-      doc.text(pdfDict.section7, marginX, currentY);
-      currentY += 5;
-
-      profile.dailyTips.forEach((tip, idx) => {
-        checkPageBreak(12);
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(9);
-        doc.setTextColor(79, 70, 229);
-        doc.text(`${idx + 1}.`, marginX, currentY);
-
-        doc.setFont('helvetica', 'normal');
-        doc.setTextColor(51, 65, 85);
-        const splitTip = doc.splitTextToSize(tip, contentWidth - 8);
-        doc.text(splitTip, marginX + 6, currentY);
-        currentY += splitTip.length * 4.2 + 2;
-      });
-      currentY += 4;
-    }
-  }
-
-  // --- FOOTER ON ALL PAGES ---
-  const totalPages = doc.internal.getNumberOfPages();
-  for (let i = 1; i <= totalPages; i++) {
-    doc.setPage(i);
-    doc.setDrawColor(226, 232, 240);
-    doc.setLineWidth(0.3);
-    doc.setFont('helvetica', 'normal');
-    doc.setFontSize(7.5);
-    doc.setTextColor(148, 163, 184);
-    doc.line(marginX, pageHeight - 12, pageWidth - marginX, pageHeight - 12);
-    doc.text(
-      fillTemplate(pdfDict.footerLeft, { total: totalCount }),
-      marginX,
-      pageHeight - 8
-    );
-    doc.text(
-      fillTemplate(pdfDict.pageOfTotal, { page: i, totalPages }),
-      pageWidth - marginX,
-      pageHeight - 8,
-      { align: 'right' }
-    );
+    drawPageFooter(doc, 5, totalPages, pdfDict);
   }
 
   const safeCode = String(profile?.code || result.type).replace(/\?/g, 'X');
-  const filename = fillTemplate(pdfDict.filename, { code: safeCode });
+  const filename = fillTemplate(pdfDict.filename || 'Hasil-Preferensi-{code}-Psychora.pdf', {
+    code: safeCode
+  });
   doc.save(filename);
 }

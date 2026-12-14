@@ -1,12 +1,12 @@
 export const TRANSLATIONS_ID = {
     meta: {
-      title: 'SiapaSih? - Tes Kepribadian MBTI',
+      title: 'Psychora - Tes Kepribadian MBTI',
       description:
         'Aplikasi tes kepribadian MBTI interaktif dengan 93 pernyataan skala Likert 1–5, analisis 4 dimensi, deskripsi 16 tipe kepribadian, dan manajemen soal.'
     },
     common: {
       appLoading: 'Memuat inventori 93 soal MBTI...',
-      welcomeLoading: 'Menyiapkan SiapaSih...',
+      welcomeLoading: 'Menyiapkan Psychora...',
       pageLoading: 'Memuat halaman...',
       analyzingAnswers: 'Menganalisis Jawaban Anda...',
       storageSaveError: 'Gagal menyimpan ke penyimpanan browser (kuota penuh atau diblokir).',
@@ -67,7 +67,7 @@ export const TRANSLATIONS_ID = {
       },
       disclaimer:
         'Hasil tes merupakan eksplorasi preferensi kepribadian berdasarkan respon Anda pada {total} pernyataan dan bersifat reflektif, bukan diagnosis psikologis klinis atau penilaian mutlak.',
-      copyright: '© {year} SiapaSih. Seluruh hak cipta dilindungi.',
+      copyright: '© {year} Psychora. Seluruh hak cipta dilindungi.',
       tagline: 'Instrumen Eksplorasi Preferensi MBTI'
     },
     heroPreview: {
@@ -132,11 +132,11 @@ export const TRANSLATIONS_ID = {
       },
       hero: {
         eyebrow: '01 · Eksplorasi Kepribadian',
-        brandTag: 'SiapaSih MBTI',
+        brandTag: 'Psychora MBTI',
         titleBefore: 'Pahami Pola Alami Dirimu Lewat',
         titleHighlight: 'Tes Kepribadian MBTI',
         subtitle:
-          'SiapaSih membantu Anda memetakan cara memperoleh energi, memproses informasi, mengambil keputusan, dan menata keseharian melalui instrumen refleksi diri yang tenang dan terstruktur.',
+          'Psychora membantu Anda memetakan cara memperoleh energi, memproses informasi, mengambil keputusan, dan menata keseharian melalui instrumen refleksi diri yang tenang dan terstruktur.',
         ctaResume: 'Lanjutkan Tes',
         ctaStart: 'Mulai Tes',
         ctaLearn: 'Pelajari MBTI',
@@ -276,7 +276,7 @@ export const TRANSLATIONS_ID = {
         badge: '{total} Pernyataan · Skala Likert 1–5',
         title: 'Penasaran Seperti Apa Tipe Kepribadian Anda?',
         subtitle:
-          'Ikuti tes MBTI {total} pernyataan di SiapaSih. Gratis, cepat, tanpa login, dan hasil dihitung secara dinamis.',
+          'Ikuti tes MBTI {total} pernyataan di Psychora. Gratis, cepat, tanpa login, dan hasil dihitung secara dinamis.',
         button: 'Mulai Tes {total} Pertanyaan'
       }
     },
@@ -374,7 +374,7 @@ export const TRANSLATIONS_ID = {
       faqSection: {
         badge: 'Tanya Jawab',
         title: 'Pertanyaan yang Sering Diajukan',
-        subtitle: 'Jawaban seputar teknis pengerjaan dan interpretasi hasil tes SiapaSih?.',
+        subtitle: 'Jawaban seputar teknis pengerjaan dan interpretasi hasil tes Psychora.',
         items: [
           {
             q: 'Berapa lama waktu yang dibutuhkan untuk menyelesaikan tes {total} soal ini?',
@@ -398,7 +398,7 @@ export const TRANSLATIONS_ID = {
           },
           {
             q: 'Apakah hasil tes ini bisa digunakan sebagai diagnosis medis atau psikologis klinis?',
-            a: 'Tidak. SiapaSih? adalah instrumen inventori refleksi diri untuk memetakan kecenderungan preferensi komunikasi dan gaya hidup. Ini bukan alat diagnosis gangguan kejiwaan atau penilaian mutlak batas kemampuan manusia.'
+            a: 'Tidak. Psychora adalah instrumen inventori refleksi diri untuk memetakan kecenderungan preferensi komunikasi dan gaya hidup. Ini bukan alat diagnosis gangguan kejiwaan atau penilaian mutlak batas kemampuan manusia.'
           }
         ]
       },
@@ -536,7 +536,7 @@ export const TRANSLATIONS_ID = {
         title: 'Tipe MBTI Saya: {type} ({name})',
         balancedTitle: 'Hasil Preferensi Psychora Saya: {type}',
         text:
-          'Hasil Eksplorasi Preferensi Psychora (SiapaSih?):\n' +
+          'Hasil Eksplorasi Preferensi Psychora:\n' +
           'Profil: {type} - {name}\n' +
           '"{tagline}"\n\n' +
           'Perbandingan 4 Dimensi:\n' +
@@ -544,16 +544,16 @@ export const TRANSLATIONS_ID = {
           '• S/N: {sPct}% S vs {nPct}% N\n' +
           '• T/F: {tPct}% T vs {fPct}% F\n' +
           '• J/P: {jPct}% J vs {pPct}% P\n\n' +
-          'Ikuti asesmen reflektif {total} pernyataan di SiapaSih?!',
+          'Ikuti asesmen reflektif {total} pernyataan di Psychora!',
         balancedText:
-          'Hasil Eksplorasi Preferensi Psychora (SiapaSih?):\n' +
+          'Hasil Eksplorasi Preferensi Psychora:\n' +
           'Kode Preferensi: {type} (memiliki dimensi seimbang)\n\n' +
           'Rata-rata Skor per Kutub (skala 1–5):\n' +
           '• E/I: {eiLine}\n' +
           '• S/N: {snLine}\n' +
           '• T/F: {tfLine}\n' +
           '• J/P: {jpLine}\n\n' +
-          'Ikuti asesmen reflektif {total} pernyataan di SiapaSih?!',
+          'Ikuti asesmen reflektif {total} pernyataan di Psychora!',
         openedToast: 'Berhasil membuka menu berbagi!',
         copiedToast: 'Ringkasan hasil berhasil disalin ke clipboard!',
         copyFailedToast: 'Gagal menyalin ke clipboard.'
@@ -803,7 +803,7 @@ export const TRANSLATIONS_ID = {
         statusUpdated: 'Status pertanyaan #{id} diperbarui.',
         deleted: 'Pertanyaan #{id} berhasil dihapus.',
         exported: 'File pertanyaan JSON berhasil diunduh!',
-        exportFilename: 'siapasih-mbti-{count}-pertanyaan.json',
+        exportFilename: 'psychora-mbti-{count}-pertanyaan.json',
         importReadError: 'Gagal membaca file JSON: {error}',
         importReplaced: '{count} pertanyaan berhasil diimpor (menggantikan data lama).',
         importMerged: '{count} pertanyaan baru berhasil digabungkan.',
@@ -811,9 +811,9 @@ export const TRANSLATIONS_ID = {
       }
     },
     pdf: {
-      headerTitle: 'SIAPASIH? • LAPORAN HASIL EKSPLORASI PREFERENSI ({total} SOAL)',
+      headerTitle: 'LAPORAN PREFERENSI',
       metaLine:
-        'Tanggal Pengerjaan: {date}  |  Status: {answered} / {total} Pernyataan Terjawab  |  Platform: SiapaSih? Web',
+        'Tanggal Pengerjaan: {date}  |  Status: {answered} / {total} Pernyataan Terjawab  |  Platform: Psychora Web',
       defaultBadge: 'PROFIL PREFERENSI',
       balancedBadge: 'PREFERENSI SEIMBANG (?)',
       balancedTitle: 'Kecenderungan Campuran / Seimbang',
@@ -845,8 +845,34 @@ export const TRANSLATIONS_ID = {
       careerPathsPrefix: 'Bidang Karier yang Selaras: {paths}',
       section7: '7. TIPS PRAKTIS KESEHARIAN (ACTIONABLE ADVICE)',
       footerLeft:
-        'SiapaSih? Psychora • Eksplorasi Preferensi Reflektif Independen (Bukan Diagnosis Klinis) • {total} Pernyataan',
-      pageOfTotal: 'Halaman {page} dari {totalPages}',
-      filename: 'Hasil-Preferensi-{code}-SiapaSih.pdf'
+        'Psychora • Refleksi preferensi, bukan diagnosis klinis',
+      pageOfTotal: '{page} / {totalPages}',
+      filename: 'Hasil-Preferensi-{code}-Psychora.pdf',
+      brandName: 'Psychora',
+      statementsCount: '{total} pernyataan',
+      coverSubtitle: 'LAPORAN PREFERENSI',
+      profileTitleLine1: 'Profil',
+      profileTitleLine2: 'Preferensi',
+      metaNameLabel: 'Nama:',
+      metaTypeLabel: 'Tipe:',
+      metaDateLabel: 'Tanggal:',
+      overviewHeading: 'Gambaran Karakter:',
+      dimTitles: {
+        EI: 'Orientasi Energi',
+        SN: 'Pemrosesan Informasi',
+        TF: 'Pengambilan Keputusan',
+        JP: 'Pola Hidup'
+      },
+      strengthsScript: 'Enam',
+      strengthsTitle: 'Kekuatan Utama',
+      strengthsSubtitle: 'yang Perlu Anda Kenali',
+      growthScript: 'Enam',
+      growthTitle: 'Area Tumbuh',
+      growthSubtitle: 'yang Perlu Anda Kenali',
+      page5Title: 'Langkah Anda',
+      commCardTitle: 'Komunikasi:',
+      workCardTitle: 'Gaya Kerja:',
+      careerCardTitle: 'Karier yang Selaras:',
+      tipsCardTitle: 'Tips Keseharian:'
     }
 };
