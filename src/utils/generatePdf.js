@@ -66,6 +66,74 @@ export function getPdfDimensionVisualState(dimData) {
 const PAGE_W = 595.28;
 const PAGE_H = 841.89;
 
+const FONT_RETRO = 'Fraunces';
+const FONT_BODY = 'Inter';
+const FONT_HAND = 'PatrickHand';
+const FONT_CURSIVE = 'Sacramento';
+const FONT_EDITORIAL = 'CormorantGaramond';
+
+const PDF_FONT_SPECS = [
+  { file: 'Fraunces-Bold.ttf', family: FONT_RETRO, style: 'bold' },
+  { file: 'Inter-Regular.ttf', family: FONT_BODY, style: 'normal' },
+  { file: 'Inter-Bold.ttf', family: FONT_BODY, style: 'bold' },
+  { file: 'PatrickHand-Regular.ttf', family: FONT_HAND, style: 'normal' },
+  { file: 'Sacramento-Regular.ttf', family: FONT_CURSIVE, style: 'normal' },
+  { file: 'CormorantGaramond-SemiBold.ttf', family: FONT_EDITORIAL, style: 'bold' },
+  { file: 'CormorantGaramond-Italic.ttf', family: FONT_EDITORIAL, style: 'italic' }
+];
+
+let pdfFontBase64Map = null;
+let pdfFontLoadPromise = null;
+
+// Assisted-by: Antigravity:gemini-4-neon (2026-12-14)
+function arrayBufferToBase64(buffer) {
+  const bytes = new Uint8Array(buffer);
+  const chunkSize = 0x8000;
+  let binary = '';
+  for (let i = 0; i < bytes.length; i += chunkSize) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + chunkSize));
+  }
+  return btoa(binary);
+}
+
+async function loadPdfFontAssets() {
+  if (pdfFontBase64Map) return pdfFontBase64Map;
+  if (!pdfFontLoadPromise) {
+    const baseUrl =
+      (typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.BASE_URL) || '/';
+    const normalizedBase = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
+
+    pdfFontLoadPromise = Promise.all(
+      PDF_FONT_SPECS.map(async (spec) => {
+        const res = await fetch(`${normalizedBase}fonts/${spec.file}`);
+        if (!res.ok) {
+          throw new Error(`Failed to load PDF font "${spec.file}" (HTTP ${res.status})`);
+        }
+        const buffer = await res.arrayBuffer();
+        return [spec.file, arrayBufferToBase64(buffer)];
+      })
+    )
+      .then((entries) => {
+        pdfFontBase64Map = new Map(entries);
+        return pdfFontBase64Map;
+      })
+      .catch((err) => {
+        pdfFontLoadPromise = null;
+        throw err;
+      });
+  }
+  return pdfFontLoadPromise;
+}
+
+async function registerPdfFonts(doc) {
+  const fontMap = await loadPdfFontAssets();
+  PDF_FONT_SPECS.forEach((spec) => {
+    const base64 = fontMap.get(spec.file);
+    doc.addFileToVFS(spec.file, base64);
+    doc.addFont(spec.file, spec.family, spec.style);
+  });
+}
+
 const PALETTE = {
   PAPER: [247, 250, 253], // #F7FAFD
   NAVY: [22, 63, 102], // #163F66
@@ -125,8 +193,8 @@ function drawShadowCard(doc, x, top, w, h, tabRgb, title) {
   drawBox(doc, x + 5, top + 5, w, h, PALETTE.SHADOW, 0, PALETTE.NAVY, 0.8);
   drawBox(doc, x, top, w, h, PALETTE.PAPER, 0, PALETTE.NAVY, 0.8);
   drawBox(doc, x - 5, top + 14, 10, 20, tabRgb, 0, null);
-  doc.setFont('helvetica', 'normal');
-  doc.setFontSize(12.5);
+  doc.setFont(FONT_EDITORIAL, 'bold');
+  doc.setFontSize(14.5);
   doc.setTextColor(...PALETTE.NAVY);
   doc.text(title, x + 16, top + 29);
 }
@@ -141,7 +209,8 @@ function drawFitParagraph(
   initialSize = 10,
   color = PALETTE.NAVY,
   fontStyle = 'normal',
-  align = 'left'
+  align = 'left',
+  fontFamily = FONT_BODY
 ) {
   const safeText = String(content || '');
   if (!safeText) return 0;
@@ -150,7 +219,7 @@ function drawFitParagraph(
   let lines = [];
   let lineHeight = size * 1.35;
 
-  doc.setFont('helvetica', fontStyle);
+  doc.setFont(fontFamily, fontStyle);
   while (size > 6) {
     doc.setFontSize(size);
     lines = doc.splitTextToSize(safeText, w);
@@ -328,7 +397,7 @@ function drawPageBackground(doc, pageNumber) {
 }
 
 function drawPageFooter(doc, pageNumber, totalPages, pdfDict) {
-  doc.setFont('helvetica', 'normal');
+  doc.setFont(FONT_BODY, 'normal');
   doc.setFontSize(7.5);
   doc.setTextColor(...PALETTE.NAVY);
   doc.text(
@@ -399,21 +468,21 @@ function splitItemLabel(itemText) {
 function drawPinnedCardsPage(doc, pageNumber, totalPages, scriptLabel, title, subtitle, items, pdfDict) {
   drawPageBackground(doc, pageNumber);
 
-  // Script-style italic header + bold title + subtitle
-  doc.setFont('times', 'italic');
-  doc.setFontSize(54);
+  // Thin elegant cursive header + retro display title + clean subtitle
+  doc.setFont(FONT_CURSIVE, 'normal');
+  doc.setFontSize(66);
   doc.setTextColor(...PALETTE.NAVY);
-  doc.text(scriptLabel, 45, 100);
+  doc.text(scriptLabel, 45, 104);
 
-  doc.setFont('helvetica', 'bold');
+  doc.setFont(FONT_RETRO, 'bold');
   doc.setFontSize(24);
   doc.setTextColor(...PALETTE.COL[0]);
-  doc.text(title, 230, 80);
+  doc.text(title, 195, 80);
 
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(15);
+  doc.setFont(FONT_BODY, 'bold');
+  doc.setFontSize(13.5);
   doc.setTextColor(...PALETTE.NAVY);
-  doc.text(subtitle, 230, 108);
+  doc.text(subtitle, 195, 104);
 
   const positions = [
     [35, 170],
@@ -455,7 +524,7 @@ function drawPinnedCardsPage(doc, pageNumber, totalPages, scriptLabel, title, su
     });
 
     // Number 01..06
-    doc.setFont('helvetica', 'bold');
+    doc.setFont(FONT_RETRO, 'bold');
     doc.setFontSize(24);
     doc.setTextColor(...col);
     doc.text(String(idx + 1).padStart(2, '0'), x + 20, y + 85);
@@ -500,7 +569,7 @@ function drawPinnedCardsPage(doc, pageNumber, totalPages, scriptLabel, title, su
  * @param {Object|null} profile - Full personality type data (null when result has tied '?' dimension)
  * @param {Object} options - Optional i18n options ({ language, locale, dict, getDimensionInfo })
  */
-export function exportMbtiPdf(result, profile, options = {}) {
+export async function exportMbtiPdf(result, profile, options = {}) {
   if (!result || !result.type) return;
 
   const isBalancedResult = Boolean(result.hasTie || String(result.type).includes('?') || !profile);
@@ -516,7 +585,8 @@ export function exportMbtiPdf(result, profile, options = {}) {
     format: 'a4'
   });
 
-  const totalCount = result.totalCount || 93;
+  await registerPdfFonts(doc);
+
   const totalPages = isBalancedResult ? 3 : 5;
 
   const formattedDate = new Date(result.calculatedAt || Date.now()).toLocaleDateString(locale, {
@@ -535,11 +605,11 @@ export function exportMbtiPdf(result, profile, options = {}) {
   drawPageBackground(doc, 1);
   drawBranch(doc, -10, 170, -28, 11, 0.55);
 
-  withAlpha(doc, 0.18, () => {
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(460);
+  withAlpha(doc, 0.16, () => {
+    doc.setFont(FONT_RETRO, 'bold');
+    doc.setFontSize(420);
     doc.setTextColor(...PALETTE.SKY);
-    doc.text('”', 80, 560);
+    doc.text('”', 80, 585);
   });
 
   [
@@ -551,12 +621,12 @@ export function exportMbtiPdf(result, profile, options = {}) {
     drawBird(doc, bx, by, bs, PALETTE.MID, 20, 0.85);
   });
 
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(22);
+  doc.setFont(FONT_RETRO, 'bold');
+  doc.setFontSize(24);
   doc.setTextColor(...PALETTE.NAVY);
   doc.text(pdfDict.brandName || 'Psychora', PAGE_W / 2, 95, { align: 'center' });
 
-  doc.setFont('helvetica', 'normal');
+  doc.setFont(FONT_BODY, 'normal');
   doc.setFontSize(9);
   doc.setTextColor(...PALETTE.GREY);
   doc.text(pdfDict.coverSubtitle || pdfDict.headerTitle || 'LAPORAN PREFERENSI', PAGE_W / 2, 113, {
@@ -583,55 +653,52 @@ export function exportMbtiPdf(result, profile, options = {}) {
   doc.setDrawColor(...PALETTE.WHITE);
   doc.setLineWidth(1.2);
   doc.circle(badgePos[0], badgePos[1], 22, 'FD');
-  doc.setFont('helvetica', 'bold');
+  doc.setFont(FONT_BODY, 'bold');
   doc.setFontSize(20);
   doc.setTextColor(...PALETTE.WHITE);
   doc.text('»', badgePos[0], badgePos[1] + 6, { align: 'center', angle: 4 });
 
-  // Quote text rotated along the tilted card
+  // Quote text rotated along the tilted card (casual handwriting, vertically centered)
   const quoteText = isBalancedResult
     ? pdfDict.balancedTagline
     : profile.tagline || '';
-  doc.setFont('helvetica', 'normal');
-  doc.setFontSize(16);
+  doc.setFont(FONT_HAND, 'normal');
+  doc.setFontSize(18);
   doc.setTextColor(...PALETTE.WHITE);
-  const qLines = doc.splitTextToSize(quoteText, 355);
-  const qLineH = 23;
-  const totalQH = qLines.length * qLineH;
+  const qLines = doc.splitTextToSize(quoteText, 350);
+  const qLineH = 24;
   qLines.forEach((line, idx) => {
-    const localY = totalQH / 2 - idx * qLineH - 12;
+    const localY = ((qLines.length - 1) / 2 - idx) * qLineH - 5;
     const tp = transformPoint(PAGE_W / 2, quoteCenterY, 0, localY, 1, 4);
     doc.text(line, tp[0], tp[1], { align: 'center', angle: 4 });
   });
 
-  // Type code, archetype name, and metadata line
-  drawFitParagraph(doc, String(result.type), 40, 565, 515, 76, 56, PALETTE.NAVY, 'bold', 'center');
+  // Type code and archetype name
+  drawFitParagraph(
+    doc,
+    String(result.type),
+    40,
+    572,
+    515,
+    76,
+    56,
+    PALETTE.NAVY,
+    'bold',
+    'center',
+    FONT_RETRO
+  );
   drawFitParagraph(
     doc,
     isBalancedResult ? pdfDict.balancedTitle : profile.name,
     60,
-    662,
+    670,
     475,
     44,
-    15,
+    19,
     PALETTE.MID,
-    'normal',
-    'center'
-  );
-  const statementsText = fillTemplate(pdfDict.statementsCount || '{total} pernyataan', {
-    total: totalCount
-  });
-  drawFitParagraph(
-    doc,
-    `${groupLabel}  •  ${formattedDate}  •  ${statementsText}`,
-    40,
-    720,
-    515,
-    20,
-    9,
-    PALETTE.GREY,
-    'normal',
-    'center'
+    'italic',
+    'center',
+    FONT_EDITORIAL
   );
   drawPageFooter(doc, 1, totalPages, pdfDict);
 
@@ -641,12 +708,12 @@ export function exportMbtiPdf(result, profile, options = {}) {
   doc.addPage();
   drawPageBackground(doc, 2);
 
-  doc.setFont('helvetica', 'normal');
-  doc.setFontSize(50);
+  doc.setFont(FONT_RETRO, 'bold');
+  doc.setFontSize(46);
   doc.setTextColor(...PALETTE.NAVY);
-  doc.text(pdfDict.profileTitleLine1 || 'Profil', 40, 85);
-  doc.setFontSize(42);
-  doc.text(pdfDict.profileTitleLine2 || 'Preferensi', 40, 132);
+  doc.text(pdfDict.profileTitleLine1 || 'Profil', 40, 84);
+  doc.setFontSize(38);
+  doc.text(pdfDict.profileTitleLine2 || 'Preferensi', 40, 128);
 
   const metaRows = [
     [pdfDict.metaNameLabel || 'Nama:', ''],
@@ -655,13 +722,13 @@ export function exportMbtiPdf(result, profile, options = {}) {
   ];
   metaRows.forEach(([label, val], i) => {
     const y = 55 + i * 42;
-    doc.setFont('helvetica', 'normal');
+    doc.setFont(FONT_BODY, 'normal');
     doc.setFontSize(10);
     doc.setTextColor(...PALETTE.NAVY);
     doc.text(label, 320, y);
 
     if (val) {
-      doc.setFont('helvetica', 'bold');
+      doc.setFont(FONT_BODY, 'bold');
       doc.text(val, 372, y);
     }
     doc.setDrawColor(...PALETTE.NAVY);
@@ -669,13 +736,15 @@ export function exportMbtiPdf(result, profile, options = {}) {
     doc.line(320, y + 8, 555, y + 8);
   });
 
-  doc.setFont('helvetica', 'normal');
-  doc.setFontSize(15);
+  const overviewHeading = pdfDict.overviewHeading || 'Gambaran Karakter:';
+  doc.setFont(FONT_EDITORIAL, 'bold');
+  doc.setFontSize(17);
   doc.setTextColor(...PALETTE.NAVY);
-  doc.text(pdfDict.overviewHeading || 'Gambaran Karakter:', 40, 195);
+  doc.text(overviewHeading, 40, 195);
+  const overviewLineStart = Math.min(260, 40 + doc.getTextWidth(overviewHeading) + 12);
   doc.setDrawColor(...PALETTE.NAVY);
   doc.setLineWidth(0.8);
-  doc.line(220, 190, 555, 190);
+  doc.line(overviewLineStart, 190, 555, 190);
 
   const overviewParagraph = isBalancedResult
     ? (pdfDict.balancedOverview || [])
@@ -720,12 +789,12 @@ export function exportMbtiPdf(result, profile, options = {}) {
       ? `(${pctB}%)  ${poleB.average.toFixed(2)}/5  ${labelB}`
       : `(${pctB}%)  ${labelB}`;
 
-    doc.setFont('helvetica', leftDominant ? 'bold' : 'normal');
+    doc.setFont(FONT_BODY, leftDominant ? 'bold' : 'normal');
     doc.setFontSize(10);
     doc.setTextColor(...PALETTE.NAVY);
     doc.text(leftText, 56, top + 56);
 
-    doc.setFont('helvetica', !isTie && !leftDominant ? 'bold' : 'normal');
+    doc.setFont(FONT_BODY, !isTie && !leftDominant ? 'bold' : 'normal');
     doc.setFontSize(10);
     doc.text(rightText, 534, top + 56, { align: 'right' });
 
@@ -749,8 +818,8 @@ export function exportMbtiPdf(result, profile, options = {}) {
     doc.addPage();
     drawPageBackground(doc, 3);
 
-    doc.setFont('helvetica', 'normal');
-    doc.setFontSize(32);
+    doc.setFont(FONT_RETRO, 'bold');
+    doc.setFontSize(30);
     doc.setTextColor(...PALETTE.NAVY);
     doc.text(pdfDict.balancedSummaryTitle || 'Ringkasan Kecenderungan', 40, 82);
 
@@ -776,7 +845,7 @@ export function exportMbtiPdf(result, profile, options = {}) {
             avgInfo
           });
 
-      doc.setFont('helvetica', 'bold');
+      doc.setFont(FONT_BODY, 'bold');
       doc.setFontSize(10.5);
       doc.setTextColor(...PALETTE.NAVY);
       doc.text(`• ${d.title}`, 58, rowY);
@@ -816,7 +885,7 @@ export function exportMbtiPdf(result, profile, options = {}) {
     doc.addPage();
     drawPageBackground(doc, 5);
 
-    doc.setFont('helvetica', 'normal');
+    doc.setFont(FONT_RETRO, 'bold');
     doc.setFontSize(34);
     doc.setTextColor(...PALETTE.NAVY);
     doc.text(pdfDict.page5Title || 'Langkah Anda', 40, 80);
@@ -863,11 +932,11 @@ export function exportMbtiPdf(result, profile, options = {}) {
     (profile.dailyTips || []).slice(0, 6).forEach((tip, idx) => {
       const y = 465 + idx * 52;
       drawBox(doc, 56, y, 30, 30, PALETTE.MID, 15);
-      doc.setFont('helvetica', 'bold');
+      doc.setFont(FONT_BODY, 'bold');
       doc.setFontSize(12);
       doc.setTextColor(...PALETTE.WHITE);
       doc.text(String(idx + 1), 71, y + 19, { align: 'center' });
-      drawFitParagraph(doc, tip, 100, y + 2, 430, 42, 10.2, PALETTE.NAVY, 'normal', 'left');
+      drawFitParagraph(doc, tip, 100, y + 6, 430, 40, 9.8, PALETTE.NAVY, 'normal', 'left');
     });
 
     drawPageFooter(doc, 5, totalPages, pdfDict);

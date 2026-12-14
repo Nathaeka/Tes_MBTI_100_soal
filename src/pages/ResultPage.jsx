@@ -231,7 +231,7 @@ export default function ResultPage({
     try {
       setIsDownloadingPdf(true);
       const { exportMbtiPdf } = await import('../utils/generatePdf.js');
-      exportMbtiPdf(result, profile, {
+      await exportMbtiPdf(result, profile, {
         language,
         locale,
         dict,
