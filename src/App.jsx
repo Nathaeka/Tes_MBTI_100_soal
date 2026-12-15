@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect, useRef, useCallback, lazy, Suspense } from 'react';
+﻿import React, { useState, useEffect, useRef, useCallback, useMemo, lazy, Suspense } from 'react';
 import { flushSync } from 'react-dom';
 import Navbar from './components/Navbar.jsx';
 import Footer from './components/Footer.jsx';
@@ -57,6 +57,7 @@ export default function App() {
   const currentScreenRef = useRef(currentScreen);
   const lastResultRef = useRef(null);
   const transitionTimersRef = useRef([]);
+  const welcomeLoadingLabelRef = useRef(t('common.welcomeLoading'));
 
   const applyThemeToDom = useCallback((targetTheme) => {
     const root = document.documentElement;
@@ -147,7 +148,7 @@ export default function App() {
       }
 
       if (!alreadyShown && !isInitialAdmin && !reduceMotion) {
-        setLoaderLabel(t('common.welcomeLoading'));
+        setLoaderLabel(welcomeLoadingLabelRef.current);
         setLoaderPhase('entering');
         const exitTimer = setTimeout(() => {
           setLoaderPhase('exiting');
@@ -163,7 +164,7 @@ export default function App() {
     } finally {
       setIsInitialized(true);
     }
-  }, [t]);
+  }, []);
 
   useEffect(() => {
     currentScreenRef.current = currentScreen;
@@ -408,15 +409,24 @@ export default function App() {
     navigateToScreen('result', { scrollTop: true });
   }, [navigateToScreen]);
 
-  const activeQuestionsList = questions.filter((q) => q.isActive !== false);
-  const hasQuestionsLoaded = questions.length > 0;
-  const totalQuestions = hasQuestionsLoaded ? activeQuestionsList.length : 93;
-  const dimensionCounts = {
-    EI: hasQuestionsLoaded ? activeQuestionsList.filter((q) => q.dimensionPair === 'EI').length : 24,
-    SN: hasQuestionsLoaded ? activeQuestionsList.filter((q) => q.dimensionPair === 'SN').length : 24,
-    TF: hasQuestionsLoaded ? activeQuestionsList.filter((q) => q.dimensionPair === 'TF').length : 22,
-    JP: hasQuestionsLoaded ? activeQuestionsList.filter((q) => q.dimensionPair === 'JP').length : 23
-  };
+  const { totalQuestions, dimensionCounts } = useMemo(() => {
+    if (questions.length === 0) {
+      return {
+        totalQuestions: 93,
+        dimensionCounts: { EI: 24, SN: 24, TF: 22, JP: 23 }
+      };
+    }
+    const counts = { EI: 0, SN: 0, TF: 0, JP: 0 };
+    let activeTotal = 0;
+    for (const q of questions) {
+      if (q.isActive === false) continue;
+      activeTotal += 1;
+      if (counts[q.dimensionPair] !== undefined) {
+        counts[q.dimensionPair] += 1;
+      }
+    }
+    return { totalQuestions: activeTotal, dimensionCounts: counts };
+  }, [questions]);
 
   if (!isInitialized) {
     return (
@@ -506,6 +516,7 @@ export default function App() {
 
             {currentScreen === 'quiz' && (
               <QuizPage
+                key={activeSession?.sessionId || 'new-session'}
                 questions={questions}
                 activeSession={activeSession}
                 onSaveSession={handleSaveSession}

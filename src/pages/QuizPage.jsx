@@ -22,6 +22,8 @@ import {
   RotateCcw
 } from 'lucide-react';
 
+const isAnsweredValue = (val) => typeof val === 'number' && val >= 1 && val <= 5;
+
 export default function QuizPage({
   questions,
   activeSession,
@@ -36,9 +38,13 @@ export default function QuizPage({
     return (questions || []).filter((q) => q.isActive !== false);
   }, [questions]);
 
-  const sessionCompatibility = activeSession
-    ? getSessionCompatibility(activeSession, questions)
-    : { compatible: true, reason: null };
+  const sessionCompatibility = useMemo(
+    () =>
+      activeSession
+        ? getSessionCompatibility(activeSession, questions)
+        : { compatible: true, reason: null },
+    [activeSession, questions]
+  );
   const hasLegacyIncompatibleSession = Boolean(
     activeSession && !sessionCompatibility.compatible
   );
@@ -97,8 +103,6 @@ export default function QuizPage({
     typeof rawCurrentAnswer === 'number' && rawCurrentAnswer >= 1 && rawCurrentAnswer <= 5
       ? rawCurrentAnswer
       : null;
-
-  const isAnsweredValue = (val) => typeof val === 'number' && val >= 1 && val <= 5;
 
   // Total answered count
   const answeredCount = useMemo(() => {
