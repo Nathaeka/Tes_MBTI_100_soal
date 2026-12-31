@@ -23,11 +23,13 @@ import {
 } from './services/storageService.js';
 import { createShuffledQuestionOrder } from './utils/questionAdapter.js';
 import { calculateMBTI } from './utils/scoring.js';
+import { submitQuizResult } from './services/apiService.js';
 import { useLanguage } from './i18n/LanguageContext.jsx';
 
 const AboutMBTIPage = lazy(() => import('./pages/AboutMBTIPage.jsx'));
 const HowItWorksPage = lazy(() => import('./pages/HowItWorksPage.jsx'));
 const QuizPage = lazy(() => import('./pages/QuizPage.jsx'));
+const ParticipantGatePage = lazy(() => import('./pages/ParticipantGatePage.jsx'));
 const ResultPage = lazy(() => import('./pages/ResultPage.jsx'));
 const AdminPage = lazy(() => import('./pages/AdminPage.jsx'));
 
@@ -42,7 +44,7 @@ function getScreenFromLocation() {
 }
 
 export default function App() {
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
   const [currentScreen, setCurrentScreen] = useState(getScreenFromLocation);
   const [loaderPhase, setLoaderPhase] = useState('idle');
   const [loaderLabel, setLoaderLabel] = useState('');
@@ -52,6 +54,8 @@ export default function App() {
   const [isInitialized, setIsInitialized] = useState(false);
   const [theme, setTheme] = useState(() => getStoredTheme());
   const [storageError, setStorageError] = useState('');
+  const [isSubmittingParticipant, setIsSubmittingParticipant] = useState(false);
+  const [participantSubmitError, setParticipantSubmitError] = useState('');
 
   const appShellRef = useRef(null);
   const currentScreenRef = useRef(currentScreen);
@@ -267,7 +271,14 @@ export default function App() {
 
     const handlePopState = (event) => {
       const requested = event.state?.psychoraScreen || getScreenFromLocation();
-      const safeTarget = requested === 'result' && !lastResultRef.current ? 'landing' : requested;
+      let safeTarget = requested;
+      if (requested === 'result' || requested === 'participant-gate') {
+        if (!lastResultRef.current) {
+          safeTarget = 'landing';
+        } else if (!lastResultRef.current.participant) {
+          safeTarget = 'participant-gate';
+        }
+      }
       navigateToScreen(safeTarget, { pushHistory: false, scrollTop: true });
     };
 
@@ -357,13 +368,55 @@ export default function App() {
       setLastResult(calculation);
       clearSession();
       setActiveSession(null);
-      navigateToScreen('result', {
+      navigateToScreen('participant-gate', {
         scrollTop: true,
         durationMode: 'result',
         label: t('common.analyzingAnswers')
       });
     },
     [questions, navigateToScreen, t]
+  );
+
+  const handleSubmitParticipant = useCallback(
+    async (participantData) => {
+      if (!lastResultRef.current) {
+        navigateToScreen('landing', { scrollTop: true });
+        return;
+      }
+      setIsSubmittingParticipant(true);
+      setParticipantSubmitError('');
+      try {
+        const savedMeta = await submitQuizResult({
+          participant: participantData,
+          result: lastResultRef.current,
+          language
+        });
+        const updatedResult = {
+          ...lastResultRef.current,
+          submissionId: savedMeta?.id ?? null,
+          participant: participantData
+        };
+        if (!saveLastResult(updatedResult)) {
+          setStorageError(t('common.storageSaveError'));
+        }
+        setLastResult(updatedResult);
+        navigateToScreen('result', {
+          scrollTop: true,
+          label: t('common.analyzingAnswers')
+        });
+      } catch (err) {
+        console.error('[Psychora] Gagal mengirim hasil peserta:', err);
+        setParticipantSubmitError(
+          err?.message ||
+            (language === 'en'
+              ? 'Failed to save your result. Please ensure the backend server is running.'
+              : 'Gagal menyimpan hasil tes. Pastikan server backend sedang berjalan.')
+        );
+      } finally {
+        setIsSubmittingParticipant(false);
+      }
+    },
+    [language, navigateToScreen, t]
   );
 
   const handleRetakeQuiz = useCallback(() => startFreshSession(true), [startFreshSession]);
@@ -396,6 +449,16 @@ export default function App() {
         handleStartQuiz();
         return;
       }
+      if (screen === 'result') {
+        if (!lastResultRef.current) {
+          navigateToScreen('landing', { scrollTop: true });
+          return;
+        }
+        if (!lastResultRef.current.participant) {
+          navigateToScreen('participant-gate', { scrollTop: true });
+          return;
+        }
+      }
       navigateToScreen(screen, { scrollTop: true });
     },
     [handleStartQuiz, navigateToScreen]
@@ -406,6 +469,10 @@ export default function App() {
   }, [navigateToScreen]);
 
   const handleNavigateResult = useCallback(() => {
+    if (lastResultRef.current && !lastResultRef.current.participant) {
+      navigateToScreen('participant-gate', { scrollTop: true });
+      return;
+    }
     navigateToScreen('result', { scrollTop: true });
   }, [navigateToScreen]);
 
@@ -523,6 +590,14 @@ export default function App() {
                 onFinishQuiz={handleFinishQuiz}
                 onExitQuiz={handleNavigateHome}
                 onResetQuiz={handleResetQuiz}
+              />
+            )}
+
+            {currentScreen === 'participant-gate' && (
+              <ParticipantGatePage
+                onSubmitParticipant={handleSubmitParticipant}
+                isSubmitting={isSubmittingParticipant}
+                submitError={participantSubmitError}
               />
             )}
 

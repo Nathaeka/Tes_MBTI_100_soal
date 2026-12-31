@@ -740,9 +740,16 @@ export async function exportMbtiPdf(result, profile, options = {}) {
   doc.setFontSize(38);
   doc.text(pdfDict.profileTitleLine2 || 'Preferensi', 40, 128);
 
+  const participantName = options.participantName || result.participant?.name || '';
+  const rawParticipantAge = options.participantAge ?? result.participant?.age ?? '';
+  const participantAgeText =
+    rawParticipantAge !== '' && rawParticipantAge !== null && rawParticipantAge !== undefined
+      ? `${rawParticipantAge} ${language === 'en' ? 'years' : 'tahun'}`
+      : '';
+
   const metaRows = [
-    [pdfDict.metaNameLabel || 'Nama:', ''],
-    [pdfDict.metaAgeLabel || (language === 'en' ? 'Age:' : 'Umur:'), ''],
+    [pdfDict.metaNameLabel || 'Nama:', participantName],
+    [pdfDict.metaAgeLabel || (language === 'en' ? 'Age:' : 'Umur:'), participantAgeText],
     [pdfDict.metaTypeLabel || 'Tipe:', `${result.type} • ${groupLabel}`],
     [pdfDict.metaDateLabel || 'Tanggal:', formattedDate]
   ];

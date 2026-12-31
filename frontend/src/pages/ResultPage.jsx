@@ -235,7 +235,9 @@ export default function ResultPage({
         language,
         locale,
         dict,
-        getDimensionInfo
+        getDimensionInfo,
+        participantName: result.participant?.name || '',
+        participantAge: result.participant?.age ?? ''
       });
       setToastMessage(t('result.pdf.downloadedToast'));
       setToastType('success');

@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import ConfirmDialog from '../components/ConfirmDialog.jsx';
 import Toast from '../components/Toast.jsx';
+import AdminSubmissionsPanel from '../components/admin/AdminSubmissionsPanel.jsx';
 import {
   validateQuestion,
   validateQuestionList,
@@ -62,6 +63,7 @@ export default function AdminPage({
   onBackToHome
 }) {
   const { language, t, dict, getQuestionText } = useLanguage();
+  const [adminTab, setAdminTab] = useState('questions'); // 'questions' | 'submissions'
   const [searchQuery, setSearchQuery] = useState('');
   const [dimensionFilter, setDimensionFilter] = useState('ALL');
   const [statusFilter, setStatusFilter] = useState('ALL');
@@ -438,6 +440,30 @@ export default function AdminPage({
           <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
             {t('admin.title')}
           </h1>
+          <div className="mt-3 inline-flex rounded-xl bg-slate-100 dark:bg-slate-900 p-1 border border-slate-200 dark:border-slate-800">
+            <button
+              type="button"
+              onClick={() => setAdminTab('questions')}
+              className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
+                adminTab === 'questions'
+                  ? 'bg-white dark:bg-slate-800 text-[#6D2E46] dark:text-[#D8A1B4] shadow-2xs'
+                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+              }`}
+            >
+              {language === 'en' ? 'Question Bank' : 'Kelola Soal'}
+            </button>
+            <button
+              type="button"
+              onClick={() => setAdminTab('submissions')}
+              className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
+                adminTab === 'submissions'
+                  ? 'bg-white dark:bg-slate-800 text-[#6D2E46] dark:text-[#D8A1B4] shadow-2xs'
+                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+              }`}
+            >
+              {language === 'en' ? 'Participant Recap' : 'Rekap Hasil Peserta'}
+            </button>
+          </div>
           <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
             {t('admin.subtitle')}
           </p>
@@ -493,6 +519,11 @@ export default function AdminPage({
           </button>
         </div>
       </div>
+
+      {adminTab === 'submissions' ? (
+        <AdminSubmissionsPanel />
+      ) : (
+        <>
 
       {/* Data Health & Dimension Statistics Banner */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
@@ -1081,6 +1112,8 @@ export default function AdminPage({
         onConfirm={handleResetToDefault}
         onCancel={() => setResetConfirmOpen(false)}
       />
+        </>
+      )}
     </div>
   );
 }
