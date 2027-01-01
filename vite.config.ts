@@ -5,16 +5,28 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
+    root: path.resolve(import.meta.dirname, 'frontend'),
+    publicDir: path.resolve(import.meta.dirname, 'frontend/public'),
     plugins: [react(), tailwindcss()],
+    build: {
+      outDir: path.resolve(import.meta.dirname, 'dist'),
+      emptyOutDir: true,
+    },
     resolve: {
       alias: {
-        '@': path.resolve(import.meta.dirname, '.'),
+        '@': path.resolve(import.meta.dirname, 'frontend'),
       },
     },
     server: {
       host: '0.0.0.0',
       port: 3000,
       allowedHosts: true as const,
+      proxy: {
+        '/api': {
+          target: 'http://localhost:4000',
+          changeOrigin: true,
+        },
+      },
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
       // Do not modify—file watching is disabled to prevent flickering during agent edits.
       hmr: process.env.DISABLE_HMR !== 'true',

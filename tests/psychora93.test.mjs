@@ -39,16 +39,16 @@ if (typeof globalThis.document === 'undefined') {
   };
 }
 
-import questions from '../src/data/questions.json' with { type: 'json' };
-import { DEFAULT_QUESTIONS_EN, getLocalizedQuestionStatement } from '../src/i18n/questionsEn.js';
-import { TRANSLATIONS } from '../src/i18n/translations.js';
-import { LanguageProvider, preloadLanguagePack } from '../src/i18n/LanguageContext.jsx';
-import { calculateMBTI } from '../src/utils/scoring.js';
+import questions from '../frontend/src/data/questions.json' with { type: 'json' };
+import { DEFAULT_QUESTIONS_EN, getLocalizedQuestionStatement } from '../frontend/src/i18n/questionsEn.js';
+import { TRANSLATIONS } from '../frontend/src/i18n/translations.js';
+import { LanguageProvider, preloadLanguagePack } from '../frontend/src/i18n/LanguageContext.jsx';
+import { calculateMBTI } from '../frontend/src/utils/scoring.js';
 import {
   validateQuestionList,
   createShuffledQuestionOrder,
   orderQuestionsBySession
-} from '../src/utils/questionAdapter.js';
+} from '../frontend/src/utils/questionAdapter.js';
 import {
   QUESTION_BANK_VERSION,
   getStoredQuestions,
@@ -60,16 +60,16 @@ import {
   saveLastResult,
   getLastResult,
   saveLanguage
-} from '../src/services/storageService.js';
-import { getPdfDimensionVisualState } from '../src/utils/generatePdf.js';
-import Navbar from '../src/components/Navbar.jsx';
-import QuestionCard, { LIKERT_OPTIONS } from '../src/components/QuestionCard.jsx';
-import DimensionBar from '../src/components/DimensionBar.jsx';
-import ResultPage from '../src/pages/ResultPage.jsx';
-import QuizPage from '../src/pages/QuizPage.jsx';
-import LandingPage from '../src/pages/LandingPage.jsx';
-import HowItWorksPage from '../src/pages/HowItWorksPage.jsx';
-import AdminPage from '../src/pages/AdminPage.jsx';
+} from '../frontend/src/services/storageService.js';
+import { getPdfDimensionVisualState } from '../frontend/src/utils/generatePdf.js';
+import Navbar from '../frontend/src/components/Navbar.jsx';
+import QuestionCard, { LIKERT_OPTIONS } from '../frontend/src/components/QuestionCard.jsx';
+import DimensionBar from '../frontend/src/components/DimensionBar.jsx';
+import ResultPage from '../frontend/src/pages/ResultPage.jsx';
+import QuizPage from '../frontend/src/pages/QuizPage.jsx';
+import LandingPage from '../frontend/src/pages/LandingPage.jsx';
+import HowItWorksPage from '../frontend/src/pages/HowItWorksPage.jsx';
+import AdminPage from '../frontend/src/pages/AdminPage.jsx';
 
 await preloadLanguagePack('en');
 
@@ -496,8 +496,8 @@ test('7. Navbar desktop & mobile start entry points wire onStartQuiz and pre-ans
   assert.match(navHtml, /Mulai<\/button>/);
 
   // Verify Navbar.jsx and App.jsx wire onStartQuiz on desktop, compact mobile, and drawer CTAs
-  const navbarSource = fs.readFileSync(path.resolve(process.cwd(), 'src/components/Navbar.jsx'), 'utf8');
-  const appSource = fs.readFileSync(path.resolve(process.cwd(), 'src/App.jsx'), 'utf8');
+  const navbarSource = fs.readFileSync(path.resolve(process.cwd(), 'frontend/src/components/Navbar.jsx'), 'utf8');
+  const appSource = fs.readFileSync(path.resolve(process.cwd(), 'frontend/src/App.jsx'), 'utf8');
   assert.match(appSource, /onStartQuiz=\{handleStartQuiz\}/);
   assert.match(appSource, /if \(screen === 'quiz'\)\s*\{\s*handleStartQuiz\(\);/);
   assert.equal((navbarSource.match(/onStartQuiz \? onStartQuiz\(\) : onNavigate\('quiz'\)/g) || []).length >= 3, true);
