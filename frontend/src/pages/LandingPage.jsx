@@ -506,24 +506,6 @@ function LandingPage({
                     {t('landing.hero.ctaLearn')}
                   </button>
                 </motion.div>
-
-                {/* Unboxed Metadata */}
-                <motion.div
-                  initial={shouldReduceMotion ? false : { opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ duration: 0.5, delay: 0.3 }}
-                  className="pt-3 border-t border-[var(--border-subtle)] flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs sm:text-sm text-[var(--text-secondary)]"
-                >
-                  <span className="font-semibold text-[var(--text-primary)] tabular-nums">
-                    {t('landing.hero.metaStatements', { total: totalQuestions })}
-                  </span>
-                  <span aria-hidden="true" className="opacity-50">·</span>
-                  <span>{t('landing.hero.metaLikert')}</span>
-                  <span aria-hidden="true" className="opacity-50">·</span>
-                  <span>{t('landing.hero.metaDimensions')}</span>
-                  <span aria-hidden="true" className="opacity-50">·</span>
-                  <span>{t('landing.hero.metaNoReg')}</span>
-                </motion.div>
               </div>
 
               {/* Right Column */}

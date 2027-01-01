@@ -33,12 +33,41 @@ const ParticipantGatePage = lazy(() => import('./pages/ParticipantGatePage.jsx')
 const ResultPage = lazy(() => import('./pages/ResultPage.jsx'));
 const AdminPage = lazy(() => import('./pages/AdminPage.jsx'));
 
+const DEV_PREVIEW_RESULT = {
+  isValid: true,
+  isComplete: true,
+  type: 'ISTJ',
+  hasTie: false,
+  tieAxes: [],
+  answeredCount: 93,
+  totalCount: 93,
+  completionRate: 100,
+  calculatedAt: new Date().toISOString(),
+  participant: {
+    name: 'Nadia Pratama',
+    email: 'nadia@example.com',
+    gender: 'Perempuan',
+    age: 21,
+    submittedAt: new Date().toISOString()
+  },
+  averages: { E: 3.1, I: 4.1, S: 4.0, N: 3.2, T: 3.8, F: 3.1, J: 4.2, P: 2.9 },
+  dimensions: {
+    EI: { axis: 'EI', poleA: { code: 'E', average: 3.1, percent: 43 }, poleB: { code: 'I', average: 4.1, percent: 57 }, dominant: 'I', isTie: false },
+    SN: { axis: 'SN', poleA: { code: 'S', average: 4.0, percent: 56 }, poleB: { code: 'N', average: 3.2, percent: 44 }, dominant: 'S', isTie: false },
+    TF: { axis: 'TF', poleA: { code: 'T', average: 3.8, percent: 55 }, poleB: { code: 'F', average: 3.1, percent: 45 }, dominant: 'T', isTie: false },
+    JP: { axis: 'JP', poleA: { code: 'J', average: 4.2, percent: 59 }, poleB: { code: 'P', average: 2.9, percent: 41 }, dominant: 'J', isTie: false }
+  }
+};
+
 function getScreenFromLocation() {
   if (typeof window === 'undefined') return 'landing';
   const pathname = (window.location.pathname || '/').replace(/\/+$/, '') || '/';
   const hash = window.location.hash || '';
   if (pathname === '/admin' || hash === '#/admin') {
     return 'admin';
+  }
+  if (import.meta.env?.DEV && pathname === '/result') {
+    return 'result';
   }
   return 'landing';
 }
@@ -132,7 +161,9 @@ export default function App() {
 
       setQuestions(loadedQuestions);
       setActiveSession(loadedSession);
-      setLastResult(loadedResult);
+      setLastResult(
+        loadedResult || (import.meta.env?.DEV && currentScreenRef.current === 'result' ? DEV_PREVIEW_RESULT : null)
+      );
 
       const reduceMotion =
         typeof window !== 'undefined' &&
