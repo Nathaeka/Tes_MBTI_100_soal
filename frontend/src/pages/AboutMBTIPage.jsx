@@ -352,17 +352,6 @@ export default function AboutMBTIPage({ onStartQuiz, totalQuestions = 93 }) {
                     <ArrowRight className="w-4 h-4" />
                   </a>
                 </motion.div>
-
-                <div className="pt-3 border-t border-[var(--border-subtle)] flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs sm:text-sm text-[var(--text-secondary)]">
-                  {heroMetaItems.map((metaItem, mIdx) => (
-                    <React.Fragment key={mIdx}>
-                      {mIdx > 0 && <span aria-hidden="true" className="opacity-50">·</span>}
-                      <span className={mIdx === 0 ? 'font-semibold text-[var(--text-primary)]' : 'tabular-nums'}>
-                        {metaItem}
-                      </span>
-                    </React.Fragment>
-                  ))}
-                </div>
               </div>
 
               {/* Editorial Card: Asal Usul Teori MBTI */}
